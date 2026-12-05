@@ -1,0 +1,69 @@
+{
+  "type": "tree",
+  "title": "两条独立路径，常在一处管道或一面配线架汇合",
+  "subtitle": "标称冗余的两条路径同时中断时，四类常见汇合点与对应的公开数据",
+  "source": "来源：Google Cloud 与 Cloudflare 官方复盘、InterTubes（SIGCOMM 2015）、calc/11.py",
+  "root": {
+    "label": "两条路径同时中断",
+    "tone": "main",
+    "children": [
+      {
+        "label": "长途管道",
+        "sub": "542 条管道",
+        "tone": "contrast",
+        "children": [
+          {
+            "label": "89.67% 被 ≥2 家共用",
+            "sub": "InterTubes 美国长途网"
+          }
+        ]
+      },
+      {
+        "label": "第三方电缆井",
+        "sub": "蒙特利尔 2023",
+        "tone": "risk",
+        "emph": true,
+        "children": [
+          {
+            "label": "zone1 中断 8 h 55 min",
+            "sub": "08-15 01:06 恢复"
+          },
+          {
+            "label": "zone2 中断 19 h 11 min",
+            "sub": "08-15 11:22 恢复"
+          }
+        ]
+      },
+      {
+        "label": "未修复的备路",
+        "sub": "冗余降为单路",
+        "tone": "risk",
+        "children": [
+          {
+            "label": "未修 30 天",
+            "sub": "主路遇断 15.16%"
+          },
+          {
+            "label": "24 小时修复",
+            "sub": "主路遇断 0.55%"
+          }
+        ]
+      },
+      {
+        "label": "机柜里的配线架",
+        "sub": "Cloudflare 2020",
+        "tone": "contrast",
+        "children": [
+          {
+            "label": "多家运营商汇于一处",
+            "sub": "单一物理故障点"
+          },
+          {
+            "label": "控制台与 API 中断",
+            "sub": "261 分钟"
+          }
+        ]
+      }
+    ]
+  }
+}

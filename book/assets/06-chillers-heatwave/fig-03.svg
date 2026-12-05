@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 539.1" width="1200" height="539.1">
+<rect x="0" y="0" width="1200" height="539.1" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">低 ΔT 让回水经解耦管倒流，冷机全开仍升温</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">10 MW 一次—二次泵站（5×2,500 kW）：温差从 8.0 K 跌到 4.4 K 时，二次流量超一次总流量触发混水</text>
+<text x="180" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">冷源与板换</text>
+<text x="600" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">解耦桥</text>
+<text x="1020" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">机房二次环</text>
+<polyline points="294,289.5 476,289.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,283.5 486,289.5 476,295.5" fill="#8F959E"/>
+<polyline points="714,289.5 896,289.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,283.5 906,289.5 896,295.5" fill="#8F959E"/>
+<polyline points="980.4,425 980.4,447.1 639.6,447.1 639.6,435.1" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="633.6,435.1 639.6,425.1 645.6,435.1" fill="#8F959E"/>
+<polyline points="180,227 180,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="174,243 180,253 186,243" fill="#8F959E"/>
+<polyline points="600,352.1 600,336" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,336 600,326 606,336" fill="#8F959E"/>
+<polyline points="1020,326 1020,342" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1014,342 1020,352 1026,342" fill="#8F959E"/>
+<rect x="70" y="158" width="220" height="65" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="180" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">串联板换预冷</text>
+<text x="180" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">15/23 ℃ 下湿球 ＜18.7 ℃ 启用</text>
+<rect x="70" y="257" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="180" y="284.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">5 台冷机全开（12.0 ℃）</text>
+<text x="180" y="304.7" font-size="12" fill="#646A73" text-anchor="middle">一次流 373.4 kg/s · 热载 55.0%</text>
+<rect x="490" y="257" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="600" y="284.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">二次供水混水点</text>
+<text x="600" y="304.7" font-size="12" fill="#646A73" text-anchor="middle">升至 13.38 ℃（+1.38 K）</text>
+<rect x="490" y="356.1" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="600" y="384" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">解耦旁通管倒流</text>
+<text x="600" y="403.8" font-size="12" fill="#646A73" text-anchor="middle">169.7 kg/s 热回水（16.4 ℃）</text>
+<rect x="910" y="257" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="284.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">二次变频泵升频</text>
+<text x="1020" y="304.7" font-size="12" fill="#646A73" text-anchor="middle">总需求 543.2 kg/s</text>
+<rect x="910" y="356" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="383.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">CRAH 水阀开大</text>
+<text x="1020" y="403.7" font-size="12" fill="#646A73" text-anchor="middle">回水 16.4 ℃（ΔT=4.4 K）</text>
+<text x="810" y="438.1" font-size="12" fill="#646A73" text-anchor="middle">流量赤字</text>
+<text x="40" y="515.1" font-size="12" fill="#646A73" data-role="source">来源：Trane APP-PRC006B-EN、Schneider WP 132、本篇 calc/06.py</text>
+</svg>

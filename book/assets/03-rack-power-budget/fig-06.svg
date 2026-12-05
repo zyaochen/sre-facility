@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">过载 10% 机柜级能撑约 17 分钟，MSB 过载 5% 只撑 2 分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Facebook 各层断路器的跳闸时间（厂商测试数据，取论文正文给出的点），单位秒</text>
+<text x="194.1" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">机柜 / RPP 过载 10%</text>
+<rect x="208.1" y="157.6" width="951.9" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.1" y="157.6" width="782.3" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="998.3" y="176.1" font-size="13" fill="#2EA121" font-weight="bold">1,020 s</text>
+<text x="1063.4" y="176.1" font-size="13" fill="#646A73">· 约 17 分钟</text>
+<text x="194.1" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">MSB 过载约 5%</text>
+<rect x="208.1" y="199.6" width="951.9" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.1" y="199.6" width="92" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="308.1" y="218.1" font-size="13" fill="#D46B08" font-weight="bold">120 s</text>
+<text x="358" y="218.1" font-size="13" fill="#646A73">· 最快 2 分钟</text>
+<text x="194.1" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">RPP 过载 40%</text>
+<rect x="208.1" y="241.6" width="951.9" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.1" y="241.6" width="46" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="262.1" y="260.1" font-size="13" fill="#646A73">60 s</text>
+<text x="194.1" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">MSB 过载 15%</text>
+<rect x="208.1" y="283.6" width="951.9" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.1" y="283.6" width="46" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="262.1" y="302.1" font-size="13" fill="#D83931" font-weight="bold">60 s</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Wu 等，Dynamo，ISCA 2016，第 II-A 节与第 II-C 节</text>
+</svg>

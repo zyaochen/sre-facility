@@ -1,0 +1,60 @@
+{
+ "type": "tree",
+ "title": "UL 9540A 按电芯、模组、单元、安装四级测热失控蔓延",
+ "subtitle": "叶子为该级产出的数据（第 4 版）；第 6 版自 2027 年 1 月 1 日生效，非住宅产品一律做安装级大尺度火试",
+ "source": "来源：UL FSRI 2021 报告 Table E1、UL Solutions《Understanding UL 9540A and NFPA 855》",
+ "root": {
+  "label": "UL 9540A",
+  "sub": "热失控火灾蔓延测试",
+  "tone": "main",
+  "children": [
+   {
+    "label": "电芯级",
+    "children": [
+     {
+      "label": "排气与失控温度"
+     },
+     {
+      "label": "气体成分与爆炸参数"
+     }
+    ]
+   },
+   {
+    "label": "模组级",
+    "children": [
+     {
+      "label": "几颗电芯引发蔓延"
+     },
+     {
+      "label": "热、烟、可燃气速率"
+     }
+    ]
+   },
+   {
+    "label": "单元级",
+    "tone": "contrast",
+    "children": [
+     {
+      "label": "柜内蔓延与复燃"
+     },
+     {
+      "label": "邻柜与墙面热通量"
+     }
+    ]
+   },
+   {
+    "label": "安装级",
+    "tone": "good",
+    "emph": true,
+    "children": [
+     {
+      "label": "消防方式是否有效"
+     },
+     {
+      "label": "爆燃防护与疏散"
+     }
+    ]
+   }
+  ]
+ }
+}

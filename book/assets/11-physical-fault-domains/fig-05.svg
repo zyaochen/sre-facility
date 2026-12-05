@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">半径 50 km 的灾害，87.3% 会同时波及 10 km 外的另一站</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">圆形灾害足迹、中心均匀分布的示意模型：击中 A 站的事件中同时击中 B 站的比例，随两站距离变化</text>
+<text x="40" y="140" font-size="12" fill="#646A73">同时击中比例（%）</text>
+<line x1="79.6" y1="452" x2="1052.3" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="1052.3" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="1052.3" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="1052.3" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="1052.3" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="1052.3" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="241.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<text x="403.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">5</text>
+<text x="565.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<text x="728.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<text x="890.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">50</text>
+<text x="1052.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<text x="565.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">两站直线距离 (km)</text>
+<polyline points="79.6,190.1 241.7,227.9 403.8,334.7 565.9,452 728.1,452 890.2,452 1052.3,452" fill="none" stroke="#BBBFC4" stroke-width="2.5"/>
+<circle cx="79.6" cy="190.1" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="180.1" font-size="12" fill="#646A73" font-weight="bold">87.3%</text>
+<circle cx="241.7" cy="227.9" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="241.7" y="215.9" font-size="12" fill="#646A73" font-weight="bold" text-anchor="middle">74.7%</text>
+<circle cx="403.8" cy="334.7" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="411.8" y="324.7" font-size="12" fill="#646A73" font-weight="bold">39.1%</text>
+<circle cx="565.9" cy="452" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="573.9" y="442" font-size="12" fill="#646A73" font-weight="bold">0%</text>
+<circle cx="728.1" cy="452" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="728.1" y="440" font-size="12" fill="#646A73" font-weight="bold" text-anchor="middle">0%</text>
+<circle cx="890.2" cy="452" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="898.2" y="442" font-size="12" fill="#646A73" font-weight="bold">0%</text>
+<circle cx="1052.3" cy="452" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,159.5 241.7,167.3 403.8,190.1 565.9,227.9 728.1,300.5 890.2,452 1052.3,452" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="79.6" cy="159.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="241.7" cy="167.3" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="241.7" y="189.3" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">94.9%</text>
+<circle cx="403.8" cy="190.1" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="403.8" y="212.1" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">87.3%</text>
+<circle cx="565.9" cy="227.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="565.9" y="215.9" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">74.7%</text>
+<circle cx="728.1" cy="300.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="736.1" y="290.5" font-size="12" fill="#D46B08" font-weight="bold">50.5%</text>
+<circle cx="890.2" cy="452" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="1052.3" cy="452" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,155.9 241.7,159.5 403.8,171.2 565.9,190.1 728.1,227.9 890.2,334.7 1052.3,452" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="155.9" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="241.7" cy="159.5" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="403.8" cy="171.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="403.8" y="159.2" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">93.6%</text>
+<circle cx="565.9" cy="190.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="565.9" y="178.1" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">87.3%</text>
+<circle cx="728.1" cy="227.9" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="728.1" y="215.9" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">74.7%</text>
+<circle cx="890.2" cy="334.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="898.2" y="324.7" font-size="12" fill="#245BDB" font-weight="bold">39.1%</text>
+<circle cx="1052.3" cy="452" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="1064.3" y="453" font-size="13" fill="#646A73" font-weight="bold">R = 5 km</text>
+<text x="1064.3" y="469" font-size="12" fill="#646A73">0%</text>
+<text x="1064.3" y="487" font-size="13" fill="#D46B08" font-weight="bold">R = 25 km</text>
+<text x="1064.3" y="503" font-size="12" fill="#D46B08">0%</text>
+<text x="1064.3" y="521" font-size="13" fill="#245BDB" font-weight="bold">R = 50 km</text>
+<text x="1064.3" y="537" font-size="12" fill="#245BDB">0%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文几何模型与 calc/11.py（示意）</text>
+</svg>

@@ -1,0 +1,130 @@
+{
+ "type": "timeline",
+ "title": "快速重启把冷机恢复时间压进 4 分钟内",
+ "subtitle": "电网闪断恢复供电（t=0 s）后，不同控制配置的冷机起机与恢复 80% 制冷量耗时对比",
+ "source": "来源：Trane CTV-SLB033-EN（2020）、Trane AC-SLB003-EN（2025）",
+ "axis": {
+  "min": 0,
+  "max": 900,
+  "ticks": [
+   0,
+   64,
+   160,
+   223,
+   278,
+   360,
+   600,
+   900
+  ],
+  "unit": "s"
+ },
+ "lanes": [
+  {
+   "label": "常规离心机",
+   "spans": [
+    {
+     "start": 0,
+     "end": 240,
+     "text": "控制器重检与油压建立",
+     "dashed": true
+    },
+    {
+     "start": 240,
+     "end": 360,
+     "text": "4–6 min 常规恢复",
+     "tone": "main"
+    },
+    {
+     "start": 360,
+     "end": 900,
+     "text": "最慢可拖至 15 min（900 s）",
+     "tone": "risk",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "label": "离心快启（无 UPS）",
+   "spans": [
+    {
+     "start": 0,
+     "end": 93,
+     "text": "93 s 起机",
+     "dashed": true
+    },
+    {
+     "start": 93,
+     "end": 278,
+     "text": "278 s 达 80% 冷量",
+     "tone": "main"
+    }
+   ]
+  },
+  {
+   "label": "离心快启（带 UPS）",
+   "spans": [
+    {
+     "start": 0,
+     "end": 43,
+     "text": "43 s",
+     "tone": "good"
+    },
+    {
+     "start": 43,
+     "end": 223,
+     "text": "223 s 达 80% 冷量",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "风冷快速重启",
+   "spans": [
+    {
+     "start": 0,
+     "end": 64,
+     "text": "64 s",
+     "tone": "good"
+    },
+    {
+     "start": 64,
+     "end": 160,
+     "text": "160 s 超 80%",
+     "tone": "good"
+    },
+    {
+     "start": 160,
+     "end": 250,
+     "text": "250 s 满载",
+     "tone": "main"
+    }
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "at": 240,
+   "label": "240 s（4 min）",
+   "tone": "contrast"
+  }
+ ],
+ "legend": [
+  {
+   "label": "重初始化等待",
+   "tone": "base",
+   "style": "dashed"
+  },
+  {
+   "label": "快速恢复窗口",
+   "tone": "good"
+  },
+  {
+   "label": "常规加载",
+   "tone": "main"
+  },
+  {
+   "label": "长延迟暴露区",
+   "tone": "risk"
+  }
+ ]
+}

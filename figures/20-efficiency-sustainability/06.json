@@ -1,0 +1,15 @@
+{
+ "type": "flow",
+ "title": "碳感知调度只动柔性负载，按小时给次日设容量上限",
+ "subtitle": "Google 碳智能计算平台的日前流程；在线服务与云客户虚拟机不受影响，柔性负载当日总量保持不变",
+ "source": "来源：Radovanović 等，IEEE Transactions on Power Systems 38(2)，2023",
+ "numbered": true,
+ "steps": [
+  {"title": "碳强度预报", "lines": ["各电网区次日逐小时", "平均碳强度"]},
+  {"title": "负载与功耗预测", "lines": ["柔性 / 非柔性分开", "CPU 映射到功率"]},
+  {"title": "风险感知优化", "lines": ["碳排、峰值功率", "合同功率上限"], "tone": "main", "emph": true},
+  {"title": "下发 VCC", "lines": ["每集群逐小时", "虚拟容量曲线"]},
+  {"title": "集群准入", "lines": ["低值时段推迟", "柔性作业"]},
+  {"title": "SLO 违约检测", "lines": ["柔性日需求未满足", "触发反馈"], "tone": "contrast"}
+ ]
+}

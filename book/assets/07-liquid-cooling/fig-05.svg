@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 530" width="1200" height="530">
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">二次侧水质与过滤门槛比一次侧严格一个数量级</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">FWS 管道按建筑暖通标准运行，TCS 直接进入 50 μm 级铜微通道冷板与精密阀门</text>
+<rect x="40" y="128" width="1120" height="338" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="578.1" y="129" width="277.5" height="336" fill="#F0F4FF"/>
+<rect x="578.1" y="129" width="277.5" height="43" fill="#E1EAFF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="424" x2="1159" y2="424" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="578.1" y1="129" x2="578.1" y2="465" stroke="#82A7FC" stroke-width="1"/>
+<line x1="855.6" y1="129" x2="855.6" y2="465" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="338" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">控制指标</text>
+<text x="251.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">一次侧 FWS</text>
+<text x="596.1" y="155" font-size="14" fill="#245BDB" font-weight="bold">二次侧 TCS</text>
+<text x="873.6" y="155" font-size="14" fill="#1F2329" font-weight="bold">失控后的物理后果</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">颗粒过滤精度</text>
+<text x="251.2" y="197.9" font-size="14" fill="#1F2329">300–500 μm (≤200 μm CDU入口)</text>
+<text x="596.1" y="197.9" font-size="14" fill="#245BDB" font-weight="bold">≤50 μm (优选 ≤25 μm)</text>
+<text x="873.6" y="197.9" font-size="14" fill="#1F2329">碎屑卡死快插或堵死微通道</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">pH 控制范围</text>
+<text x="251.2" y="239.9" font-size="14" fill="#1F2329">7.0–9.0</text>
+<text x="596.1" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">8.0–9.5 (PG25 7.5–10.5)</text>
+<text x="873.6" y="239.9" font-size="14" fill="#1F2329">钝化膜溶解或碱性沉淀结垢</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">总硬度 (CaCO3)</text>
+<text x="251.2" y="281.9" font-size="14" fill="#1F2329">＜200 ppm</text>
+<text x="596.1" y="281.9" font-size="14" fill="#245BDB" font-weight="bold">＜20 ppm</text>
+<text x="873.6" y="281.9" font-size="14" fill="#1F2329">冷板高温面结垢抬升芯片结温</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">氯离子 / 硫酸根</text>
+<text x="251.2" y="323.9" font-size="14" fill="#1F2329">＜50 / ＜100 ppm</text>
+<text x="596.1" y="323.9" font-size="14" fill="#245BDB" font-weight="bold">＜5 / ＜10 ppm</text>
+<text x="873.6" y="323.9" font-size="14" fill="#1F2329">不锈钢焊缝点蚀与应力腐蚀开裂</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">硫化物</text>
+<text x="251.2" y="365.9" font-size="14" fill="#1F2329">＜10 ppm</text>
+<text x="596.1" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">＜1 ppm</text>
+<text x="873.6" y="365.9" font-size="14" fill="#1F2329">铜冷板表面硫化剥落</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">细菌总数</text>
+<text x="251.2" y="407.9" font-size="14" fill="#1F2329">＜1,000 CFU/mL</text>
+<text x="596.1" y="407.9" font-size="14" fill="#245BDB" font-weight="bold">＜100 CFU/mL</text>
+<text x="873.6" y="407.9" font-size="14" fill="#1F2329">生物粘泥附着抬高流阻与端差</text>
+<text x="58" y="449.9" font-size="14" fill="#1F2329">蒸发残渣</text>
+<text x="251.2" y="449.9" font-size="14" fill="#1F2329">＜500 ppm</text>
+<text x="596.1" y="449.9" font-size="14" fill="#245BDB" font-weight="bold">＜50 ppm</text>
+<text x="873.6" y="449.9" font-size="14" fill="#1F2329">慢渗水分挥发后结晶粘死阀芯</text>
+<text x="40" y="506" font-size="12" fill="#646A73" data-role="source">来源：ASHRAE TC 9.9 (2019 含勘误 / 2024)、OCP L-L CDU Rev 1.0、OCP PG25 规范</text>
+</svg>

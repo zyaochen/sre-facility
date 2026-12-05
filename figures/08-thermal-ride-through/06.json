@@ -1,0 +1,41 @@
+{
+ "type": "layers",
+ "title": "等到 BMC 42 ℃ 告警才动作，早已错过有序卸载窗口",
+ "subtitle": "从底向上温度升高：编排层需在 28–40 ℃ 区间完成分级卸载，抢在 BMC 42/47 ℃ 硬保护之前收尾",
+ "source": "来源：ASHRAE TC 9.9（2021）、Dell iDRAC9 手册、Linux thermal 文档、NVIDIA SMI 文档",
+ "layers": [
+  {
+   "name": "芯片与内核自保层",
+   "note": "无视分布式状态直接断电",
+   "items": [
+    {"label": "GPU Shutdown Temp", "sub": "硅片触及硬件关机线即刻掉电", "tone": "risk"},
+    {"label": "Linux critical 触发点", "sub": "越过 critical 先有序关机，超时后强制断电", "tone": "risk"}
+   ]
+  },
+  {
+   "name": "带外 BMC 硬件层",
+   "note": "出厂默认进风阈值偏高",
+   "items": [
+    {"label": "UpperCritical 严重告警", "sub": "Dell iDRAC 进风默认 47 ℃ 报红灯", "tone": "risk", "emph": true},
+    {"label": "UpperCaution 告警", "sub": "Dell iDRAC 进风默认 42 ℃ 才报黄灯", "tone": "contrast"}
+   ]
+  },
+  {
+   "name": "编排主动卸载层",
+   "note": "软件接管热时间常数",
+   "tone": "main",
+   "items": [
+    {"label": "T4–T5 有状态与控制面", "sub": "37 ℃ 存储冻结刷盘，40 ℃ 停控制面", "tone": "main", "emph": true},
+    {"label": "T1–T3 计算与缓存层", "sub": "28 ℃ 切流，31 ℃ 存盘停训练，34 ℃ 停缓存", "tone": "main"}
+   ]
+  },
+  {
+   "name": "ASHRAE 环境包络层",
+   "note": "机柜进风口合规基准",
+   "items": [
+    {"label": "Allowable 允许上限", "sub": "H1 25 ℃ / A1 32 ℃ / A2 35 ℃ / A3 40 ℃"},
+    {"label": "Recommended 推荐带", "sub": "18–27 ℃，温变 ≤5 ℃/15 min 且 ≤20 ℃/h", "tone": "good"}
+   ]
+  }
+ ]
+}

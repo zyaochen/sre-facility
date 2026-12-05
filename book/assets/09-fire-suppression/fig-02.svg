@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">密闭 1,000 m³ 机房里两柜 BBU 全部热失控就越过可燃下限</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意：每柜 16.2 kWh，产气按上界 2 L/Wh，完全混合、不排风、不燃烧；虚线为可燃下限 6%</text>
+<text x="192.9" y="165.3" font-size="14" fill="#1F2329" text-anchor="end">25% LFL 排风控制线</text>
+<rect x="206.9" y="146.4" width="953.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="206.9" y="146.4" width="128.7" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="343.6" y="164.9" font-size="13" fill="#2EA121" font-weight="bold">1.5%</text>
+<text x="391" y="164.9" font-size="13" fill="#646A73">· NFPA 1 第 52 章</text>
+<text x="192.9" y="207.3" font-size="14" fill="#1F2329" text-anchor="end">1 柜失控（32.4 m³）</text>
+<rect x="206.9" y="188.4" width="953.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="206.9" y="188.4" width="269.3" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="484.3" y="206.9" font-size="13" fill="#D46B08" font-weight="bold">3.14%</text>
+<text x="192.9" y="249.3" font-size="14" fill="#1F2329" text-anchor="end">2 柜失控（64.8 m³）</text>
+<rect x="206.9" y="230.4" width="953.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="206.9" y="230.4" width="522.3" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="737.3" y="248.9" font-size="13" fill="#D83931" font-weight="bold">6.09%</text>
+<text x="192.9" y="291.3" font-size="14" fill="#1F2329" text-anchor="end">3 柜失控（97.2 m³）</text>
+<rect x="206.9" y="272.4" width="953.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="206.9" y="272.4" width="759.9" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="974.9" y="290.9" font-size="13" fill="#D83931" font-weight="bold">8.86%</text>
+<line x1="721.6" y1="140.4" x2="721.6" y2="306.4" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="721.6" y="324.4" font-size="12" fill="#646A73" text-anchor="middle">LFL 6%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Sandia SAND2023-00556R、FM Global DS 5-32、本篇 calc/09.py</text>
+</svg>

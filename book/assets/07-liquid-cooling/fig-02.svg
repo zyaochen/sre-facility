@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 525" width="1200" height="525">
+<rect x="0" y="0" width="1200" height="525" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四种液冷路线按液侧捕热率与改动深度分级</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从机柜风液换热到整机浸入介电液体；✓ 为当前百千瓦 AI 集群主流工程选型</text>
+<rect x="40" y="128" width="262" height="333" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">后门换热 RDHx</text>
+<rect x="90" y="181" width="98.3" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="139.2" y="197.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">存量机房提密</text>
+<text x="90" y="223.6" font-size="13" fill="#646A73">间接液冷（风-液）</text>
+<line x1="60" y1="245" x2="282" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="279" font-size="14" fill="#646A73">捕热率</text>
+<text x="282" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">排风换热</text>
+<line x1="60" y1="293" x2="282" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="317" font-size="14" fill="#646A73">单柜密度</text>
+<text x="282" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">20–50 kW</text>
+<line x1="60" y1="331" x2="282" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="355" font-size="14" fill="#646A73">介质</text>
+<text x="282" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">水 / PG25</text>
+<line x1="60" y1="369" x2="282" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="393" font-size="14" fill="#646A73">整机改动</text>
+<text x="282" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">零改动留风扇</text>
+<line x1="60" y1="407" x2="282" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="431" font-size="14" fill="#646A73">核心约束</text>
+<text x="282" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">门重与风阻</text>
+<rect x="326" y="128" width="262" height="333" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="338" y="127" width="238" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<circle cx="357" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="357" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">②</text>
+<text x="376" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">✓ 单相冷板 D2C</text>
+<rect x="376" y="181" width="92.1" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="422" y="197.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">高密 AI 主流</text>
+<text x="376" y="223.6" font-size="13" fill="#646A73">芯片直接导热</text>
+<line x1="346" y1="245" x2="568" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="279" font-size="14" fill="#646A73">捕热率</text>
+<text x="568" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">60%–90%</text>
+<line x1="346" y1="293" x2="568" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="317" font-size="14" fill="#646A73">单柜密度</text>
+<text x="568" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">40–120 kW</text>
+<line x1="346" y1="331" x2="568" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="355" font-size="14" fill="#646A73">介质</text>
+<text x="568" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">抑制水 / PG25</text>
+<line x1="346" y1="369" x2="568" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="393" font-size="14" fill="#646A73">整机改动</text>
+<text x="568" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">冷板加快插</text>
+<line x1="346" y1="407" x2="568" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="431" font-size="14" fill="#646A73">核心约束</text>
+<text x="568" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">防堵与防漏</text>
+<rect x="612" y="128" width="262" height="333" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="643" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="643" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">③</text>
+<text x="662" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">单相浸没</text>
+<rect x="662" y="181" width="85.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="704.8" y="197.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">全浸无风扇</text>
+<text x="662" y="223.6" font-size="13" fill="#646A73">箱体 / 机箱油浴</text>
+<line x1="632" y1="245" x2="854" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="279" font-size="14" fill="#646A73">捕热率</text>
+<text x="854" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">＞95%</text>
+<line x1="632" y1="293" x2="854" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="317" font-size="14" fill="#646A73">单柜密度</text>
+<text x="854" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">50–100+ kW</text>
+<line x1="632" y1="331" x2="854" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="355" font-size="14" fill="#646A73">介质</text>
+<text x="854" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">碳氢 / 酯类油</text>
+<line x1="632" y1="369" x2="854" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="393" font-size="14" fill="#646A73">整机改动</text>
+<text x="854" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">拆扇验兼容</text>
+<line x1="632" y1="407" x2="854" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="431" font-size="14" fill="#646A73">核心约束</text>
+<text x="854" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">黏度与溶胀</text>
+<rect x="898" y="128" width="262" height="333" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="929" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="929" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">④</text>
+<text x="948" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">两相浸没</text>
+<rect x="948" y="181" width="111" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="1003.5" y="197.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">受氟液退市约束</text>
+<text x="948" y="223.6" font-size="13" fill="#646A73">50 ℃ 核态沸腾</text>
+<line x1="918" y1="245" x2="1140" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="279" font-size="14" fill="#646A73">捕热率</text>
+<text x="1140" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">~100%</text>
+<line x1="918" y1="293" x2="1140" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="317" font-size="14" fill="#646A73">单柜密度</text>
+<text x="1140" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">100+ kW</text>
+<line x1="918" y1="331" x2="1140" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="355" font-size="14" fill="#646A73">介质</text>
+<text x="1140" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">低沸点氟化液</text>
+<line x1="918" y1="369" x2="1140" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="393" font-size="14" fill="#646A73">整机改动</text>
+<text x="1140" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">密封罐加冷凝</text>
+<line x1="918" y1="407" x2="1140" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="431" font-size="14" fill="#646A73">核心约束</text>
+<text x="1140" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">挥发与 PFAS</text>
+<text x="40" y="501" font-size="12" fill="#646A73" data-role="source">来源：OCP Cold Plate Rev 2、OCP Immersion Spec v1.0、Schneider WP 133/265、3M 2022 公告</text>
+</svg>

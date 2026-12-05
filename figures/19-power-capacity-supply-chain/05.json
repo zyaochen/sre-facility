@@ -1,0 +1,57 @@
+{
+ "type": "flow",
+ "title": "20 MW IT 负载折成 32.8 MVA，2N 要装 28 台 2,500 kVA 变压器",
+ "subtitle": "IT 功率乘 PUE 得设施功率，除以功率因数得视在功率，再按冗余方式和单台容量取台数（示意参数）",
+ "source": "来源：Uptime 2024 全球调查（PUE 1.56）、Schneider WP 15（kW 与 kVA）、本篇 calc/19.py",
+ "numbered": true,
+ "steps": [
+  {
+   "title": "IT 负载",
+   "lines": [
+    "示意规模"
+   ],
+   "metric": "20 MW",
+   "tone": "base"
+  },
+  {
+   "title": "设施功率",
+   "lines": [
+    "× PUE 1.56"
+   ],
+   "metric": "31.2 MW"
+  },
+  {
+   "title": "视在功率",
+   "lines": [
+    "÷ 功率因数 0.95"
+   ],
+   "metric": "32.8 MVA",
+   "tone": "main",
+   "emph": true
+  },
+  {
+   "title": "2N 台数",
+   "lines": [
+    "每路 14 台",
+    "常态负载 47%"
+   ],
+   "metric": "28 台",
+   "tone": "contrast"
+  },
+  {
+   "title": "N+1 台数",
+   "lines": [
+    "14 + 1 台",
+    "常态负载 88%"
+   ],
+   "metric": "15 台",
+   "tone": "base"
+  }
+ ],
+ "labels": [
+  "× PUE",
+  "÷ PF",
+  "2N",
+  "或 N+1"
+ ]
+}

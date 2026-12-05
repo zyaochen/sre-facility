@@ -1,0 +1,44 @@
+{
+ "type": "milestones",
+ "title": "荷兰机房失冷 281 分钟复冷，各产品恢复又耗了近 12 小时",
+ "subtitle": "Google Cloud europe-west4-a（2026-07-15 PST）时间线：3 ms 电压暂降停掉水泵，存储先于裸金属计算退服",
+ "source": "来源：Google Cloud Service Health 事故报告（3BvH3LVGcupoYqV6F4Nw）与 calc/08.py",
+ "items": [
+  {
+   "when": "16:24（0 min）",
+   "title": "3 ms 暂降停泵",
+   "lines": ["冷机控制器掉线未启水泵", "16:37 第 1、2 列切至 B 路"],
+   "tone": "risk"
+  },
+  {
+   "when": "17:05（41 min）",
+   "title": "交换机超 60 ℃",
+   "lines": ["17:09 客户南北向探针开始失败", "GCVE 客户开始受影响"],
+   "tone": "risk"
+  },
+  {
+   "when": "17:32（68 min）",
+   "title": "6 组存储自保关机",
+   "lines": ["NetApp 集群高温自动停机", "早于裸金属计算退服"],
+   "tone": "contrast"
+  },
+  {
+   "when": "18:29（125 min）",
+   "title": "大厅升至 44 ℃",
+   "lines": ["19:55 关停全部可达设备", "控制台失联需现场重启"],
+   "tone": "risk"
+  },
+  {
+   "when": "21:05（281 min）",
+   "title": "手切水泵复冷",
+   "lines": ["水泵切手动档恢复循环", "给控制器加装临时 UPS"],
+   "tone": "main"
+  },
+  {
+   "when": "次日 08:42",
+   "title": "BMS 服务器全部恢复",
+   "lines": ["网络、存储、BMS 服务器并行恢复", "客户影响窗口共 14h55m"],
+   "tone": "good"
+  }
+ ]
+}

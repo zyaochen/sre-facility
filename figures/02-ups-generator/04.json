@@ -1,0 +1,23 @@
+{
+ "type": "compare",
+ "title": "同样 1 MW、6 分钟，锂电使用寿命约为铅酸的 3 倍",
+ "subtitle": "Schneider WP 229 的 TCO 算例假设；寿命均按 25 ℃，锂电寿命来自加速老化测试估计",
+ "source": "来源：Schneider Electric White Paper 229（Rev 1）",
+ "cards": [
+  {
+   "title": "VRLA 铅酸",
+   "id": "①",
+   "verdict": "4 年一换",
+   "rows": [["后备时间", "6 分钟"], ["日历寿命", "5 年"], ["使用寿命", "4 年"], ["占地", "5.4 m²"], ["重量", "11,340 kg"]]
+  },
+  {
+   "title": "锂离子",
+   "subtitle": "LMO/NMC",
+   "id": "②",
+   "primary": true,
+   "tone": "main",
+   "verdict": "10 年内不换",
+   "rows": [["后备时间", "6 分钟"], ["日历寿命", "17 年"], ["使用寿命", "12 年"], ["占地", "2.2 m²"], ["重量", "2,767 kg"]]
+  }
+ ]
+}

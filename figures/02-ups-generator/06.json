@@ -1,0 +1,24 @@
+{
+ "type": "graph",
+ "title": "启动与并机集中在一处控制，N+1 台柴发就共用一个单点",
+ "subtitle": "红色是公开复盘里出过问题的环节：欠压传感接线、集中的 PLC 或控制系统、并机前的相位同步",
+ "source": "来源：Cummins Power Topic #5590、AWS 2011 复盘、Google Cloud 2026 europe-west2 复盘、Azure 2026 West US 复盘",
+ "stages": [
+  {"name": "检测", "nodes": [{"id": "uv", "title": "市电欠压", "sub": "传感接在哪一侧", "tone": "risk", "emph": true}]},
+  {"name": "控制", "nodes": [{"id": "plc", "title": "集中 PLC", "sub": "主备同一套逻辑", "tone": "risk", "emph": true}]},
+  {"name": "柴发", "nodes": [{"id": "g1", "title": "柴发 1"}, {"id": "g2", "title": "柴发 2"}, {"id": "g3", "title": "柴发 N+1"}]},
+  {"name": "并机母线", "nodes": [{"id": "first", "title": "首台合闸", "sub": "死母线仲裁"}, {"id": "sync", "title": "其余同步", "sub": "相位一致才合闸", "tone": "risk", "emph": true}]},
+  {"name": "负载", "nodes": [{"id": "load", "title": "分步加载", "tone": "good"}]}
+ ],
+ "edges": [
+  {"from": "uv", "to": "plc", "label": "启动判据"},
+  {"from": "plc", "to": "g1"},
+  {"from": "plc", "to": "g2"},
+  {"from": "plc", "to": "g3"},
+  {"from": "g1", "to": "first"},
+  {"from": "g2", "to": "sync"},
+  {"from": "g3", "to": "sync"},
+  {"from": "first", "to": "load"},
+  {"from": "sync", "to": "load"}
+ ]
+}

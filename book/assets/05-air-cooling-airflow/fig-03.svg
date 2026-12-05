@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">推荐进风统一为 18–27 ℃，高密 H1 收窄到 22 ℃</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">ASHRAE TC 9.9 第 5 版（2021）风冷包络；允许区间仅验证功能，不承诺长期可靠</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="172" width="1118" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="172" x2="1159" y2="172" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">等级与口径</text>
+<text x="280.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">干球温度</text>
+<text x="530.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">最高露点</text>
+<text x="716.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">相对湿度上限</text>
+<text x="922.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">海拔降额 (＞900 m)</text>
+<text x="58" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">A1–A4 推荐</text>
+<text x="280.2" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">18–27 ℃</text>
+<text x="530.9" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">15 ℃</text>
+<text x="716.9" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">70% / 50%</text>
+<text x="922.9" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">同对应允许等级</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">A1 允许</text>
+<text x="280.2" y="239.9" font-size="14" fill="#1F2329">15–32 ℃</text>
+<text x="530.9" y="239.9" font-size="14" fill="#1F2329">17 ℃</text>
+<text x="716.9" y="239.9" font-size="14" fill="#1F2329">80%</text>
+<text x="922.9" y="239.9" font-size="14" fill="#1F2329">1 ℃ / 300 m</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">A2 允许</text>
+<text x="280.2" y="281.9" font-size="14" fill="#1F2329">10–35 ℃</text>
+<text x="530.9" y="281.9" font-size="14" fill="#1F2329">21 ℃</text>
+<text x="716.9" y="281.9" font-size="14" fill="#1F2329">80%</text>
+<text x="922.9" y="281.9" font-size="14" fill="#1F2329">1 ℃ / 300 m</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">A3 允许</text>
+<text x="280.2" y="323.9" font-size="14" fill="#1F2329">5–40 ℃</text>
+<text x="530.9" y="323.9" font-size="14" fill="#1F2329">24 ℃</text>
+<text x="716.9" y="323.9" font-size="14" fill="#1F2329">85%</text>
+<text x="922.9" y="323.9" font-size="14" fill="#1F2329">1 ℃ / 175 m</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">A4 允许</text>
+<text x="280.2" y="365.9" font-size="14" fill="#1F2329">5–45 ℃</text>
+<text x="530.9" y="365.9" font-size="14" fill="#1F2329">24 ℃</text>
+<text x="716.9" y="365.9" font-size="14" fill="#1F2329">90%</text>
+<text x="922.9" y="365.9" font-size="14" fill="#1F2329">1 ℃ / 125 m</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">H1 推荐 / 允许</text>
+<text x="280.2" y="407.9" font-size="14" fill="#1F2329" font-weight="bold">18–22 / 15–25 ℃</text>
+<text x="530.9" y="407.9" font-size="14" fill="#1F2329">15 / 17 ℃</text>
+<text x="716.9" y="407.9" font-size="14" fill="#1F2329">70% / 80%</text>
+<text x="922.9" y="407.9" font-size="14" fill="#1F2329">1 ℃ / 500 m</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：ASHRAE TC 9.9 Reference Card (2021) 表 2.1 与表 2.2</text>
+</svg>

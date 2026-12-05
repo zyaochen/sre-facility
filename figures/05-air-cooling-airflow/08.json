@@ -1,0 +1,50 @@
+{
+ "type": "flow",
+ "title": "新风阀误关把单程风道变成热湿内循环，吹湿电源致死机",
+ "subtitle": "Prineville 机房故障链：控制序列缺陷叠加大风量应急，复盘推断水滴很可能被吹进 PSU",
+ "source": "来源：Open Compute Project 2013 复盘（Prineville Data Center）",
+ "numbered": true,
+ "steps": [
+  {
+   "title": "新风阀全关",
+   "lines": [
+    "控制序列将新风需求置 0"
+   ],
+   "metric": "0%",
+   "tone": "risk",
+   "emph": true
+  },
+  {
+   "title": "热排风回流",
+   "lines": [
+    "单程风道变成闭式循环"
+   ],
+   "metric": "高温",
+   "tone": "base"
+  },
+  {
+   "title": "喷淋开满",
+   "lines": [
+    "蒸发冷却全力压制温升"
+   ],
+   "metric": "100%",
+   "tone": "base"
+  },
+  {
+   "title": "冷通道结露",
+   "lines": [
+    "送风超 26.7 ℃ 触发冷凝"
+   ],
+   "metric": ">95% RH",
+   "tone": "risk"
+  },
+  {
+   "title": "提风量进水",
+   "lines": [
+    "水滴随气流吹上电源板"
+   ],
+   "metric": "PSU 损坏",
+   "tone": "risk"
+  }
+ ]
+}

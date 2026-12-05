@@ -1,0 +1,27 @@
+{
+ "type": "tree",
+ "title": "告警按来源分三支，各有一份清单的入口项",
+ "subtitle": "告警响了以后先翻的清单项；括号里是该项的第一个判据",
+ "source": "来源：FAC-01–03、FAC-06–08、FAC-13、FAC-15、FAC-16 的 Runbook",
+ "root": {
+  "label": "告警响了",
+  "tone": "main",
+  "children": [
+   {"label": "供电类", "tone": "base", "children": [
+     {"label": "UPS 转电池", "sub": "FAC-02 第 9 项：柴发未合闸"},
+     {"label": "PSU 冗余丢失", "sub": "FAC-01 第 4 项"},
+     {"label": "支路跳闸", "sub": "FAC-03 第 12 项：先查对侧"}
+   ]},
+   {"label": "热类", "tone": "base", "children": [
+     {"label": "进风超温", "sub": "FAC-08 第 7 项：≥ 28 ℃"},
+     {"label": "冷机跳机", "sub": "FAC-06 第 9 项：读故障码"},
+     {"label": "漏液或断流", "sub": "FAC-07 第 11 项：先电后水"}
+   ]},
+   {"label": "硬件类", "tone": "base", "children": [
+     {"label": "盘的 SMART", "sub": "FAC-13 第 6 项"},
+     {"label": "机器进维修", "sub": "FAC-15 第 4 项：容量预检"},
+     {"label": "固件或漏洞公告", "sub": "FAC-16 第 9 项：24 小时"}
+   ]}
+  ]
+ }
+}

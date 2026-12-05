@@ -1,0 +1,48 @@
+{
+ "type": "layers",
+ "title": "四类规程分工：SCP 定基线，SOP 管日常，MOP 管变更，EOP 管异常",
+ "subtitle": "越往上越接近现场动作、时间压力越大；越往下越依赖设计与调试文档",
+ "source": "来源：Uptime Institute Journal（Aranda、Kirby，2015）；Schneider Electric WP 4",
+ "layers": [
+  {
+   "name": "EOP",
+   "note": "异常事件触发",
+   "tone": "risk",
+   "items": [
+    {"label": "先到安全状态", "sub": "人身与设备"},
+    {"label": "恢复冗余", "sub": "按热负载排顺序", "emph": true},
+    {"label": "隔离故障段", "sub": "不扩散"}
+   ]
+  },
+  {
+   "name": "MOP",
+   "note": "改变关键设备状态",
+   "tone": "contrast",
+   "items": [
+    {"label": "前提与 LOTO", "sub": "开工前逐项核"},
+    {"label": "每步预期结果", "sub": "签字与时间戳", "emph": true},
+    {"label": "回退步骤", "sub": "接在 Go/No-Go 后"}
+   ]
+  },
+  {
+   "name": "SOP",
+   "note": "常态操作",
+   "tone": "main",
+   "items": [
+    {"label": "设备轮换", "sub": "经 BMS 操作"},
+    {"label": "巡检与读数", "sub": "不改开关状态"},
+    {"label": "管理类 ASOP", "sub": "开工单、审批"}
+   ]
+  },
+  {
+   "name": "SCP",
+   "note": "站点正常配置",
+   "tone": "good",
+   "items": [
+    {"label": "单线图与开关态", "sub": "常开 / 常闭"},
+    {"label": "保护整定表", "sub": "测试后要复原", "emph": true},
+    {"label": "调试与研究报告", "sub": "设计依据"}
+   ]
+  }
+ ]
+}

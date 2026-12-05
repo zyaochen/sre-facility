@@ -1,0 +1,16 @@
+{
+  "type": "milestones",
+  "title": "整楼停电 13 小时 43 分后，区域 Spanner 才恢复多数派",
+  "subtitle": "Google Cloud europe-west9（2023-04-25 至 04-26，美国太平洋时间），括号内为距漏水开始的分钟数",
+  "source": "来源：Google Cloud 事故报告 dS9ps52MUnxQfyDGPfkY 与 calc/11.py",
+  "items": [
+    {"when": "16:46", "title": "楼上漏水", "lines": ["二层非 Google 区域", "水进入 UPS 室"], "tone": "contrast"},
+    {"when": "18:37 (+111)", "title": "预防性断电", "lines": ["west9-a 一个集群", "58% 实例下线"], "tone": "contrast"},
+    {"when": "19:14 (+148)", "title": "发现烟雾", "lines": ["20:00 消防接管"], "tone": "risk"},
+    {"when": "22:45 (+359)", "title": "消防水用尽", "lines": ["电池室仍在燃烧"], "tone": "risk"},
+    {"when": "23:04 (+378)", "title": "整楼紧急停电", "lines": ["消防命令", "Spanner 失去多数派"], "tone": "risk", "now": true},
+    {"when": "03:38 (+652)", "title": "剔除区域", "lines": ["全球控制台恢复"], "tone": "main"},
+    {"when": "12:47 (+1201)", "title": "Spanner 恢复", "lines": ["14:42 IAM 恢复"], "tone": "good"},
+    {"when": "19:00 (+1574)", "title": "控制面全部恢复", "lines": ["west9-a 恢复 42%"], "tone": "good"}
+  ]
+}

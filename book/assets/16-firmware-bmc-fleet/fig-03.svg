@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 484" width="1200" height="484">
+<rect x="0" y="0" width="1200" height="484" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">版本号变了，不等于新固件已经在跑</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一次 Redfish 固件更新从下发到运行；清单里显示 Active 才算完成</text>
+<rect x="40" y="128" width="314.9" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="330.9" cy="154" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="330.9" y="158.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">下发</text>
+<text x="60" y="197.9" font-size="14" fill="#646A73">SimpleUpdate 拉取</text>
+<text x="60" y="219.9" font-size="14" fill="#646A73">或 Multipart 推送</text>
+<rect x="442.5" y="128" width="314.9" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="733.5" cy="154" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="733.5" y="158.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">2</text>
+<text x="462.5" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">任务</text>
+<text x="462.5" y="197.9" font-size="14" fill="#646A73">HTTP 202</text>
+<text x="462.5" y="219.9" font-size="14" fill="#646A73">轮询任务监视地址</text>
+<rect x="845.1" y="128" width="314.9" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="154" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="1136" y="158.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">3</text>
+<text x="865.1" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">校验与安装</text>
+<text x="865.1" y="197.9" font-size="14" fill="#646A73">系统侧与设备侧</text>
+<text x="865.1" y="219.9" font-size="14" fill="#646A73">各校验一次</text>
+<rect x="40" y="302" width="314.9" height="118" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="step"/>
+<circle cx="330.9" cy="328" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="330.9" y="332.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">4</text>
+<text x="60" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">暂存 Staged</text>
+<text x="60" y="371.9" font-size="14" fill="#646A73">AwaitToActivate</text>
+<text x="60" y="393.9" font-size="14" fill="#646A73">ResetRequired</text>
+<rect x="442.5" y="302" width="314.9" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="733.5" cy="328" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="733.5" y="332.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">5</text>
+<text x="462.5" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">复位</text>
+<text x="462.5" y="371.9" font-size="14" fill="#646A73">OnReset</text>
+<text x="462.5" y="393.9" font-size="14" fill="#646A73">或维护窗口</text>
+<rect x="845.1" y="302" width="314.9" height="118" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="328" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="1136" y="332.5" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">6</text>
+<text x="865.1" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">运行 Active</text>
+<text x="865.1" y="371.9" font-size="14" fill="#646A73">清单按 Active</text>
+<text x="865.1" y="393.9" font-size="14" fill="#646A73">统计完成</text>
+<polyline points="360.9,187 426.5,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="426.5,181 436.5,187 426.5,193" fill="#8F959E"/>
+<polyline points="763.5,187 829.1,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="829.1,181 839.1,187 829.1,193" fill="#8F959E"/>
+<polyline points="1002.5,250 1002.5,274 197.5,274 197.5,288" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="191.5,288 197.5,298 203.5,288" fill="#8F959E"/>
+<polyline points="360.9,361 426.5,361" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="426.5,355 436.5,361 426.5,367" fill="#8F959E"/>
+<text x="398.7" y="352" font-size="12" fill="#646A73" text-anchor="middle">常卡在这里</text>
+<polyline points="763.5,361 829.1,361" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="829.1,355 839.1,361 829.1,367" fill="#8F959E"/>
+<text x="40" y="460" font-size="12" fill="#646A73" data-role="source">来源：DMTF DSP2062 固件更新白皮书、SoftwareInventory v1.15.0 schema、OpenBMC Code Update 文档</text>
+</svg>

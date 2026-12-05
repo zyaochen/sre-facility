@@ -1,0 +1,82 @@
+{
+  "type": "layers",
+  "title": "服务器之外的四条物理链，冗余都建立在独立假设上",
+  "subtitle": "从下往上是全书六个阶段；前四个阶段各对应一条物理链，右侧是贯穿全书的四个维度",
+  "source": "来源：SRE-Facility 全书 22 篇结构整理",
+  "layers": [
+    {
+      "name": "索引",
+      "note": "21–22 · 2 篇",
+      "tone": "base",
+      "items": [
+        { "label": "清单与案例库", "sub": "242 项 / 43 起公开事故" },
+        { "label": "设施算术速查", "sub": "七组公式 / arith.py" }
+      ]
+    },
+    {
+      "name": "AI 设施",
+      "note": "17–20 · 2 篇待写",
+      "tone": "base",
+      "items": [
+        { "label": "GPU 功率密度", "sub": "待写" },
+        { "label": "GPU 故障统计", "sub": "待写" },
+        { "label": "电力供应链", "sub": "电网接入 / 交期" },
+        { "label": "能效与可持续", "sub": "PUE / WUE / 碳" }
+      ]
+    },
+    {
+      "name": "硬件机群",
+      "note": "13–16 · 4 篇",
+      "tone": "base",
+      "items": [
+        { "label": "故障率统计", "sub": "AFR / DRAM / 浴缸" },
+        { "label": "老化与验收", "sub": "批次 / SDC" },
+        { "label": "维修与备件", "sub": "RMA / 备件池" },
+        { "label": "固件与 BMC", "sub": "Redfish / 分批" }
+      ]
+    },
+    {
+      "name": "灾害与故障域",
+      "note": "09–12 · 4 篇",
+      "tone": "base",
+      "items": [
+        { "label": "火灾与灭火", "sub": "锂电池 / 整楼" },
+        { "label": "外部灾害", "sub": "重现期 / 选址" },
+        { "label": "物理故障域", "sub": "楼 / 园区 / 可用区" },
+        { "label": "设施运维", "sub": "MOP / 单路检修" }
+      ]
+    },
+    {
+      "name": "制冷",
+      "note": "05–08 · 4 篇",
+      "tone": "base",
+      "items": [
+        { "label": "风冷气流", "sub": "通道封闭 / PUE" },
+        { "label": "冷机与热浪", "sub": "湿球温度 / 重启" },
+        { "label": "液冷", "sub": "CDU / 漏液" },
+        { "label": "失冷时间常数", "sub": "升温速率 / 降载" }
+      ]
+    },
+    {
+      "name": "供电",
+      "note": "01–04 · 4 篇",
+      "tone": "main",
+      "items": [
+        { "label": "供电链", "sub": "市电 → UPS → PSU" },
+        { "label": "UPS 与柴发", "sub": "电池时长 / 带载" },
+        { "label": "机柜配电", "sub": "三相 / 断路器" },
+        { "label": "Tier 与可用性", "sub": "串并联 / 共因" }
+      ]
+    }
+  ],
+  "side": {
+    "title": "四个核心维度",
+    "tone": "contrast",
+    "items": [
+      "电力连续性",
+      "热余量",
+      "物理故障域",
+      "硬件可靠性"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "table",
+ "title": "同样 1,600 kW 的机组，按基本额定选型要多装 2 台",
+ "subtitle": "Tier III/IV 要求柴发在 N 负载下连续运行时数不受限；示意场景为 10 MW 负载、N+1 配置",
+ "source": "来源：Uptime Institute Tier Standard: Topology 第 2.5、3.3 节，Cat 3516 技术规格，本篇 calc/02.py",
+ "columns": ["额定类型", "可无限时长运行的出力", "能否计入 Tier III/IV", "10 MW 需要台数"],
+ "rows": [
+  ["持续（COP）", "100% 铭牌", "能", "N = 7，共 8 台"],
+  ["基本（PRP）", "降额到 70%", "按降额值计", "N = 9，共 10 台"],
+  ["备用（ESP）", "年均 200 h，最多 500 h", "不能，除非厂商另行认证", "按厂商认证值"]
+ ],
+ "highlight_row": 1,
+ "tone": "contrast"
+}

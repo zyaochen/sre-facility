@@ -1,0 +1,21 @@
+{
+ "type": "bars",
+ "title": "同一机群各园区的非 IT 开销相差近 4 倍",
+ "subtitle": "Google 2026 年第 2 季度公布的部分园区滚动 12 个月 PUE，画的是 PUE − 1；末行为 Uptime 2026 行业均值",
+ "source": "来源：Google Data Centers Efficiency 页面（2026 Q2）、Uptime Institute Global Data Center Survey 2026",
+ "rows": [
+  {"label": "俄亥俄 Lancaster", "value": 0.04, "tone": "good"},
+  {"label": "内布拉斯加 Omaha", "value": 0.05},
+  {"label": "丹麦 Fredericia", "value": 0.06},
+  {"label": "荷兰 Eemshaven", "value": 0.07},
+  {"label": "爱尔兰 Dublin", "value": 0.08},
+  {"label": "Google 机群", "value": 0.09, "tone": "main", "note": "PUE 1.09"},
+  {"label": "芬兰 Hamina", "value": 0.09},
+  {"label": "日本 Inzai", "value": 0.10},
+  {"label": "新加坡（一期）", "value": 0.12},
+  {"label": "台湾彰化", "value": 0.13},
+  {"label": "新加坡（二期）", "value": 0.15, "tone": "contrast"},
+  {"label": "内华达 Storey County", "value": 0.15, "tone": "contrast"},
+  {"label": "Uptime 2026 行业均值", "value": 0.52, "tone": "risk", "note": "PUE 1.52"}
+ ]
+}

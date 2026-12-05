@@ -1,0 +1,18 @@
+{
+ "type": "bars",
+ "title": "同一份清单，位置法是市场法的 3.69 倍，亚太几乎没差",
+ "subtitle": "Google 2024 年范围二排放，单位万吨 CO2e；亚太电网少有可采购的无碳电力合约，市场法接近位置法",
+ "source": "来源：Google 2025 Environmental Report，Alphabet 分区域范围二排放表",
+ "unit": " 万t",
+ "series": [
+  {"name": "基于位置", "tone": "base"},
+  {"name": "基于市场", "tone": "main"}
+ ],
+ "rows": [
+  {"label": "北美", "values": [829.3, 116.1]},
+  {"label": "欧洲中东非洲", "values": [103.4, 8.3]},
+  {"label": "拉美", "values": [14.7, 1.4]},
+  {"label": "亚太", "values": [180.9, 180.1]},
+  {"label": "全球合计", "values": [1128.3, 305.9]}
+ ]
+}

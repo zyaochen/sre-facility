@@ -1,0 +1,127 @@
+{
+ "type": "graph",
+ "title": "A/B 两路在三个地方悄悄汇合成单点",
+ "subtitle": "红色是双路架构里常见的隐藏单点：上游共用设备、STS、以及已坏未告警的 PSU",
+ "source": "来源：Uptime Institute Tier Standard: Topology、Schneider WP 75、Dell PowerEdge 文档",
+ "stages": [
+  {
+   "name": "进线",
+   "nodes": [
+    {
+     "id": "ua",
+     "title": "市电 A",
+     "tone": "base"
+    },
+    {
+     "id": "ub",
+     "title": "市电 B",
+     "tone": "base"
+    }
+   ]
+  },
+  {
+   "name": "上游",
+   "nodes": [
+    {
+     "id": "swg",
+     "title": "共用开关柜",
+     "sub": "或共用变压器",
+     "tone": "risk",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "name": "UPS",
+   "nodes": [
+    {
+     "id": "upsa",
+     "title": "UPS A"
+    },
+    {
+     "id": "upsb",
+     "title": "UPS B"
+    }
+   ]
+  },
+  {
+   "name": "末端配电",
+   "nodes": [
+    {
+     "id": "pdua",
+     "title": "机柜 PDU A"
+    },
+    {
+     "id": "sts",
+     "title": "STS",
+     "sub": "单电源设备",
+     "tone": "risk",
+     "emph": true
+    },
+    {
+     "id": "pdub",
+     "title": "机柜 PDU B"
+    }
+   ]
+  },
+  {
+   "name": "服务器",
+   "nodes": [
+    {
+     "id": "psu1",
+     "title": "PSU 1",
+     "sub": "独自满载"
+    },
+    {
+     "id": "psu2",
+     "title": "PSU 2",
+     "sub": "已坏未告警",
+     "tone": "risk",
+     "emph": true
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "ua",
+   "to": "swg"
+  },
+  {
+   "from": "ub",
+   "to": "swg"
+  },
+  {
+   "from": "swg",
+   "to": "upsa"
+  },
+  {
+   "from": "swg",
+   "to": "upsb"
+  },
+  {
+   "from": "upsa",
+   "to": "pdua"
+  },
+  {
+   "from": "upsa",
+   "to": "sts"
+  },
+  {
+   "from": "upsb",
+   "to": "sts"
+  },
+  {
+   "from": "upsb",
+   "to": "pdub"
+  },
+  {
+   "from": "pdua",
+   "to": "psu1"
+  },
+  {
+   "from": "pdub",
+   "to": "psu2"
+  }
+ ]
+}

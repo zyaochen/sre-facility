@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 596" width="1200" height="596">
+<rect x="0" y="0" width="1200" height="596" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">机房废热要跨过四级温差才能排进大气</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">自上而下是热量传递方向；以 12/20 ℃ 冷冻水与 21 ℃ 湿球工况为例，每多一级换热就多一层逼近温差</text>
+<rect x="40" y="128" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="160.8" font-size="18" fill="#646A73" font-weight="bold">室内风环</text>
+<text x="60" y="182.2" font-size="12" fill="#646A73">送风 20 ℃ · 回风 32 ℃</text>
+<rect x="217.6" y="144" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="169" font-size="14" fill="#1F2329" text-anchor="middle">IT 机柜发热</text>
+<rect x="530.4" y="144" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="169" font-size="14" fill="#1F2329" text-anchor="middle">CRAH 表冷盘管</text>
+<rect x="843.2" y="144" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="169" font-size="14" fill="#1F2329" text-anchor="middle">EC 风机与二通水阀</text>
+<polyline points="600,203 600,215" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,215 600,225 606,215" fill="#8F959E"/>
+<rect x="40" y="228" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#646A73" font-weight="bold">冷冻水环</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">供水 12 ℃ · 回水 20 ℃</text>
+<rect x="217.6" y="244" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="277" font-size="14" fill="#1F2329" text-anchor="middle">一次定频泵 / 二次变频泵</text>
+<rect x="530.4" y="244" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="277" font-size="14" fill="#1F2329" text-anchor="middle">解耦旁通管</text>
+<rect x="843.2" y="244" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="267" font-size="14" fill="#1F2329" text-anchor="middle">板式换热器</text>
+<text x="993.6" y="287" font-size="12" fill="#646A73" text-anchor="middle">自然冷却旁路</text>
+<polyline points="600,319 600,331" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,331 600,341 606,331" fill="#8F959E"/>
+<rect x="40" y="344" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="384.8" font-size="18" fill="#646A73" font-weight="bold">冷机循环</text>
+<text x="60" y="406.2" font-size="12" fill="#646A73">蒸发 4 ℃ · 冷凝 32 ℃</text>
+<rect x="217.6" y="360" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="383" font-size="14" fill="#1F2329" text-anchor="middle">水冷离心冷机</text>
+<text x="368" y="403" font-size="12" fill="#646A73" text-anchor="middle">抬升 28 K</text>
+<rect x="530.4" y="360" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="393" font-size="14" fill="#1F2329" text-anchor="middle">变频压缩机做功</text>
+<rect x="843.2" y="360" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="383" font-size="14" fill="#1F2329" text-anchor="middle">风冷涡旋 / 螺杆</text>
+<text x="993.6" y="403" font-size="12" fill="#646A73" text-anchor="middle">直排室外干球</text>
+<polyline points="600,435 600,447" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,447 600,457 606,447" fill="#8F959E"/>
+<rect x="40" y="460" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="492.8" font-size="18" fill="#646A73" font-weight="bold">冷却塔与大气</text>
+<text x="60" y="514.2" font-size="12" fill="#646A73">24 / 29.5 ℃ → 湿球 21 ℃</text>
+<rect x="217.6" y="476" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="501" font-size="14" fill="#1F2329" text-anchor="middle">冷却水循环泵</text>
+<rect x="530.4" y="476" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="501" font-size="14" fill="#1F2329" text-anchor="middle">开式冷却塔潜热蒸发</text>
+<rect x="843.2" y="476" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="501" font-size="14" fill="#1F2329" text-anchor="middle">补水与排污（COC 控制）</text>
+<text x="40" y="572" font-size="12" fill="#646A73" data-role="source">来源：Barroso 等 2019 第 4 章、Schneider WP 132、ASHRAE 2016 第 40 章、本篇 calc/06.py</text>
+</svg>

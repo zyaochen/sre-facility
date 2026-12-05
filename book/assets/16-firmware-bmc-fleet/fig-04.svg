@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">入场不升级，战役前离基线的机器到 2,442.9 台</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意：2 万台机群，每周新机 150 台、返修件 40 个，每 90 天一次全机群升级战役；纵轴为离开固件基线的机器数</text>
+<text x="40" y="140" font-size="12" fill="#646A73">离基线机器数（台）</text>
+<line x1="90.6" y1="452" x2="885.7" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="80.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="90.6" y1="352" x2="885.7" y2="352" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="356" font-size="12" fill="#646A73" text-anchor="end">1,000</text>
+<line x1="90.6" y1="252" x2="885.7" y2="252" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="256" font-size="12" fill="#646A73" text-anchor="end">2,000</text>
+<line x1="90.6" y1="152" x2="885.7" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="156" font-size="12" fill="#646A73" text-anchor="end">3,000</text>
+<text x="90.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<text x="223.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">15</text>
+<text x="355.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<text x="488.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">45</text>
+<text x="620.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<text x="753.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">75</text>
+<text x="885.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">90</text>
+<text x="488.2" y="498" font-size="12" fill="#646A73" text-anchor="middle">距上次战役天数</text>
+<polyline points="90.6,452 223.2,411.3 355.7,370.6 488.2,329.9 620.7,289.1 753.2,248.4 885.7,207.7" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="90.6" cy="452" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="223.2" cy="411.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="355.7" cy="370.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="488.2" cy="329.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="620.7" cy="289.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="753.2" cy="248.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="885.7" cy="207.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="90.6,452 223.2,439.1 355.7,430.6 488.2,422 620.7,413.4 753.2,404.9 885.7,396.3" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="90.6" cy="452" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="223.2" cy="439.1" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="355.7" cy="430.6" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="488.2" cy="422" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="620.7" cy="413.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="753.2" cy="404.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="885.7" cy="396.3" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="90.6,452 223.2,446.6 355.7,446.6 488.2,446.6 620.7,446.6 753.2,446.6 885.7,446.6" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="90.6" cy="452" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="223.2" cy="446.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="355.7" cy="446.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="488.2" cy="446.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="620.7" cy="446.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="753.2" cy="446.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="885.7" cy="446.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="897.7" y="212.2" font-size="13" fill="#D83931" font-weight="bold">A 只靠战役</text>
+<text x="897.7" y="400.8" font-size="13" fill="#D46B08" font-weight="bold">B 新机入场即升级</text>
+<text x="897.7" y="451.1" font-size="13" fill="#2EA121" font-weight="bold">C 新机与返修件都即时升级</text>
+<text x="877.7" y="197.7" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">12.2%</text>
+<text x="877.7" y="386.3" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="end">557.1</text>
+<text x="877.7" y="436.6" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">54.3</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/16.py 第 1 节示意参数，L = λW</text>
+</svg>

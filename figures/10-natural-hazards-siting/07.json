@@ -1,0 +1,30 @@
+{
+ "type": "tree",
+ "title": "选址要同时看灾害、生命线、气候和距离四条线",
+ "subtitle": "新建园区立项或评估托管机房时的四组检查项",
+ "source": "来源：FM Global DS 5-32、ANSI/TIA-942-2005、The Green Grid WP#46、AWS 故障隔离白皮书",
+ "root": {
+  "label": "站点评估",
+  "tone": "main",
+  "children": [
+   {"label": "灾害暴露", "tone": "risk", "children": [
+     {"label": "洪水", "sub": "500 年水位加 0.3–0.6 m"},
+     {"label": "地震", "sub": "断层与 FM 地震分区"},
+     {"label": "雷暴", "sub": "地闪密度 N_G"}
+   ]},
+   {"label": "生命线", "tone": "main", "children": [
+     {"label": "两路市电", "sub": "来自不同变电站"},
+     {"label": "燃料", "sub": "24 小时或补油计划"},
+     {"label": "入局光缆", "sub": "两条路径相距 20 m"}
+   ]},
+   {"label": "气候", "tone": "good", "children": [
+     {"label": "自然冷却", "sub": "A2 区间可用小时"},
+     {"label": "设计湿球", "sub": "见 FAC-06"}
+   ]},
+   {"label": "距离", "tone": "base", "children": [
+     {"label": "可用区间", "sub": "AWS 最远约 100 km"},
+     {"label": "灾害半径", "sub": "同一场风暴与电网"}
+   ]}
+  ]
+ }
+}

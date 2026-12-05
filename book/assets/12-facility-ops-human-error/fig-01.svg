@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 457" width="1200" height="457">
+<rect x="0" y="0" width="1200" height="457" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单路检修窗口里的停机有三条来路，各有各的拦截点</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">2N 停下一路检修即退化为 N；下列概率为单个 8 h 窗口的示意算例</text>
+<text x="180" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">窗口打开</text>
+<text x="600" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">停机来路</text>
+<text x="1020" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">拦截点</text>
+<polyline points="294,275.5 387,275.5 387,190.5 476,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,184.5 486,190.5 476,196.5" fill="#8F959E"/>
+<polyline points="294,275.5 476,275.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,269.5 486,275.5 476,281.5" fill="#8F959E"/>
+<polyline points="294,275.5 387,275.5 387,360.5 476,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,354.5 486,360.5 476,366.5" fill="#8F959E"/>
+<polyline points="714,190.5 896,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,184.5 906,190.5 896,196.5" fill="#8F959E"/>
+<polyline points="714,275.5 896,275.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,269.5 906,275.5 896,281.5" fill="#8F959E"/>
+<polyline points="714,360.5 896,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,354.5 906,360.5 896,366.5" fill="#8F959E"/>
+<rect x="70" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="180" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">停一路检修</text>
+<text x="180" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">2N 退化为 N</text>
+<rect x="490" y="158" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="600" y="185.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">隐患已在</text>
+<text x="600" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">在役路早已带病</text>
+<rect x="490" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="600" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">随机第二故障</text>
+<text x="600" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">8 h 内 0.090%</text>
+<rect x="490" y="328" width="220" height="65" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="600" y="355.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">操作失误</text>
+<text x="600" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">10 步 0.50%</text>
+<rect x="910" y="158" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">窗前核查</text>
+<text x="1020" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">覆盖 80% 隐患类型</text>
+<rect x="910" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">缩短窗口</text>
+<text x="1020" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">或改 2(N+1)</text>
+<rect x="910" y="328" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="355.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">独立核验</text>
+<text x="1020" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">失误降 6.9 倍</text>
+<text x="40" y="433" font-size="12" fill="#646A73" data-role="source">来源：Uptime Tier Standard: Topology；本文 calc/12.py 示意参数</text>
+</svg>

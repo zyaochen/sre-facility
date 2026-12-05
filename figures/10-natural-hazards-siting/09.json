@@ -1,0 +1,15 @@
+{
+ "type": "flow",
+ "title": "雷击引起的电压骤升停掉制冷，47 分钟后存储开始过温关机",
+ "subtitle": "Azure South Central US 2018-09-04 事件链，时间为 UTC",
+ "source": "来源：Azure 状态页初步 RCA（2018，Wayback 存档）、Azure DevOps 复盘（2018）",
+ "steps": [
+  {"title": "08:42 雷击", "lines": ["市电出现大幅电压骤升"], "tone": "risk"},
+  {"title": "部分转柴发", "lines": ["一座机房的一部分", "切到柴发供电"]},
+  {"title": "机械制冷停机", "lines": ["已装浪涌抑制器", "仍未挡住"], "tone": "risk", "emph": true},
+  {"title": "热缓冲耗尽", "lines": ["温度越过安全阈值"]},
+  {"title": "09:29 过温关机", "lines": ["部分硬件来不及关机", "大量存储服务器损坏"], "tone": "risk"},
+  {"title": "恢复数据", "lines": ["不切到其他数据中心", "9-07 08:40 全部缓解"], "tone": "main"}
+ ],
+ "per_row": 3
+}

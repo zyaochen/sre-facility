@@ -1,0 +1,95 @@
+{
+ "type": "graph",
+ "title": "单站 300 MW 的失负荷限值，管不住多站保护同时动作",
+ "subtitle": "上排是 2024-07-10 事件里的实际路径，下排是按变电站设备停运计算的规划限值；NERC 报告未写明事件地点，300 MW 以 Dominion 公开准则为例",
+ "source": "来源：NERC 事件评审（2025-01）、NERC LLTF 白皮书（2025-07）、NERC Level 2 Alert（2025-09）",
+ "stages": [
+  {
+   "name": "电网扰动",
+   "nodes": [
+    {
+     "id": "fault",
+     "title": "230 kV 线路故障",
+     "sub": "82 秒内 6 次跌落",
+     "tone": "risk"
+    },
+    {
+     "id": "n1",
+     "title": "变电站设备停运",
+     "sub": "N-1 规划场景",
+     "tone": "base"
+    }
+   ]
+  },
+  {
+   "name": "站点",
+   "nodes": [
+    {
+     "id": "count",
+     "title": "用户侧保护与控制",
+     "sub": "1 分钟内 3 次即转备用",
+     "tone": "contrast",
+     "emph": true
+    },
+    {
+     "id": "sub",
+     "title": "单站负载上限",
+     "sub": "300 MW",
+     "tone": "base"
+    }
+   ]
+  },
+  {
+   "name": "电网看到",
+   "nodes": [
+    {
+     "id": "loss",
+     "title": "多站同时减载",
+     "sub": "约 1,500 MW，1,260 MW 数小时未回",
+     "tone": "risk"
+    },
+    {
+     "id": "cap",
+     "title": "单次失负荷",
+     "sub": "不超过 300 MW",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "name": "接入要求",
+   "nodes": [
+    {
+     "id": "req",
+     "title": "穿越与恢复要求",
+     "sub": "建模 · PMU · 爬坡限值",
+     "tone": "main"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "fault",
+   "to": "count",
+   "label": "站侧未跳闸"
+  },
+  {
+   "from": "count",
+   "to": "loss",
+   "label": "同时动作"
+  },
+  {
+   "from": "n1",
+   "to": "sub"
+  },
+  {
+   "from": "sub",
+   "to": "cap"
+  },
+  {
+   "from": "loss",
+   "to": "req"
+  }
+ ]
+}

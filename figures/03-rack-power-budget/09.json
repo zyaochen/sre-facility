@@ -1,0 +1,58 @@
+{
+ "type": "milestones",
+ "title": "A 路断路器跳开未被发现，B 路检修时站点全黑",
+ "subtitle": "Wikimedia eqsin 站点，2018 年 10 月，时间为 UTC；两路检修均为设施方计划内窗口",
+ "source": "来源：Wikimedia Wikitech《Incidents/2018-10-15 eqsin-power》与 Phabricator T206861",
+ "items": [
+  {
+   "when": "10-12 14:16",
+   "title": "A 路失电",
+   "lines": [
+    "10 分钟后摘除站点"
+   ],
+   "tone": "base"
+  },
+  {
+   "when": "10-13 03:07",
+   "title": "A 路看似恢复",
+   "lines": [
+    "放回流量",
+    "机柜上半部仍无电"
+   ],
+   "tone": "contrast"
+  },
+  {
+   "when": "10-14 14:15",
+   "title": "B 路失电",
+   "lines": [
+    "站点全黑"
+   ],
+   "tone": "risk"
+  },
+  {
+   "when": "14:26",
+   "title": "DNS 缓存过期",
+   "lines": [
+    "多数用户转走"
+   ],
+   "tone": "base"
+  },
+  {
+   "when": "16:02",
+   "title": "设施方开工单",
+   "lines": [
+    "联系后 84 分钟"
+   ],
+   "tone": "base"
+  },
+  {
+   "when": "16:25",
+   "title": "复位 A 路断路器",
+   "lines": [
+    "站点恢复"
+   ],
+   "tone": "good",
+   "now": true
+  }
+ ]
+}

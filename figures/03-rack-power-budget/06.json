@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "过载 10% 机柜级能撑约 17 分钟，MSB 过载 5% 只撑 2 分钟",
+ "subtitle": "Facebook 各层断路器的跳闸时间（厂商测试数据，取论文正文给出的点），单位秒",
+ "source": "来源：Wu 等，Dynamo，ISCA 2016，第 II-A 节与第 II-C 节",
+ "unit": " s",
+ "rows": [
+  {"label": "机柜 / RPP 过载 10%", "value": 1020, "tone": "good", "note": "约 17 分钟"},
+  {"label": "MSB 过载约 5%", "value": 120, "tone": "contrast", "note": "最快 2 分钟"},
+  {"label": "RPP 过载 40%", "value": 60, "tone": "base"},
+  {"label": "MSB 过载 15%", "value": 60, "tone": "risk"}
+ ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Tier 与 Rated 同为四级，判定口径并不相同</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Uptime 用罗马数字 Tier I–IV，TIA-942 自 2014 年起改用 Rated-1 到 Rated-4</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">对比项</text>
+<text x="326.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">Uptime Tier</text>
+<text x="754.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">TIA-942 Rated</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">发布方</text>
+<text x="326.1" y="197.9" font-size="14" fill="#1F2329">Uptime Institute，非标准组织</text>
+<text x="754.1" y="197.9" font-size="14" fill="#1F2329">TIA TR-42 委员会，ANSI 认可</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">判定方式</text>
+<text x="326.1" y="239.9" font-size="14" fill="#1F2329">按结果检验：维护与故障是否影响负载</text>
+<text x="754.1" y="239.9" font-size="14" fill="#1F2329">按条款：建筑、电气、机械、通信等</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">市电进线</text>
+<text x="326.1" y="281.9" font-size="14" fill="#1F2329">不计入，现场发电视为主电源</text>
+<text x="754.1" y="281.9" font-size="14" fill="#1F2329">2005 版附录：等级 3、4 要两路市电</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">整体等级</text>
+<text x="326.1" y="323.9" font-size="14" fill="#1F2329">取最弱子系统</text>
+<text x="754.1" y="323.9" font-size="14" fill="#1F2329">取最弱子系统</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">能否写 Tier 3.5</text>
+<text x="326.1" y="365.9" font-size="14" fill="#1F2329">不能，没有小数等级</text>
+<text x="754.1" y="365.9" font-size="14" fill="#1F2329">2014 年后不再使用 Tier 一词</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Uptime Tier Standard: Topology、TIA 2014 年新闻稿、TIA-942 一页简介、Schneider WP 122 表 A1</text>
+</svg>

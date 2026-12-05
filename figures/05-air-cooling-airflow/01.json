@@ -1,0 +1,106 @@
+{
+ "type": "graph",
+ "title": "旁通空耗冷风，回流把热排风喂回进风口",
+ "subtitle": "从空调送风到回风的三条路径；旁通稀释回风温差，回流推高机柜进风温度",
+ "source": "来源：Herrlin 2010 (LBNL) 与 Schneider Electric WP 135",
+ "stages": [
+  {
+   "name": "送风侧",
+   "nodes": [
+    {
+     "id": "crah",
+     "title": "CRAC / CRAH",
+     "sub": "送风 T_sup",
+     "tone": "main"
+    }
+   ]
+  },
+  {
+   "name": "冷通道",
+   "nodes": [
+    {
+     "id": "plenum",
+     "title": "地板开孔缝隙",
+     "sub": "漏风 25%–50%",
+     "tone": "base"
+    },
+    {
+     "id": "cold",
+     "title": "机柜进风口",
+     "sub": "推荐 18–27 ℃"
+    }
+   ]
+  },
+  {
+   "name": "机柜列",
+   "nodes": [
+    {
+     "id": "bypass",
+     "title": "旁通气流",
+     "sub": "未进服务器",
+     "tone": "base"
+    },
+    {
+     "id": "srv",
+     "title": "IT 设备吸热",
+     "sub": "温升 ΔT"
+    }
+   ]
+  },
+  {
+   "name": "热通道",
+   "nodes": [
+    {
+     "id": "ret",
+     "title": "空调回风口",
+     "sub": "回风 T_ret",
+     "tone": "base"
+    },
+    {
+     "id": "exh",
+     "title": "机柜排风口",
+     "sub": "空 U 位 · 尾端",
+     "tone": "risk",
+     "emph": true
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "crah",
+   "to": "plenum"
+  },
+  {
+   "from": "crah",
+   "to": "cold"
+  },
+  {
+   "from": "plenum",
+   "to": "bypass"
+  },
+  {
+   "from": "cold",
+   "to": "srv"
+  },
+  {
+   "from": "bypass",
+   "to": "ret",
+   "label": "直接回风"
+  },
+  {
+   "from": "srv",
+   "to": "exh"
+  },
+  {
+   "from": "exh",
+   "to": "ret"
+  },
+  {
+   "from": "exh",
+   "to": "cold",
+   "label": "热风回流",
+   "dashed": true
+  }
+ ]
+}

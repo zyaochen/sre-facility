@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 616" width="1200" height="616">
+<rect x="0" y="0" width="1200" height="616" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">COC 从 3 升至 6 时补水量下降 20%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">10 MW 水冷站（COP=5.5，排热 11,818.2 kW）在不同浓缩倍数下的总补水与排污流量；虚线是刚性蒸发量</text>
+<rect x="140" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="158" y="141" font-size="13" fill="#646A73">总补水量 M</text>
+<rect x="259.9" y="130" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="277.9" y="141" font-size="13" fill="#646A73">排污水量 B</text>
+<text x="126" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">COC = 2.0</text>
+<rect x="140" y="160" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="160" width="904.4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1052.4" y="174.5" font-size="13" fill="#646A73">29.29 m³/h</text>
+<rect x="140" y="184" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="184" width="452.4" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="600.4" y="198.5" font-size="13" fill="#646A73">14.65 m³/h</text>
+<text x="126" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">COC = 3.0</text>
+<rect x="140" y="224" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="224" width="678.4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="826.4" y="238.5" font-size="13" fill="#646A73">21.97 m³/h</text>
+<rect x="140" y="248" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="248" width="226" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="374" y="262.5" font-size="13" fill="#646A73">7.32 m³/h</text>
+<text x="126" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">COC = 4.0</text>
+<rect x="140" y="288" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="288" width="603" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="751" y="302.5" font-size="13" fill="#646A73">19.53 m³/h</text>
+<rect x="140" y="312" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="312" width="150.7" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="298.7" y="326.5" font-size="13" fill="#646A73">4.88 m³/h</text>
+<text x="126" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">COC = 5.0</text>
+<rect x="140" y="352" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="352" width="565.4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="713.4" y="366.5" font-size="13" fill="#646A73">18.31 m³/h</text>
+<rect x="140" y="376" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="376" width="113" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="261" y="390.5" font-size="13" fill="#646A73">3.66 m³/h</text>
+<text x="126" y="442.9" font-size="14" fill="#1F2329" text-anchor="end">COC = 6.0</text>
+<rect x="140" y="416" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="416" width="542.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="690.8" y="430.5" font-size="13" fill="#646A73">17.58 m³/h</text>
+<rect x="140" y="440" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="440" width="90.5" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="238.5" y="454.5" font-size="13" fill="#646A73">2.93 m³/h</text>
+<text x="126" y="506.9" font-size="14" fill="#1F2329" text-anchor="end">COC = 8.0</text>
+<rect x="140" y="480" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="480" width="516.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="664.9" y="494.5" font-size="13" fill="#646A73">16.74 m³/h</text>
+<rect x="140" y="504" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="504" width="64.5" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="212.5" y="518.5" font-size="13" fill="#646A73">2.09 m³/h</text>
+<line x1="592.4" y1="154" x2="592.4" y2="530" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="592.4" y="548" font-size="12" fill="#646A73" text-anchor="middle">蒸发量 14.65 m³/h</text>
+<text x="40" y="592" font-size="12" fill="#646A73" data-role="source">来源：ASHRAE 2016 第 40 章、DOE FEMP BMP #10、本篇 calc/06.py</text>
+</svg>

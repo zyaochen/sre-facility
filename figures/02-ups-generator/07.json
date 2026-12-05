@@ -1,0 +1,15 @@
+{
+ "type": "bars",
+ "title": "按 80% 健康度配 11 串，老化后再断一串就跌破 10 分钟",
+ "subtitle": "示意：UPS 输出 1,000 kW、逆变效率 96%、每串 40 块 HRL 12390W；健康度按出力同比折减，为近似",
+ "source": "来源：CSB HRL 12390W 恒功率放电表、Vertiv 电池维护手册（80% 更换线）、本篇 calc/02.py",
+ "unit": " 分钟",
+ "rows": [
+  {"label": "新电池，满载", "value": 16.1, "tone": "base"},
+  {"label": "健康度 80%，满载", "value": 11.1, "tone": "main"},
+  {"label": "新电池，断一串", "value": 13.8, "tone": "base"},
+  {"label": "健康度 80%，断一串", "value": 9.3, "tone": "risk"},
+  {"label": "新电池，半载", "value": 42.4, "tone": "good"}
+ ],
+ "ref": {"value": 10, "label": "设计目标 10 分钟"}
+}

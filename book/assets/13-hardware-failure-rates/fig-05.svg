@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">失效率峰值从 3 年 3 个月推迟到 10 年 3 个月</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Backblaze 三次按盘龄（季度分桶）重算的 AFR 峰值，标注为峰值出现的盘龄</text>
+<text x="132.3" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">2013 年数据</text>
+<rect x="146.3" y="174.4" width="1013.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="146.3" y="174.4" width="806.2" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="960.5" y="192.9" font-size="13" fill="#646A73">13.73%</text>
+<text x="1014.7" y="192.9" font-size="13" fill="#646A73">· 3 年 3 个月</text>
+<text x="132.3" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">2021 年数据</text>
+<rect x="146.3" y="216.4" width="1013.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="146.3" y="216.4" width="836.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="990.4" y="234.9" font-size="13" fill="#646A73">14.24%</text>
+<text x="1044.7" y="234.9" font-size="13" fill="#646A73">· 7 年 9 个月</text>
+<text x="132.3" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">2025 年数据</text>
+<rect x="146.3" y="258.4" width="1013.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="146.3" y="258.4" width="249.5" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="403.9" y="276.9" font-size="13" fill="#245BDB" font-weight="bold">4.25%</text>
+<text x="461.2" y="276.9" font-size="13" fill="#646A73">· 10 年 3 个月</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Backblaze 浴缸曲线复盘（2021、2025）</text>
+</svg>

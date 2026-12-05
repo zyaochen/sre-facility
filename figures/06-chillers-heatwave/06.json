@@ -1,0 +1,65 @@
+{
+ "type": "bars",
+ "title": "COC 从 3 升至 6 时补水量下降 20%",
+ "subtitle": "10 MW 水冷站（COP=5.5，排热 11,818.2 kW）在不同浓缩倍数下的总补水与排污流量；虚线是刚性蒸发量",
+ "source": "来源：ASHRAE 2016 第 40 章、DOE FEMP BMP #10、本篇 calc/06.py",
+ "unit": " m³/h",
+ "series": [
+  {
+   "name": "总补水量 M",
+   "tone": "main"
+  },
+  {
+   "name": "排污水量 B",
+   "tone": "contrast"
+  }
+ ],
+ "rows": [
+  {
+   "label": "COC = 2.0",
+   "values": [
+    29.29,
+    14.65
+   ]
+  },
+  {
+   "label": "COC = 3.0",
+   "values": [
+    21.97,
+    7.32
+   ]
+  },
+  {
+   "label": "COC = 4.0",
+   "values": [
+    19.53,
+    4.88
+   ]
+  },
+  {
+   "label": "COC = 5.0",
+   "values": [
+    18.31,
+    3.66
+   ]
+  },
+  {
+   "label": "COC = 6.0",
+   "values": [
+    17.58,
+    2.93
+   ]
+  },
+  {
+   "label": "COC = 8.0",
+   "values": [
+    16.74,
+    2.09
+   ]
+  }
+ ],
+ "ref": {
+  "value": 14.65,
+  "label": "蒸发量 14.65 m³/h"
+ }
+}

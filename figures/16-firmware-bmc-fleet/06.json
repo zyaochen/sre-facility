@@ -1,0 +1,15 @@
+{
+ "type": "timeline",
+ "title": "5% 排空上限下，两万台分四批要 14 天",
+ "subtitle": "示意：每台 75 分钟、每天 8 小时窗口、每批最多 1,000 台，每天 6,000 台；浸泡期占 14 天里的 8 天",
+ "source": "来源：本文 calc/16.py 第 3 节示意参数",
+ "axis": {"min": 0, "max": 14, "ticks": [0, 2, 4, 6, 8, 10, 12, 14], "unit": "天"},
+ "lanes": [
+  {"label": "金丝雀 20 台", "spans": [{"start": 0, "end": 1, "text": "执行", "tone": "main"}, {"start": 1, "end": 3, "text": "浸泡 2 天", "dashed": true}]},
+  {"label": "第二批 200 台", "spans": [{"start": 3, "end": 4, "text": "执行", "tone": "main"}, {"start": 4, "end": 7, "text": "浸泡 3 天", "dashed": true}]},
+  {"label": "第三批 2,000 台", "spans": [{"start": 7, "end": 8, "text": "执行", "tone": "main"}, {"start": 8, "end": 11, "text": "浸泡 3 天", "dashed": true}]},
+  {"label": "全量 17,780 台", "spans": [{"start": 11, "end": 14, "text": "执行 3 天", "tone": "main", "emph": true}]}
+ ],
+ "markers": [{"at": 14, "label": "完成", "tone": "good"}],
+ "legend": [{"label": "执行（排空、刷写、重启、核对）", "tone": "main"}, {"label": "浸泡观察", "tone": "base", "style": "dashed"}]
+}

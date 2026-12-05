@@ -1,0 +1,49 @@
+{
+ "type": "flow",
+ "title": "板换端差吃掉余量，S30 倒逼退回 W27",
+ "subtitle": "从芯片壳温上限反向扣除各级热阻与 CDU 端差，决定一次侧能否摆脱机械冷机",
+ "source": "来源：ASHRAE TC 9.9 (2021/2024)、Schneider WP 210、本篇 calc/07.py",
+ "numbered": true,
+ "steps": [
+  {
+   "title": "芯片壳温上限",
+   "metric": "70 ℃",
+   "lines": [
+    "高功率加速卡与 HBM 约束"
+   ],
+   "tone": "base"
+  },
+  {
+   "title": "冷板与回路温升",
+   "metric": "-40 ℃",
+   "lines": [
+    "TIM + 微通道热阻 + 沿程温升"
+   ]
+  },
+  {
+   "title": "二次侧供液 S30",
+   "metric": "≤30 ℃",
+   "lines": [
+    "TCS 入柜最高允许温度"
+   ],
+   "tone": "main"
+  },
+  {
+   "title": "CDU 板换端差",
+   "metric": "-4 ℃",
+   "lines": [
+    "结垢至 7 ℃ 时进水需 ≤23 ℃"
+   ],
+   "tone": "contrast",
+   "emph": true
+  },
+  {
+   "title": "一次侧进水 W27",
+   "metric": "≤26 ℃",
+   "lines": [
+    "低于 27 ℃ 上限，常需冷机补冷"
+   ],
+   "tone": "risk"
+  }
+ ]
+}

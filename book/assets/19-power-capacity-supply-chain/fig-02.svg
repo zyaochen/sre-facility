@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 472" width="1200" height="472">
+<rect x="0" y="0" width="1200" height="472" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">发电项目从申请到投运的中位数，从 22 个月拉长到 61 个月</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">前三行按投运年份统计，后四行按项目规模统计（2010 年以来投运的样本）；单位：月</text>
+<text x="176.8" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">2008 年投运的项目</text>
+<rect x="190.8" y="128" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="128" width="294.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="493.3" y="146.5" font-size="13" fill="#646A73">22 个月</text>
+<text x="176.8" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">2015 年投运的项目</text>
+<rect x="190.8" y="170" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="170" width="481.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="680.6" y="188.5" font-size="13" fill="#646A73">36 个月</text>
+<text x="176.8" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">2025 年投运的项目</text>
+<rect x="190.8" y="212" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="212" width="816.4" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1015.2" y="230.5" font-size="13" fill="#D83931" font-weight="bold">61 个月</text>
+<text x="1077.2" y="230.5" font-size="13" fill="#646A73">· 超过 5 年</text>
+<text x="176.8" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">规模 ＜ 5 MW</text>
+<rect x="190.8" y="254" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="254" width="267.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="466.5" y="272.5" font-size="13" fill="#646A73">20 个月</text>
+<text x="176.8" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">规模 5–20 MW</text>
+<rect x="190.8" y="296" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="296" width="455" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="653.9" y="314.5" font-size="13" fill="#646A73">34 个月</text>
+<text x="176.8" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">规模 100–200 MW</text>
+<rect x="190.8" y="338" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="338" width="722.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="921.6" y="356.5" font-size="13" fill="#646A73">54 个月</text>
+<text x="176.8" y="398.9" font-size="14" fill="#1F2329" text-anchor="end">规模 200 MW 以上</text>
+<rect x="190.8" y="380" width="969.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="190.8" y="380" width="789.6" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="988.5" y="398.5" font-size="13" fill="#245BDB" font-weight="bold">59 个月</text>
+<text x="1050.4" y="398.5" font-size="13" fill="#646A73">· 约 5 年</text>
+<text x="40" y="448" font-size="12" fill="#646A73" data-role="source">来源：LBNL Queued Up 2026 Edition（数据截至 2025 年底）</text>
+</svg>

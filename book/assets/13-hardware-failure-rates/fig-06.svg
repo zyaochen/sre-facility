@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">SSD 换得少，不可纠正错误却更常见</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">四项现场研究各自的失效口径、典型数字与随寿命的形状；分子不同，不可直接相减</text>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">研究</text>
+<text x="342.6" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">失效口径</text>
+<text x="598" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">典型数字</text>
+<text x="883" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">随寿命的形状</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">HDD，FAST 2007</text>
+<text x="342.6" y="204.3" font-size="14" fill="#1F2329">被更换</text>
+<text x="598" y="204.3" font-size="14" fill="#1F2329">年 2%–4% 常见</text>
+<text x="883" y="204.3" font-size="14" fill="#1F2329">逐年上升，没有平底</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">SSD，Google</text>
+<text x="342.6" y="246.3" font-size="14" fill="#1F2329">被永久更换</text>
+<text x="598" y="246.3" font-size="14" fill="#1F2329">4 年内 4%–10%</text>
+<text x="883" y="246.3" font-size="14" fill="#1F2329">UE 与读量无关</text>
+<text x="58" y="288.3" font-size="14" fill="#1F2329">SSD，Meta</text>
+<text x="342.6" y="288.3" font-size="14" fill="#1F2329">至少 1 次 UE</text>
+<text x="598" y="288.3" font-size="14" fill="#1F2329">4.2%–34.1% 的盘</text>
+<text x="883" y="288.3" font-size="14" fill="#1F2329">先升、后降、再升</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">SSD，NetApp</text>
+<text x="342.6" y="330.3" font-size="14" fill="#1F2329">被更换（ARR）</text>
+<text x="598" y="330.3" font-size="14" fill="#1F2329">年均 0.22%</text>
+<text x="883" y="330.3" font-size="14" fill="#1F2329">12–15 个月持续上升</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Schroeder &amp; Gibson（FAST 2007）、Schroeder 等（FAST 2016）、Meza 等（SIGMETRICS 2015）、Maneas 等（FAST 2020）</text>
+</svg>

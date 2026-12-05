@@ -1,0 +1,16 @@
+{
+ "type": "flow",
+ "title": "上锁挂牌六步以验电收尾，锁保护的是检修人，不是在役负载",
+ "subtitle": "OSHA 29 CFR 1910.147(d) 的顺序；电气作业另按 1910.333(b)(2) 用仪表验证无电",
+ "source": "来源：29 CFR 1910.147、1910.333（Cornell LII 文本）",
+ "numbered": true,
+ "per_row": 3,
+ "steps": [
+  {"title": "停机准备", "lines": ["弄清能量类型与大小", "以及控制方法"], "tone": "base"},
+  {"title": "按程序停机", "lines": ["按 MOP 卸载、转旁路"], "tone": "base"},
+  {"title": "隔离", "lines": ["操作全部隔离装置", "断开每一路能量源"], "tone": "main"},
+  {"title": "上锁或挂牌", "lines": ["授权人本人挂锁", "谁挂谁摘"], "tone": "main", "emph": true},
+  {"title": "释放储能", "lines": ["电容放电、接地", "弹簧与压力泄放"], "tone": "contrast"},
+  {"title": "验证隔离", "lines": ["先试操作不能启动", "再用仪表验无电"], "tone": "good", "emph": true}
+ ]
+}

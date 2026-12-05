@@ -1,0 +1,15 @@
+{
+ "type": "bars",
+ "title": "Tier IV 的统计停机每年 48 分钟，是五个九的 9.1 倍",
+ "subtitle": "年停机分钟数，对数坐标；前四行来自 2008 年白皮书的停机构成，最后一行是 99.999% 允许的停机",
+ "source": "来源：Uptime 2008 年白皮书表 2；复算见本篇 calc/04.py",
+ "unit": " 分钟",
+ "log": true,
+ "rows": [
+  {"label": "Tier I", "value": 1728, "tone": "base"},
+  {"label": "Tier II", "value": 1320, "tone": "base"},
+  {"label": "Tier III", "value": 96, "tone": "base"},
+  {"label": "Tier IV", "value": 48, "tone": "main"},
+  {"label": "五个九 99.999%", "value": 5.26, "tone": "risk", "note": "一次 4 小时中断要 45.6 年补回"}
+ ]
+}

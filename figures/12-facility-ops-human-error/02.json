@@ -1,0 +1,21 @@
+{
+ "type": "bars",
+ "title": "未遵循规程三年从 47% 升到 58%，规程本身有误占 40%–45%",
+ "subtitle": "Uptime 韧性调查：近三年发生过人为失误重大停机的受访者选出的常见原因（最多选 3 项）",
+ "source": "来源：Uptime Institute Annual Outage Analysis 2023 / 2024 / 2025",
+ "unit": "%",
+ "series": [
+  {"name": "2023", "tone": "base"},
+  {"name": "2024", "tone": "main"},
+  {"name": "2025", "tone": "risk"}
+ ],
+ "rows": [
+  {"label": "员工未遵循规程", "values": [47, 48, 58]},
+  {"label": "规程或流程本身有误", "values": [40, 45, 45]},
+  {"label": "运行中的设备问题", "values": [27, 23, 24]},
+  {"label": "安装问题", "values": [20, 20, 19]},
+  {"label": "人手不足", "values": [14, 15, 18]},
+  {"label": "预防性维护频率问题", "values": [12, 14, 16]},
+  {"label": "设计缺陷或遗漏", "values": [12, 10, 14]}
+ ]
+}

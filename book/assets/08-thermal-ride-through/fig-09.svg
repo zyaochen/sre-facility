@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 490" width="1200" height="490">
+<rect x="0" y="0" width="1200" height="490" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">荷兰机房失冷 281 分钟复冷，各产品恢复又耗了近 12 小时</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Google Cloud europe-west4-a（2026-07-15 PST）时间线：3 ms 电压暂降停掉水泵，存储先于裸金属计算退服</text>
+<line x1="40" y1="277" x2="1160" y2="277" stroke="#C9CDD4" stroke-width="2"/>
+<line x1="133.3" y1="269" x2="133.3" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="40" y="128" width="257.6" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="133.3" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="56" y="156.6" font-size="13" fill="#D83931" font-weight="bold">16:24（0 min）</text>
+<text x="56" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">3 ms 暂降停泵</text>
+<text x="56" y="205.6" font-size="13" fill="#646A73">冷机控制器掉线未启水泵</text>
+<text x="56" y="225.6" font-size="13" fill="#646A73">16:37 第 1、2 列切至 B 路</text>
+<line x1="320" y1="285" x2="320" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="191.2" y="305" width="257.6" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="320" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="207.2" y="333.6" font-size="13" fill="#D83931" font-weight="bold">17:05（41 min）</text>
+<text x="207.2" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">交换机超 60 ℃</text>
+<text x="207.2" y="382.6" font-size="13" fill="#646A73">17:09 客户南北向探针开始失败</text>
+<text x="207.2" y="402.6" font-size="13" fill="#646A73">GCVE 客户开始受影响</text>
+<line x1="506.7" y1="269" x2="506.7" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="377.9" y="128" width="257.6" height="121" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="milestone"/>
+<circle cx="506.7" cy="277" r="7" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<text x="393.9" y="156.6" font-size="13" fill="#D46B08" font-weight="bold">17:32（68 min）</text>
+<text x="393.9" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">6 组存储自保关机</text>
+<text x="393.9" y="205.6" font-size="13" fill="#646A73">NetApp 集群高温自动停机</text>
+<text x="393.9" y="225.6" font-size="13" fill="#646A73">早于裸金属计算退服</text>
+<line x1="693.3" y1="285" x2="693.3" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="564.5" y="305" width="257.6" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="693.3" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="580.5" y="333.6" font-size="13" fill="#D83931" font-weight="bold">18:29（125 min）</text>
+<text x="580.5" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">大厅升至 44 ℃</text>
+<text x="580.5" y="382.6" font-size="13" fill="#646A73">19:55 关停全部可达设备</text>
+<text x="580.5" y="402.6" font-size="13" fill="#646A73">控制台失联需现场重启</text>
+<line x1="880" y1="269" x2="880" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="751.2" y="128" width="257.6" height="121" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="milestone"/>
+<circle cx="880" cy="277" r="7" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="767.2" y="156.6" font-size="13" fill="#245BDB" font-weight="bold">21:05（281 min）</text>
+<text x="767.2" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">手切水泵复冷</text>
+<text x="767.2" y="205.6" font-size="13" fill="#646A73">水泵切手动档恢复循环</text>
+<text x="767.2" y="225.6" font-size="13" fill="#646A73">给控制器加装临时 UPS</text>
+<line x1="1066.7" y1="285" x2="1066.7" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="902.4" y="305" width="257.6" height="121" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="milestone"/>
+<circle cx="1066.7" cy="277" r="7" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<text x="918.4" y="333.6" font-size="13" fill="#2EA121" font-weight="bold">次日 08:42</text>
+<text x="918.4" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">BMS 服务器全部恢复</text>
+<text x="918.4" y="382.6" font-size="13" fill="#646A73">网络、存储、BMS 服务器并行恢复</text>
+<text x="918.4" y="402.6" font-size="13" fill="#646A73">客户影响窗口共 14h55m</text>
+<text x="40" y="466" font-size="12" fill="#646A73" data-role="source">来源：Google Cloud Service Health 事故报告（3BvH3LVGcupoYqV6F4Nw）与 calc/08.py</text>
+</svg>

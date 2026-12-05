@@ -1,0 +1,118 @@
+{
+ "type": "timeline",
+ "title": "有备件离池 29 小时，等返修件要 77 小时",
+ "subtitle": "示意参数：检测与自动修复 1 h，等每日巡检 24 h，换件 1 h，验证 3 h；无现场备件时另等 48 h 到件",
+ "source": "来源：本文示意算例（calc/15.py）；巡检节奏与换件工时取自 Barroso 等（第 3 版），验证时长取自 Lin 等（DSN-W 2018）",
+ "axis": {
+  "min": 0,
+  "max": 80,
+  "ticks": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80
+  ],
+  "unit": "h"
+ },
+ "lanes": [
+  {
+   "label": "有现场备件",
+   "spans": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "",
+     "tone": "base"
+    },
+    {
+     "start": 1,
+     "end": 25,
+     "text": "等巡检",
+     "tone": "base"
+    },
+    {
+     "start": 25,
+     "end": 26,
+     "text": "",
+     "tone": "main"
+    },
+    {
+     "start": 26,
+     "end": 29,
+     "text": "验证",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "无现场备件",
+   "spans": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "",
+     "tone": "base"
+    },
+    {
+     "start": 1,
+     "end": 25,
+     "text": "等巡检",
+     "tone": "base"
+    },
+    {
+     "start": 25,
+     "end": 73,
+     "text": "等返修件到货",
+     "tone": "risk"
+    },
+    {
+     "start": 73,
+     "end": 74,
+     "text": "",
+     "tone": "main"
+    },
+    {
+     "start": 74,
+     "end": 77,
+     "text": "验证",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "坏件 RMA",
+   "spans": [
+    {
+     "start": 26,
+     "end": 80,
+     "text": "在途 14 天，不占机器",
+     "dashed": true
+    }
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "label": "换件 1 h",
+   "tone": "main"
+  },
+  {
+   "label": "验证 3 h",
+   "tone": "good"
+  },
+  {
+   "label": "等件 48 h",
+   "tone": "risk"
+  },
+  {
+   "label": "坏件返修在途",
+   "tone": "base",
+   "style": "dashed"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">β 到 5% 以后，再加一路几乎不减少停机</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单路年停机 472.91 分钟（FAC-01 示意值）；按 β 因子模型，共因部分让所有路径同时失效</text>
+<text x="40" y="140" font-size="12" fill="#646A73">年停机（分钟）</text>
+<line x1="72.4" y1="452" x2="900.5" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="62.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="72.4" y1="392" x2="900.5" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="396" font-size="12" fill="#646A73" text-anchor="end">10</text>
+<line x1="72.4" y1="332" x2="900.5" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="336" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="72.4" y1="272" x2="900.5" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="276" font-size="12" fill="#646A73" text-anchor="end">30</text>
+<line x1="72.4" y1="212" x2="900.5" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="216" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="72.4" y1="152" x2="900.5" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="156" font-size="12" fill="#646A73" text-anchor="end">50</text>
+<text x="72.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<text x="279.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">1%</text>
+<text x="486.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">2%</text>
+<text x="693.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">5%</text>
+<text x="900.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">10%</text>
+<text x="486.4" y="498" font-size="12" fill="#646A73" text-anchor="middle">共因比例 β</text>
+<polyline points="72.4,449.4 279.4,421.1 486.4,392.8 693.5,307.8 900.5,166.2" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="72.4" cy="449.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="279.4" cy="421.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="279.4" y="443.1" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">5.15分钟</text>
+<circle cx="486.4" cy="392.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="486.4" y="414.8" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">9.87分钟</text>
+<circle cx="693.5" cy="307.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="701.5" y="327.8" font-size="12" fill="#245BDB" font-weight="bold">24.03分钟</text>
+<circle cx="900.5" cy="166.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="72.4,444.3 279.4,416.1 486.4,387.9 693.5,303.2 900.5,162.1" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="72.4" cy="444.3" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="279.4" cy="416.1" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="486.4" cy="387.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="693.5" cy="303.2" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="900.5" cy="162.1" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="72.4,452 279.4,423.6 486.4,395.2 693.5,310.1 900.5,168.3" fill="none" stroke="#BBBFC4" stroke-width="2.5"/>
+<circle cx="72.4" cy="452" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="279.4" cy="423.6" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="486.4" cy="395.2" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="693.5" cy="310.1" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="900.5" cy="168.3" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="912.5" y="166.6" font-size="13" fill="#D46B08" font-weight="bold">三路需两路（2oo3）</text>
+<text x="912.5" y="197.1" font-size="13" fill="#245BDB" font-weight="bold">2N（1oo2）</text>
+<text x="912.5" y="213.1" font-size="12" fill="#245BDB">47.64分钟</text>
+<text x="912.5" y="234.6" font-size="13" fill="#646A73" font-weight="bold">三路需一路（1oo3）</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：NUREG/CR-5485 附录 A 的 β 因子模型；复算见本篇 calc/04.py</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">离池时间是七段之和，备件决定最长的那段</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一台机器从被判坏到回到资源池的七段；蓝色两段是本篇算术的重点</text>
+<polyline points="272,167.6 322,167.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="322,161.6 332,167.6 322,173.6" fill="#8F959E"/>
+<polyline points="570,167.6 620,167.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="620,161.6 630,167.6 620,173.6" fill="#8F959E"/>
+<polyline points="868,167.6 918,167.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="918,161.6 928,167.6 918,173.6" fill="#8F959E"/>
+<polyline points="779,315.6 729,315.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729,309.6 719,315.6 729,321.6" fill="#8F959E"/>
+<polyline points="481,315.6 431,315.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="431,309.6 421,315.6 431,321.6" fill="#8F959E"/>
+<polyline points="1047,211.6 1047,315.6 1027,315.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1027,309.6 1017,315.6 1027,321.6" fill="#8F959E"/>
+<polyline points="183,315.6 153,315.6 153,221.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="147,221.6 153,211.6 159,221.6" fill="#8F959E"/>
+<rect x="40" y="129.6" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="246" cy="151.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="246" y="156.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1</text>
+<text x="56" y="161.5" font-size="14" fill="#1F2329" font-weight="bold">检测</text>
+<text x="56" y="184.2" font-size="13" fill="#646A73">巡检与告警，分钟级</text>
+<rect x="338" y="129.6" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="544" cy="151.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="544" y="156.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">2</text>
+<text x="354" y="161.5" font-size="14" fill="#1F2329" font-weight="bold">判定</text>
+<text x="354" y="184.2" font-size="13" fill="#646A73">32.0% 告警判为误报</text>
+<rect x="636" y="129.6" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="842" cy="151.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="842" y="156.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">3</text>
+<text x="652" y="161.5" font-size="14" fill="#1F2329" font-weight="bold">隔离</text>
+<text x="652" y="184.2" font-size="13" fill="#646A73">排空前先做容量预检</text>
+<rect x="934" y="129.6" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="1140" cy="151.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="1140" y="156.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">4</text>
+<text x="950" y="161.5" font-size="14" fill="#1F2329" font-weight="bold">工单</text>
+<text x="950" y="184.2" font-size="13" fill="#646A73">100 条告警出 5.2 张</text>
+<rect x="785" y="277.6" width="226" height="76" rx="12" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="step"/>
+<circle cx="991" cy="299.6" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="991" y="304.1" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">5</text>
+<text x="801" y="309.5" font-size="14" fill="#245BDB" font-weight="bold">更换或 RMA</text>
+<text x="801" y="332.2" font-size="13" fill="#646A73">有备件即换，无备件等件</text>
+<rect x="487" y="277.6" width="226" height="76" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="693" cy="299.6" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="693" y="304.1" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">6</text>
+<text x="503" y="309.5" font-size="14" fill="#1F2329" font-weight="bold">验证</text>
+<text x="503" y="332.2" font-size="13" fill="#646A73">观察期内无错才回池</text>
+<rect x="189" y="277.6" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="395" cy="299.6" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="395" y="304.1" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">7</text>
+<text x="205" y="309.5" font-size="14" fill="#1F2329" font-weight="bold">回池</text>
+<text x="205" y="332.2" font-size="13" fill="#646A73">重新接收生产负载</text>
+<text x="600" y="247.9" font-size="18" fill="#1F2329" font-weight="bold" text-anchor="middle">机器离池时间</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Isard（Autopilot，2007）、Lin 等（DSN-W 2018）、Barroso 等（第 3 版）与本文整理</text>
+</svg>

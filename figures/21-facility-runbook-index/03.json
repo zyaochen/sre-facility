@@ -1,0 +1,14 @@
+{
+ "type": "bars",
+ "title": "230 项检查按时机分，告警中直接可用的只有 37 项",
+ "subtitle": "正文 18 份清单加 FAC-22，每项只归入主要执行时机；归类表见 calc/21.py",
+ "source": "来源：本篇第 1.3 节与 calc/21.py",
+ "unit": " 项",
+ "rows": [
+  {"label": "选址与设计评审", "value": 61, "tone": "base"},
+  {"label": "投运与验收", "value": 28, "tone": "base"},
+  {"label": "检修窗口前", "value": 28, "tone": "base"},
+  {"label": "告警与事故中", "value": 37, "tone": "main"},
+  {"label": "复盘与年度审计", "value": 76, "tone": "base"}
+ ]
+}

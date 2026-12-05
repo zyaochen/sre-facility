@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 484" width="1200" height="484">
+<rect x="0" y="0" width="1200" height="484" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">雷击引起的电压骤升停掉制冷，47 分钟后存储开始过温关机</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Azure South Central US 2018-09-04 事件链，时间为 UTC</text>
+<rect x="40" y="128" width="336" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="60" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">08:42 雷击</text>
+<text x="60" y="197.9" font-size="14" fill="#646A73">市电出现大幅电压骤升</text>
+<rect x="432" y="128" width="336" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="452" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">部分转柴发</text>
+<text x="452" y="197.9" font-size="14" fill="#646A73">一座机房的一部分</text>
+<text x="452" y="219.9" font-size="14" fill="#646A73">切到柴发供电</text>
+<rect x="824" y="128" width="336" height="118" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="step"/>
+<text x="844" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">机械制冷停机</text>
+<text x="844" y="197.9" font-size="14" fill="#646A73">已装浪涌抑制器</text>
+<text x="844" y="219.9" font-size="14" fill="#646A73">仍未挡住</text>
+<rect x="40" y="302" width="336" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">热缓冲耗尽</text>
+<text x="60" y="371.9" font-size="14" fill="#646A73">温度越过安全阈值</text>
+<rect x="432" y="302" width="336" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="452" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">09:29 过温关机</text>
+<text x="452" y="371.9" font-size="14" fill="#646A73">部分硬件来不及关机</text>
+<text x="452" y="393.9" font-size="14" fill="#646A73">大量存储服务器损坏</text>
+<rect x="824" y="302" width="336" height="118" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<text x="844" y="342.3" font-size="18" fill="#1F2329" font-weight="bold">恢复数据</text>
+<text x="844" y="371.9" font-size="14" fill="#646A73">不切到其他数据中心</text>
+<text x="844" y="393.9" font-size="14" fill="#646A73">9-07 08:40 全部缓解</text>
+<polyline points="382,187 416,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,181 426,187 416,193" fill="#8F959E"/>
+<polyline points="774,187 808,187" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,181 818,187 808,193" fill="#8F959E"/>
+<polyline points="992,250 992,274 208,274 208,288" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="202,288 208,298 214,288" fill="#8F959E"/>
+<polyline points="382,361 416,361" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,355 426,361 416,367" fill="#8F959E"/>
+<polyline points="774,361 808,361" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,355 818,361 808,367" fill="#8F959E"/>
+<text x="40" y="460" font-size="12" fill="#646A73" data-role="source">来源：Azure 状态页初步 RCA（2018，Wayback 存档）、Azure DevOps 复盘（2018）</text>
+</svg>

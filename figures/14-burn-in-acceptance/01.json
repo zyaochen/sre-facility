@@ -1,0 +1,32 @@
+{
+ "type": "graph",
+ "title": "四类上线前问题各有拦截点，老化只拦得住其中一类",
+ "subtitle": "左列是问题的时间常数或触发条件，右列是能拦住它的环节",
+ "source": "来源：NIST/SEMATECH 手册、Maneas 等（FAST 2020）、HPE 与 Cisco 公告、Meta 2022 论文；本文 calc/14.py 示意参数",
+ "stages": [
+  {
+   "name": "上线前问题",
+   "nodes": [
+    {"id": "short", "title": "短命弱件", "sub": "开箱即坏、运输损伤", "tone": "base"},
+    {"id": "long", "title": "长命弱件", "sub": "SSD 上升期 12–15 个月", "tone": "contrast"},
+    {"id": "fw", "title": "定时固件缺陷", "sub": "32,768 或 40,000 h", "tone": "risk", "emph": true},
+    {"id": "sdc", "title": "静默算错", "sub": "约千分之一芯片", "tone": "risk"}
+   ]
+  },
+  {
+   "name": "拦截环节",
+   "nodes": [
+    {"id": "burn", "title": "入场老化", "sub": "72 h 筛掉 99.8%", "tone": "main"},
+    {"id": "canary", "title": "批次放量", "sub": "金丝雀与故障率", "tone": "base"},
+    {"id": "base", "title": "固件基线核对", "sub": "比对厂商公告", "tone": "main"},
+    {"id": "scan", "title": "全寿命筛查", "sub": "停机加在线", "tone": "main"}
+   ]
+  }
+ ],
+ "edges": [
+  {"from": "short", "to": "burn"},
+  {"from": "long", "to": "canary"},
+  {"from": "fw", "to": "base"},
+  {"from": "sdc", "to": "scan"}
+ ]
+}

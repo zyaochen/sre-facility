@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 458" width="1200" height="458">
+<rect x="0" y="0" width="1200" height="458" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">共因只占 1%，两区同时停机就变成独立时的 11 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单区不可用度 0.1%（每年 525.6 分钟，示意）下，共因占比 β 与两区同时停机的年期望分钟数</text>
+<text x="172.4" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">β = 0（完全独立）</text>
+<rect x="186.4" y="128" width="973.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="186.4" y="128" width="7.7" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="202.1" y="146.5" font-size="13" fill="#2EA121" font-weight="bold">0.53 分钟/年</text>
+<text x="172.4" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">β = 0.5%</text>
+<rect x="186.4" y="170" width="973.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="186.4" y="170" width="46" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="240.4" y="188.5" font-size="13" fill="#646A73">3.15 分钟/年</text>
+<text x="172.4" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">β = 1%</text>
+<rect x="186.4" y="212" width="973.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="186.4" y="212" width="84.3" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="278.6" y="230.5" font-size="13" fill="#D46B08" font-weight="bold">5.77 分钟/年</text>
+<text x="381.6" y="230.5" font-size="13" fill="#646A73">· 11 倍</text>
+<text x="172.4" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">β = 2%</text>
+<rect x="186.4" y="254" width="973.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="186.4" y="254" width="160.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="355.3" y="272.5" font-size="13" fill="#646A73">11.02 分钟/年</text>
+<text x="172.4" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">β = 5%</text>
+<rect x="186.4" y="296" width="973.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="186.4" y="296" width="390.6" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="585" y="314.5" font-size="13" fill="#646A73">26.75 分钟/年</text>
+<text x="172.4" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">β = 10%</text>
+<rect x="186.4" y="338" width="973.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="186.4" y="338" width="773.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="968.2" y="356.5" font-size="13" fill="#D83931" font-weight="bold">52.99 分钟/年</text>
+<text x="1081.1" y="356.5" font-size="13" fill="#646A73">· 100.8 倍</text>
+<line x1="263.2" y1="122" x2="263.2" y2="126" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="263.2" y1="158" x2="263.2" y2="168" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="263.2" y1="200" x2="263.2" y2="372" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="263.2" y="390" font-size="12" fill="#646A73" text-anchor="middle">五个九 5.26 分钟</text>
+<text x="40" y="434" font-size="12" fill="#646A73" data-role="source">来源：本文共因模型与 calc/11.py（示意）</text>
+</svg>

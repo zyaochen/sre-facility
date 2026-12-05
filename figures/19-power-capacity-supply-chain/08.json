@@ -1,0 +1,40 @@
+{
+ "type": "timeline",
+ "title": "关键路径在变压器和输电线路，建楼的 33 个月不是瓶颈",
+ "subtitle": "三种交付方案与建楼链并行推进，取最长的一条；时长取公开资料范围内的示意值，单位：月",
+ "source": "来源：JLARC 2024（建楼 12–18 个月、输电 5–7 年）、NIAC 2024（变压器 120 周）、本篇 calc/19.py",
+ "axis": {"min": 0, "max": 90, "ticks": [0, 12, 24, 36, 48, 60, 72, 84], "unit": "月"},
+ "lanes": [
+  {"label": "建楼链", "spans": [
+   {"start": 0, "end": 6, "text": "选址", "tone": "base"},
+   {"start": 6, "end": 12, "text": "设计", "tone": "base"},
+   {"start": 12, "end": 30, "text": "施工 18", "tone": "good"},
+   {"start": 30, "end": 33, "text": "调试", "tone": "base"}]},
+  {"label": "A 研究后订变压器", "spans": [
+   {"start": 0, "end": 6, "text": "选址", "tone": "base"},
+   {"start": 6, "end": 24, "text": "接入研究 18", "tone": "contrast"},
+   {"start": 24, "end": 52, "text": "变压器 28", "tone": "risk", "emph": true},
+   {"start": 52, "end": 55, "text": "通电", "tone": "base"}]},
+  {"label": "B 选址后先订", "spans": [
+   {"start": 0, "end": 6, "text": "选址", "tone": "base"},
+   {"start": 6, "end": 34, "text": "变压器 28", "tone": "risk"},
+   {"start": 34, "end": 37, "text": "通电", "tone": "base"}]},
+  {"label": "B 并行研究", "spans": [
+   {"start": 6, "end": 24, "text": "接入研究 18", "tone": "contrast", "dashed": true}]},
+  {"label": "C 需新建线路", "spans": [
+   {"start": 0, "end": 6, "text": "选址", "tone": "base"},
+   {"start": 6, "end": 24, "text": "研究 18", "tone": "contrast"},
+   {"start": 24, "end": 84, "text": "新输电线路 60", "tone": "risk"},
+   {"start": 84, "end": 87, "text": "通电", "tone": "base"}]}
+ ],
+ "markers": [
+  {"at": 37, "label": "B 37"},
+  {"at": 55, "label": "A 55"},
+  {"at": 87, "label": "C 87"}
+ ],
+ "legend": [
+  {"label": "长交期设备或线路", "tone": "risk"},
+  {"label": "接入研究", "tone": "contrast"},
+  {"label": "建楼施工", "tone": "good"}
+ ]
+}

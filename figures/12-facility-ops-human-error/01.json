@@ -1,0 +1,38 @@
+{
+ "type": "graph",
+ "title": "单路检修窗口里的停机有三条来路，各有各的拦截点",
+ "subtitle": "2N 停下一路检修即退化为 N；下列概率为单个 8 h 窗口的示意算例",
+ "source": "来源：Uptime Tier Standard: Topology；本文 calc/12.py 示意参数",
+ "stages": [
+  {
+   "name": "窗口打开",
+   "nodes": [
+    {"id": "open", "title": "停一路检修", "sub": "2N 退化为 N", "tone": "base"}
+   ]
+  },
+  {
+   "name": "停机来路",
+   "nodes": [
+    {"id": "latent", "title": "隐患已在", "sub": "在役路早已带病", "tone": "risk", "emph": true},
+    {"id": "rand", "title": "随机第二故障", "sub": "8 h 内 0.090%", "tone": "base"},
+    {"id": "op", "title": "操作失误", "sub": "10 步 0.50%", "tone": "contrast"}
+   ]
+  },
+  {
+   "name": "拦截点",
+   "nodes": [
+    {"id": "pre", "title": "窗前核查", "sub": "覆盖 80% 隐患类型", "tone": "main"},
+    {"id": "short", "title": "缩短窗口", "sub": "或改 2(N+1)", "tone": "base"},
+    {"id": "iv", "title": "独立核验", "sub": "失误降 6.9 倍", "tone": "main"}
+   ]
+  }
+ ],
+ "edges": [
+  {"from": "open", "to": "latent"},
+  {"from": "open", "to": "rand"},
+  {"from": "open", "to": "op"},
+  {"from": "latent", "to": "pre"},
+  {"from": "rand", "to": "short"},
+  {"from": "op", "to": "iv"}
+ ]
+}

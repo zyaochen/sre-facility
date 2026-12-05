@@ -1,0 +1,16 @@
+{
+ "type": "flow",
+ "title": "版本号变了，不等于新固件已经在跑",
+ "subtitle": "一次 Redfish 固件更新从下发到运行；清单里显示 Active 才算完成",
+ "source": "来源：DMTF DSP2062 固件更新白皮书、SoftwareInventory v1.15.0 schema、OpenBMC Code Update 文档",
+ "steps": [
+  {"title": "下发", "lines": ["SimpleUpdate 拉取", "或 Multipart 推送"], "tone": "base"},
+  {"title": "任务", "lines": ["HTTP 202", "轮询任务监视地址"], "tone": "base"},
+  {"title": "校验与安装", "lines": ["系统侧与设备侧", "各校验一次"], "tone": "base"},
+  {"title": "暂存 Staged", "lines": ["AwaitToActivate", "ResetRequired"], "tone": "contrast", "emph": true},
+  {"title": "复位", "lines": ["OnReset", "或维护窗口"], "tone": "base"},
+  {"title": "运行 Active", "lines": ["清单按 Active", "统计完成"], "tone": "good"}
+ ],
+ "labels": ["", "", "", "常卡在这里", ""],
+ "numbered": true
+}

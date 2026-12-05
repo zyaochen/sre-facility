@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 490" width="1200" height="490">
+<rect x="0" y="0" width="1200" height="490" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">整楼停电 13 小时 43 分后，区域 Spanner 才恢复多数派</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Google Cloud europe-west9（2023-04-25 至 04-26，美国太平洋时间），括号内为距漏水开始的分钟数</text>
+<line x1="40" y1="277" x2="1160" y2="277" stroke="#C9CDD4" stroke-width="2"/>
+<line x1="110" y1="269" x2="110" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="40" y="128" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="milestone"/>
+<circle cx="110" cy="277" r="7" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<text x="56" y="156.6" font-size="13" fill="#D46B08" font-weight="bold">16:46</text>
+<text x="56" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">楼上漏水</text>
+<text x="56" y="205.6" font-size="13" fill="#646A73">二层非 Google 区域</text>
+<text x="56" y="225.6" font-size="13" fill="#646A73">水进入 UPS 室</text>
+<line x1="250" y1="285" x2="250" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="160.8" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="milestone"/>
+<circle cx="250" cy="277" r="7" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<text x="176.8" y="333.6" font-size="13" fill="#D46B08" font-weight="bold">18:37 (+111)</text>
+<text x="176.8" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">预防性断电</text>
+<text x="176.8" y="382.6" font-size="13" fill="#646A73">west9-a 一个集群</text>
+<text x="176.8" y="402.6" font-size="13" fill="#646A73">58% 实例下线</text>
+<line x1="390" y1="269" x2="390" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="300.8" y="128" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="390" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="316.8" y="156.6" font-size="13" fill="#D83931" font-weight="bold">19:14 (+148)</text>
+<text x="316.8" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">发现烟雾</text>
+<text x="316.8" y="205.6" font-size="13" fill="#646A73">20:00 消防接管</text>
+<line x1="530" y1="285" x2="530" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="440.8" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="530" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="456.8" y="333.6" font-size="13" fill="#D83931" font-weight="bold">22:45 (+359)</text>
+<text x="456.8" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">消防水用尽</text>
+<text x="456.8" y="382.6" font-size="13" fill="#646A73">电池室仍在燃烧</text>
+<line x1="670" y1="269" x2="670" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="580.8" y="128" width="178.4" height="121" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="milestone"/>
+<circle cx="670" cy="277" r="13" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<circle cx="670" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="596.8" y="156.6" font-size="13" fill="#D83931" font-weight="bold">23:04 (+378)</text>
+<text x="596.8" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">整楼紧急停电</text>
+<text x="596.8" y="205.6" font-size="13" fill="#646A73">消防命令</text>
+<text x="596.8" y="225.6" font-size="13" fill="#646A73">Spanner 失去多数派</text>
+<line x1="810" y1="285" x2="810" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="720.8" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="milestone"/>
+<circle cx="810" cy="277" r="7" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="736.8" y="333.6" font-size="13" fill="#245BDB" font-weight="bold">03:38 (+652)</text>
+<text x="736.8" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">剔除区域</text>
+<text x="736.8" y="382.6" font-size="13" fill="#646A73">全球控制台恢复</text>
+<line x1="950" y1="269" x2="950" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="860.8" y="128" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="milestone"/>
+<circle cx="950" cy="277" r="7" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<text x="876.8" y="156.6" font-size="13" fill="#2EA121" font-weight="bold">12:47 (+1201)</text>
+<text x="876.8" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">Spanner 恢复</text>
+<text x="876.8" y="205.6" font-size="13" fill="#646A73">14:42 IAM 恢复</text>
+<line x1="1090" y1="285" x2="1090" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="981.6" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="milestone"/>
+<circle cx="1090" cy="277" r="7" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<text x="997.6" y="333.6" font-size="13" fill="#2EA121" font-weight="bold">19:00 (+1574)</text>
+<text x="997.6" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">控制面全部恢复</text>
+<text x="997.6" y="382.6" font-size="13" fill="#646A73">west9-a 恢复 42%</text>
+<text x="40" y="466" font-size="12" fill="#646A73" data-role="source">来源：Google Cloud 事故报告 dS9ps52MUnxQfyDGPfkY 与 calc/11.py</text>
+</svg>

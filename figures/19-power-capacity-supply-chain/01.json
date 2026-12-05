@@ -1,0 +1,20 @@
+{
+ "type": "flow",
+ "title": "从电厂到机柜，交付最慢的几段都在园区红线以外",
+ "subtitle": "沿供电方向排列；大号数字是公开资料里各段的典型时长，园区内部的供电链见 FAC-01",
+ "source": "来源：LBNL Queued Up 2026、JLARC 2024、NIAC 2024、NREL 2024",
+ "numbered": true,
+ "per_row": 3,
+ "steps": [
+  {"title": "新建电源", "lines": ["申请到投运中位数"], "metric": "61 个月", "tone": "risk", "emph": true},
+  {"title": "输电线路", "lines": ["大型项目常见工期"], "metric": "5–7 年", "tone": "risk"},
+  {"title": "负载接入研究", "lines": ["2024 年通知的延长"], "metric": "+12–36 个月", "tone": "contrast"},
+  {"title": "大型变压器", "lines": ["2024 年交期范围"], "metric": "80–210 周", "tone": "contrast"},
+  {"title": "配电变压器", "lines": ["交期最长"], "metric": "约 2 年"},
+  {"title": "建楼与机电", "lines": ["单栋数据中心"], "metric": "12–18 个月", "tone": "base"}
+ ],
+ "groups": [
+  {"from": 0, "to": 2, "label": "电网侧：排队与新建"},
+  {"from": 3, "to": 5, "label": "设备与园区：采购与施工"}
+ ]
+}

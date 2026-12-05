@@ -1,0 +1,17 @@
+{
+ "type": "table",
+ "title": "IPMI 已停止演进，Redfish 承接带外管理",
+ "subtitle": "同一台 BMC 往往同时提供两种接口；新的机群自动化写在 Redfish 上",
+ "source": "来源：IPMI 发起方联合声明（2020-06）、DMTF DSP0266 1.25.0 与 DSP2062、NVD CVE-2013-4786、ipmitool(1)",
+ "columns": ["维度", "IPMI 2.0", "Redfish"],
+ "rows": [
+  ["传输", "RMCP+，UDP 623", "HTTPS，服务根 /redfish/v1/"],
+  ["数据", "二进制命令与传感器记录", "JSON 资源，OData 4.0"],
+  ["认证", {"text": "RAKP 会交出口令哈希", "tone": "risk"}, "基本认证、会话令牌"],
+  ["固件更新", "hpm 子命令或厂商工具", "UpdateService：拉取与推送"],
+  ["版本清单", "mc info 显示 BMC 版本", "FirmwareInventory 列出各组件"],
+  ["事件", "SEL 系统事件日志", "推送订阅与 SSE"],
+  ["规范状态", {"text": "2020 年声明不再更新", "tone": "risk"}, "1.25.0 版（2026-08-07）"]
+ ],
+ "highlight_col": 2
+}

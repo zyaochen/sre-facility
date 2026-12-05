@@ -1,0 +1,15 @@
+{
+ "type": "table",
+ "title": "Tier 四级的差别在路径条数和两项检验，不在百分比",
+ "subtitle": "按 Uptime Tier Standard: Topology 表 1 与第 2 节整理；N 指承担 IT 负载所需的容量组件数",
+ "source": "来源：Uptime Institute Tier Standard: Topology（2018）",
+ "columns": ["等级", "容量组件", "电力主干", "关键配电", "计划维护", "单次故障"],
+ "rows": [
+  ["Tier I 基本容量", "N", "1 路", "1 路", "全站停机", "影响负载"],
+  ["Tier II 冗余组件", "N+1", "1 路", "1 路", "路径检修要停机", "组件故障可能影响"],
+  ["Tier III 并行维护", "N+1", "1 主 1 备", "2 路同时在用", "不影响负载", "可能影响负载"],
+  ["Tier IV 容错", "故障后仍有 N", "2 路同时在用", "2 路同时在用", "不影响负载", "不影响负载"]
+ ],
+ "highlight_row": 2,
+ "tone": "main"
+}

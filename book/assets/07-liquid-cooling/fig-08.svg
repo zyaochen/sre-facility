@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">冷板断流按秒升温，千瓦芯片 3.1 秒触及降频</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">700 W / 1,000 W GPU 等效热容 154.7 J/K 绝热温升算例（85 ℃降频）；对照：Alkharabsheh 等 2018 实测 160 W CPU 泵全停 23 s 达 87 ℃ 降频</text>
+<text x="40" y="140" font-size="12" fill="#646A73">芯片结温（℃）</text>
+<line x1="79.6" y1="452" x2="867.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="352" x2="867.9" y2="352" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="356" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="252" x2="867.9" y2="252" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="256" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="867.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<text x="192.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<text x="304.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<text x="417.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">6</text>
+<text x="530" y="474" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<text x="642.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">15</text>
+<text x="755.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">23</text>
+<text x="867.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">34</text>
+<text x="473.7" y="498" font-size="12" fill="#646A73" text-anchor="middle">完全断流后经过时间 (s)</text>
+<polyline points="79.6,327 192.2,262.5 304.8,226.5 417.4,224.5 530,221.5 642.6,217.5 755.3,211 867.9,202" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="327" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="347" font-size="12" fill="#D83931" font-weight="bold">65℃</text>
+<circle cx="192.2" cy="262.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="184.2" y="252.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">77.9℃</text>
+<circle cx="304.8" cy="226.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="304.8" y="214.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">85.1℃</text>
+<circle cx="417.4" cy="224.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="417.4" y="212.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">85.5℃</text>
+<circle cx="530" cy="221.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="530" y="209.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">86.1℃</text>
+<circle cx="642.6" cy="217.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="642.6" y="205.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">86.9℃</text>
+<circle cx="755.3" cy="211" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="755.3" y="199" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">88.2℃</text>
+<circle cx="867.9" cy="202" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,327 192.2,282 304.8,236.5 417.4,226 530,223.5 642.6,220 755.3,215 867.9,208" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="79.6" cy="327" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="192.2" cy="282" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="304.8" cy="236.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="417.4" cy="226" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="530" cy="223.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="642.6" cy="220" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="755.3" cy="215" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="867.9" cy="208" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="879.9" y="203" font-size="13" fill="#D83931" font-weight="bold">1,000 W GPU 算例 (6.46 ℃/s)</text>
+<text x="879.9" y="219" font-size="12" fill="#D83931">90℃</text>
+<text x="879.9" y="240.5" font-size="13" fill="#D46B08" font-weight="bold">700 W GPU 算例 (4.52 ℃/s)</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：Alkharabsheh 等 2018 实测数据、ASHRAE TC 9.9 (2024)、本篇 calc/07.py</text>
+</svg>

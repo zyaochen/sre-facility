@@ -1,0 +1,13 @@
+{
+ "type": "line",
+ "title": "形状参数 0.7 时，刚换完盘最容易再换一块",
+ "subtitle": "两次更换的间隔服从 Weibull 分布、均值相同，下一次更换落在横轴时长以内的概率",
+ "source": "来源：Schroeder & Gibson（FAST 2007）HPC1 换盘间隔的 Weibull 形状参数 0.71–0.76，本文 calc/13.py 取 0.7 与 0.8 两档示意",
+ "x": {"labels": ["0.05", "0.1", "0.25", "0.5", "1"], "title": "距上次更换（平均间隔的倍数）"},
+ "y": {"title": "概率", "unit": "%", "min": 0, "max": 75},
+ "series": [
+  {"name": "形状 0.7", "values": [13.5, 21.0, 36.0, 51.6, 69.3], "tone": "risk", "labels": true},
+  {"name": "形状 0.8", "values": [9.6, 16.1, 30.5, 47.0, 66.9], "tone": "contrast"},
+  {"name": "指数（形状 1）", "values": [4.9, 9.5, 22.1, 39.3, 63.2], "tone": "base", "labels": true}
+ ]
+}

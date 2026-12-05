@@ -1,0 +1,14 @@
+{
+ "type": "milestones",
+ "title": "单路检修撞上 160 A 遗留整定值，首个存储单元 16 分钟恢复，第二个拖到 206 分钟",
+ "subtitle": "Azure West Europe，2023-01-18（UTC，PIR 6S_Q-JT8）",
+ "source": "来源：Microsoft Azure PIR 6S_Q-JT8；分钟数由 calc/12.py 计算",
+ "items": [
+  {"when": "事前", "title": "热负载测试遗留", "lines": ["两台 PDU 断路器整定 160 A", "设计值 380 A，只有 42.1%"], "tone": "contrast"},
+  {"when": "09:44", "title": "一路停电检修", "lines": ["另一路过载跳闸", "机柜两路都失电"], "tone": "risk"},
+  {"when": "随即", "title": "执行回退程序", "lines": ["现场检修团队发现", "恢复机柜供电"], "tone": "main"},
+  {"when": "10:00", "title": "第一个存储单元恢复", "lines": ["距开始 16 分钟"], "tone": "good"},
+  {"when": "同期", "title": "BGP 未自动恢复", "lines": ["20 台 ToR 中 3 台", "人工恢复 BGP 会话"], "tone": "contrast"},
+  {"when": "13:10", "title": "第二个存储单元恢复", "lines": ["共 206 分钟"], "tone": "good"}
+ ]
+}

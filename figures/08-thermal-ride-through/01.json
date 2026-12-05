@@ -1,0 +1,24 @@
+{
+ "type": "timeline",
+ "title": "UPS 保住了满载发热，冷机重启却留下 11 分钟空窗",
+ "subtitle": "按 Schneider WP 179 算例：柴发 1 min 带起风机水泵，但标准冷机要到第 11 min 才恢复额定产冷",
+ "source": "来源：Schneider Electric WP 179 Rev 1（Example 1）",
+ "axis": {"min": 0, "max": 15, "ticks": [0, 1, 3, 5, 8, 11, 15], "unit": "min"},
+ "lanes": [
+  {"label": "市电输入", "spans": [{"start": 0, "end": 1, "text": "断电", "tone": "risk"}]},
+  {"label": "IT 负载", "spans": [{"start": 0, "end": 15, "text": "UPS 零中断供电，持续 100% 满额排热", "tone": "contrast", "emph": true}]},
+  {"label": "柴发母线", "spans": [{"start": 1, "end": 15, "text": "60 s 启动并合闸供电", "tone": "good"}]},
+  {"label": "风机与水泵", "spans": [{"start": 0, "end": 1, "text": "停转", "tone": "risk"}, {"start": 1, "end": 15, "text": "恢复循环，耗尽盘管与管网存水余冷", "tone": "main"}]},
+  {"label": "标准冷机", "spans": [{"start": 1, "end": 11, "text": "10 min 重启自检与建立压差（无产冷）", "tone": "risk", "emph": true}, {"start": 11, "end": 15, "text": "恢复产冷", "tone": "good"}]}
+ ],
+ "markers": [
+  {"at": 1, "label": "第一温升峰", "tone": "contrast"},
+  {"at": 11, "label": "冷机带载产冷", "tone": "good"}
+ ],
+ "legend": [
+  {"label": "失电或无产冷", "tone": "risk"},
+  {"label": "持续发热", "tone": "contrast"},
+  {"label": "循环过渡", "tone": "main"},
+  {"label": "供电或产冷恢复", "tone": "good"}
+ ]
+}

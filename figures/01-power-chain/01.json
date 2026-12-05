@@ -1,0 +1,83 @@
+{
+ "type": "layers",
+ "title": "从中压进线到处理器，电能要过七层变换与开关",
+ "subtitle": "自上而下是电流方向；每层名称下的小字是典型电压或工作模式，地区差异见第 1 章",
+ "source": "来源：Barroso 等 2019 第 4 章、IEC 60038、Schneider WP 128、OCP Open Rack V3",
+ "arrows": true,
+ "layers": [
+  {
+   "name": "中压进线",
+   "note": "<50 kV",
+   "tone": "base",
+   "items": [
+    "市电双路进线",
+    "中压开关柜"
+   ]
+  },
+  {
+   "name": "变压与切换",
+   "note": "<1,000 V",
+   "items": [
+    "中低压变压器",
+    {
+     "label": "ATS",
+     "sub": "市电 / 柴发"
+    },
+    "低压开关柜"
+   ]
+  },
+  {
+   "name": "UPS",
+   "note": "双变换 / ECO",
+   "items": [
+    {
+     "label": "整流 + 电池",
+     "sub": "储能桥接"
+    },
+    "逆变",
+    "静态旁路"
+   ]
+  },
+  {
+   "name": "楼层配电",
+   "note": "480/277 · 400/230 V",
+   "items": [
+    "PDU / RPP",
+    "母线槽",
+    "STS"
+   ]
+  },
+  {
+   "name": "机柜",
+   "note": "A/B 两路",
+   "items": [
+    "机柜 PDU A",
+    "机柜 PDU B",
+    {
+     "label": "51 V 母线",
+     "sub": "OCP 机柜"
+    }
+   ]
+  },
+  {
+   "name": "服务器",
+   "note": "PFC + 稳压",
+   "items": [
+    "PSU 1",
+    "PSU 2",
+    {
+     "label": "12 V / 50 V",
+     "sub": "中间母线"
+    }
+   ]
+  },
+  {
+   "name": "主板",
+   "tone": "base",
+   "items": [
+    "VRM / PoL",
+    "CPU · GPU · 内存"
+   ]
+  }
+ ]
+}

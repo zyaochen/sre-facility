@@ -1,0 +1,71 @@
+{
+ "type": "layers",
+ "title": "同一座机房按四个口径测，PUE 从 1.10 跨到 1.46",
+ "subtitle": "自上而下是电能流向；IT 计量点越往下移，配电损耗越归入分子，报出的全年 PUE 越高",
+ "source": "来源：The Green Grid WP#49、Task Force V2 与本篇 calc/05.py 算例",
+ "arrows": true,
+ "layers": [
+  {
+   "name": "园区总表",
+   "note": "年均 1,400.0 kW",
+   "tone": "base",
+   "items": [
+    "冷源水站 215.0 kW",
+    "末端风机 45.0 kW",
+    "照明监控 19.2 kW"
+   ]
+  },
+  {
+   "name": "中压与 UPS",
+   "note": "损耗 69.3 kW",
+   "items": [
+    {
+     "label": "UPS 输出 1,051.5 kW",
+     "sub": "Category 1 → 1.33",
+     "tone": "main"
+    },
+    {
+     "label": "夏季峰值 1,540.0 kW",
+     "sub": "Category 0 → 1.46"
+    }
+   ]
+  },
+  {
+   "name": "楼层 PDU",
+   "note": "损耗 31.5 kW",
+   "items": [
+    "隔离变压器与 STS",
+    {
+     "label": "PDU 输出 1,020.0 kW",
+     "sub": "Category 2 → 1.37",
+     "tone": "main"
+    }
+   ]
+  },
+  {
+   "name": "机柜支路",
+   "note": "损耗 20.0 kW",
+   "items": [
+    "支路与机柜风扇",
+    {
+     "label": "只圈白空间 1,096.5 kW",
+     "sub": "局部 pPUE → 1.10",
+     "tone": "risk"
+    }
+   ]
+  },
+  {
+   "name": "IT 设备入口",
+   "note": "净载 1,000.0 kW",
+   "tone": "base",
+   "items": [
+    {
+     "label": "设备插座 1,000.0 kW",
+     "sub": "Category 3 → 1.40",
+     "tone": "main",
+     "emph": true
+    }
+   ]
+  }
+ ]
+}

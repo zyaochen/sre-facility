@@ -1,0 +1,54 @@
+{
+ "type": "timeline",
+ "title": "自动接力 38 秒，人工处置的窗口只有几分钟",
+ "subtitle": "示意参数：确认 3 s、启动 10 s、并机 5 s、分 4 步各 5 s 加载；公开复盘里失电到掉电 4–7 分钟",
+ "source": "来源：本篇 2.1 节 relay 输出；FAC-02 第 4.2 节汇总的四份公开复盘",
+ "axis": {
+  "min": 0,
+  "max": 420,
+  "ticks": [
+   0,
+   38,
+   240,
+   300,
+   420
+  ],
+  "unit": "s"
+ },
+ "lanes": [
+  {
+   "label": "自动序列",
+   "spans": [
+    {
+     "start": 0,
+     "end": 38,
+     "text": "38 s",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "5 分钟电池",
+   "spans": [
+    {
+     "start": 0,
+     "end": 300,
+     "text": "300 s",
+     "tone": "contrast"
+    }
+   ]
+  },
+  {
+   "label": "公开复盘",
+   "spans": [
+    {
+     "start": 240,
+     "end": 420,
+     "text": "4–7 分钟掉电",
+     "tone": "risk",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

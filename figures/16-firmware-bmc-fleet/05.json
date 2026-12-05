@@ -1,0 +1,14 @@
+{
+ "type": "table",
+ "title": "各类固件生效条件不同，回退路径也不同",
+ "subtitle": "排期按生效条件分档：要主机复位的先排空负载；回退列写的是可用的机制，不是每个机型都具备",
+ "source": "来源：OpenBMC Code Update 文档、DMTF DSP2062、Linux 内核微码加载文档、nvme-fw-commit(1)、NIST SP 800-193、RHSA-2018:0093",
+ "columns": ["组件", "何时生效", "回退的可能路径", "主要升级通道"],
+ "rows": [
+  ["BMC", "BMC 重启后", "备用闪存里的旧镜像", "Redfish UpdateService"],
+  ["BIOS/UEFI", {"text": "主机复位后", "tone": "risk"}, {"text": "可能受防回滚限制", "tone": "risk"}, "经 BMC 或主机工具"],
+  ["CPU 微码", "启动早期加载", "退回 OS 微码包", "BIOS 或操作系统"],
+  ["NVMe SSD", "下次复位或立即", "激活另一槽位", "nvme fw-commit"],
+  ["网卡 · 电源 · RAID", {"text": "多需部件或主机复位", "tone": "risk"}, "看厂商说明", "经 BMC"]
+ ]
+}

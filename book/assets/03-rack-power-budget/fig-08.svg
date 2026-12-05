@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同样 20 kW 余量，相关系数到 0.2 时超限概率升到 3.19%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意模型：400 台服务器，单机均值 300 W、标准差 60 W，预算 140 kW；总功率按正态近似</text>
+<text x="40" y="140" font-size="12" fill="#646A73">超限概率（%）</text>
+<line x1="65.2" y1="452" x2="985" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="55.2" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="65.2" y1="377" x2="985" y2="377" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="381" font-size="12" fill="#646A73" text-anchor="end">2</text>
+<line x1="65.2" y1="302" x2="985" y2="302" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="306" font-size="12" fill="#646A73" text-anchor="end">4</text>
+<line x1="65.2" y1="227" x2="985" y2="227" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="231" font-size="12" fill="#646A73" text-anchor="end">6</text>
+<line x1="65.2" y1="152" x2="985" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="156" font-size="12" fill="#646A73" text-anchor="end">8</text>
+<text x="65.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<text x="295.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.05</text>
+<text x="525.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.1</text>
+<text x="755.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.2</text>
+<text x="985" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.3</text>
+<text x="525.1" y="498" font-size="12" fill="#646A73" text-anchor="middle">两两相关系数 ρ</text>
+<polyline points="65.2,452 295.2,451.6 525.1,434.8 755.1,332.4 985,209.8" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="65.2" cy="452" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="73.2" y="442" font-size="12" fill="#D83931" font-weight="bold">0%</text>
+<circle cx="295.2" cy="451.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="295.2" y="439.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.01%</text>
+<circle cx="525.1" cy="434.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="517.1" y="424.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">0.46%</text>
+<circle cx="755.1" cy="332.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="763.1" y="352.4" font-size="12" fill="#D83931" font-weight="bold">3.19%</text>
+<circle cx="985" cy="209.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="997" y="210.8" font-size="13" fill="#D83931" font-weight="bold">P(总功率 ＞ 140 kW)</text>
+<text x="997" y="226.8" font-size="12" fill="#D83931">6.46%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本篇 calc/03.py（示意参数，非实测分布）</text>
+</svg>

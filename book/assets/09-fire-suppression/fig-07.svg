@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">145 dB 喷嘴要 22.4 m 外直达声才降到 110 dB</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">顶棚喷嘴半球辐射直达声 Lp = Lw − 10·log10(2πr²)，忽略混响，实际声压只会更高</text>
+<text x="40" y="140" font-size="12" fill="#646A73">直达声压级（dB）</text>
+<line x1="79.6" y1="452" x2="918.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">90</text>
+<line x1="79.6" y1="392" x2="918.9" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<line x1="79.6" y1="332" x2="918.9" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">110</text>
+<line x1="79.6" y1="272" x2="918.9" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">120</text>
+<line x1="79.6" y1="212" x2="918.9" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">130</text>
+<line x1="79.6" y1="152" x2="918.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">140</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1 m</text>
+<text x="289.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">2 m</text>
+<text x="499.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">3 m</text>
+<text x="709.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">5 m</text>
+<text x="918.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">10 m</text>
+<text x="499.2" y="498" font-size="12" fill="#646A73" text-anchor="middle">喷嘴到硬盘的距离</text>
+<polyline points="79.6,170 289.4,206 499.2,227 709.1,254 918.9,290" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="170" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="160" font-size="12" fill="#D83931" font-weight="bold">137dB</text>
+<circle cx="289.4" cy="206" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="289.4" y="194" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">131dB</text>
+<circle cx="499.2" cy="227" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="499.2" y="215" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">127.5dB</text>
+<circle cx="709.1" cy="254" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="709.1" y="242" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">123dB</text>
+<circle cx="918.9" cy="290" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,212 289.4,248 499.2,269 709.1,296 918.9,332" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="79.6" cy="212" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="289.4" cy="248" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="499.2" cy="269" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="709.1" cy="296" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="918.9" cy="332" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,332 289.4,332 499.2,332 709.1,332 918.9,332" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="332" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="289.4" cy="332" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="499.2" cy="332" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="709.1" cy="332" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="918.9" cy="332" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,392 289.4,392 499.2,392 709.1,392 918.9,392" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="392" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="289.4" cy="392" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="499.2" cy="392" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="709.1" cy="392" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="918.9" cy="392" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="930.9" y="291" font-size="13" fill="#D83931" font-weight="bold">孔板喷嘴 Lw 145 dB</text>
+<text x="930.9" y="307" font-size="12" fill="#D83931">117dB</text>
+<text x="930.9" y="336.5" font-size="13" fill="#D46B08" font-weight="bold">稳压喷放 Lw 138 dB</text>
+<text x="930.9" y="370.5" font-size="13" fill="#245BDB" font-weight="bold">建议上限 110 dBZ</text>
+<text x="930.9" y="404.5" font-size="13" fill="#2EA121" font-weight="bold">FM 缺省值 100 dB</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：Johnson Controls 2018 白皮书（喷嘴声功率与 110 dBZ 建议值）、FM Global DS 5-32（100 dB 缺省值）、本篇 calc/09.py</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+ "type": "bars",
+ "title": "进风从 25 ℃ 升到 35 ℃，老化只加速 1.46 到 3.54 倍",
+ "subtitle": "Arrhenius 加速因子，按激活能 ΔH 取值；备注为 48 h 高温老化折合 25 ℃ 下的小时数",
+ "source": "来源：NIST/SEMATECH 手册 8.1.5.1 公式；本文 calc/14.py 示意温度",
+ "unit": "×",
+ "rows": [
+  {"label": "ΔH = 0.3 eV", "value": 1.46, "tone": "base", "note": "≈ 70 h"},
+  {"label": "ΔH = 0.7 eV", "value": 2.42, "tone": "main", "note": "≈ 116 h"},
+  {"label": "ΔH = 1.0 eV", "value": 3.54, "tone": "base", "note": "≈ 170 h"}
+ ]
+}

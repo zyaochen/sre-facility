@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">自动接力 38 秒，人工处置的窗口只有几分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意参数：确认 3 s、启动 10 s、并机 5 s、分 4 步各 5 s 加载；公开复盘里失电到掉电 4–7 分钟</text>
+<text x="126" y="174.8" font-size="14" fill="#1F2329" text-anchor="end">自动序列</text>
+<rect x="141" y="152.8" width="85" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="183.4" y="174.3" font-size="13" fill="#2EA121" text-anchor="middle">38 s</text>
+<text x="126" y="218.8" font-size="14" fill="#1F2329" text-anchor="end">5 分钟电池</text>
+<rect x="141" y="196.8" width="684.7" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="483.3" y="218.3" font-size="13" fill="#D46B08" text-anchor="middle">300 s</text>
+<text x="126" y="262.8" font-size="14" fill="#1F2329" text-anchor="end">公开复盘</text>
+<rect x="690.3" y="240.8" width="410" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="895.3" y="262.3" font-size="13" fill="#D83931" text-anchor="middle">4–7 分钟掉电</text>
+<polyline points="140,292.8 1119.3,292.8" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,286.8 1129.3,292.8 1119.3,298.8" fill="#8F959E"/>
+<line x1="140" y1="288.8" x2="140" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="140" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="226.9" y1="288.8" x2="226.9" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="226.9" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">38</text>
+<line x1="689.3" y1="288.8" x2="689.3" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="689.3" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">240</text>
+<line x1="826.6" y1="288.8" x2="826.6" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="826.6" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">300</text>
+<line x1="1101.3" y1="288.8" x2="1101.3" y2="292.8" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="312.8" font-size="12" fill="#646A73" text-anchor="middle">420</text>
+<text x="1137.3" y="297.3" font-size="12" fill="#646A73">s</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本篇 2.1 节 relay 输出；FAC-02 第 4.2 节汇总的四份公开复盘</text>
+</svg>

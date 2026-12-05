@@ -1,0 +1,16 @@
+{
+ "type": "bars",
+ "title": "100 条主板告警，只有 5.2 条变成维修工单",
+ "subtitle": "Meta 2017 年两周内的主板告警去向，按每 100 条折算；前四行是 FBAR 一级，后三行是 Cyborg 对 18.5 条的处理",
+ "source": "来源：Lin 等，Hardware Remediation at Scale（DSN-W 2018）图 2；Cyborg 三行按 18.5 × 比例折算",
+ "unit": " 条",
+ "rows": [
+  {"label": "FBAR 自动修复", "value": 38.6, "tone": "good"},
+  {"label": "FBAR 判为误报", "value": 32.0, "tone": "contrast", "note": "复查时信号已消失"},
+  {"label": "FBAR 其他（限速、已有工单）", "value": 10.9},
+  {"label": "送往 Cyborg", "value": 18.5},
+  {"label": "Cyborg 固件或重装修好", "value": 8.4, "tone": "good"},
+  {"label": "Cyborg 其他", "value": 4.8},
+  {"label": "生成维修工单", "value": 5.2, "tone": "main", "note": "需要人动手"}
+ ]
+}

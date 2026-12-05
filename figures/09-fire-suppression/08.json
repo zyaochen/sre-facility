@@ -1,0 +1,35 @@
+{
+ "type": "timeline",
+ "title": "OVH 从下令断电到能射水用了 92 分钟",
+ "subtitle": "横轴以 2021-03-10 00:35 首个火警为 t=0（分钟）；00:58 下令断电，02:30 现场电气安全并开始大规模射水",
+ "source": "来源：BEA-RI 调查报告 MTE-BEARI-2022-005、本篇 calc/09.py",
+ "axis": {"min": 0, "max": 600, "ticks": [0, 100, 200, 300, 400, 500, 600], "unit": " min"},
+ "legend": [
+  {"label": "火势", "tone": "risk"},
+  {"label": "仍然带电", "tone": "contrast"},
+  {"label": "射水灭火", "tone": "good"}
+ ],
+ "markers": [
+  {"at": 23, "label": "t+23 下令断电", "tone": "contrast"},
+  {"at": 115, "label": "t+115 可以射水", "tone": "good"},
+  {"at": 567, "label": "t+567 扑灭", "tone": "good"}
+ ],
+ "lanes": [
+  {"label": "SBG2 火势", "spans": [
+   {"start": 0, "end": 85, "text": "蔓延", "tone": "risk"},
+   {"start": 85, "end": 370, "text": "全楼燃烧，波及邻楼", "tone": "risk", "emph": true},
+   {"start": 370, "end": 567, "text": "受控，残火难灭", "tone": "contrast"}
+  ]},
+  {"label": "20 kV 市电", "spans": [
+   {"start": 0, "end": 75, "text": "上游切断前", "tone": "contrast"}
+  ]},
+  {"label": "电池与余电", "spans": [
+   {"start": 0, "end": 115, "text": "楼内仍有电", "tone": "contrast"},
+   {"start": 115, "end": 173, "text": "至 t+173 全无电", "dashed": true}
+  ]},
+  {"label": "消防", "spans": [
+   {"start": 24, "end": 115, "text": "有限射水，等待断电", "tone": "contrast"},
+   {"start": 115, "end": 567, "text": "射水与消防船", "tone": "good"}
+  ]}
+ ]
+}

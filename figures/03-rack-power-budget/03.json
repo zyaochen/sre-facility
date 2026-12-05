@@ -1,0 +1,44 @@
+{
+ "type": "bars",
+ "title": "4 台 1800 W 机箱让两根相线到 22.9 A，整条 PDU 只能用到 7.8 kW",
+ "subtitle": "208 V delta、每根相线持续 24 A 的 8.6 kW PDU；L1/L2 支路放 2 台，另两个支路各 1 台；蓝条为另两个支路各补 298 W 后",
+ "source": "来源：Cloudflare 博客《An introduction to three-phase power and PDUs》，本篇 calc/03.py 用向量相加重算",
+ "unit": " A",
+ "series": [
+  {
+   "name": "4 台，共 7.2 kW",
+   "tone": "base"
+  },
+  {
+   "name": "补到 7.8 kW",
+   "tone": "main"
+  }
+ ],
+ "rows": [
+  {
+   "label": "L1 线电流",
+   "values": [
+    22.9,
+    24.0
+   ]
+  },
+  {
+   "label": "L2 线电流",
+   "values": [
+    22.9,
+    24.0
+   ]
+  },
+  {
+   "label": "L3 线电流",
+   "values": [
+    15.0,
+    17.5
+   ]
+  }
+ ],
+ "ref": {
+  "value": 24,
+  "label": "持续上限 24 A"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "type": "compare",
+ "title": "Uptime 三类连续制冷中仅 Class A 消除断电温升",
+ "subtitle": "按 Uptime TUI809 分类与 2,800 m² 场地假负载实测整理；Tier IV 拓扑认证强制要求连续制冷",
+ "source": "来源：Uptime Institute TUI809（2006）与 Tier Standard: Topology（2018）",
+ "cards": [
+  {
+   "id": "①",
+   "icon": "✗",
+   "title": "Class C 可中断制冷",
+   "tone": "base",
+   "verdict": "无热缓冲",
+   "rows": [
+    {"k": "UPS 挂载", "v": "无制冷设备进 UPS"},
+    {"k": "断电气流", "v": "风机停转，热风回流"},
+    {"k": "实测温升", "v": "10 min 升 14 ℃", "tone": "risk"},
+    {"k": "适用场景", "v": "低密度区（<0.6 kW/柜）"}
+   ]
+  },
+  {
+   "id": "②",
+   "title": "Class B 连续送风",
+   "tone": "base",
+   "verdict": "短时过渡",
+   "rows": [
+    {"k": "UPS 挂载", "v": "仅空调风机挂 UPS"},
+    {"k": "断电气流", "v": "保持循环，用固体吸热"},
+    {"k": "实测温升", "v": "14 min 升 2.2 ℃"},
+    {"k": "适用场景", "v": "中高密度区（0.6–3.3 kW/柜）"}
+   ]
+  },
+  {
+   "id": "③",
+   "icon": "✓",
+   "primary": true,
+   "tone": "main",
+   "title": "Class A 不间断制冷",
+   "verdict": "Tier IV 方案",
+   "rows": [
+    {"k": "UPS 挂载", "v": "风机 + 二次泵 + 阀控"},
+    {"k": "断电气流", "v": "蓄冷罐持续供冷循环"},
+    {"k": "设计目标", "v": "维持常态温湿度", "tone": "good"},
+    {"k": "适用场景", "v": "Tier IV 与高密核心区"}
+   ]
+  }
+ ]
+}

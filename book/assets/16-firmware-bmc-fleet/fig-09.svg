@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一版固件让跨机柜的 Redis 集群一起离线</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">GitHub 2016-01-28 事故链；时间为协调世界时，恢复用时 2 小时 6 分钟</text>
+<rect x="40" y="172" width="161.3" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">00:23 扰动</text>
+<text x="60" y="241.9" font-size="14" fill="#646A73">略超 25% 服务器</text>
+<text x="60" y="263.9" font-size="14" fill="#646A73">重启</text>
+<rect x="279.7" y="172" width="161.3" height="118" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="step"/>
+<text x="299.7" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">同类硬件</text>
+<text x="299.7" y="241.9" font-size="14" fill="#646A73">已知固件问题</text>
+<text x="299.7" y="263.9" font-size="14" fill="#646A73">认不到盘</text>
+<rect x="519.3" y="172" width="161.3" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<text x="539.3" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">Redis 离线</text>
+<text x="539.3" y="241.9" font-size="14" fill="#646A73">成员跨机柜</text>
+<text x="539.3" y="263.9" font-size="14" fill="#646A73">仍全部重启</text>
+<rect x="759" y="172" width="161.3" height="118" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<text x="779" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">应用起不来</text>
+<text x="779" y="241.9" font-size="14" fill="#646A73">启动依赖 Redis</text>
+<text x="779" y="263.9" font-size="14" fill="#646A73">返回 503</text>
+<rect x="998.7" y="172" width="161.3" height="118" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<text x="1018.7" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">恢复</text>
+<text x="1018.7" y="241.9" font-size="14" fill="#646A73">现场冷启动</text>
+<text x="1018.7" y="263.9" font-size="14" fill="#646A73">备机重建 Redis</text>
+<polyline points="207.3,231 263.7,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="263.7,225 273.7,231 263.7,237" fill="#8F959E"/>
+<polyline points="447,231 503.3,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="503.3,225 513.3,231 503.3,237" fill="#8F959E"/>
+<polyline points="686.7,231 743,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="743,225 753,231 743,237" fill="#8F959E"/>
+<polyline points="926.3,231 982.7,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="982.7,225 992.7,231 982.7,237" fill="#8F959E"/>
+<text x="959.5" y="222" font-size="12" fill="#646A73" text-anchor="middle">2 h 6 min</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：GitHub《January 28th Incident Report》（2016-02-03）</text>
+</svg>

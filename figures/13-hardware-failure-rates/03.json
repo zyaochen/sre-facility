@@ -1,0 +1,14 @@
+{
+ "type": "flow",
+ "title": "AFR 的分母是盘日，不是盘数",
+ "subtitle": "Backblaze Drive Stats 从每日快照到季度 AFR 的五步；后三步各有一处口径选择",
+ "source": "来源：Backblaze Drive Stats 2016 Q1、2016 Q3、2026 Q2 报告",
+ "numbered": true,
+ "steps": [
+  {"title": "每日快照", "lines": ["每块盘每天一行", "含型号与 SMART"]},
+  {"title": "累计盘日", "lines": ["当天在役记 1", "中途上下架按天计"]},
+  {"title": "判定失效", "lines": ["不能上电或识别", "无法同步进阵列", "SMART 超阈值"], "tone": "contrast"},
+  {"title": "纳入门槛", "lines": ["季度超过 100 块", "且超过 10,000 盘日"]},
+  {"title": "计算 AFR", "lines": ["失效 ÷ (盘日 ÷ 365)"], "metric": "1.73%", "tone": "main", "emph": true}
+ ]
+}

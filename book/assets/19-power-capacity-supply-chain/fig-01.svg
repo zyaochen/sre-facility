@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 554" width="1200" height="554">
+<rect x="0" y="0" width="1200" height="554" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">从电厂到机柜，交付最慢的几段都在园区红线以外</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">沿供电方向排列；大号数字是公开资料里各段的典型时长，园区内部的供电链见 FAC-01</text>
+<rect x="40" y="162" width="336" height="136" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="step"/>
+<circle cx="352" cy="188" r="13" fill="#FEF1F1" stroke="#F54A45" stroke-width="2"/>
+<text x="352" y="192.5" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="202.3" font-size="18" fill="#1F2329" font-weight="bold">新建电源</text>
+<text x="60" y="239.1" font-size="26" fill="#D83931" font-weight="bold">61 个月</text>
+<text x="60" y="271.9" font-size="14" fill="#646A73">申请到投运中位数</text>
+<rect x="432" y="162" width="336" height="136" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<circle cx="744" cy="188" r="13" fill="#FEF1F1" stroke="#F54A45" stroke-width="2"/>
+<text x="744" y="192.5" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">2</text>
+<text x="452" y="202.3" font-size="18" fill="#1F2329" font-weight="bold">输电线路</text>
+<text x="452" y="239.1" font-size="26" fill="#D83931" font-weight="bold">5–7 年</text>
+<text x="452" y="271.9" font-size="14" fill="#646A73">大型项目常见工期</text>
+<rect x="824" y="162" width="336" height="136" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="188" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="1136" y="192.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="844" y="202.3" font-size="18" fill="#1F2329" font-weight="bold">负载接入研究</text>
+<text x="844" y="239.1" font-size="26" fill="#D46B08" font-weight="bold">+12–36 个月</text>
+<text x="844" y="271.9" font-size="14" fill="#646A73">2024 年通知的延长</text>
+<rect x="40" y="354" width="336" height="136" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<circle cx="352" cy="380" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="352" y="384.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">4</text>
+<text x="60" y="394.3" font-size="18" fill="#1F2329" font-weight="bold">大型变压器</text>
+<text x="60" y="431.1" font-size="26" fill="#D46B08" font-weight="bold">80–210 周</text>
+<text x="60" y="463.9" font-size="14" fill="#646A73">2024 年交期范围</text>
+<rect x="432" y="354" width="336" height="136" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="744" cy="380" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="744" y="384.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">5</text>
+<text x="452" y="394.3" font-size="18" fill="#1F2329" font-weight="bold">配电变压器</text>
+<text x="452" y="431.1" font-size="26" fill="#646A73" font-weight="bold">约 2 年</text>
+<text x="452" y="463.9" font-size="14" fill="#646A73">交期最长</text>
+<rect x="824" y="354" width="336" height="136" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="380" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="1136" y="384.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">6</text>
+<text x="844" y="394.3" font-size="18" fill="#1F2329" font-weight="bold">建楼与机电</text>
+<text x="844" y="431.1" font-size="26" fill="#646A73" font-weight="bold">12–18 个月</text>
+<text x="844" y="463.9" font-size="14" fill="#646A73">单栋数据中心</text>
+<polyline points="382,230 416,230" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,224 426,230 416,236" fill="#8F959E"/>
+<polyline points="774,230 808,230" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,224 818,230 808,236" fill="#8F959E"/>
+<polyline points="992,302 992,326 208,326 208,340" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="202,340 208,350 214,340" fill="#8F959E"/>
+<polyline points="382,422 416,422" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="416,416 426,422 416,428" fill="#8F959E"/>
+<polyline points="774,422 808,422" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="808,416 818,422 808,428" fill="#8F959E"/>
+<polyline points="40,156 40,148 1160,148 1160,156" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="519.8" y="138" width="160.4" height="20" fill="#FAFBFD"/>
+<text x="600" y="152.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">电网侧：排队与新建</text>
+<polyline points="40,348 40,340 1160,340 1160,348" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="504.2" y="330" width="191.6" height="20" fill="#FAFBFD"/>
+<text x="600" y="344.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">设备与园区：采购与施工</text>
+<text x="40" y="530" font-size="12" fill="#646A73" data-role="source">来源：LBNL Queued Up 2026、JLARC 2024、NIAC 2024、NREL 2024</text>
+</svg>

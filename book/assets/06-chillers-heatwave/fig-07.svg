@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 466" width="1200" height="466">
+<rect x="0" y="0" width="1200" height="466" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">快速重启把冷机恢复时间压进 4 分钟内</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">电网闪断恢复供电（t=0 s）后，不同控制配置的冷机起机与恢复 80% 制冷量耗时对比</text>
+<rect x="40" y="129" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="62" y="141" font-size="13" fill="#646A73">重初始化等待</text>
+<rect x="176.7" y="129" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="198.7" y="141" font-size="13" fill="#646A73">快速恢复窗口</text>
+<rect x="313.4" y="129" width="14" height="14" rx="3" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="335.4" y="141" font-size="13" fill="#646A73">常规加载</text>
+<rect x="422.5" y="129" width="14" height="14" rx="3" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="444.5" y="141" font-size="13" fill="#646A73">长延迟暴露区</text>
+<line x1="443.7" y1="186" x2="443.7" y2="366" stroke="#FF8800" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="443.7" y="180" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">240 s（4 min）</text>
+<text x="190.6" y="214" font-size="14" fill="#1F2329" text-anchor="end">常规离心机</text>
+<rect x="205.6" y="192" width="237.1" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="324.2" y="213.5" font-size="13" fill="#646A73" text-anchor="middle">控制器重检与油压建立</text>
+<rect x="444.7" y="192" width="117.6" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="503.5" y="213.5" font-size="12" fill="#245BDB" text-anchor="middle">4–6 min 常规恢复</text>
+<rect x="564.3" y="192" width="536" height="34" rx="6" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="span"/>
+<text x="832.3" y="213.5" font-size="13" fill="#D83931" text-anchor="middle">最慢可拖至 15 min（900 s）</text>
+<text x="190.6" y="258" font-size="14" fill="#1F2329" text-anchor="end">离心快启（无 UPS）</text>
+<rect x="205.6" y="236" width="90.7" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="251" y="257.5" font-size="13" fill="#646A73" text-anchor="middle">93 s 起机</text>
+<rect x="298.3" y="236" width="182.3" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="389.4" y="257.5" font-size="13" fill="#245BDB" text-anchor="middle">278 s 达 80% 冷量</text>
+<text x="190.6" y="302" font-size="14" fill="#1F2329" text-anchor="end">离心快启（带 UPS）</text>
+<rect x="205.6" y="280" width="40.8" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="226.1" y="301.5" font-size="13" fill="#2EA121" text-anchor="middle">43 s</text>
+<rect x="248.5" y="280" width="177.3" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="337.1" y="301.5" font-size="13" fill="#2EA121" text-anchor="middle">223 s 达 80% 冷量</text>
+<text x="190.6" y="346" font-size="14" fill="#1F2329" text-anchor="end">风冷快速重启</text>
+<rect x="205.6" y="324" width="61.8" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="236.5" y="345.5" font-size="13" fill="#2EA121" text-anchor="middle">64 s</text>
+<rect x="269.4" y="324" width="93.6" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="316.2" y="345.5" font-size="12" fill="#2EA121" text-anchor="middle">160 s 超 80%</text>
+<rect x="365" y="324" width="87.7" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="408.9" y="345.5" font-size="13" fill="#245BDB" text-anchor="middle">250 s 满载</text>
+<polyline points="204.6,376 1119.3,376" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,370 1129.3,376 1119.3,382" fill="#8F959E"/>
+<line x1="204.6" y1="372" x2="204.6" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="204.6" y="396" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="268.4" y1="372" x2="268.4" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="268.4" y="396" font-size="12" fill="#646A73" text-anchor="middle">64</text>
+<line x1="364" y1="372" x2="364" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="364" y="396" font-size="12" fill="#646A73" text-anchor="middle">160</text>
+<line x1="426.8" y1="372" x2="426.8" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="426.8" y="396" font-size="12" fill="#646A73" text-anchor="middle">223</text>
+<line x1="481.6" y1="372" x2="481.6" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="481.6" y="396" font-size="12" fill="#646A73" text-anchor="middle">278</text>
+<line x1="563.3" y1="372" x2="563.3" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="563.3" y="396" font-size="12" fill="#646A73" text-anchor="middle">360</text>
+<line x1="802.4" y1="372" x2="802.4" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="802.4" y="396" font-size="12" fill="#646A73" text-anchor="middle">600</text>
+<line x1="1101.3" y1="372" x2="1101.3" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="396" font-size="12" fill="#646A73" text-anchor="middle">900</text>
+<text x="1137.3" y="380.5" font-size="12" fill="#646A73">s</text>
+<text x="40" y="442" font-size="12" fill="#646A73" data-role="source">来源：Trane CTV-SLB033-EN（2020）、Trane AC-SLB003-EN（2025）</text>
+</svg>

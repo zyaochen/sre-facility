@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 542" width="1200" height="542">
+<rect x="0" y="0" width="1200" height="542" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四类上线前问题各有拦截点，老化只拦得住其中一类</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">左列是问题的时间常数或触发条件，右列是能拦住它的环节</text>
+<text x="390" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">上线前问题</text>
+<text x="810" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">拦截环节</text>
+<polyline points="504,190.5 686,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,184.5 696,190.5 686,196.5" fill="#8F959E"/>
+<polyline points="504,275.5 686,275.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,269.5 696,275.5 686,281.5" fill="#8F959E"/>
+<polyline points="504,360.5 686,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,354.5 696,360.5 686,366.5" fill="#8F959E"/>
+<polyline points="504,445.5 686,445.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="686,439.5 696,445.5 686,451.5" fill="#8F959E"/>
+<rect x="280" y="158" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="390" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">短命弱件</text>
+<text x="390" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">开箱即坏、运输损伤</text>
+<rect x="280" y="243" width="220" height="65" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="390" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">长命弱件</text>
+<text x="390" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">SSD 上升期 12–15 个月</text>
+<rect x="280" y="328" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="390" y="355.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">定时固件缺陷</text>
+<text x="390" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">32,768 或 40,000 h</text>
+<rect x="280" y="413" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="390" y="440.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">静默算错</text>
+<text x="390" y="460.7" font-size="12" fill="#646A73" text-anchor="middle">约千分之一芯片</text>
+<rect x="700" y="158" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="810" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">入场老化</text>
+<text x="810" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">72 h 筛掉 99.8%</text>
+<rect x="700" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="810" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">批次放量</text>
+<text x="810" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">金丝雀与故障率</text>
+<rect x="700" y="328" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="810" y="355.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">固件基线核对</text>
+<text x="810" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">比对厂商公告</text>
+<rect x="700" y="413" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="810" y="440.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">全寿命筛查</text>
+<text x="810" y="460.7" font-size="12" fill="#646A73" text-anchor="middle">停机加在线</text>
+<text x="40" y="518" font-size="12" fill="#646A73" data-role="source">来源：NIST/SEMATECH 手册、Maneas 等（FAST 2020）、HPE 与 Cisco 公告、Meta 2022 论文；本文 calc/14.py 示意参数</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+ "type": "bars",
+ "title": "单柜功率从 5 kW 升到 40 kW，升温缓冲缩至八分之一",
+ "subtitle": "初温 22 ℃、单柜有效耦合热容 274.3 kJ/℃；对比升至 32 ℃（A1）与 40 ℃（关机线）的可用时间",
+ "source": "来源：ASHRAE TC 9.9（2021）、Pardey & VanGilder（2014）、本篇 calc/08.py",
+ "unit": " min",
+ "series": [
+  {"name": "升至 32 ℃（ASHRAE A1 上限）", "tone": "main"},
+  {"name": "升至 40 ℃（保护关机线）", "tone": "contrast"}
+ ],
+ "rows": [
+  {"label": "5 kW/柜", "values": [9.1, 16.5]},
+  {"label": "10 kW/柜", "values": [4.6, 8.2]},
+  {"label": "20 kW/柜", "values": [2.3, 4.1]},
+  {"label": "40 kW/柜", "values": [1.1, 2.1]},
+  {"label": "80 kW/柜", "values": [0.6, 1.0]}
+ ],
+ "ref": {"value": 5.0, "label": "快启冷机 5 min"}
+}

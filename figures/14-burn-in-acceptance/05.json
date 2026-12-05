@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "8 卡机上 DCGM r3 少于 35 分钟，r4 少于 2.25 小时",
+ "subtitle": "各级诊断在 Hopper 系统上的耗时上限，单位分钟；r1 两种系统都少于 2.5 秒，图中略去",
+ "source": "来源：NVIDIA DCGM Diagnostics 文档 Run Levels and Tests 表",
+ "unit": " min",
+ "series": [{"name": "4 卡系统", "tone": "base"}, {"name": "8 卡系统", "tone": "main"}],
+ "rows": [
+  {"label": "r2（Medium）", "values": [2.5, 10.5]},
+  {"label": "r3（Long）", "values": [10, 35]},
+  {"label": "r4（Extra Long）", "values": [45, 135]}
+ ]
+}

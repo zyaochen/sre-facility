@@ -1,0 +1,16 @@
+{
+ "type": "cycle",
+ "title": "离池时间是七段之和，备件决定最长的那段",
+ "subtitle": "一台机器从被判坏到回到资源池的七段；蓝色两段是本篇算术的重点",
+ "source": "来源：Isard（Autopilot，2007）、Lin 等（DSN-W 2018）、Barroso 等（第 3 版）与本文整理",
+ "center": "机器离池时间",
+ "steps": [
+  {"title": "检测", "sub": "巡检与告警，分钟级"},
+  {"title": "判定", "sub": "32.0% 告警判为误报"},
+  {"title": "隔离", "sub": "排空前先做容量预检"},
+  {"title": "工单", "sub": "100 条告警出 5.2 张"},
+  {"title": "更换或 RMA", "sub": "有备件即换，无备件等件", "tone": "main", "emph": true},
+  {"title": "验证", "sub": "观察期内无错才回池", "tone": "main"},
+  {"title": "回池", "sub": "重新接收生产负载"}
+ ]
+}

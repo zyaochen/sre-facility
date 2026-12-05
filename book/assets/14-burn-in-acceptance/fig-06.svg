@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">缺陷率 0.1% 时，抽检 2,995 台才有 95% 把握看到一台</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">随机抽 n 台，样本里至少出现一个坏件的概率 1 − (1 − p)^n</text>
+<text x="40" y="140" font-size="12" fill="#646A73">检出概率（%）</text>
+<line x1="79.6" y1="452" x2="1022.4" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="1022.4" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="1022.4" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="1022.4" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="1022.4" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="1022.4" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<text x="268.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<text x="456.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<text x="645.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">300</text>
+<text x="833.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">1000</text>
+<text x="1022.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">3000</text>
+<text x="551" y="498" font-size="12" fill="#646A73" text-anchor="middle">抽检台数 n</text>
+<polyline points="79.6,331.7 268.2,216.5 456.7,153.8 645.3,152 833.8,152 1022.4,152" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="331.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="268.2" cy="216.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="456.7" cy="153.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="645.3" cy="152" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="833.8" cy="152" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="1022.4" cy="152" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,423.2 268.2,374 456.7,261.8 645.3,166.7 833.8,152 1022.4,152" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="423.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="268.2" cy="374" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="268.2" y="396" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">26%</text>
+<circle cx="456.7" cy="261.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="464.7" y="281.8" font-size="12" fill="#245BDB" font-weight="bold">63.4%</text>
+<circle cx="645.3" cy="166.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="653.3" y="186.7" font-size="12" fill="#245BDB" font-weight="bold">95.1%</text>
+<circle cx="833.8" cy="152" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="833.8" y="174" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">100%</text>
+<circle cx="1022.4" cy="152" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,449 268.2,443 456.7,423.5 645.3,374.3 833.8,262.4 1022.4,167" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="449" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="439" font-size="12" fill="#D83931" font-weight="bold">1%</text>
+<circle cx="268.2" cy="443" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="268.2" y="431" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">3%</text>
+<circle cx="456.7" cy="423.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="456.7" y="411.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">9.5%</text>
+<circle cx="645.3" cy="374.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="645.3" y="396.3" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">25.9%</text>
+<circle cx="833.8" cy="262.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="841.8" y="282.4" font-size="12" fill="#D83931" font-weight="bold">63.2%</text>
+<circle cx="1022.4" cy="167" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="1034.4" y="156.5" font-size="13" fill="#2EA121" font-weight="bold">p = 5%</text>
+<text x="1034.4" y="187" font-size="13" fill="#245BDB" font-weight="bold">p = 1%</text>
+<text x="1034.4" y="203" font-size="12" fill="#245BDB">100%</text>
+<text x="1034.4" y="221" font-size="13" fill="#D83931" font-weight="bold">p = 0.1%</text>
+<text x="1034.4" y="237" font-size="12" fill="#D83931">95%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：NIST/SEMATECH 手册 6.2 抽样验收；本文 calc/14.py</text>
+</svg>

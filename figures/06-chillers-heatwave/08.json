@@ -1,0 +1,67 @@
+{
+ "type": "milestones",
+ "title": "关电 4 小时后制冷修复，长尾恢复拖到 35 小时",
+ "subtitle": "Google Cloud europe-west2-a 热浪事故时间线（2022-07-19 至 07-20，US/Pacific 时间）",
+ "source": "来源：Google Cloud Incident fmEL9i2fArADKawkZAa2、本篇 calc/06.py",
+ "items": [
+  {
+   "when": "06:33",
+   "title": "多套冷机同时失效",
+   "lines": [
+    "希思罗达 40.2 ℃",
+    "07:18 GCS 读跌至 86%"
+   ],
+   "tone": "risk"
+  },
+  {
+   "when": "08:06",
+   "title": "终止 42% 抢占式 VM",
+   "lines": [
+    "全 Region 降热腾空间"
+   ],
+   "tone": "contrast"
+  },
+  {
+   "when": "10:05",
+   "title": "保护性关停受影响机房",
+   "lines": [
+    "该可用区约 35% VM 终止",
+    "09:13 起约 38% PD 卷不可用"
+   ],
+   "tone": "risk"
+  },
+  {
+   "when": "12:35",
+   "title": "修正跨可用区路由",
+   "lines": [
+    "恢复其余两可用区流量"
+   ],
+   "tone": "main"
+  },
+  {
+   "when": "14:13",
+   "title": "制冷修复并恢复供电",
+   "lines": [
+    "距关电 4 h 08 min"
+   ],
+   "tone": "main"
+  },
+  {
+   "when": "07-20 04:28",
+   "title": "核心云服务恢复",
+   "lines": [
+    "距关电 18 h 23 min"
+   ],
+   "tone": "good"
+  },
+  {
+   "when": "07-20 21:20",
+   "title": "长尾恢复全部结束",
+   "lines": [
+    "距关电 35 h 15 min"
+   ],
+   "tone": "good",
+   "now": true
+  }
+ ]
+}

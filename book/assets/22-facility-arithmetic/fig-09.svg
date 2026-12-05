@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 752" width="1200" height="752">
+<rect x="0" y="0" width="1200" height="752" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">算式和现场对不上时，先查哪条前提没成立</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">8.2 节的六种误用归到五条前提；叶子是正文篇里打破该前提的情形</text>
+<rect x="124.9" y="391.5" width="200" height="59" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="224.9" y="416.4" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">算式与现场不符</text>
+<text x="224.9" y="436.2" font-size="12" fill="#646A73" text-anchor="middle">先找不成立的前提</text>
+<polyline points="324.9,421 404.9,421" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="404.9,200 404.9,642" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="404.9,200 484.9,200" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="484.9" y="170.5" width="230.2" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="195.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">独立</text>
+<text x="600" y="215.2" font-size="12" fill="#646A73" text-anchor="middle">parallel returnperiod afr spares</text>
+<polyline points="715.1,200 795.1,200" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,148 795.1,252" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,148 875.1,148" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="128" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="152.9" font-size="14" fill="#1F2329" text-anchor="middle">共用开关柜与保护</text>
+<polyline points="795.1,200 875.1,200" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="180" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="204.9" font-size="14" fill="#1F2329" text-anchor="middle">同一场风暴</text>
+<polyline points="795.1,252 875.1,252" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="232" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="256.9" font-size="14" fill="#1F2329" text-anchor="middle">同批次同固件</text>
+<polyline points="404.9,330 484.9,330" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="484.9" y="300.5" width="230.2" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="325.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">均分与平衡</text>
+<text x="600" y="345.2" font-size="12" fill="#646A73" text-anchor="middle">afterloss kva3 neutral</text>
+<polyline points="715.1,330 795.1,330" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,304 795.1,356" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,304 875.1,304" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="284" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="308.9" font-size="14" fill="#1F2329" text-anchor="middle">接线不均</text>
+<polyline points="795.1,356 875.1,356" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="336" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="360.9" font-size="14" fill="#1F2329" text-anchor="middle">单相过载</text>
+<polyline points="404.9,434 484.9,434" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="484.9" y="404.5" width="230.2" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="429.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">需求即送达</text>
+<text x="600" y="449.2" font-size="12" fill="#646A73" text-anchor="middle">airflow liquid</text>
+<polyline points="715.1,434 795.1,434" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,408 795.1,460" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,408 875.1,408" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="388" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="412.9" font-size="14" fill="#1F2329" text-anchor="middle">旁通与回流</text>
+<polyline points="795.1,460 875.1,460" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="440" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="464.9" font-size="14" fill="#1F2329" text-anchor="middle">滤芯脏堵</text>
+<polyline points="404.9,538 484.9,538" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="484.9" y="508.5" width="230.2" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="533.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">口径</text>
+<text x="600" y="553.2" font-size="12" fill="#646A73" text-anchor="middle">downtime mtbf wue</text>
+<polyline points="715.1,538 795.1,538" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,512 795.1,564" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,512 875.1,512" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="492" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="516.9" font-size="14" fill="#1F2329" text-anchor="middle">设施停机与服务停机</text>
+<polyline points="795.1,564 875.1,564" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="544" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="568.9" font-size="14" fill="#1F2329" text-anchor="middle">耗水的分子分母</text>
+<polyline points="404.9,642 484.9,642" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="484.9" y="612.5" width="230.2" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="637.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">参数不变</text>
+<text x="600" y="657.2" font-size="12" fill="#646A73" text-anchor="middle">trigger tes</text>
+<polyline points="715.1,642 795.1,642" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,616 795.1,668" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="795.1,616 875.1,616" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="596" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="620.9" font-size="14" fill="#1F2329" text-anchor="middle">交付周期变长</text>
+<polyline points="795.1,668 875.1,668" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="875.1" y="648" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="975.1" y="672.9" font-size="14" fill="#1F2329" text-anchor="middle">水泵停转</text>
+<text x="40" y="728" font-size="12" fill="#646A73" data-role="source">来源：本篇第 1–8 章</text>
+</svg>

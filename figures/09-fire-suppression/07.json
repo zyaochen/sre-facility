@@ -1,0 +1,14 @@
+{
+ "type": "line",
+ "title": "145 dB 喷嘴要 22.4 m 外直达声才降到 110 dB",
+ "subtitle": "顶棚喷嘴半球辐射直达声 Lp = Lw − 10·log10(2πr²)，忽略混响，实际声压只会更高",
+ "source": "来源：Johnson Controls 2018 白皮书（喷嘴声功率与 110 dBZ 建议值）、FM Global DS 5-32（100 dB 缺省值）、本篇 calc/09.py",
+ "x": {"labels": ["1 m", "2 m", "3 m", "5 m", "10 m"], "title": "喷嘴到硬盘的距离"},
+ "y": {"title": "直达声压级", "min": 95, "max": 140, "unit": " dB"},
+ "series": [
+  {"name": "孔板喷嘴 Lw 145 dB", "values": [137.0, 131.0, 127.5, 123.0, 117.0], "tone": "risk", "labels": true},
+  {"name": "稳压喷放 Lw 138 dB", "values": [130.0, 124.0, 120.5, 116.0, 110.0], "tone": "contrast"},
+  {"name": "建议上限 110 dBZ", "values": [110, 110, 110, 110, 110], "tone": "main"},
+  {"name": "FM 缺省值 100 dB", "values": [100, 100, 100, 100, 100], "tone": "good"}
+ ]
+}

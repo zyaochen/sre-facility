@@ -1,0 +1,15 @@
+{
+ "type": "flow",
+ "title": "点式探测器阈值是吸气式预警阈值的 46.7 倍",
+ "subtitle": "前四步为 Xtralis 2008 年机房测试设定的吸气式四级阈值；最后一步为同场对照的点式探测器最高灵敏度",
+ "source": "来源：Xtralis IT/Server Room Fire Test Demonstrations (2008)、Xtralis VESDA-E VEP 规格书",
+ "numbered": true,
+ "per_row": 5,
+ "steps": [
+  {"title": "Alert", "tone": "good", "lines": ["0.03% obs/m", "值班核查"]},
+  {"title": "Action", "tone": "main", "lines": ["0.065% obs/m", "定位机柜列"]},
+  {"title": "Fire 1", "tone": "contrast", "lines": ["0.1% obs/m", "火警与疏散"]},
+  {"title": "Fire 2", "tone": "risk", "emph": true, "lines": ["2.0% obs/m", "联动灭火"]},
+  {"title": "点式探测器", "lines": ["1.4% obs/m", "多数工况未报警"]}
+ ]
+}

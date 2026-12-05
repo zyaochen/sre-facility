@@ -1,0 +1,15 @@
+{
+ "type": "milestones",
+ "title": "预测提前 31 小时到达，节点仍在崩溃后才送修",
+ "subtitle": "Azure 一个生产节点的事件时间，以节点代理崩溃为零点；红色是 VM 中断的区间",
+ "source": "来源：Levy 等，Narya（OSDI 2020）表 1；相对时间由 calc/15.py 换算",
+ "items": [
+  {"when": "−31 h 09 min", "title": "预测故障", "lines": ["概率 0.7", "未采取动作"], "tone": "contrast"},
+  {"when": "0", "title": "代理崩溃", "lines": ["17 台 VM 离线"], "tone": "risk"},
+  {"when": "+22 min", "title": "标记不健康", "lines": ["探测超时后重试"], "tone": "risk"},
+  {"when": "+58 min", "title": "尝试重启", "lines": ["未收到成功信号"], "tone": "risk"},
+  {"when": "+1 h 14 min", "title": "VM 异地重建", "lines": ["中断结束"], "tone": "good"},
+  {"when": "+3 h 31 min", "title": "送修", "lines": ["节点离池"]},
+  {"when": "+5 h 04 min", "title": "离线诊断", "lines": ["怀疑磁盘故障"]}
+ ]
+}

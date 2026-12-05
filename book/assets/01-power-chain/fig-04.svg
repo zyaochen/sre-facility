@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">冗余越深，单个 UPS 单元的负载上限越低</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">负载上限 = 坏掉一个单元后剩余单元恰好满载时的常态负载率；N 指承担关键负载所需的单元数</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="340" width="1118" height="42" fill="#F0F4FF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#82A7FC" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">拓扑</text>
+<text x="261.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">示例</text>
+<text x="596.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">能容忍</text>
+<text x="787.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">单元负载上限</text>
+<text x="974.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">维护一个单元时</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">N</text>
+<text x="261.9" y="197.9" font-size="14" fill="#1F2329">单台带满需求</text>
+<text x="596.7" y="197.9" font-size="14" fill="#1F2329">无</text>
+<text x="787.1" y="197.9" font-size="14" fill="#1F2329">100%</text>
+<text x="974.1" y="197.9" font-size="14" fill="#1F2329">停机维护</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">N+1 并联</text>
+<text x="261.9" y="239.9" font-size="14" fill="#1F2329">5×60 kW 带 240 kW</text>
+<text x="596.7" y="239.9" font-size="14" fill="#1F2329">1 个模块</text>
+<text x="787.1" y="239.9" font-size="14" fill="#1F2329">80%</text>
+<text x="974.1" y="239.9" font-size="14" fill="#1F2329">退化为 N</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">块冗余</text>
+<text x="261.9" y="281.9" font-size="14" fill="#1F2329">备用模块经静态旁路或 STS 接管</text>
+<text x="596.7" y="281.9" font-size="14" fill="#1F2329">1 个主模块</text>
+<text x="787.1" y="281.9" font-size="14" fill="#1F2329">备用空载</text>
+<text x="974.1" y="281.9" font-size="14" fill="#1F2329">退化为 N</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">三路分布式冗余</text>
+<text x="261.9" y="323.9" font-size="14" fill="#1F2329">3 套系统各带 1/3</text>
+<text x="596.7" y="323.9" font-size="14" fill="#1F2329">1 套系统</text>
+<text x="787.1" y="323.9" font-size="14" fill="#1F2329">66.7%</text>
+<text x="974.1" y="323.9" font-size="14" fill="#1F2329">剩 2 套无冗余</text>
+<text x="58" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">2N</text>
+<text x="261.9" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">A/B 两套各带一半</text>
+<text x="596.7" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">1 整套系统</text>
+<text x="787.1" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">50%</text>
+<text x="974.1" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">单路运行</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">2(N+1)</text>
+<text x="261.9" y="407.9" font-size="14" fill="#1F2329">4×300 kW 带 300 kW</text>
+<text x="596.7" y="407.9" font-size="14" fill="#1F2329">1 套 + 1 模块</text>
+<text x="787.1" y="407.9" font-size="14" fill="#1F2329">25%</text>
+<text x="974.1" y="407.9" font-size="14" fill="#1F2329">仍有 N+1</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：Schneider WP 75、Uptime Institute Tier Standard: Topology、本篇 calc/01.py</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+ "type": "bars",
+ "title": "放到屋顶、按应急设施取 I_p = 1.5，电池柜的设计地震力约是地面普通情况的 4 倍",
+ "subtitle": "示意：2,000 kg（19.61 kN）电池柜，S_DS = 1.0 g，C_AR/R_po 取 1.0；按 ASCE 7-22 公式 13.3-1",
+ "source": "来源：UFC 3-301-01 非结构构件抗震设计指南（2024，引 ASCE 7-22）、本篇 calc/10.py",
+ "unit": " kN",
+ "rows": [
+  {"label": "地面 · I_p = 1.0", "value": 7.85, "tone": "base", "note": "0.40 W_p"},
+  {"label": "地面 · I_p = 1.5", "value": 11.77, "tone": "base", "note": "0.60 W_p"},
+  {"label": "半高 · I_p = 1.5", "value": 20.37, "tone": "main", "note": "1.04 W_p"},
+  {"label": "屋顶 · I_p = 1.0", "value": 21.12, "tone": "main", "note": "1.08 W_p"},
+  {"label": "屋顶 · I_p = 1.5", "value": 31.68, "tone": "risk", "note": "1.62 W_p"}
+ ],
+ "ref": {"value": 19.61, "label": "自重 19.61 kN"}
+}

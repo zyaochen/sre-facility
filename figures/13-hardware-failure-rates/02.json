@@ -1,0 +1,17 @@
+{
+ "type": "bars",
+ "title": "标称 AFR 不到 0.9%，现场更换率加权平均 3.01%",
+ "subtitle": "数据手册 MTBF 折算的 AFR 与几组现场统计（%/年）；口径不同，只比量级",
+ "source": "来源：Schroeder & Gibson（FAST 2007）、Western Digital HC550 数据手册、Backblaze Drive Stats Q2 2026",
+ "unit": "%",
+ "rows": [
+  {"label": "当代标称：2.5M h MTBF", "value": 0.35, "tone": "base"},
+  {"label": "2007 年手册：1.5M h MTBF", "value": 0.58, "tone": "base"},
+  {"label": "2007 年手册：1M h MTBF", "value": 0.88, "tone": "base"},
+  {"label": "Backblaze 终身 AFR", "value": 1.41, "tone": "main"},
+  {"label": "Backblaze 2026 Q2 AFR", "value": 1.73, "tone": "main"},
+  {"label": "FAST 2007 加权平均 ARR", "value": 3.01, "tone": "contrast", "note": "3.4 倍"},
+  {"label": "FAST 2007 单数据集最高", "value": 13.5, "tone": "risk"}
+ ],
+ "ref": {"value": 0.88, "label": "手册上限 0.88%"}
+}

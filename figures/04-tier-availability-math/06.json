@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "检修窗口里的单路运行，贡献的停机多于两路同时故障",
+ "subtitle": "示意参数：单路年故障 0.985 次、修复 8 h；每路每年 4 次各 8 h 检修，共 64 h 单路运行；每年期望停机分钟",
+ "source": "来源：本篇 calc/04.py，参数为示意，单路可用性沿用 FAC-01 第 4.3 节",
+ "unit": " 分钟",
+ "rows": [
+  {"label": "正常运行两路同时故障", "value": 0.43, "tone": "base"},
+  {"label": "检修中第二故障，2 h 回切", "value": 0.86, "tone": "contrast"},
+  {"label": "检修中第二故障，8 h 修复", "value": 3.46, "tone": "contrast"},
+  {"label": "检修操作失误跳闸，每次 0.5%", "value": 4.8, "tone": "risk", "note": "示意"}
+ ]
+}

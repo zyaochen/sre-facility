@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 580" width="1200" height="580">
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">等到 BMC 42 ℃ 告警才动作，早已错过有序卸载窗口</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从底向上温度升高：编排层需在 28–40 ℃ 区间完成分级卸载，抢在 BMC 42/47 ℃ 硬保护之前收尾</text>
+<rect x="40" y="128" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#646A73" font-weight="bold">芯片与内核自保层</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">无视分布式状态直接断电</text>
+<rect x="280" y="144" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="493" y="167" font-size="14" fill="#1F2329" text-anchor="middle">GPU Shutdown Temp</text>
+<text x="493" y="187" font-size="12" fill="#646A73" text-anchor="middle">硅片触及硬件关机线即刻掉电</text>
+<rect x="718" y="144" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="931" y="167" font-size="14" fill="#1F2329" text-anchor="middle">Linux critical 触发点</text>
+<text x="931" y="187" font-size="12" fill="#646A73" text-anchor="middle">越过 critical 先有序关机，超时后强制断电</text>
+<rect x="40" y="228" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#646A73" font-weight="bold">带外 BMC 硬件层</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">出厂默认进风阈值偏高</text>
+<rect x="280" y="244" width="426" height="56" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="493" y="267" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">UpperCritical 严重告警</text>
+<text x="493" y="287" font-size="12" fill="#646A73" text-anchor="middle">Dell iDRAC 进风默认 47 ℃ 报红灯</text>
+<rect x="718" y="244" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="931" y="267" font-size="14" fill="#1F2329" text-anchor="middle">UpperCaution 告警</text>
+<text x="931" y="287" font-size="12" fill="#646A73" text-anchor="middle">Dell iDRAC 进风默认 42 ℃ 才报黄灯</text>
+<rect x="40" y="328" width="1120" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="368.8" font-size="18" fill="#245BDB" font-weight="bold">编排主动卸载层</text>
+<text x="60" y="390.2" font-size="12" fill="#646A73">软件接管热时间常数</text>
+<rect x="280" y="344" width="426" height="56" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="layer-chip"/>
+<text x="493" y="367" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">T4–T5 有状态与控制面</text>
+<text x="493" y="387" font-size="12" fill="#646A73" text-anchor="middle">37 ℃ 存储冻结刷盘，40 ℃ 停控制面</text>
+<rect x="718" y="344" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="931" y="367" font-size="14" fill="#1F2329" text-anchor="middle">T1–T3 计算与缓存层</text>
+<text x="931" y="387" font-size="12" fill="#646A73" text-anchor="middle">28 ℃ 切流，31 ℃ 存盘停训练，34 ℃ 停缓存</text>
+<rect x="40" y="428" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="468.8" font-size="18" fill="#646A73" font-weight="bold">ASHRAE 环境包络层</text>
+<text x="60" y="490.2" font-size="12" fill="#646A73">机柜进风口合规基准</text>
+<rect x="280" y="444" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="493" y="467" font-size="14" fill="#1F2329" text-anchor="middle">Allowable 允许上限</text>
+<text x="493" y="487" font-size="12" fill="#646A73" text-anchor="middle">H1 25 ℃ / A1 32 ℃ / A2 35 ℃ / A3 40 ℃</text>
+<rect x="718" y="444" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="931" y="467" font-size="14" fill="#1F2329" text-anchor="middle">Recommended 推荐带</text>
+<text x="931" y="487" font-size="12" fill="#646A73" text-anchor="middle">18–27 ℃，温变 ≤5 ℃/15 min 且 ≤20 ℃/h</text>
+<text x="40" y="556" font-size="12" fill="#646A73" data-role="source">来源：ASHRAE TC 9.9（2021）、Dell iDRAC9 手册、Linux thermal 文档、NVIDIA SMI 文档</text>
+</svg>

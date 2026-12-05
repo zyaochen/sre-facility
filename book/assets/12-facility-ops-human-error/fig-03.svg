@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 580" width="1200" height="580">
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四类规程分工：SCP 定基线，SOP 管日常，MOP 管变更，EOP 管异常</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">越往上越接近现场动作、时间压力越大；越往下越依赖设计与调试文档</text>
+<rect x="40" y="128" width="1120" height="88" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#D83931" font-weight="bold">EOP</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">异常事件触发</text>
+<rect x="172" y="144" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="330" y="167" font-size="14" fill="#1F2329" text-anchor="middle">先到安全状态</text>
+<text x="330" y="187" font-size="12" fill="#646A73" text-anchor="middle">人身与设备</text>
+<rect x="500" y="144" width="316" height="56" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="658" y="167" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">恢复冗余</text>
+<text x="658" y="187" font-size="12" fill="#646A73" text-anchor="middle">按热负载排顺序</text>
+<rect x="828" y="144" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="986" y="167" font-size="14" fill="#1F2329" text-anchor="middle">隔离故障段</text>
+<text x="986" y="187" font-size="12" fill="#646A73" text-anchor="middle">不扩散</text>
+<rect x="40" y="228" width="1120" height="88" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#D46B08" font-weight="bold">MOP</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">改变关键设备状态</text>
+<rect x="172" y="244" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="330" y="267" font-size="14" fill="#1F2329" text-anchor="middle">前提与 LOTO</text>
+<text x="330" y="287" font-size="12" fill="#646A73" text-anchor="middle">开工前逐项核</text>
+<rect x="500" y="244" width="316" height="56" rx="8" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="layer-chip"/>
+<text x="658" y="267" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">每步预期结果</text>
+<text x="658" y="287" font-size="12" fill="#646A73" text-anchor="middle">签字与时间戳</text>
+<rect x="828" y="244" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="986" y="267" font-size="14" fill="#1F2329" text-anchor="middle">回退步骤</text>
+<text x="986" y="287" font-size="12" fill="#646A73" text-anchor="middle">接在 Go/No-Go 后</text>
+<rect x="40" y="328" width="1120" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="368.8" font-size="18" fill="#245BDB" font-weight="bold">SOP</text>
+<text x="60" y="390.2" font-size="12" fill="#646A73">常态操作</text>
+<rect x="172" y="344" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="330" y="367" font-size="14" fill="#1F2329" text-anchor="middle">设备轮换</text>
+<text x="330" y="387" font-size="12" fill="#646A73" text-anchor="middle">经 BMS 操作</text>
+<rect x="500" y="344" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="658" y="367" font-size="14" fill="#1F2329" text-anchor="middle">巡检与读数</text>
+<text x="658" y="387" font-size="12" fill="#646A73" text-anchor="middle">不改开关状态</text>
+<rect x="828" y="344" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="986" y="367" font-size="14" fill="#1F2329" text-anchor="middle">管理类 ASOP</text>
+<text x="986" y="387" font-size="12" fill="#646A73" text-anchor="middle">开工单、审批</text>
+<rect x="40" y="428" width="1120" height="88" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="468.8" font-size="18" fill="#2EA121" font-weight="bold">SCP</text>
+<text x="60" y="490.2" font-size="12" fill="#646A73">站点正常配置</text>
+<rect x="172" y="444" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="330" y="467" font-size="14" fill="#1F2329" text-anchor="middle">单线图与开关态</text>
+<text x="330" y="487" font-size="12" fill="#646A73" text-anchor="middle">常开 / 常闭</text>
+<rect x="500" y="444" width="316" height="56" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="layer-chip"/>
+<text x="658" y="467" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">保护整定表</text>
+<text x="658" y="487" font-size="12" fill="#646A73" text-anchor="middle">测试后要复原</text>
+<rect x="828" y="444" width="316" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="986" y="467" font-size="14" fill="#1F2329" text-anchor="middle">调试与研究报告</text>
+<text x="986" y="487" font-size="12" fill="#646A73" text-anchor="middle">设计依据</text>
+<text x="40" y="556" font-size="12" fill="#646A73" data-role="source">来源：Uptime Institute Journal（Aranda、Kirby，2015）；Schneider Electric WP 4</text>
+</svg>

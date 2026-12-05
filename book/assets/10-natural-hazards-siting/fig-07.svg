@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 890" width="1200" height="890">
+<rect x="0" y="0" width="1200" height="890" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">选址要同时看灾害、生命线、气候和距离四条线</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">新建园区立项或评估托管机房时的四组检查项</text>
+<rect x="140" y="474.8" width="200" height="40" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="240" y="499.6" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">站点评估</text>
+<polyline points="340,494.8 420,494.8" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="420,228.5 420,761" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="420,228.5 500,228.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="500" y="208.5" width="200" height="40" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="600" y="233.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">灾害暴露</text>
+<polyline points="700,228.5 780,228.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,157.5 780,299.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,157.5 860,157.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="128" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="960" y="152.9" font-size="14" fill="#1F2329" text-anchor="middle">洪水</text>
+<text x="960" y="172.7" font-size="12" fill="#646A73" text-anchor="middle">500 年水位加 0.3–0.6 m</text>
+<polyline points="780,228.5 860,228.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="199" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="960" y="223.9" font-size="14" fill="#1F2329" text-anchor="middle">地震</text>
+<text x="960" y="243.7" font-size="12" fill="#646A73" text-anchor="middle">断层与 FM 地震分区</text>
+<polyline points="780,299.5 860,299.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="270" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="960" y="294.9" font-size="14" fill="#1F2329" text-anchor="middle">雷暴</text>
+<text x="960" y="314.7" font-size="12" fill="#646A73" text-anchor="middle">地闪密度 N_G</text>
+<polyline points="420,441.5 500,441.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="500" y="421.5" width="200" height="40" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="600" y="446.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">生命线</text>
+<polyline points="700,441.5 780,441.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,370.5 780,512.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,370.5 860,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="341" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="960" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">两路市电</text>
+<text x="960" y="385.7" font-size="12" fill="#646A73" text-anchor="middle">来自不同变电站</text>
+<polyline points="780,441.5 860,441.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="412" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="960" y="436.9" font-size="14" fill="#1F2329" text-anchor="middle">燃料</text>
+<text x="960" y="456.7" font-size="12" fill="#646A73" text-anchor="middle">24 小时或补油计划</text>
+<polyline points="780,512.5 860,512.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="483" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="960" y="507.9" font-size="14" fill="#1F2329" text-anchor="middle">入局光缆</text>
+<text x="960" y="527.7" font-size="12" fill="#646A73" text-anchor="middle">两条路径相距 20 m</text>
+<polyline points="420,619 500,619" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="500" y="599" width="200" height="40" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="600" y="623.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">气候</text>
+<polyline points="700,619 780,619" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,583.5 780,654.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,583.5 860,583.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="554" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="960" y="578.9" font-size="14" fill="#1F2329" text-anchor="middle">自然冷却</text>
+<text x="960" y="598.7" font-size="12" fill="#646A73" text-anchor="middle">A2 区间可用小时</text>
+<polyline points="780,654.5 860,654.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="625" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
+<text x="960" y="649.9" font-size="14" fill="#1F2329" text-anchor="middle">设计湿球</text>
+<text x="960" y="669.7" font-size="12" fill="#646A73" text-anchor="middle">见 FAC-06</text>
+<polyline points="420,761 500,761" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="500" y="741" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="765.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">距离</text>
+<polyline points="700,761 780,761" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,725.5 780,796.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="780,725.5 860,725.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="696" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="960" y="720.9" font-size="14" fill="#1F2329" text-anchor="middle">可用区间</text>
+<text x="960" y="740.7" font-size="12" fill="#646A73" text-anchor="middle">AWS 最远约 100 km</text>
+<polyline points="780,796.5 860,796.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="860" y="767" width="200" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="960" y="791.9" font-size="14" fill="#1F2329" text-anchor="middle">灾害半径</text>
+<text x="960" y="811.7" font-size="12" fill="#646A73" text-anchor="middle">同一场风暴与电网</text>
+<text x="40" y="866" font-size="12" fill="#646A73" data-role="source">来源：FM Global DS 5-32、ANSI/TIA-942-2005、The Green Grid WP#46、AWS 故障隔离白皮书</text>
+</svg>

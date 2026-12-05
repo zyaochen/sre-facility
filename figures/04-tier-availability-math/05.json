@@ -1,0 +1,14 @@
+{
+ "type": "flow",
+ "title": "2N 检修一路时，系统退化为 N，再坏一处就掉电",
+ "subtitle": "Tier III 与 Tier IV 都允许维护期风险升高；下方小字是每个状态下还剩的冗余",
+ "source": "来源：Uptime Tier Standard: Topology 2.3.3、2.4.3；FAC-01 第 2.5 节",
+ "numbered": true,
+ "steps": [
+  {"title": "正常 2N", "lines": ["A、B 两路各带一半", "能容忍一路故障"], "tone": "good"},
+  {"title": "B 路检修", "lines": ["A 路单独带全部负载", "冗余降为 0"], "tone": "contrast", "emph": true},
+  {"title": "A 路故障", "lines": ["负载失电", "等待回切或修复"], "tone": "risk"},
+  {"title": "恢复", "lines": ["撤回 B 路检修", "或修好 A 路"], "tone": "base"}
+ ],
+ "labels": ["计划开工", "第二故障", "回切 2 h / 修复 8 h"]
+}

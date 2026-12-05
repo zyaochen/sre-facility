@@ -1,0 +1,16 @@
+{
+ "type": "flow",
+ "title": "每颗 CPU 上线前只测几小时到几天，SDC 筛查要贯穿寿命",
+ "subtitle": "Meta 描述的芯片测试漏斗，越往后一起受测的器件组合越复杂，上线前每颗芯片只测几小时到几天",
+ "source": "来源：Dixit 等，Detecting Silent Data Corruptions in the Wild（arXiv 2022）",
+ "numbered": true,
+ "per_row": 3,
+ "steps": [
+  {"title": "设计与验证", "lines": ["模型与仿真"], "metric": "数月到一两年"},
+  {"title": "流片后验证", "lines": ["实物样片"], "metric": "几周到几个月"},
+  {"title": "制造测试", "lines": ["每颗器件过测试图样"], "metric": "按产能限时"},
+  {"title": "集成商测试", "lines": ["整机与机柜"], "metric": "几天到一周"},
+  {"title": "入场老化", "lines": ["接入机房网络后"], "metric": "几小时到两天", "tone": "contrast"},
+  {"title": "机群筛查", "lines": ["停机加在线"], "metric": "贯穿寿命", "tone": "main", "emph": true}
+ ]
+}

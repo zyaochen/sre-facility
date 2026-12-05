@@ -1,0 +1,14 @@
+{
+ "type": "bars",
+ "title": "失冷到第一批设备关机，五起事故在 47–212 分钟",
+ "subtitle": "从触发事件到第一批设备关机的分钟数；前三起自动热关机，后两起运维方主动下电",
+ "source": "来源：FAC-04、FAC-06、FAC-08、FAC-10 第 5 章所引复盘，calc/21.py 复算",
+ "unit": " min",
+ "rows": [
+  {"label": "Azure South Central US 2018", "value": 47, "tone": "risk", "note": "自动"},
+  {"label": "Google europe-west4-a 2026", "value": 68, "tone": "risk", "note": "自动"},
+  {"label": "Azure Australia East 2023", "value": 109, "tone": "risk", "note": "自动"},
+  {"label": "Google europe-west3-c 2024", "value": 141, "tone": "base", "note": "主动"},
+  {"label": "Google europe-west2-a 2022", "value": 212, "tone": "base", "note": "主动"}
+ ]
+}

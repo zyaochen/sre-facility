@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同批次、同固件让独立失效的假设不再成立</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">三种失效机制下同组几块盘一起坏的可能性；①为示意算例，②③为公开资料</text>
+<rect x="40" y="129.2" width="357.3" height="225" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="279" y="149.2" width="98.3" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="328.2" y="165.4" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">冗余按乘法算</text>
+<circle cx="71" cy="158.2" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="163.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="169.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">独立失效</text>
+<text x="90" y="192.8" font-size="13" fill="#646A73">AFR 1%，示意</text>
+<line x1="60" y1="214.2" x2="377.3" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="248.2" font-size="14" fill="#646A73">触发</text>
+<text x="377.3" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">各盘随机</text>
+<line x1="60" y1="262.2" x2="377.3" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="286.2" font-size="14" fill="#646A73">时间分布</text>
+<text x="377.3" y="286.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">均匀分散</text>
+<line x1="60" y1="300.2" x2="377.3" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="324.2" font-size="14" fill="#646A73">关键数字</text>
+<text x="377.3" y="324.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">同日三块 7.6e-12 次/年</text>
+<rect x="421.3" y="129.2" width="357.3" height="225" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="673.1" y="149.2" width="85.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="715.9" y="165.4" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">数月内集中</text>
+<circle cx="452.3" cy="158.2" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="452.3" y="163.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">②</text>
+<text x="471.3" y="169.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">同一批次</text>
+<text x="471.3" y="192.8" font-size="13" fill="#646A73">Seagate ST3000DM001</text>
+<line x1="441.3" y1="214.2" x2="758.7" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="248.2" font-size="14" fill="#646A73">触发</text>
+<text x="758.7" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">批次缺陷</text>
+<line x1="441.3" y1="262.2" x2="758.7" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="286.2" font-size="14" fill="#646A73">时间分布</text>
+<text x="758.7" y="286.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2014 年集中</text>
+<line x1="441.3" y1="300.2" x2="758.7" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="324.2" font-size="14" fill="#646A73">关键数字</text>
+<text x="758.7" y="324.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2014 年失效 47.2%</text>
+<rect x="802.7" y="129.2" width="357.3" height="225" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="1067.1" y="149.2" width="72.9" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="1103.6" y="165.4" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">近乎同时</text>
+<circle cx="833.7" cy="158.2" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="833.7" y="163.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">③</text>
+<text x="852.7" y="169.7" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">同一固件</text>
+<text x="852.7" y="192.8" font-size="13" fill="#646A73">HPE SAS SSD</text>
+<line x1="822.7" y1="214.2" x2="1140" y2="214.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="248.2" font-size="14" fill="#646A73">触发</text>
+<text x="1140" y="248.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">通电小时计数</text>
+<line x1="822.7" y1="262.2" x2="1140" y2="262.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="286.2" font-size="14" fill="#646A73">时间分布</text>
+<text x="1140" y="286.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">同时上线、公告预计几乎同时坏</text>
+<line x1="822.7" y1="300.2" x2="1140" y2="300.2" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="324.2" font-size="14" fill="#646A73">关键数字</text>
+<text x="1140" y="324.2" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">32,768 h 到点失效</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/13.py、Backblaze 3TB 硬盘失效分析（2015）、HPE 客户公告 a00092491 与 a00097382</text>
+</svg>

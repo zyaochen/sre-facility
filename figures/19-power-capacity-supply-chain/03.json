@@ -1,0 +1,14 @@
+{
+ "type": "bars",
+ "title": "ERCOT 跟踪的大负载申请是历史峰值负荷的 4.5 倍",
+ "subtitle": "申请量不是负载：发电侧 2000–2020 年申请的容量只有 13% 建成；单位：GW",
+ "source": "来源：ERCOT 2026-04-09 州众议院听证材料、EIA Today in Energy 2026-08-03",
+ "unit": " GW",
+ "rows": [
+  {"label": "ERCOT 跟踪的大负载申请（2026-03-26）", "value": 410, "tone": "contrast", "note": "约 87% 为数据中心"},
+  {"label": "ERCOT 发电接入申请（2026-02-28）", "value": 453.6, "tone": "base"},
+  {"label": "ERCOT 小时峰值负荷纪录（2026-07-22）", "value": 91.1, "tone": "main"},
+  {"label": "上一纪录（2023-08-10）", "value": 85.5, "tone": "base"}
+ ],
+ "ref": {"value": 91.1, "label": "峰值 91.1 GW"}
+}

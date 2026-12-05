@@ -1,0 +1,17 @@
+{
+ "type": "bars",
+ "title": "现场省下的水，在火电电网的发电侧又用回来",
+ "subtitle": "每 kWh IT 电量对应的耗水；A 为蒸发冷却（PUE 1.15、WUE 0.30），B 为零蒸发风冷（PUE 1.35），均为示意设计",
+ "source": "来源：The Green Grid WP#35（2011）公式与 EWIF 1.8 L/kWh（美国总体），本篇 calc/20.py",
+ "unit": " L/kWh",
+ "series": [
+  {"name": "现场 WUE", "tone": "main"},
+  {"name": "含发电侧 WUEsource", "tone": "contrast"}
+ ],
+ "rows": [
+  {"label": "A · 火电为主（EWIF 1.8）", "values": [0.30, 2.37]},
+  {"label": "B · 火电为主（EWIF 1.8）", "values": [0.00, 2.43]},
+  {"label": "A · 风光为主（EWIF 0）", "values": [0.30, 0.30]},
+  {"label": "B · 风光为主（EWIF 0）", "values": [0.00, 0.00]}
+ ]
+}

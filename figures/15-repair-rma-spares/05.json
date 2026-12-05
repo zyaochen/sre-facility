@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "每天坏 2.19 台，在修 21 天就有 46.0 台离池",
+ "subtitle": "示意：1 万台服务器、年故障率 8%；在修台数 = 每天进入维修的台数 × 平均在修天数（Little 定律）",
+ "source": "来源：本文算例（calc/15.py）；8% 取自 Vishwanath 与 Nagappan（SoCC 2010）",
+ "unit": " 台",
+ "rows": [
+  {"label": "在修 1 天（当天换好）", "value": 2.2, "tone": "good"},
+  {"label": "在修 3 天", "value": 6.6},
+  {"label": "在修 7 天（5 个工作日窗口）", "value": 15.3},
+  {"label": "在修 21 天（等返修件）", "value": 46.0, "tone": "risk", "note": "占机群 0.46%"}
+ ]
+}

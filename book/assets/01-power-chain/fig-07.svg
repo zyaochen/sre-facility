@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">各级效率相乘，2008 年典型链路 60.8%，市售先进设备链路 84.9%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">LBNL 2008 只算 UPS、变压器、PSU 三级；Barroso 2019 另含板上 VR；ECO 一行把 UPS 换成 99%，为示意</text>
+<text x="189.4" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">LBNL 2008 典型交流</text>
+<rect x="203.4" y="128" width="956.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="203.4" y="128" width="569.8" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="781.2" y="146.5" font-size="13" fill="#D83931" font-weight="bold">60.8%</text>
+<text x="189.4" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">LBNL 2008 实测交流</text>
+<rect x="203.4" y="170" width="956.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="203.4" y="170" width="744.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="955.5" y="188.5" font-size="13" fill="#646A73">79.4%</text>
+<text x="189.4" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">LBNL 2008 实测直流</text>
+<rect x="203.4" y="212" width="956.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="203.4" y="212" width="792.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1004.3" y="230.5" font-size="13" fill="#646A73">84.6%</text>
+<text x="189.4" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">Barroso 2019 交流</text>
+<rect x="203.4" y="254" width="956.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="203.4" y="254" width="795.6" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1007.1" y="272.5" font-size="13" fill="#245BDB" font-weight="bold">84.9%</text>
+<text x="1064.4" y="272.5" font-size="13" fill="#646A73">· 四级</text>
+<text x="189.4" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">交流 + ECO（示意）</text>
+<rect x="203.4" y="296" width="956.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="203.4" y="296" width="812.5" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1023.9" y="314.5" font-size="13" fill="#646A73">86.7%</text>
+<text x="189.4" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">Barroso 2019 直流</text>
+<rect x="203.4" y="338" width="956.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="203.4" y="338" width="837.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1049.2" y="356.5" font-size="13" fill="#646A73">89.4%</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：LBNL 2008 表 ES2/ES3、Barroso 等 2019 图 4.5、本篇 calc/01.py</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+ "type": "flow",
+ "title": "同一版固件让跨机柜的 Redis 集群一起离线",
+ "subtitle": "GitHub 2016-01-28 事故链；时间为协调世界时，恢复用时 2 小时 6 分钟",
+ "source": "来源：GitHub《January 28th Incident Report》（2016-02-03）",
+ "steps": [
+  {"title": "00:23 扰动", "lines": ["略超 25% 服务器", "重启"], "tone": "base"},
+  {"title": "同类硬件", "lines": ["已知固件问题", "认不到盘"], "tone": "risk", "emph": true},
+  {"title": "Redis 离线", "lines": ["成员跨机柜", "仍全部重启"], "tone": "risk"},
+  {"title": "应用起不来", "lines": ["启动依赖 Redis", "返回 503"], "tone": "contrast"},
+  {"title": "恢复", "lines": ["现场冷启动", "备机重建 Redis"], "tone": "good"}
+ ],
+ "labels": ["", "", "", "2 h 6 min"]
+}

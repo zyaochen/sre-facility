@@ -1,0 +1,12 @@
+{
+ "type": "bars",
+ "title": "1% 的服务器占了 97.8% 的可纠正错误",
+ "subtitle": "错误数最多的一小部分设备占全部错误的比例；均值会被它们拉高几十倍",
+ "source": "来源：Schroeder 等（SIGMETRICS 2009）、Meza 等（SIGMETRICS 2015、DSN 2015）",
+ "unit": "%",
+ "rows": [
+  {"label": "Google 2009：错误最多的 20% 机器", "value": 90, "tone": "base", "note": "超过 90%"},
+  {"label": "Meta SSD：UE 最多的 10% 盘", "value": 80, "tone": "base", "note": "超过 80%"},
+  {"label": "Meta 内存：CE 最多的 1% 服务器", "value": 97.8, "tone": "risk", "note": "超过 97.8%"}
+ ]
+}

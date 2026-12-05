@@ -1,0 +1,31 @@
+{
+ "type": "graph",
+ "title": "带外网隔离挡住网络路径，挡不住主机侧通道",
+ "subtitle": "左侧是能触达 BMC 的来源；橙色是网络隔离之外仍然存在的主机到 BMC 通道",
+ "source": "来源：US-CERT TA13-207A、Amnpardaz iLOBleed 报告、Eclypsium BMC&C Part 3（CVE-2024-54085）",
+ "stages": [
+  {"name": "来源", "nodes": [
+   {"id": "net", "title": "互联网与生产网", "sub": "不应可达", "tone": "risk"},
+   {"id": "jump", "title": "跳板与自动化", "sub": "唯一合法来源", "tone": "good"},
+   {"id": "root", "title": "主机 root", "sub": "主机被攻破时", "tone": "contrast"}
+  ]},
+  {"name": "通道", "nodes": [
+   {"id": "acl", "title": "管理 VLAN + ACL", "sub": "UDP 623 · HTTPS"},
+   {"id": "hi", "title": "主机接口", "sub": "不经管理网", "tone": "contrast", "emph": true}
+  ]},
+  {"name": "BMC", "nodes": [
+   {"id": "bmc", "title": "BMC", "sub": "Redfish · IPMI · KVM", "tone": "main"}
+  ]},
+  {"name": "后果", "nodes": [
+   {"id": "fw", "title": "固件与电源", "sub": "刷写 · 重启 · 擦盘"}
+  ]}
+ ],
+ "edges": [
+  {"from": "net", "to": "acl", "label": "拦截", "dashed": true},
+  {"from": "jump", "to": "acl"},
+  {"from": "root", "to": "hi"},
+  {"from": "acl", "to": "bmc"},
+  {"from": "hi", "to": "bmc"},
+  {"from": "bmc", "to": "fw"}
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "type": "milestones",
+ "title": "82 秒里 6 次故障，第 3 次跌落时约 1,260 MW 离网",
+ "subtitle": "2024-07-10 美国东部互联电网 230 kV 线路避雷器故障，自动重合闸每端 3 次；时刻为相对首次故障的秒数",
+ "source": "来源：NERC Incident Review（2025-01-08）表 1，本篇 calc/20.py",
+ "items": [
+  {"when": "+0.0 s", "title": "避雷器故障", "lines": ["跌落 42 ms"], "tone": "risk"},
+  {"when": "+0.5 s", "title": "两端同时重合闸", "lines": ["跌落 66 ms"], "tone": "risk"},
+  {"when": "+15.9 s", "title": "A 端第 2 次", "lines": ["跌落 58 ms", "约 1,260 MW 离网"], "tone": "risk", "now": true},
+  {"when": "+21.3 s", "title": "B 端第 2 次", "lines": ["跌落 50 ms"], "tone": "base"},
+  {"when": "+76.2 s", "title": "A 端第 3 次", "lines": ["跌落 66 ms"], "tone": "base"},
+  {"when": "+81.7 s", "title": "B 端第 3 次", "lines": ["跌落 59 ms", "线路闭锁"], "tone": "base"}
+ ]
+}

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">72 小时老化筛掉 99.8% 短命缺陷，一月期缺陷只筛 9.5%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">两总体示意模型：弱件寿命服从指数分布，平均寿命 12 h 与 720 h；纵轴为老化期间被筛出的比例</text>
+<text x="40" y="140" font-size="12" fill="#646A73">筛出比例（%）</text>
+<line x1="79.6" y1="452" x2="996.5" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="996.5" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="996.5" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="996.5" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="996.5" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="996.5" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">24</text>
+<text x="263" y="474" font-size="12" fill="#646A73" text-anchor="middle">48</text>
+<text x="446.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">72</text>
+<text x="629.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">168</text>
+<text x="813.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">336</text>
+<text x="996.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">720</text>
+<text x="538" y="498" font-size="12" fill="#646A73" text-anchor="middle">老化时长（h）</text>
+<polyline points="79.6,192.5 263,157.4 446.4,152.6 629.7,152 813.1,152 996.5,152" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="192.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="212.5" font-size="12" fill="#2EA121" font-weight="bold">86.5%</text>
+<circle cx="263" cy="157.4" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="263" y="179.4" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">98.2%</text>
+<circle cx="446.4" cy="152.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="446.4" y="174.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">99.8%</text>
+<circle cx="629.7" cy="152" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="629.7" y="174" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">100%</text>
+<circle cx="813.1" cy="152" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="813.1" y="174" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">100%</text>
+<circle cx="996.5" cy="152" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,442.1 263,432.8 446.4,423.5 629.7,389.6 813.1,340.1 996.5,262.4" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="442.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="432.1" font-size="12" fill="#D83931" font-weight="bold">3.3%</text>
+<circle cx="263" cy="432.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="263" y="420.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">6.4%</text>
+<circle cx="446.4" cy="423.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="446.4" y="411.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">9.5%</text>
+<circle cx="629.7" cy="389.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="629.7" y="411.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">20.8%</text>
+<circle cx="813.1" cy="340.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="813.1" y="362.1" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">37.3%</text>
+<circle cx="996.5" cy="262.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="1008.5" y="153" font-size="13" fill="#2EA121" font-weight="bold">短命弱件（12 h）</text>
+<text x="1008.5" y="169" font-size="12" fill="#2EA121">100%</text>
+<text x="1008.5" y="263.4" font-size="13" fill="#D83931" font-weight="bold">长命弱件（720 h）</text>
+<text x="1008.5" y="279.4" font-size="12" fill="#D83931">63.2%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文 calc/14.py 示意参数；早期失效期时长参照 NIST/SEMATECH 手册 8.1.2.4</text>
+</svg>

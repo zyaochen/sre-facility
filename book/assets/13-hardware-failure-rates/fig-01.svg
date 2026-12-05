@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同叫故障率，分子和分母可以完全不同</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">六种常见口径的分子、分母与公开数字；跨口径直接比较之前先对齐这两列</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="214" width="1118" height="42" fill="#F0F4FF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#82A7FC" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">口径</text>
+<text x="287.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">分子</text>
+<text x="564.4" y="155" font-size="14" fill="#1F2329" font-weight="bold">分母</text>
+<text x="850.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">公开数字</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">标称 AFR</text>
+<text x="287.5" y="197.9" font-size="14" fill="#1F2329">加速试验推算</text>
+<text x="564.4" y="197.9" font-size="14" fill="#1F2329">假设工况下的器件年</text>
+<text x="850.1" y="197.9" font-size="14" fill="#1F2329">0.35%（2.5M h MTBF）</text>
+<text x="58" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">现场 AFR</text>
+<text x="287.5" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">判定失效的盘</text>
+<text x="564.4" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">盘日 / 365</text>
+<text x="850.1" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">1.73%（2026 Q2）</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">ARR 更换率</text>
+<text x="287.5" y="281.9" font-size="14" fill="#1F2329">被更换的盘</text>
+<text x="564.4" y="281.9" font-size="14" fill="#1F2329">盘年</text>
+<text x="850.1" y="281.9" font-size="14" fill="#1F2329">2%–4% 常见，最高 13%</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">SSD 失效率</text>
+<text x="287.5" y="323.9" font-size="14" fill="#1F2329">至少 1 次 UE 的盘</text>
+<text x="564.4" y="323.9" font-size="14" fill="#1F2329">平台在役盘数</text>
+<text x="850.1" y="323.9" font-size="14" fill="#1F2329">4.2%–34.1%</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">DRAM 发生率</text>
+<text x="287.5" y="365.9" font-size="14" fill="#1F2329">至少 1 次 CE 的机器</text>
+<text x="564.4" y="365.9" font-size="14" fill="#1F2329">机器年</text>
+<text x="850.1" y="365.9" font-size="14" fill="#1F2329">32.2%</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">FIT/Mbit</text>
+<text x="287.5" y="407.9" font-size="14" fill="#1F2329">错误次数</text>
+<text x="564.4" y="407.9" font-size="14" fill="#1F2329">十亿器件小时 × Mbit</text>
+<text x="850.1" y="407.9" font-size="14" fill="#1F2329">25,000–70,000</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：Western Digital HC550 数据手册、Backblaze Drive Stats、Schroeder &amp; Gibson（FAST 2007）、Meza 等（SIGMETRICS 2015）、Schroeder 等（SIGMETRICS 2009）</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 455" width="1200" height="455">
+<rect x="0" y="0" width="1200" height="455" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">三种做法的成本分别落在人工、整机备件和预先冗余上</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">原地修、整机换、弃用不修；数字来自正文引用的公开资料与示意算例</text>
+<rect x="40" y="128" width="357.3" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="228.1" y="148" width="149.2" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="302.7" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">保修期内、部件可单换</text>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✓ 原地修</text>
+<text x="90" y="191.6" font-size="13" fill="#646A73">在机位上换故障部件</text>
+<line x1="60" y1="213" x2="377.3" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="247" font-size="14" fill="#646A73">谁动手</text>
+<text x="377.3" y="247" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">技术员逐台处理</text>
+<line x1="60" y1="261" x2="377.3" y2="261" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="285" font-size="14" fill="#646A73">每次成本</text>
+<text x="377.3" y="285" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">$300（示意）</text>
+<line x1="60" y1="299" x2="377.3" y2="299" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="323" font-size="14" fill="#646A73">离池时间</text>
+<text x="377.3" y="323" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">无备件时 77 h</text>
+<line x1="60" y1="337" x2="377.3" y2="337" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="361" font-size="14" fill="#646A73">前提</text>
+<text x="377.3" y="361" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">部件备件与诊断准确</text>
+<rect x="421.3" y="128" width="357.3" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="622.2" y="148" width="136.5" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="690.4" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">服务能容忍单机失效</text>
+<circle cx="452.3" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="452.3" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">②</text>
+<text x="471.3" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✓ 整机换</text>
+<text x="471.3" y="191.6" font-size="13" fill="#646A73">先换下整机，坏机批量修</text>
+<line x1="441.3" y1="213" x2="758.7" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="247" font-size="14" fill="#646A73">谁动手</text>
+<text x="758.7" y="247" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">每 1–2 周集中巡检</text>
+<line x1="441.3" y1="261" x2="758.7" y2="261" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="285" font-size="14" fill="#646A73">每次成本</text>
+<text x="758.7" y="285" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">整机备件池</text>
+<line x1="441.3" y1="299" x2="758.7" y2="299" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="323" font-size="14" fill="#646A73">离池时间</text>
+<text x="758.7" y="323" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">坏机等下次巡检</text>
+<line x1="441.3" y1="337" x2="758.7" y2="337" stroke="#EFF0F1" stroke-width="1"/>
+<text x="441.3" y="361" font-size="14" fill="#646A73">前提</text>
+<text x="758.7" y="361" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">开机即自动部署</text>
+<rect x="802.7" y="128" width="357.3" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="1029" y="148" width="111" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="1084.5" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">只适合封闭环境</text>
+<circle cx="833.7" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="833.7" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">③</text>
+<text x="852.7" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 弃用不修</text>
+<text x="852.7" y="191.6" font-size="13" fill="#646A73">坏了就下线，到期整体退役</text>
+<line x1="822.7" y1="213" x2="1140" y2="213" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="247" font-size="14" fill="#646A73">谁动手</text>
+<text x="1140" y="247" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">寿命期内不进场</text>
+<line x1="822.7" y1="261" x2="1140" y2="261" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="285" font-size="14" fill="#646A73">每次成本</text>
+<text x="1140" y="285" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">预先多买容量</text>
+<line x1="822.7" y1="299" x2="1140" y2="299" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="323" font-size="14" fill="#646A73">离池时间</text>
+<text x="1140" y="323" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">永久</text>
+<line x1="822.7" y1="337" x2="1140" y2="337" stroke="#EFF0F1" stroke-width="1"/>
+<text x="822.7" y="361" font-size="14" fill="#646A73">前提</text>
+<text x="1140" y="361" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">5 年按 8%/年要多买 1.49 倍</text>
+<text x="40" y="431" font-size="12" fill="#646A73" data-role="source">来源：Vishwanath 与 Nagappan（SoCC 2010）、Isard（Autopilot，2007）、Microsoft Project Natick（2020）与 calc/15.py</text>
+</svg>

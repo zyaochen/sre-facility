@@ -1,0 +1,25 @@
+{
+ "type": "sequence",
+ "title": "双人执行的关键一步：读票、复诵、操作，再看电流是否真的转过去",
+ "subtitle": "一人读 MOP 并监护，一人核对铭牌后操作；以实测电流而不是手柄位置判定完成",
+ "source": "来源：Uptime Institute Journal（Davis，2016）；DOE-HDBK-1028-2009 Vol. 2",
+ "actors": [
+  {"name": "读票监护人", "sub": "读 MOP", "tone": "main"},
+  {"name": "操作人", "sub": "执行", "tone": "contrast"},
+  {"name": "开关与表计", "sub": "现场设备", "tone": "base"}
+ ],
+ "sections": [
+  {"at": 0, "label": "定位与确认"},
+  {"at": 4, "label": "操作与验证"}
+ ],
+ "messages": [
+  {"from": "读票监护人", "to": "读票监护人", "text": "圈出当前步骤号"},
+  {"from": "读票监护人", "to": "操作人", "text": "读出：合上维护旁路开关"},
+  {"from": "操作人", "to": "开关与表计", "text": "手指铭牌，核对编号"},
+  {"from": "操作人", "to": "读票监护人", "text": "复诵开关编号与动作", "reply": true},
+  {"from": "操作人", "to": "开关与表计", "text": "合闸"},
+  {"from": "开关与表计", "to": "操作人", "text": "旁路支路出现电流", "reply": true},
+  {"from": "操作人", "to": "读票监护人", "text": "报读数与开关状态", "reply": true},
+  {"from": "读票监护人", "to": "读票监护人", "text": "与预期比对，划掉步骤，签字记时"}
+ ]
+}

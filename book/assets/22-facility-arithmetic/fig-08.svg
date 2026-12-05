@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">增长 30% 时，交付 5 年要在 26.9% 立项</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">u* = 1/(1+g)^L；月数方案取 FAC-19 第 4.2、4.3 节的关键路径</text>
+<text x="158.2" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">g 3.6%，5 年</text>
+<rect x="172.2" y="128" width="987.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="172.2" y="128" width="916.4" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="1096.7" y="146.5" font-size="13" fill="#2EA121" font-weight="bold">83.8%</text>
+<text x="158.2" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">g 30%，37 个月</text>
+<rect x="172.2" y="170" width="987.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="172.2" y="170" width="486.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="666.9" y="188.5" font-size="13" fill="#646A73">44.5%</text>
+<text x="158.2" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">g 30%，55 个月</text>
+<rect x="172.2" y="212" width="987.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="172.2" y="212" width="328.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="508.3" y="230.5" font-size="13" fill="#646A73">30%</text>
+<text x="158.2" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">g 30%，5 年</text>
+<rect x="172.2" y="254" width="987.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="172.2" y="254" width="294.2" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="474.4" y="272.5" font-size="13" fill="#245BDB" font-weight="bold">26.9%</text>
+<text x="158.2" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">g 30%，67 个月</text>
+<rect x="172.2" y="296" width="987.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="172.2" y="296" width="252.6" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="432.8" y="314.5" font-size="13" fill="#D46B08" font-weight="bold">23.1%</text>
+<text x="158.2" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">g 30%，87 个月</text>
+<rect x="172.2" y="338" width="987.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="172.2" y="338" width="162.9" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="343.2" y="356.5" font-size="13" fill="#D83931" font-weight="bold">14.9%</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：本篇 7.1 节 trigger 输出；FAC-19、PJM 2026 负荷预测</text>
+</svg>

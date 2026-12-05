@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 450" width="1200" height="450">
+<rect x="0" y="0" width="1200" height="450" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">通电小时缺陷的公告先于到点，升级窗口以月计</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">红色为到点失效的时间；HN 一项为运营方认同的假说，未经厂商确认</text>
+<line x1="40" y1="257" x2="1160" y2="257" stroke="#C9CDD4" stroke-width="2"/>
+<line x1="133.3" y1="249" x2="133.3" y2="229" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="40" y="128" width="193.1" height="101" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="133.3" cy="257" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="56" y="156.6" font-size="13" fill="#646A73" font-weight="bold">2019-11-22</text>
+<text x="56" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">HPE 32,768 h</text>
+<text x="56" y="205.6" font-size="13" fill="#646A73">固件早于 HPD8</text>
+<line x1="320" y1="265" x2="320" y2="285" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="223.4" y="285" width="193.1" height="101" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="320" cy="257" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="239.4" y="313.6" font-size="13" fill="#646A73" font-weight="bold">2020-02-13</text>
+<text x="239.4" y="341.1" font-size="16" fill="#1F2329" font-weight="bold">Dell D417</text>
+<text x="239.4" y="362.6" font-size="13" fill="#646A73">索引检查差一位</text>
+<line x1="506.7" y1="249" x2="506.7" y2="229" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="410.1" y="128" width="193.1" height="101" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="506.7" cy="257" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="426.1" y="156.6" font-size="13" fill="#646A73" font-weight="bold">2020-03-20</text>
+<text x="426.1" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">HPE 40,000 h</text>
+<text x="426.1" y="205.6" font-size="13" fill="#646A73">固件早于 HPD7</text>
+<line x1="693.3" y1="265" x2="693.3" y2="285" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="596.8" y="285" width="193.1" height="101" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="693.3" cy="257" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="612.8" y="313.6" font-size="13" fill="#646A73" font-weight="bold">2020-04-23</text>
+<text x="612.8" y="341.1" font-size="16" fill="#1F2329" font-weight="bold">Cisco FN70545</text>
+<text x="612.8" y="362.6" font-size="13" fill="#646A73">修复固件 C405</text>
+<line x1="880" y1="249" x2="880" y2="229" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="783.4" y="128" width="193.1" height="101" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="880" cy="257" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="799.4" y="156.6" font-size="13" fill="#D83931" font-weight="bold">2020-10</text>
+<text x="799.4" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">最早到点</text>
+<text x="799.4" y="205.6" font-size="13" fill="#646A73">HPE 按出货推算</text>
+<line x1="1066.7" y1="265" x2="1066.7" y2="285" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="966.9" y="285" width="193.1" height="101" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="1066.7" cy="257" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="982.9" y="313.6" font-size="13" fill="#D83931" font-weight="bold">2022-07-08</text>
+<text x="982.9" y="341.1" font-size="16" fill="#1F2329" font-weight="bold">HN 主备失效</text>
+<text x="982.9" y="362.6" font-size="13" fill="#646A73">39,984–40,032 h</text>
+<text x="40" y="426" font-size="12" fill="#646A73" data-role="source">来源：HPE 公告 a00092491 与 a00097382、Dell D417 下载页、Cisco FN70545、Hacker News 运营方说明</text>
+</svg>

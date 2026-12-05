@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 650" width="1200" height="650">
+<rect x="0" y="0" width="1200" height="650" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">闪断 64 分钟后才到最后 5 台冷机，触发高温进水闭锁</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Microsoft Azure Australia East（2023-08-30 UTC，VVTQ-J98）电压暂降引发冷机跳机与 107 小时恢复因果树</text>
+<rect x="88.6" y="330.2" width="240" height="59" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="208.6" y="355.1" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">08:41 雷击电压暂降</text>
+<text x="208.6" y="374.9" font-size="12" fill="#646A73" text-anchor="middle">距园区约 18 英里 · 13 台冷机未自启</text>
+<polyline points="328.6,359.8 408.6,359.8" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="408.6,198.5 408.6,521" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="408.6,198.5 488.6,198.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="488.6" y="169" width="222.8" height="59" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="600" y="193.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">群控时序缺陷</text>
+<text x="600" y="213.7" font-size="12" fill="#646A73" text-anchor="middle">负载渐增暴露控制漏洞</text>
+<polyline points="711.4,198.5 791.4,198.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="791.4,157.5 791.4,239.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="791.4,157.5 871.4,157.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="871.4" y="128" width="240" height="59" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="991.4" y="152.9" font-size="14" fill="#1F2329" text-anchor="middle">08:43 自动重启失败</text>
+<text x="991.4" y="172.7" font-size="12" fill="#646A73" text-anchor="middle">13 台需人工上屋顶复位</text>
+<polyline points="791.4,239.5 871.4,239.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="871.4" y="199" width="240" height="81" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="991.4" y="223.9" font-size="14" fill="#1F2329" text-anchor="middle">09:09 起按相邻顺序人工</text>
+<text x="991.4" y="245.9" font-size="14" fill="#1F2329" text-anchor="middle">复位</text>
+<text x="991.4" y="265.7" font-size="12" fill="#646A73" text-anchor="middle">未按机房热负载紧急度排序</text>
+<polyline points="408.6,362.5 488.6,362.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="488.6" y="333" width="222.8" height="59" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="600" y="357.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">09:45 高温进水闭锁</text>
+<text x="600" y="377.7" font-size="12" fill="#646A73" text-anchor="middle">64 min 抵达最后 5 台（N=4/7）</text>
+<polyline points="711.4,362.5 791.4,362.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="791.4,321.5 791.4,403.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="791.4,321.5 871.4,321.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="871.4" y="292" width="240" height="59" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="991.4" y="316.9" font-size="14" fill="#1F2329" text-anchor="middle">10:30 硬件过热自关机</text>
+<text x="991.4" y="336.7" font-size="12" fill="#646A73" text-anchor="middle">7 套存储单元离线</text>
+<polyline points="791.4,403.5 871.4,403.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="871.4" y="363" width="240" height="81" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="node"/>
+<text x="991.4" y="387.9" font-size="14" fill="#1F2329" text-anchor="middle">11:34 主动关停两个数据</text>
+<text x="991.4" y="409.9" font-size="14" fill="#1F2329" text-anchor="middle">大厅</text>
+<text x="991.4" y="429.7" font-size="12" fill="#646A73" text-anchor="middle">降温后 12:12 重启 5 台冷机</text>
+<polyline points="408.6,521 488.6,521" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="488.6" y="491.5" width="222.8" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="600" y="516.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">有状态长尾恢复</text>
+<text x="600" y="536.2" font-size="12" fill="#646A73" text-anchor="middle">15:10 硬件全复电（6 h 29 min）</text>
+<polyline points="711.4,521 791.4,521" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="791.4,485.5 791.4,556.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="791.4,485.5 871.4,485.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="871.4" y="456" width="240" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="991.4" y="480.9" font-size="14" fill="#1F2329" text-anchor="middle">08-31 05:00 VM 全恢复</text>
+<text x="991.4" y="500.7" font-size="12" fill="#646A73" text-anchor="middle">历时 20 h 19 min</text>
+<polyline points="791.4,556.5 871.4,556.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="871.4" y="527" width="240" height="59" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="node"/>
+<text x="991.4" y="551.9" font-size="14" fill="#1F2329" text-anchor="middle">09-03 20:00 SQL 疏散完</text>
+<text x="991.4" y="571.7" font-size="12" fill="#646A73" text-anchor="middle">总历时 107 h 19 min</text>
+<text x="40" y="626" font-size="12" fill="#646A73" data-role="source">来源：Microsoft Azure PIR（Tracking ID: VVTQ-J98）、本篇 calc/06.py</text>
+</svg>

@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "两条 415 V 30 A 的 PDU，常态可用预算只有 14.4 kVA",
+ "subtitle": "北美 A/B 各一条 415 V 三相 30 A（wye）机柜 PDU，逐层扣掉 2N、80% 持续负载与相不平衡后的机柜预算",
+ "source": "来源：iPDU Handbook、NEC 210.20(A)（经 IAEI）、本篇 calc/03.py；40/30/30 为示意分配",
+ "unit": " kVA",
+ "rows": [
+  {"label": "A+B 两条按额定电流", "value": 43.1, "tone": "base"},
+  {"label": "2N：只按单侧算", "value": 21.56, "tone": "base"},
+  {"label": "北美 80% 持续负载", "value": 17.25, "tone": "contrast", "note": "每路常态 8.63"},
+  {"label": "三相 40/30/30 不平衡", "value": 14.4, "tone": "risk"}
+ ]
+}

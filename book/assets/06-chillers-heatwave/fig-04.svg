@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">伦敦热浪干球超设计值 12.2 K，湿球未破界</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">伦敦希思罗站（EGLL，1988–2017）气象设计分位值与 2022-07-19 热浪实测对比</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="340" width="1118" height="41" rx="11" fill="#FEF1F1"/>
+<rect x="41" y="340" width="11" height="11" fill="#FEF1F1"/>
+<rect x="1148" y="340" width="11" height="11" fill="#FEF1F1"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#F98E8B" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">气象口径</text>
+<text x="333" y="155" font-size="14" fill="#1F2329" font-weight="bold">年超限时长</text>
+<text x="632.8" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">干球 DB（℃）</text>
+<text x="743.8" y="155" font-size="14" fill="#1F2329" font-weight="bold">对应湿球（℃）</text>
+<text x="973.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">距 40.2 ℃ 温差</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">ASHRAE 2.0%</text>
+<text x="333" y="197.9" font-size="14" fill="#1F2329">175.2 h</text>
+<text x="632.8" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">24.0</text>
+<text x="743.8" y="197.9" font-size="14" fill="#1F2329">17.0（MCWB）</text>
+<text x="973.1" y="197.9" font-size="14" fill="#1F2329">-16.2 K</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">ASHRAE 1.0%</text>
+<text x="333" y="239.9" font-size="14" fill="#1F2329">87.6 h</text>
+<text x="632.8" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">26.0</text>
+<text x="743.8" y="239.9" font-size="14" fill="#1F2329">18.0（MCWB）</text>
+<text x="973.1" y="239.9" font-size="14" fill="#1F2329">-14.2 K</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">ASHRAE 0.4%</text>
+<text x="333" y="281.9" font-size="14" fill="#1F2329">35.0 h</text>
+<text x="632.8" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">28.0</text>
+<text x="743.8" y="281.9" font-size="14" fill="#1F2329">18.0（MCWB）</text>
+<text x="973.1" y="281.9" font-size="14" fill="#1F2329">-12.2 K</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">年极值中位 / 0.4% WB</text>
+<text x="333" y="323.9" font-size="14" fill="#1F2329">年均 1 次 / 35.0 h</text>
+<text x="632.8" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">31.0</text>
+<text x="743.8" y="323.9" font-size="14" fill="#1F2329">21.0（0.4% WB）</text>
+<text x="973.1" y="323.9" font-size="14" fill="#1F2329">-9.2 K</text>
+<text x="58" y="365.9" font-size="14" fill="#D83931" font-weight="bold">2022-07-19 希思罗实测</text>
+<text x="333" y="365.9" font-size="14" fill="#D83931" font-weight="bold">历史首破 40 ℃</text>
+<text x="632.8" y="365.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">40.2</text>
+<text x="743.8" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">低湿未超 21.0 ℃</text>
+<text x="973.1" y="365.9" font-size="14" fill="#D83931" font-weight="bold">全英峰值 40.3 ℃</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：NOAA NCEI EGLL、UK Met Office 2022、Uptime 博客 2022、本篇 calc/06.py</text>
+</svg>

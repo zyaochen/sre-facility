@@ -1,0 +1,38 @@
+{
+ "type": "table",
+ "title": "Tier 与 Rated 同为四级，判定口径并不相同",
+ "subtitle": "Uptime 用罗马数字 Tier I–IV，TIA-942 自 2014 年起改用 Rated-1 到 Rated-4",
+ "source": "来源：Uptime Tier Standard: Topology、TIA 2014 年新闻稿、TIA-942 一页简介、Schneider WP 122 表 A1",
+ "columns": [
+  "对比项",
+  "Uptime Tier",
+  "TIA-942 Rated"
+ ],
+ "rows": [
+  [
+   "发布方",
+   "Uptime Institute，非标准组织",
+   "TIA TR-42 委员会，ANSI 认可"
+  ],
+  [
+   "判定方式",
+   "按结果检验：维护与故障是否影响负载",
+   "按条款：建筑、电气、机械、通信等"
+  ],
+  [
+   "市电进线",
+   "不计入，现场发电视为主电源",
+   "2005 版附录：等级 3、4 要两路市电"
+  ],
+  [
+   "整体等级",
+   "取最弱子系统",
+   "取最弱子系统"
+  ],
+  [
+   "能否写 Tier 3.5",
+   "不能，没有小数等级",
+   "2014 年后不再使用 Tier 一词"
+  ]
+ ]
+}

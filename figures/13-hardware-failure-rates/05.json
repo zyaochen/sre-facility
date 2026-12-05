@@ -1,0 +1,12 @@
+{
+ "type": "bars",
+ "title": "失效率峰值从 3 年 3 个月推迟到 10 年 3 个月",
+ "subtitle": "Backblaze 三次按盘龄（季度分桶）重算的 AFR 峰值，标注为峰值出现的盘龄",
+ "source": "来源：Backblaze 浴缸曲线复盘（2021、2025）",
+ "unit": "%",
+ "rows": [
+  {"label": "2013 年数据", "value": 13.73, "tone": "base", "note": "3 年 3 个月"},
+  {"label": "2021 年数据", "value": 14.24, "tone": "base", "note": "7 年 9 个月"},
+  {"label": "2025 年数据", "value": 4.25, "tone": "main", "note": "10 年 3 个月"}
+ ]
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">在线筛查 15 天覆盖的，停机筛查要 6 个月</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Meta 两套机群 SDC 筛查对同一 CPU 缺陷家族的比较；平均每次时长由表中总量折算</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="783.3" y="129" width="375.7" height="252" rx="11" fill="#F0F4FF"/>
+<rect x="783.3" y="129" width="11" height="11" fill="#F0F4FF"/>
+<rect x="783.3" y="370" width="11" height="11" fill="#F0F4FF"/>
+<rect x="783.3" y="129" width="375.7" height="43" rx="11" fill="#E1EAFF"/>
+<rect x="783.3" y="129" width="11" height="11" fill="#E1EAFF"/>
+<rect x="783.3" y="161" width="11" height="11" fill="#E1EAFF"/>
+<rect x="1148" y="161" width="11" height="11" fill="#E1EAFF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="783.3" y1="129" x2="783.3" y2="381" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">指标</text>
+<text x="412.6" y="155" font-size="14" fill="#1F2329" font-weight="bold">Fleetscanner（停机）</text>
+<text x="801.3" y="155" font-size="14" fill="#245BDB" font-weight="bold">Ripple（在线）</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">测试次数</text>
+<text x="412.6" y="197.9" font-size="14" fill="#1F2329">约 6,800 万次（累计）</text>
+<text x="801.3" y="197.9" font-size="14" fill="#245BDB" font-weight="bold">约 25 亿次（每月）</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">测试时长</text>
+<text x="412.6" y="239.9" font-size="14" fill="#1F2329">约 40 亿机器秒（累计）</text>
+<text x="801.3" y="239.9" font-size="14" fill="#245BDB" font-weight="bold">约 1 亿机器秒（每月）</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">平均每次</text>
+<text x="412.6" y="281.9" font-size="14" fill="#1F2329">约 59 秒</text>
+<text x="801.3" y="281.9" font-size="14" fill="#245BDB" font-weight="bold">约 40 毫秒</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">独有覆盖</text>
+<text x="412.6" y="323.9" font-size="14" fill="#1F2329">23%</text>
+<text x="801.3" y="323.9" font-size="14" fill="#245BDB" font-weight="bold">7%</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">达到同样 70% 覆盖</text>
+<text x="412.6" y="365.9" font-size="14" fill="#1F2329">约 6 个月</text>
+<text x="801.3" y="365.9" font-size="14" fill="#245BDB" font-weight="bold">约 15 天</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：Dixit 等（arXiv 2022）表 1 与 Engineering at Meta 2022；折算见本文 calc/14.py</text>
+</svg>

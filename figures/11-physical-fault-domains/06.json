@@ -1,0 +1,16 @@
+{
+  "type": "bars",
+  "title": "共因只占 1%，两区同时停机就变成独立时的 11 倍",
+  "subtitle": "单区不可用度 0.1%（每年 525.6 分钟，示意）下，共因占比 β 与两区同时停机的年期望分钟数",
+  "source": "来源：本文共因模型与 calc/11.py（示意）",
+  "unit": " 分钟/年",
+  "rows": [
+    {"label": "β = 0（完全独立）", "value": 0.53, "tone": "good"},
+    {"label": "β = 0.5%", "value": 3.15, "tone": "base"},
+    {"label": "β = 1%", "value": 5.77, "tone": "contrast", "note": "11 倍"},
+    {"label": "β = 2%", "value": 11.02, "tone": "base"},
+    {"label": "β = 5%", "value": 26.75, "tone": "base"},
+    {"label": "β = 10%", "value": 52.99, "tone": "risk", "note": "100.8 倍"}
+  ],
+  "ref": {"value": 5.26, "label": "五个九 5.26 分钟"}
+}

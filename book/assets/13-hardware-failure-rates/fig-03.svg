@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">AFR 的分母是盘日，不是盘数</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Backblaze Drive Stats 从每日快照到季度 AFR 的五步；后三步各有一处口径选择</text>
+<rect x="40" y="163.2" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="195.2" cy="189.2" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="195.2" y="193.7" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">每日快照</text>
+<text x="60" y="233.1" font-size="14" fill="#646A73">每块盘每天一行</text>
+<text x="60" y="255.1" font-size="14" fill="#646A73">含型号与 SMART</text>
+<rect x="275.2" y="163.2" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="430.4" cy="189.2" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="430.4" y="193.7" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">2</text>
+<text x="295.2" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">累计盘日</text>
+<text x="295.2" y="233.1" font-size="14" fill="#646A73">当天在役记 1</text>
+<text x="295.2" y="255.1" font-size="14" fill="#646A73">中途上下架按天计</text>
+<rect x="510.4" y="163.2" width="179.2" height="140" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<circle cx="665.6" cy="189.2" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="665.6" y="193.7" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="530.4" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">判定失效</text>
+<text x="530.4" y="233.1" font-size="14" fill="#646A73">不能上电或识别</text>
+<text x="530.4" y="255.1" font-size="14" fill="#646A73">无法同步进阵列</text>
+<text x="530.4" y="277.1" font-size="14" fill="#646A73">SMART 超阈值</text>
+<rect x="745.6" y="163.2" width="179.2" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="900.8" cy="189.2" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="900.8" y="193.7" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">4</text>
+<text x="765.6" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">纳入门槛</text>
+<text x="765.6" y="233.1" font-size="14" fill="#646A73">季度超过 100 块</text>
+<text x="765.6" y="255.1" font-size="14" fill="#646A73">且超过 10,000 盘日</text>
+<rect x="980.8" y="163.2" width="179.2" height="140" rx="12" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="step"/>
+<circle cx="1136" cy="189.2" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="1136" y="193.7" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">5</text>
+<text x="1000.8" y="203.5" font-size="18" fill="#1F2329" font-weight="bold">计算 AFR</text>
+<text x="1000.8" y="240.3" font-size="26" fill="#245BDB" font-weight="bold">1.73%</text>
+<text x="1000.8" y="273.1" font-size="14" fill="#646A73">失效 ÷ (盘日 ÷ 365)</text>
+<polyline points="225.2,233.2 259.2,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="259.2,227.2 269.2,233.2 259.2,239.2" fill="#8F959E"/>
+<polyline points="460.4,233.2 494.4,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="494.4,227.2 504.4,233.2 494.4,239.2" fill="#8F959E"/>
+<polyline points="695.6,233.2 729.6,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729.6,227.2 739.6,233.2 729.6,239.2" fill="#8F959E"/>
+<polyline points="930.8,233.2 964.8,233.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="964.8,227.2 974.8,233.2 964.8,239.2" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Backblaze Drive Stats 2016 Q1、2016 Q3、2026 Q2 报告</text>
+</svg>

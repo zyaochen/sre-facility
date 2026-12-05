@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 684" width="1200" height="684">
+<rect x="0" y="0" width="1200" height="684" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同一机柜的两台服务器，共享上面每一层的设施</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从区域到机柜逐层下行，每层列出这一层新增的共享件；下层同时继承上层全部共享件</text>
+<rect x="40" y="128" width="958" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="160.8" font-size="18" fill="#646A73" font-weight="bold">区域</text>
+<text x="60" y="182.2" font-size="12" fill="#646A73">同一电网与天气</text>
+<rect x="174.4" y="144" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="305" y="169" font-size="14" fill="#1F2329" text-anchor="middle">区域电网与调度</text>
+<rect x="447.6" y="144" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="578.2" y="169" font-size="14" fill="#1F2329" text-anchor="middle">同一天气系统</text>
+<rect x="720.8" y="144" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="851.4" y="169" font-size="14" fill="#1F2329" text-anchor="middle">长途光缆走廊</text>
+<rect x="40" y="212" width="958" height="72" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="244.8" font-size="18" fill="#245BDB" font-weight="bold">可用区</text>
+<text x="60" y="266.2" font-size="12" fill="#646A73">100 km 以内</text>
+<rect x="174.4" y="228" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="305" y="253" font-size="14" fill="#1F2329" text-anchor="middle">城域专用光纤</text>
+<rect x="447.6" y="228" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="578.2" y="253" font-size="14" fill="#1F2329" text-anchor="middle">分批变更窗口</text>
+<rect x="720.8" y="228" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="851.4" y="253" font-size="14" fill="#1F2329" text-anchor="middle">各自的变电站（设计目标）</text>
+<rect x="40" y="296" width="958" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="328.8" font-size="18" fill="#646A73" font-weight="bold">园区</text>
+<text x="60" y="350.2" font-size="12" fill="#646A73">同一地块</text>
+<rect x="174.4" y="312" width="192.9" height="40" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="270.8" y="337" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">上级变电站</text>
+<rect x="379.3" y="312" width="192.9" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="475.7" y="337" font-size="14" fill="#1F2329" text-anchor="middle">市政给水</text>
+<rect x="584.2" y="312" width="192.9" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.6" y="337" font-size="14" fill="#1F2329" text-anchor="middle">入园光缆管道</text>
+<rect x="789.1" y="312" width="192.9" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="885.5" y="337" font-size="14" fill="#1F2329" text-anchor="middle">同一运维班组</text>
+<rect x="40" y="380" width="958" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="412.8" font-size="18" fill="#646A73" font-weight="bold">楼</text>
+<text x="60" y="434.2" font-size="12" fill="#646A73">同一消防分区</text>
+<rect x="174.4" y="396" width="261.2" height="40" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="305" y="421" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">消防断电</text>
+<rect x="447.6" y="396" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="578.2" y="421" font-size="14" fill="#1F2329" text-anchor="middle">电池与 UPS 室</text>
+<rect x="720.8" y="396" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="851.4" y="421" font-size="14" fill="#1F2329" text-anchor="middle">进线室与配线架</text>
+<rect x="40" y="464" width="958" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="496.8" font-size="18" fill="#646A73" font-weight="bold">机房模块</text>
+<text x="60" y="518.2" font-size="12" fill="#646A73">data hall</text>
+<rect x="174.4" y="480" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="305" y="505" font-size="14" fill="#1F2329" text-anchor="middle">UPS 系统</text>
+<rect x="447.6" y="480" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="578.2" y="505" font-size="14" fill="#1F2329" text-anchor="middle">冷冻水支路</text>
+<rect x="720.8" y="480" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="851.4" y="505" font-size="14" fill="#1F2329" text-anchor="middle">气体灭火分区</text>
+<rect x="40" y="548" width="958" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="580.8" font-size="18" fill="#646A73" font-weight="bold">机柜</text>
+<text x="60" y="602.2" font-size="12" fill="#646A73">rack</text>
+<rect x="174.4" y="564" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="305" y="589" font-size="14" fill="#1F2329" text-anchor="middle">机柜 PDU</text>
+<rect x="447.6" y="564" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="578.2" y="589" font-size="14" fill="#1F2329" text-anchor="middle">柜顶交换机</text>
+<rect x="720.8" y="564" width="261.2" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="851.4" y="589" font-size="14" fill="#1F2329" text-anchor="middle">同批硬件</text>
+<rect x="1010" y="128" width="150" height="492" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="side"/>
+<text x="1085" y="162" font-size="18" fill="#245BDB" font-weight="bold" text-anchor="middle">K8s 标签</text>
+<rect x="1026" y="184" width="118" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1085" y="211" font-size="14" fill="#1F2329" text-anchor="middle">region</text>
+<rect x="1026" y="238" width="118" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1085" y="265" font-size="14" fill="#1F2329" text-anchor="middle">zone</text>
+<rect x="1026" y="292" width="118" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1085" y="319" font-size="14" fill="#1F2329" text-anchor="middle">hostname</text>
+<text x="40" y="660" font-size="12" fill="#646A73" data-role="source">来源：AWS、Azure、Google Cloud 与 Kubernetes 官方文档，Uptime Institute Tier 标准</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四份复盘里，从失电到掉电只隔了 4–7 分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">按各复盘的时间戳相减：上游失电（或柴发未接上）到负载开始掉电；Azure 2024 一例在转换途中即掉载</text>
+<text x="238.9" y="159.7" font-size="14" fill="#1F2329" text-anchor="end">AWS us-east-1 2012</text>
+<rect x="252.9" y="140.8" width="907.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="252.9" y="140.8" width="724.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="985.6" y="159.3" font-size="13" fill="#646A73">7 分钟</text>
+<text x="238.9" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">Cloudflare PDX-04 2023</text>
+<rect x="252.9" y="182.8" width="907.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="252.9" y="182.8" width="414.1" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="675" y="201.3" font-size="13" fill="#D83931" font-weight="bold">4 分钟</text>
+<text x="727.1" y="201.3" font-size="13" fill="#646A73">· 按说约 10 分钟</text>
+<text x="238.9" y="243.7" font-size="14" fill="#1F2329" text-anchor="end">Azure West US 2026</text>
+<rect x="252.9" y="224.8" width="907.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="252.9" y="224.8" width="414.1" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="675" y="243.3" font-size="13" fill="#646A73">4 分钟</text>
+<text x="238.9" y="285.7" font-size="14" fill="#1F2329" text-anchor="end">Google europe-west2 2026</text>
+<rect x="252.9" y="266.8" width="907.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="252.9" y="266.8" width="724.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="985.6" y="285.3" font-size="13" fill="#646A73">7 分钟</text>
+<text x="1030.9" y="285.3" font-size="13" fill="#646A73">· 设计约 5 分钟</text>
+<text x="238.9" y="327.7" font-size="14" fill="#1F2329" text-anchor="end">Azure 中南部 2024</text>
+<rect x="252.9" y="308.8" width="907.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="252.9" y="308.8" width="4" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="264.9" y="327.3" font-size="13" fill="#D83931" font-weight="bold">0 分钟</text>
+<text x="316.9" y="327.3" font-size="13" fill="#646A73">· 转换时电池故障</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：AWS 2012、Cloudflare 2023、Azure 2026 West US、Google Cloud 2026 europe-west2、Azure 2024 South Central US 官方复盘</text>
+</svg>

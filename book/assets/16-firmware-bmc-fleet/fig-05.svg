@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">各类固件生效条件不同，回退路径也不同</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">排期按生效条件分档：要主机复位的先排空负载；回退列写的是可用的机制，不是每个机型都具备</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">组件</text>
+<text x="326.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">何时生效</text>
+<text x="593.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">回退的可能路径</text>
+<text x="860" y="155" font-size="14" fill="#1F2329" font-weight="bold">主要升级通道</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">BMC</text>
+<text x="326.2" y="197.9" font-size="14" fill="#1F2329">BMC 重启后</text>
+<text x="593.1" y="197.9" font-size="14" fill="#1F2329">备用闪存里的旧镜像</text>
+<text x="860" y="197.9" font-size="14" fill="#1F2329">Redfish UpdateService</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">BIOS/UEFI</text>
+<text x="326.2" y="239.9" font-size="14" fill="#D83931" font-weight="bold">主机复位后</text>
+<text x="593.1" y="239.9" font-size="14" fill="#D83931" font-weight="bold">可能受防回滚限制</text>
+<text x="860" y="239.9" font-size="14" fill="#1F2329">经 BMC 或主机工具</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">CPU 微码</text>
+<text x="326.2" y="281.9" font-size="14" fill="#1F2329">启动早期加载</text>
+<text x="593.1" y="281.9" font-size="14" fill="#1F2329">退回 OS 微码包</text>
+<text x="860" y="281.9" font-size="14" fill="#1F2329">BIOS 或操作系统</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">NVMe SSD</text>
+<text x="326.2" y="323.9" font-size="14" fill="#1F2329">下次复位或立即</text>
+<text x="593.1" y="323.9" font-size="14" fill="#1F2329">激活另一槽位</text>
+<text x="860" y="323.9" font-size="14" fill="#1F2329">nvme fw-commit</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">网卡 · 电源 · RAID</text>
+<text x="326.2" y="365.9" font-size="14" fill="#D83931" font-weight="bold">多需部件或主机复位</text>
+<text x="593.1" y="365.9" font-size="14" fill="#1F2329">看厂商说明</text>
+<text x="860" y="365.9" font-size="14" fill="#1F2329">经 BMC</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：OpenBMC Code Update 文档、DMTF DSP2062、Linux 内核微码加载文档、nvme-fw-commit(1)、NIST SP 800-193、RHSA-2018:0093</text>
+</svg>

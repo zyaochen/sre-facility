@@ -1,0 +1,15 @@
+{
+ "type": "table",
+ "title": "防雷等级越高，滚球越小、网格越密",
+ "subtitle": "IEC 62305 四个防雷等级的雷电流参数与接闪器尺寸；概率指实际雷电流大于最小值的比例",
+ "source": "来源：DEHN Lightning Protection Guide（2014）、ABB Furse IEC/BS EN 62305 技术参考（2015）",
+ "columns": ["防雷等级", "最大雷电流", "最小雷电流", "大于最小值的概率", "滚球半径", "网格尺寸"],
+ "rows": [
+  ["LPL I", "200 kA", "3 kA", "99%", "20 m", "5 × 5 m"],
+  ["LPL II", "150 kA", "5 kA", "97%", "30 m", "10 × 10 m"],
+  ["LPL III", "100 kA", "10 kA", "91%", "45 m", "15 × 15 m"],
+  ["LPL IV", "100 kA", "16 kA", "84%", "60 m", "20 × 20 m"]
+ ],
+ "highlight_row": 0,
+ "tone": "main"
+}

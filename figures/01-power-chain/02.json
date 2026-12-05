@@ -1,0 +1,16 @@
+{
+ "type": "table",
+ "title": "中低压取值按地区分两套，到机柜内部开始趋同",
+ "subtitle": "IEC 60038 的 Series I 用于 50 Hz 与 60 Hz 系统，Series II 是北美做法；数值为线电压/相电压",
+ "source": "来源：IEC 60038 表 1 与表 3、Schneider WP 128、Barroso 等 2019、OCP Open Rack V3",
+ "columns": ["环节", "IEC 地区（Series I）", "北美（Series II）"],
+ "rows": [
+  ["中压配电", "10 / 20 / 35 kV", "12.47 / 13.8 / 34.5 kV"],
+  ["低压三相", "400/230 V", "480/277 V"],
+  ["IT 设备交流输入", "230 V，取相电压直供", "208/120 V，经 PDU 变压"],
+  ["OCP 电源架输入", "230–277 V 相对回线", "230–277 V 相对回线"],
+  ["机柜直流母线", "51 V（46–52 V）", "51 V（46–52 V）"]
+ ],
+ "highlight_row": 4,
+ "tone": "main"
+}

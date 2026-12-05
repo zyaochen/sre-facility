@@ -1,0 +1,15 @@
+{
+ "type": "bars",
+ "title": "失去一相时，中性线电流与相电流一样大",
+ "subtitle": "wye 接法、线性负载、PF = 1 时的中性线电流；最后一行是 WP 26 给出的三次谐波理论上限",
+ "source": "来源：本篇 calc/03.py；Schneider WP 26（1.7 倍上限）",
+ "unit": " A",
+ "rows": [
+  {"label": "三相 24 / 24 / 24 A", "value": 0.0, "tone": "good"},
+  {"label": "三相 24 / 16 / 8 A", "value": 13.9, "tone": "base"},
+  {"label": "失去一相 0 / 24 / 24 A", "value": 24.0, "tone": "risk"},
+  {"label": "只剩一相 24 / 0 / 0 A", "value": 24.0, "tone": "base"},
+  {"label": "谐波理论上限 1.7 × 24 A", "value": 40.8, "tone": "contrast", "note": "PFC 设备已基本消除"}
+ ],
+ "ref": {"value": 24, "label": "相电流 24 A"}
+}

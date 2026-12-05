@@ -1,0 +1,14 @@
+{
+ "type": "bars",
+ "title": "四份复盘里，从失电到掉电只隔了 4–7 分钟",
+ "subtitle": "按各复盘的时间戳相减：上游失电（或柴发未接上）到负载开始掉电；Azure 2024 一例在转换途中即掉载",
+ "source": "来源：AWS 2012、Cloudflare 2023、Azure 2026 West US、Google Cloud 2026 europe-west2、Azure 2024 South Central US 官方复盘",
+ "unit": " 分钟",
+ "rows": [
+  {"label": "AWS us-east-1 2012", "value": 7, "tone": "base"},
+  {"label": "Cloudflare PDX-04 2023", "value": 4, "tone": "risk", "note": "按说约 10 分钟"},
+  {"label": "Azure West US 2026", "value": 4, "tone": "base"},
+  {"label": "Google europe-west2 2026", "value": 7, "tone": "base", "note": "设计约 5 分钟"},
+  {"label": "Azure 中南部 2024", "value": 0, "tone": "risk", "note": "转换时电池故障"}
+ ]
+}

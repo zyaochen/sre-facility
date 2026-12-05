@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "三起事故的隐患潜伏了 35 小时到 35 天，另一路一失电就暴露出来",
+ "subtitle": "从隐性故障出现到另一路失电之间的时长（小时，对数坐标）",
+ "source": "来源：Google Cloud #16017；Clemente & Hesla（IEEE TIA, 2014）；Wikimedia eqsin 事故报告",
+ "unit": " h",
+ "log": true,
+ "rows": [
+  {"label": "GCE 路由设备电源模块被静默禁用", "value": 840, "tone": "risk", "note": "35 天"},
+  {"label": "小型机房柴发燃油失去引油", "value": 336, "tone": "contrast", "note": "14 天"},
+  {"label": "Wikimedia 机柜上半部 A 路未恢复", "value": 35.1, "tone": "base", "note": "35 小时 8 分钟"}
+ ]
+}

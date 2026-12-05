@@ -1,0 +1,65 @@
+{
+ "type": "milestones",
+ "title": "一路停电 170 分钟后，市电与柴发全部离线",
+ "subtitle": "Cloudflare PDX-04 事件，时间为 2023-11-02 UTC（最后一项为 11-04）；设施内部细节多为 Cloudflare 标注的推测",
+ "source": "来源：Cloudflare 博客《Post mortem on the Cloudflare Control Plane and Analytics Outage》",
+ "items": [
+  {
+   "when": "08:50",
+   "title": "一路市电停电",
+   "lines": [
+    "柴发启动补电"
+   ],
+   "tone": "base"
+  },
+  {
+   "when": "11:40",
+   "title": "变压器接地故障",
+   "lines": [
+    "保护动作停掉柴发"
+   ],
+   "tone": "risk"
+  },
+  {
+   "when": "11:44",
+   "title": "设施对外断连",
+   "lines": [
+    "电池约 4 分钟失效"
+   ],
+   "tone": "risk"
+  },
+  {
+   "when": "12:48",
+   "title": "柴发重启",
+   "lines": [
+    "断路器被发现故障"
+   ],
+   "tone": "base"
+  },
+  {
+   "when": "13:40",
+   "title": "决定切容灾站点",
+   "lines": [
+    "13:43 首批服务拉起"
+   ],
+   "tone": "main"
+  },
+  {
+   "when": "17:57",
+   "title": "控制面大部恢复",
+   "lines": [
+    "在容灾站点"
+   ],
+   "tone": "good"
+  },
+  {
+   "when": "11-04 04:25",
+   "title": "事件结束",
+   "lines": [
+    "共 40 h 41 min"
+   ],
+   "tone": "good",
+   "now": true
+  }
+ ]
+}

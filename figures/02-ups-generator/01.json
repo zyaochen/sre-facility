@@ -1,0 +1,20 @@
+{
+ "type": "timeline",
+ "title": "自动接力只要 38 秒，UPS 的分钟数是留给人工的",
+ "subtitle": "示意参数：失电确认 3 s、启动到额定 10 s、其余机组并机 5 s、分 4 步各 5 s 加载；设计 5 分钟的 UPS 只用掉 12.7%",
+ "source": "来源：Rehlko《Understanding NFPA 110》、Cummins 并机与瞬态白皮书、本篇 calc/02.py",
+ "axis": {"min": 0, "max": 60, "ticks": [0, 10, 20, 30, 40, 50, 60], "unit": "s"},
+ "lanes": [
+  {"label": "市电", "spans": [{"start": 0, "end": 3, "text": "确认", "tone": "risk"}]},
+  {"label": "柴发", "spans": [{"start": 3, "end": 13, "text": "启动到额定", "tone": "main"}]},
+  {"label": "并机", "spans": [{"start": 13, "end": 18, "text": "同步", "tone": "main"}]},
+  {"label": "负载", "spans": [{"start": 18, "end": 38, "text": "分 4 步加载", "tone": "good"}]},
+  {"label": "UPS 电池", "spans": [{"start": 0, "end": 38, "text": "电池带全部负载", "tone": "contrast", "emph": true}, {"start": 38, "end": 60, "text": "开始充电", "dashed": true}]}
+ ],
+ "markers": [{"at": 38, "label": "全部转到柴发", "tone": "good"}],
+ "legend": [
+  {"label": "失电", "tone": "risk"},
+  {"label": "柴发动作", "tone": "main"},
+  {"label": "电池放电", "tone": "contrast"}
+ ]
+}

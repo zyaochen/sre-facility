@@ -1,0 +1,15 @@
+{
+  "type": "layers",
+  "title": "同一机柜的两台服务器，共享上面每一层的设施",
+  "subtitle": "从区域到机柜逐层下行，每层列出这一层新增的共享件；下层同时继承上层全部共享件",
+  "source": "来源：AWS、Azure、Google Cloud 与 Kubernetes 官方文档，Uptime Institute Tier 标准",
+  "layers": [
+    {"name": "区域", "note": "同一电网与天气", "items": ["区域电网与调度", "同一天气系统", "长途光缆走廊"]},
+    {"name": "可用区", "note": "100 km 以内", "tone": "main", "items": ["城域专用光纤", "分批变更窗口", "各自的变电站（设计目标）"]},
+    {"name": "园区", "note": "同一地块", "items": [{"label": "上级变电站", "tone": "risk", "emph": true}, "市政给水", "入园光缆管道", "同一运维班组"]},
+    {"name": "楼", "note": "同一消防分区", "items": [{"label": "消防断电", "tone": "risk", "emph": true}, "电池与 UPS 室", "进线室与配线架"]},
+    {"name": "机房模块", "note": "data hall", "items": ["UPS 系统", "冷冻水支路", "气体灭火分区"]},
+    {"name": "机柜", "note": "rack", "items": ["机柜 PDU", "柜顶交换机", "同批硬件"]}
+  ],
+  "side": {"title": "K8s 标签", "items": ["region", "zone", "hostname"], "tone": "main"}
+}

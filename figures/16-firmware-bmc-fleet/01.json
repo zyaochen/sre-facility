@@ -1,0 +1,14 @@
+{
+ "type": "layers",
+ "title": "BMC 在主机之下，固件升级与遥测都走它",
+ "subtitle": "自上而下：管理系统经带外网访问 BMC，BMC 再管到主机固件和各部件固件",
+ "source": "来源：DMTF DSP0266 与 DSP2062、OCP S.A.F.E. 项目说明、Facebook OpenBMC（2015）",
+ "layers": [
+  {"name": "管理系统", "note": "机群侧", "tone": "base", "items": [{"label": "固件清单", "sub": "FirmwareInventory"}, {"label": "分批升级", "sub": "UpdateService"}, {"label": "遥测与告警", "sub": "轮询 · SSE"}]},
+  {"name": "带外网", "note": "管理 VLAN", "items": [{"label": "管理交换机", "sub": "与生产网隔离"}, {"label": "跳板与自动化", "sub": "唯一来源"}]},
+  {"name": "BMC", "note": "常开", "items": [{"label": "Redfish", "sub": "HTTPS + JSON", "tone": "main", "emph": true}, {"label": "IPMI", "sub": "UDP 623，兼容"}, {"label": "KVM · 虚拟介质", "sub": "等同物理接触"}]},
+  {"name": "主机固件", "note": "需主机复位", "items": [{"label": "BIOS/UEFI"}, {"label": "CPU 微码", "sub": "启动早期加载"}]},
+  {"name": "部件固件", "note": "各自生效", "tone": "base", "items": ["网卡", "SSD/HDD", "GPU", "电源 · RAID 卡"]}
+ ],
+ "side": {"title": "三个问题", "items": ["在跑哪个版本", "怎样分批与回退", "通道是否安全"], "tone": "contrast"}
+}

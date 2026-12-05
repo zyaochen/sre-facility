@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">每一层都有公开事故证明共享件会一起坏</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">层级、这一层新增的共享件、对应的公开事例与用户能查到的物理标识；高亮行为最常被可用区标签遮住的一层</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="256" width="1118" height="42" fill="#FEF1F1"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#F98E8B" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#F98E8B" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">层级</text>
+<text x="190.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">新增共享件</text>
+<text x="456.6" y="155" font-size="14" fill="#1F2329" font-weight="bold">公开事例</text>
+<text x="869.5" y="155" font-size="14" fill="#1F2329" font-weight="bold">用户能查到的标识</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">机柜</text>
+<text x="190.1" y="197.9" font-size="14" fill="#1F2329">机柜 PDU、柜顶交换机</text>
+<text x="456.6" y="197.9" font-size="14" fill="#1F2329">≥10 节点突发仅 3% 分散在不同机柜</text>
+<text x="869.5" y="197.9" font-size="14" fill="#1F2329">Azure 故障域、GCP subBlock</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">机房模块</text>
+<text x="190.1" y="239.9" font-size="14" fill="#1F2329">UPS 系统、冷冻水支路</text>
+<text x="456.6" y="239.9" font-size="14" fill="#1F2329">一台 PDU 电弧同时伤及供电与制冷</text>
+<text x="869.5" y="239.9" font-size="14" fill="#1F2329">GCP block、cluster</text>
+<text x="58" y="281.9" font-size="14" fill="#D83931" font-weight="bold">楼</text>
+<text x="190.1" y="281.9" font-size="14" fill="#D83931" font-weight="bold">消防断电、电池室、配线架</text>
+<text x="456.6" y="281.9" font-size="14" fill="#D83931" font-weight="bold">一栋楼停电让多个 zone 停机</text>
+<text x="869.5" y="281.9" font-size="14" fill="#D83931" font-weight="bold">通常查不到</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">园区</text>
+<text x="190.1" y="323.9" font-size="14" fill="#1F2329">变电站、给水、入园管道</text>
+<text x="456.6" y="323.9" font-size="14" fill="#1F2329">一座变电站失电，多座机房失去市电</text>
+<text x="869.5" y="323.9" font-size="14" fill="#1F2329">查不到</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">可用区</text>
+<text x="190.1" y="365.9" font-size="14" fill="#1F2329">城域光纤、变更窗口</text>
+<text x="456.6" y="365.9" font-size="14" fill="#1F2329">两个边缘可用域共用一条管道</text>
+<text x="869.5" y="365.9" font-size="14" fill="#1F2329">AWS AZ ID、Azure 映射</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">区域</text>
+<text x="190.1" y="407.9" font-size="14" fill="#1F2329">电网、天气</text>
+<text x="456.6" y="407.9" font-size="14" fill="#1F2329">2025-04-28 西葡两国本土电力系统全部停电</text>
+<text x="869.5" y="407.9" font-size="14" fill="#1F2329">region 名称</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：Ford 等 OSDI 2010，AWS、Google Cloud、Cloudflare 官方复盘，ENTSO-E</text>
+</svg>

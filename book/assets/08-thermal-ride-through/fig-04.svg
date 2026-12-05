@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 464" width="1200" height="464">
+<rect x="0" y="0" width="1200" height="464" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">蓄冷罐靠斜温层隔离冷热水，冷机复产后旁路直供</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">二次泵与 CRAH 风机常态挂在 UPS 上（按本篇示意配比合计约占 IT 功率 8.0%）；冷机恢复后切旁路优先给机房降温</text>
+<text x="113.6" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">一次冷源</text>
+<text x="356.8" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">蓄冷与旁路</text>
+<text x="600" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">输配（挂 UPS）</text>
+<text x="843.2" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">末端（挂 UPS）</text>
+<text x="1086.4" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">负载空间</text>
+<polyline points="191.2,252 232.2,252 232.2,200 269.2,200" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="269.2,194 279.2,200 269.2,206" fill="#8F959E"/>
+<polyline points="191.2,252 232.2,252 232.2,304 269.2,304" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="269.2,298 279.2,304 269.2,310" fill="#8F959E"/>
+<polyline points="434.4,200 475.4,200 475.4,252 512.4,252" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="512.4,246 522.4,252 512.4,258" fill="#8F959E"/>
+<polyline points="434.4,304 475.4,304 475.4,252 512.4,252" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="512.4,246 522.4,252 512.4,258" fill="#8F959E"/>
+<polyline points="677.6,252 755.6,252" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="755.6,246 765.6,252 755.6,258" fill="#8F959E"/>
+<polyline points="920.8,252 998.8,252" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="998.8,246 1008.8,252 998.8,258" fill="#8F959E"/>
+<polyline points="816.7,298 816.7,372 383.3,372 383.3,256" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="377.3,256 383.3,246 389.3,256" fill="#8F959E"/>
+<rect x="40" y="210" width="147.2" height="84" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="113.6" y="247.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">冷机群</text>
+<text x="113.6" y="267.2" font-size="12" fill="#646A73" text-anchor="middle">重启需 4–15 min</text>
+<rect x="283.2" y="158" width="147.2" height="84" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="356.8" y="185.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">分层蓄冷罐</text>
+<text x="356.8" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">断电放冷 FOM</text>
+<text x="356.8" y="224.7" font-size="12" fill="#646A73" text-anchor="middle">85%–95%</text>
+<rect x="283.2" y="262" width="147.2" height="84" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="356.8" y="299.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">复产旁路阀</text>
+<text x="356.8" y="319.2" font-size="12" fill="#646A73" text-anchor="middle">复产跳过储罐直供</text>
+<rect x="526.4" y="210" width="147.2" height="84" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="600" y="247.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">二次水泵</text>
+<text x="600" y="267.2" font-size="12" fill="#646A73" text-anchor="middle">UPS 增配约 2.5%</text>
+<rect x="769.6" y="210" width="147.2" height="84" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="843.2" y="247.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">CRAH 风机</text>
+<text x="843.2" y="267.2" font-size="12" fill="#646A73" text-anchor="middle">UPS 增配约 5.5%</text>
+<rect x="1012.8" y="210" width="147.2" height="84" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="1086.4" y="247.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">机柜冷通道</text>
+<text x="1086.4" y="267.2" font-size="12" fill="#646A73" text-anchor="middle">进风稳在 18–27 ℃</text>
+<text x="716.6" y="243" font-size="12" fill="#646A73" text-anchor="middle">供水</text>
+<text x="959.8" y="243" font-size="12" fill="#646A73" text-anchor="middle">送风</text>
+<text x="600" y="363" font-size="12" fill="#646A73" text-anchor="middle">回水入顶</text>
+<text x="40" y="440" font-size="12" fill="#646A73" data-role="source">来源：Uptime TUI809（2006）、Schneider WP 179（2014）、CED M04-028、本篇 calc/08.py</text>
+</svg>

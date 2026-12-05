@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单站 300 MW 的失负荷限值，管不住多站保护同时动作</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">上排是 2024-07-10 事件里的实际路径，下排是按变电站设备停运计算的规划限值；NERC 报告未写明事件地点，300 MW 以 Dominion 公开准则为例</text>
+<text x="144" y="147" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">电网扰动</text>
+<text x="448" y="147" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">站点</text>
+<text x="752" y="147" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">电网看到</text>
+<text x="1056" y="147" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">接入要求</text>
+<polyline points="252,204 330,204" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="330,198 340,204 330,210" fill="#8F959E"/>
+<polyline points="252,308 330,308" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="330,302 340,308 330,314" fill="#8F959E"/>
+<polyline points="556,204 634,204" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="634,198 644,204 634,210" fill="#8F959E"/>
+<polyline points="556,308 634,308" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="634,302 644,308 634,314" fill="#8F959E"/>
+<polyline points="860,204 938,204" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="938,198 948,204 938,210" fill="#8F959E"/>
+<rect x="40" y="162" width="208" height="84" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="144" y="199.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">230 kV 线路故障</text>
+<text x="144" y="219.2" font-size="12" fill="#646A73" text-anchor="middle">82 秒内 6 次跌落</text>
+<rect x="40" y="266" width="208" height="84" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="144" y="303.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">变电站设备停运</text>
+<text x="144" y="323.2" font-size="12" fill="#646A73" text-anchor="middle">N-1 规划场景</text>
+<rect x="344" y="162" width="208" height="84" rx="8" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="node"/>
+<text x="448" y="199.4" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">用户侧保护与控制</text>
+<text x="448" y="219.2" font-size="12" fill="#646A73" text-anchor="middle">1 分钟内 3 次即转备用</text>
+<rect x="344" y="266" width="208" height="84" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="448" y="303.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">单站负载上限</text>
+<text x="448" y="323.2" font-size="12" fill="#646A73" text-anchor="middle">300 MW</text>
+<rect x="648" y="162" width="208" height="84" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="752" y="189.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">多站同时减载</text>
+<text x="752" y="209.7" font-size="12" fill="#646A73" text-anchor="middle">约 1,500 MW，1,260 MW 数小</text>
+<text x="752" y="228.7" font-size="12" fill="#646A73" text-anchor="middle">时未回</text>
+<rect x="648" y="266" width="208" height="84" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="752" y="303.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">单次失负荷</text>
+<text x="752" y="323.2" font-size="12" fill="#646A73" text-anchor="middle">不超过 300 MW</text>
+<rect x="952" y="162" width="208" height="84" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="1056" y="199.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">穿越与恢复要求</text>
+<text x="1056" y="219.2" font-size="12" fill="#646A73" text-anchor="middle">建模 · PMU · 爬坡限值</text>
+<text x="291" y="195" font-size="12" fill="#646A73" text-anchor="middle">站侧未跳闸</text>
+<text x="595" y="195" font-size="12" fill="#646A73" text-anchor="middle">同时动作</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：NERC 事件评审（2025-01）、NERC LLTF 白皮书（2025-07）、NERC Level 2 Alert（2025-09）</text>
+</svg>

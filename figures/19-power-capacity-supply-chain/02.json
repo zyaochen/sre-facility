@@ -1,0 +1,16 @@
+{
+ "type": "bars",
+ "title": "发电项目从申请到投运的中位数，从 22 个月拉长到 61 个月",
+ "subtitle": "前三行按投运年份统计，后四行按项目规模统计（2010 年以来投运的样本）；单位：月",
+ "source": "来源：LBNL Queued Up 2026 Edition（数据截至 2025 年底）",
+ "unit": " 个月",
+ "rows": [
+  {"label": "2008 年投运的项目", "value": 22, "tone": "base"},
+  {"label": "2015 年投运的项目", "value": 36, "tone": "base"},
+  {"label": "2025 年投运的项目", "value": 61, "tone": "risk", "note": "超过 5 年"},
+  {"label": "规模 < 5 MW", "value": 20, "tone": "base"},
+  {"label": "规模 5–20 MW", "value": 34, "tone": "base"},
+  {"label": "规模 100–200 MW", "value": 54, "tone": "base"},
+  {"label": "规模 200 MW 以上", "value": 59, "tone": "main", "note": "约 5 年"}
+ ]
+}

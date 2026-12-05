@@ -1,0 +1,59 @@
+{
+ "type": "tree",
+ "title": "闪断 64 分钟后才到最后 5 台冷机，触发高温进水闭锁",
+ "subtitle": "Microsoft Azure Australia East（2023-08-30 UTC，VVTQ-J98）电压暂降引发冷机跳机与 107 小时恢复因果树",
+ "source": "来源：Microsoft Azure PIR（Tracking ID: VVTQ-J98）、本篇 calc/06.py",
+ "root": {
+  "label": "08:41 雷击电压暂降",
+  "sub": "距园区约 18 英里 · 13 台冷机未自启",
+  "tone": "main",
+  "children": [
+   {
+    "label": "群控时序缺陷",
+    "sub": "负载渐增暴露控制漏洞",
+    "tone": "contrast",
+    "children": [
+     {
+      "label": "08:43 自动重启失败",
+      "sub": "13 台需人工上屋顶复位"
+     },
+     {
+      "label": "09:09 起按相邻顺序人工复位",
+      "sub": "未按机房热负载紧急度排序"
+     }
+    ]
+   },
+   {
+    "label": "09:45 高温进水闭锁",
+    "sub": "64 min 抵达最后 5 台（N=4/7）",
+    "tone": "risk",
+    "emph": true,
+    "children": [
+     {
+      "label": "10:30 硬件过热自关机",
+      "sub": "7 套存储单元离线"
+     },
+     {
+      "label": "11:34 主动关停两个数据大厅",
+      "sub": "降温后 12:12 重启 5 台冷机"
+     }
+    ]
+   },
+   {
+    "label": "有状态长尾恢复",
+    "sub": "15:10 硬件全复电（6 h 29 min）",
+    "tone": "base",
+    "children": [
+     {
+      "label": "08-31 05:00 VM 全恢复",
+      "sub": "历时 20 h 19 min"
+     },
+     {
+      "label": "09-03 20:00 SQL 疏散完",
+      "sub": "总历时 107 h 19 min"
+     }
+    ]
+   }
+  ]
+ }
+}

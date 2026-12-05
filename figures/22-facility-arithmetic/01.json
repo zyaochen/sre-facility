@@ -1,0 +1,57 @@
+{
+ "type": "table",
+ "title": "七组 30 个子命令，每组回答一类设施问题",
+ "subtitle": "第 1–7 章各对应一组；FAC-17、FAC-18 待写，公式不在本表",
+ "source": "来源：本篇 tools/arith.py 与第 1–7 章",
+ "columns": [
+  "章",
+  "公式组",
+  "子命令",
+  "对应正文篇"
+ ],
+ "rows": [
+  [
+   "1",
+   "供电冗余与可用性",
+   "nplus afterloss chain series parallel downtime betakoon",
+   "FAC-01、FAC-04"
+  ],
+  [
+   "2",
+   "UPS、柴发与配电",
+   "relay gensets battlife kva3 neutral",
+   "FAC-02、FAC-03"
+  ],
+  [
+   "3",
+   "风冷",
+   "airflow bypass fan",
+   "FAC-05"
+  ],
+  [
+   "4",
+   "液冷与失冷",
+   "liquid hammer rise tes",
+   "FAC-07、FAC-08"
+  ],
+  [
+   "5",
+   "灾害与故障域",
+   "returnperiod rtt maxdist commoncause",
+   "FAC-10、FAC-11"
+  ],
+  [
+   "6",
+   "硬件机群",
+   "afr mtbf arrhenius sample spares",
+   "FAC-13、FAC-14、FAC-15"
+  ],
+  [
+   "7",
+   "容量规划与能效",
+   "trigger wue",
+   "FAC-19、FAC-20"
+  ]
+ ],
+ "tone": "main"
+}

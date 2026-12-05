@@ -1,0 +1,42 @@
+{
+ "type": "tree",
+ "title": "共因来自三类耦合：硬件相同、操作相同、环境相同",
+ "subtitle": "分类按 NUREG/CR-5485 第 4.1.2 节；叶子是本书各篇公开复盘里对应的设施例子",
+ "source": "来源：NUREG/CR-5485；AWS 2011、2012、2016，Cloudflare 2023，Google 2024、2026 官方复盘",
+ "root": {
+  "label": "共因失效",
+  "sub": "β = 共因占单路故障的比例",
+  "tone": "main",
+  "children": [
+   {
+    "label": "硬件耦合",
+    "sub": "设计、制造与安装",
+    "tone": "base",
+    "children": [
+     {"label": "主备 PLC 同一程序", "sub": "Google 2026"},
+     {"label": "同品牌同期安装的柴发与切换设备", "sub": "AWS 2012"},
+     {"label": "同款 DRUPS 与断路器", "sub": "AWS 2016"}
+    ]
+   },
+   {
+    "label": "操作耦合",
+    "sub": "维护、测试、人员",
+    "tone": "base",
+    "children": [
+     {"label": "单路维护状态", "sub": "Google 2026"},
+     {"label": "同一班组同日动两路", "sub": "错开维护"}
+    ]
+   },
+   {
+    "label": "环境耦合",
+    "sub": "位置与外部条件",
+    "tone": "base",
+    "children": [
+     {"label": "同一次电压暂降", "sub": "AWS 2016"},
+     {"label": "同一处电弧拖累制冷", "sub": "Google 2024"},
+     {"label": "接地保护停掉全部柴发", "sub": "Cloudflare 2023（复盘推测）"}
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "table",
+ "title": "压力测试矩阵：每类部件一种负载、一组判定信号",
+ "subtitle": "判定看计数器的前后差值和结果比对，跑完没宕机不算通过",
+ "source": "来源：stressapptest、OpenDCDiag、smartctl、fio、Linux 内核网络统计、NVIDIA DCGM 与 nccl-tests 文档",
+ "columns": ["部件", "负载", "判定信号", "不通过时"],
+ "rows": [
+  ["CPU", "stressapptest、OpenDCDiag", "比对错误为 0，无 MCE", "隔离复测"],
+  ["内存", "stressapptest 近全内存", "EDAC CE 与 UE 差值为 0", "隔离复测"],
+  ["磁盘与 SSD", "自检加 fio 校验", "校验错误为 0，SMART 不增", "退回"],
+  ["网卡与线缆", "满载流量", "CRC 差值为 0，速率达标", "换线缆光模块"],
+  ["GPU", "DCGM r3 或 r4", "Xid、显存错误、PCIe 重放", "维修复测"],
+  ["多机互联", "nccl-tests all-reduce", "busbw 不离群", "二分定位"]
+ ]
+}

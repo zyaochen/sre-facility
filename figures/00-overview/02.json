@@ -1,0 +1,49 @@
+{
+  "type": "tree",
+  "title": "按设施症状先找维度，再翻对应篇目与清单",
+  "subtitle": "先分清是断电、过温、几个故障域一起坏，还是同一批硬件一起坏，再按叶子上的篇号读",
+  "source": "来源：SRE-Facility 阅读路径与 FAC-21 清单总表",
+  "root": {
+    "label": "设施侧出了事",
+    "sub": "22 篇 · 242 项检查",
+    "tone": "main",
+    "children": [
+      {
+        "label": "断电后负载掉了",
+        "sub": "电力连续性",
+        "tone": "base",
+        "children": [
+          { "label": "柴发没接上负载", "sub": "FAC-02 / FAC-01" },
+          { "label": "检修时另一路跳闸", "sub": "FAC-12 / FAC-03" }
+        ]
+      },
+      {
+        "label": "失冷或局部过热",
+        "sub": "热余量",
+        "tone": "risk",
+        "children": [
+          { "label": "冷机停了几分钟过温", "sub": "FAC-08 / FAC-06" },
+          { "label": "冷量够仍有热点", "sub": "FAC-05 / FAC-07" }
+        ]
+      },
+      {
+        "label": "几个可用区一起停",
+        "sub": "物理故障域",
+        "tone": "base",
+        "children": [
+          { "label": "同楼同管道共因", "sub": "FAC-11 / FAC-09" },
+          { "label": "雷击洪水地震预警", "sub": "FAC-10 / FAC-11" }
+        ]
+      },
+      {
+        "label": "同批硬件一起坏",
+        "sub": "硬件可靠性",
+        "tone": "base",
+        "children": [
+          { "label": "AFR 高或批次失效", "sub": "FAC-13 / FAC-14" },
+          { "label": "备件见底或固件漂移", "sub": "FAC-15 / FAC-16" }
+        ]
+      }
+    ]
+  }
+}

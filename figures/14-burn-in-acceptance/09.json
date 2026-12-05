@@ -1,0 +1,14 @@
+{
+ "type": "milestones",
+ "title": "通电小时缺陷的公告先于到点，升级窗口以月计",
+ "subtitle": "红色为到点失效的时间；HN 一项为运营方认同的假说，未经厂商确认",
+ "source": "来源：HPE 公告 a00092491 与 a00097382、Dell D417 下载页、Cisco FN70545、Hacker News 运营方说明",
+ "items": [
+  {"when": "2019-11-22", "title": "HPE 32,768 h", "lines": ["固件早于 HPD8"], "tone": "base"},
+  {"when": "2020-02-13", "title": "Dell D417", "lines": ["索引检查差一位"], "tone": "base"},
+  {"when": "2020-03-20", "title": "HPE 40,000 h", "lines": ["固件早于 HPD7"], "tone": "base"},
+  {"when": "2020-04-23", "title": "Cisco FN70545", "lines": ["修复固件 C405"], "tone": "base"},
+  {"when": "2020-10", "title": "最早到点", "lines": ["HPE 按出货推算"], "tone": "risk"},
+  {"when": "2022-07-08", "title": "HN 主备失效", "lines": ["39,984–40,032 h"], "tone": "risk"}
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "type": "tree",
+ "title": "算式和现场对不上时，先查哪条前提没成立",
+ "subtitle": "8.2 节的六种误用归到五条前提；叶子是正文篇里打破该前提的情形",
+ "source": "来源：本篇第 1–8 章",
+ "root": {
+  "label": "算式与现场不符",
+  "sub": "先找不成立的前提",
+  "tone": "main",
+  "children": [
+   {
+    "label": "独立",
+    "sub": "parallel returnperiod afr spares",
+    "tone": "base",
+    "children": [
+     {
+      "label": "共用开关柜与保护"
+     },
+     {
+      "label": "同一场风暴"
+     },
+     {
+      "label": "同批次同固件"
+     }
+    ]
+   },
+   {
+    "label": "均分与平衡",
+    "sub": "afterloss kva3 neutral",
+    "tone": "base",
+    "children": [
+     {
+      "label": "接线不均"
+     },
+     {
+      "label": "单相过载"
+     }
+    ]
+   },
+   {
+    "label": "需求即送达",
+    "sub": "airflow liquid",
+    "tone": "base",
+    "children": [
+     {
+      "label": "旁通与回流"
+     },
+     {
+      "label": "滤芯脏堵"
+     }
+    ]
+   },
+   {
+    "label": "口径",
+    "sub": "downtime mtbf wue",
+    "tone": "base",
+    "children": [
+     {
+      "label": "设施停机与服务停机"
+     },
+     {
+      "label": "耗水的分子分母"
+     }
+    ]
+   },
+   {
+    "label": "参数不变",
+    "sub": "trigger tes",
+    "tone": "base",
+    "children": [
+     {
+      "label": "交付周期变长"
+     },
+     {
+      "label": "水泵停转"
+     }
+    ]
+   }
+  ]
+ }
+}

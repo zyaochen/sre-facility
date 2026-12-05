@@ -1,0 +1,13 @@
+{
+ "type": "bars",
+ "title": "电源线附近的雷击，次数约是直击楼体的 27 倍",
+ "subtitle": "示意：120 × 60 × 15 m 的孤立机房，地闪密度 3.0 次/km²·年，进线按最坏 1,000 m、乡村环境计",
+ "source": "来源：IEC 62305-2 附录 A（经 DEHN Lightning Protection Guide 转引）、本篇 calc/10.py",
+ "unit": " 次/年",
+ "rows": [
+  {"label": "直击楼体 N_D", "value": 0.0893, "tone": "base", "note": "约 11.2 年一次"},
+  {"label": "直击中压架空线 N_L", "value": 0.024, "tone": "base"},
+  {"label": "中压埋地线附近 N_I", "value": 1.2, "tone": "main"},
+  {"label": "中压架空线附近 N_I", "value": 2.4, "tone": "risk", "note": "约 27 倍"}
+ ]
+}

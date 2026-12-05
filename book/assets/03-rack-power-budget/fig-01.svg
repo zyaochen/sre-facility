@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">两条 415 V 30 A 的 PDU，常态可用预算只有 14.4 kVA</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">北美 A/B 各一条 415 V 三相 30 A（wye）机柜 PDU，逐层扣掉 2N、80% 持续负载与相不平衡后的机柜预算</text>
+<text x="200.4" y="176.5" font-size="14" fill="#1F2329" text-anchor="end">A+B 两条按额定电流</text>
+<rect x="214.4" y="157.6" width="945.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="214.4" y="157.6" width="737.6" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="960" y="176.1" font-size="13" fill="#646A73">43.1 kVA</text>
+<text x="200.4" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">2N：只按单侧算</text>
+<rect x="214.4" y="199.6" width="945.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="214.4" y="199.6" width="369" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="591.4" y="218.1" font-size="13" fill="#646A73">21.56 kVA</text>
+<text x="200.4" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">北美 80% 持续负载</text>
+<rect x="214.4" y="241.6" width="945.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="214.4" y="241.6" width="295.2" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="517.6" y="260.1" font-size="13" fill="#D46B08" font-weight="bold">17.25 kVA</text>
+<text x="605.1" y="260.1" font-size="13" fill="#646A73">· 每路常态 8.63</text>
+<text x="200.4" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">三相 40/30/30 不平衡</text>
+<rect x="214.4" y="283.6" width="945.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="214.4" y="283.6" width="246.5" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="468.8" y="302.1" font-size="13" fill="#D83931" font-weight="bold">14.4 kVA</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：iPDU Handbook、NEC 210.20(A)（经 IAEI）、本篇 calc/03.py；40/30/30 为示意分配</text>
+</svg>

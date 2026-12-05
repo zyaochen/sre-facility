@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">有备件离池 29 小时，等返修件要 77 小时</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意参数：检测与自动修复 1 h，等每日巡检 24 h，换件 1 h，验证 3 h；无现场备件时另等 48 h 到件</text>
+<rect x="40" y="137" width="14" height="14" rx="3" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="62" y="149" font-size="13" fill="#646A73">换件 1 h</text>
+<rect x="144.4" y="137" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="166.4" y="149" font-size="13" fill="#646A73">验证 3 h</text>
+<rect x="248.9" y="137" width="14" height="14" rx="3" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="270.9" y="149" font-size="13" fill="#646A73">等件 48 h</text>
+<rect x="361.1" y="137" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="383.1" y="149" font-size="13" fill="#646A73">坏件返修在途</text>
+<text x="128.2" y="200" font-size="14" fill="#1F2329" text-anchor="end">有现场备件</text>
+<rect x="143.2" y="178" width="10" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<rect x="155.2" y="178" width="285.7" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="298.1" y="199.5" font-size="13" fill="#646A73" text-anchor="middle">等巡检</text>
+<rect x="442.9" y="178" width="10" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<rect x="454.9" y="178" width="34" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="471.9" y="199.5" font-size="12" fill="#2EA121" text-anchor="middle">验证</text>
+<text x="128.2" y="244" font-size="14" fill="#1F2329" text-anchor="end">无现场备件</text>
+<rect x="143.2" y="222" width="10" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<rect x="155.2" y="222" width="285.7" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="298.1" y="243.5" font-size="13" fill="#646A73" text-anchor="middle">等巡检</text>
+<rect x="442.9" y="222" width="573.4" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="729.6" y="243.5" font-size="13" fill="#D83931" text-anchor="middle">等返修件到货</text>
+<rect x="1018.4" y="222" width="10" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<rect x="1030.3" y="222" width="34" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="1047.3" y="243.5" font-size="12" fill="#2EA121" text-anchor="middle">验证</text>
+<text x="128.2" y="288" font-size="14" fill="#1F2329" text-anchor="end">坏件 RMA</text>
+<rect x="454.9" y="266" width="645.4" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="777.6" y="287.5" font-size="13" fill="#646A73" text-anchor="middle">在途 14 天，不占机器</text>
+<polyline points="142.2,318 1119.3,318" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,312 1129.3,318 1119.3,324" fill="#8F959E"/>
+<line x1="142.2" y1="314" x2="142.2" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="142.2" y="338" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="262.1" y1="314" x2="262.1" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="262.1" y="338" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<line x1="382" y1="314" x2="382" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="382" y="338" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<line x1="501.9" y1="314" x2="501.9" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="501.9" y="338" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<line x1="621.7" y1="314" x2="621.7" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="621.7" y="338" font-size="12" fill="#646A73" text-anchor="middle">40</text>
+<line x1="741.6" y1="314" x2="741.6" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="741.6" y="338" font-size="12" fill="#646A73" text-anchor="middle">50</text>
+<line x1="861.5" y1="314" x2="861.5" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="861.5" y="338" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<line x1="981.4" y1="314" x2="981.4" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="981.4" y="338" font-size="12" fill="#646A73" text-anchor="middle">70</text>
+<line x1="1101.3" y1="314" x2="1101.3" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="338" font-size="12" fill="#646A73" text-anchor="middle">80</text>
+<text x="1137.3" y="322.5" font-size="12" fill="#646A73">h</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文示意算例（calc/15.py）；巡检节奏与换件工时取自 Barroso 等（第 3 版），验证时长取自 Lin 等（DSN-W 2018）</text>
+</svg>

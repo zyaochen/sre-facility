@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 490" width="1200" height="490">
+<rect x="0" y="0" width="1200" height="490" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">82 秒里 6 次故障，第 3 次跌落时约 1,260 MW 离网</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">2024-07-10 美国东部互联电网 230 kV 线路避雷器故障，自动重合闸每端 3 次；时刻为相对首次故障的秒数</text>
+<line x1="40" y1="277" x2="1160" y2="277" stroke="#C9CDD4" stroke-width="2"/>
+<line x1="133.3" y1="269" x2="133.3" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="44.1" y="128" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="133.3" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="60.1" y="156.6" font-size="13" fill="#D83931" font-weight="bold">+0.0 s</text>
+<text x="60.1" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">避雷器故障</text>
+<text x="60.1" y="205.6" font-size="13" fill="#646A73">跌落 42 ms</text>
+<line x1="320" y1="285" x2="320" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="230.8" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="milestone"/>
+<circle cx="320" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="246.8" y="333.6" font-size="13" fill="#D83931" font-weight="bold">+0.5 s</text>
+<text x="246.8" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">两端同时重合闸</text>
+<text x="246.8" y="382.6" font-size="13" fill="#646A73">跌落 66 ms</text>
+<line x1="506.7" y1="269" x2="506.7" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="417.5" y="128" width="178.4" height="121" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="milestone"/>
+<circle cx="506.7" cy="277" r="13" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<circle cx="506.7" cy="277" r="7" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<text x="433.5" y="156.6" font-size="13" fill="#D83931" font-weight="bold">+15.9 s</text>
+<text x="433.5" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">A 端第 2 次</text>
+<text x="433.5" y="205.6" font-size="13" fill="#646A73">跌落 58 ms</text>
+<text x="433.5" y="225.6" font-size="13" fill="#646A73">约 1,260 MW 离网</text>
+<line x1="693.3" y1="285" x2="693.3" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="604.1" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="693.3" cy="277" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="620.1" y="333.6" font-size="13" fill="#646A73" font-weight="bold">+21.3 s</text>
+<text x="620.1" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">B 端第 2 次</text>
+<text x="620.1" y="382.6" font-size="13" fill="#646A73">跌落 50 ms</text>
+<line x1="880" y1="269" x2="880" y2="249" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="790.8" y="128" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="880" cy="277" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="806.8" y="156.6" font-size="13" fill="#646A73" font-weight="bold">+76.2 s</text>
+<text x="806.8" y="184.1" font-size="16" fill="#1F2329" font-weight="bold">A 端第 3 次</text>
+<text x="806.8" y="205.6" font-size="13" fill="#646A73">跌落 66 ms</text>
+<line x1="1066.7" y1="285" x2="1066.7" y2="305" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="977.5" y="305" width="178.4" height="121" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="milestone"/>
+<circle cx="1066.7" cy="277" r="7" fill="#BBBFC4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="993.5" y="333.6" font-size="13" fill="#646A73" font-weight="bold">+81.7 s</text>
+<text x="993.5" y="361.1" font-size="16" fill="#1F2329" font-weight="bold">B 端第 3 次</text>
+<text x="993.5" y="382.6" font-size="13" fill="#646A73">跌落 59 ms</text>
+<text x="993.5" y="402.6" font-size="13" fill="#646A73">线路闭锁</text>
+<text x="40" y="466" font-size="12" fill="#646A73" data-role="source">来源：NERC Incident Review（2025-01-08）表 1，本篇 calc/20.py</text>
+</svg>

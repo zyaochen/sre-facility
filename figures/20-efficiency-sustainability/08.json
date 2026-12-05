@@ -1,0 +1,106 @@
+{
+ "type": "timeline",
+ "title": "ECO 模式下，电网跌落要穿过 UPS 1–16 ms 才被接住",
+ "subtitle": "同一次电压跌落在两种 UPS 运行方式下的毫秒级经过；IEC 62040-3 第 3 类允许最长 10 ms 中断，竖线为设备耐受边界",
+ "source": "来源：Schneider WP 157、Schneider WP 1（IEC 62040-3 分类）、ITI（CBEMA）曲线应用说明",
+ "axis": {
+  "min": 0,
+  "max": 24,
+  "ticks": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24
+  ],
+  "unit": "ms"
+ },
+ "lanes": [
+  {
+   "label": "电网",
+   "spans": [
+    {
+     "start": 0,
+     "end": 24,
+     "text": "电压跌落持续中",
+     "tone": "risk"
+    }
+   ]
+  },
+  {
+   "label": "在线双变换",
+   "spans": [
+    {
+     "start": 0,
+     "end": 24,
+     "text": "逆变器一直在供电，0 ms 转换",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "ECO 模式 UPS",
+   "spans": [
+    {
+     "start": 0,
+     "end": 16,
+     "text": "检测→判断→逆变器起动→切换",
+     "tone": "contrast",
+     "emph": true
+    },
+    {
+     "start": 16,
+     "end": 24,
+     "text": "逆变器带载",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "label": "下游负载",
+   "spans": [
+    {
+     "start": 0,
+     "end": 16,
+     "text": "跌落直接到达负载",
+     "tone": "risk",
+     "dashed": true
+    },
+    {
+     "start": 16,
+     "end": 24,
+     "text": "恢复",
+     "tone": "good"
+    }
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "at": 8,
+   "label": "变压器可能饱和",
+   "tone": "risk"
+  },
+  {
+   "at": 20,
+   "label": "ITIC 掉电上限",
+   "tone": "main"
+  }
+ ],
+ "legend": [
+  {
+   "label": "扰动或暴露",
+   "tone": "risk"
+  },
+  {
+   "label": "切换过程",
+   "tone": "contrast"
+  },
+  {
+   "label": "受保护",
+   "tone": "good"
+  }
+ ]
+}

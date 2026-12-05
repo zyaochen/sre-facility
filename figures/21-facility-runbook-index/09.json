@@ -1,0 +1,14 @@
+{
+ "type": "flow",
+ "title": "把公开事故改成演练题：从放大器出发，用清单项验收",
+ "subtitle": "五步依次进行；最后一步的产出是对清单的一次修改",
+ "source": "来源：本篇第 6.2 节",
+ "numbered": true,
+ "steps": [
+  {"title": "选案例", "lines": ["记下放大器与失效防线"], "tone": "base"},
+  {"title": "找同构点", "lines": ["用清单项列出同类对象"], "tone": "base"},
+  {"title": "写假设", "lines": ["可证伪，带中止条件"], "tone": "base"},
+  {"title": "小范围注入", "lines": ["一台、一个插座"], "tone": "base"},
+  {"title": "验收并回填", "lines": ["结果写回清单判据"], "tone": "good", "emph": true}
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "type": "compare",
+ "title": "Novec 1230 没能阻止爆燃，喷水保住了相邻单元",
+ "subtitle": "UL FSRI 安装级试验：28.9 kWh 起始单元加左侧、前方两台目标单元，置于带泄爆口的集装箱",
+ "source": "来源：UL FSRI《UL 9540A Installation Level Tests with Outdoor Lithium-ion ESS Mockups》(2021)",
+ "cards": [
+  {
+   "id": "①",
+   "title": "Test 1 无灭火",
+   "subtitle": "基准",
+   "tone": "base",
+   "verdict": "两台单元全部失控",
+   "rows": [
+    ["爆燃", "30 秒局部爆燃"],
+    ["起始单元", "全部模组失控"],
+    ["左侧目标", "3 小时内全部失控"],
+    ["前方目标", "未失控但超温"]
+   ]
+  },
+  {
+   "id": "②",
+   "title": "Test 2 Novec 1230",
+   "subtitle": "设计浓度 8.0%",
+   "tone": "base",
+   "verdict": "喷放 43 分钟后爆燃",
+   "rows": [
+    ["爆燃", "首次失控后 44 分钟"],
+    ["起始单元", "全部模组失控"],
+    ["左侧目标", "全部模组失控"],
+    ["前方目标", "未失控但超温"]
+   ]
+  },
+  {
+   "id": "③",
+   "title": "Test 3 喷水",
+   "subtitle": "0.5 gpm/ft²，即 20.4 mm/min",
+   "tone": "main",
+   "primary": true,
+   "verdict": "相邻单元基本保住",
+   "rows": [
+    ["爆燃", "42 分钟，喷水期间"],
+    ["起始单元", "喷水时仍在蔓延"],
+    ["左侧目标", "停水后 1 个模组失控"],
+    ["前方目标", "满足温度判据"]
+   ]
+  }
+ ]
+}

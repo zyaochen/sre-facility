@@ -1,0 +1,34 @@
+{
+ "type": "bars",
+ "title": "2N 的年停机由共因和共用件决定",
+ "subtitle": "单路年停机 472.9 分钟的示意供电路径；β 因子按 NUREG/CR-5485，共用开关柜可用性 0.99995",
+ "source": "来源：本篇 1.4、1.7 节的 series 与 betakoon 输出；路径参数为 FAC-01 示意值",
+ "unit": " 分钟/年",
+ "rows": [
+  {
+   "label": "两路独立",
+   "value": 0.43,
+   "tone": "good"
+  },
+  {
+   "label": "β = 1%",
+   "value": 5.15,
+   "tone": "base"
+  },
+  {
+   "label": "β = 5%",
+   "value": 24.03,
+   "tone": "main"
+  },
+  {
+   "label": "独立 2N + 共用开关柜",
+   "value": 26.7,
+   "tone": "contrast"
+  },
+  {
+   "label": "β = 10%",
+   "value": 47.64,
+   "tone": "risk"
+  }
+ ]
+}

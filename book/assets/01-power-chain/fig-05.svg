@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">2N 每路多带 10 个点，失去一路后就要扛 120%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">常态负载率与失去一路（或一套）后幸存者的负载率；虚线是 100% 额定</text>
+<rect x="198.5" y="130" width="12" height="12" rx="3" fill="#BBBFC4"/>
+<text x="216.5" y="141" font-size="13" fill="#646A73">常态</text>
+<rect x="274.1" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="292.1" y="141" font-size="13" fill="#646A73">失去一路后</text>
+<text x="184.5" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">2N 每路 50%</text>
+<rect x="198.5" y="160" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="160" width="370.9" height="20" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="577.4" y="174.5" font-size="13" fill="#646A73">50%</text>
+<rect x="198.5" y="184" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="184" width="741.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="948.3" y="198.5" font-size="13" fill="#646A73">100%</text>
+<text x="184.5" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">2N 每路 60%</text>
+<rect x="198.5" y="224" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="224" width="445.1" height="20" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="651.6" y="238.5" font-size="13" fill="#646A73">60%</text>
+<rect x="198.5" y="248" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="248" width="890.1" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1096.7" y="262.5" font-size="13" fill="#646A73">120%</text>
+<text x="184.5" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">三路 DR 每路 66.7%</text>
+<rect x="198.5" y="288" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="288" width="494.8" height="20" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="701.3" y="302.5" font-size="13" fill="#646A73">66.7%</text>
+<rect x="198.5" y="312" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="312" width="741.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="948.3" y="326.5" font-size="13" fill="#646A73">100%</text>
+<text x="184.5" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">三路 DR 每路 70%</text>
+<rect x="198.5" y="352" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="352" width="519.2" height="20" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="725.8" y="366.5" font-size="13" fill="#646A73">70%</text>
+<rect x="198.5" y="376" width="961.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="198.5" y="376" width="778.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="985.4" y="390.5" font-size="13" fill="#646A73">105%</text>
+<line x1="940.3" y1="154" x2="940.3" y2="402" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="940.3" y="420" font-size="12" fill="#646A73" text-anchor="middle">额定 100%</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：本篇 calc/01.py，常态负载率为示意参数</text>
+</svg>

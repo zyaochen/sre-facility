@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">1% 的服务器占了 97.8% 的可纠正错误</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">错误数最多的一小部分设备占全部错误的比例；均值会被它们拉高几十倍</text>
+<text x="290.9" y="193.3" font-size="14" fill="#1F2329" text-anchor="end">Google 2009：错误最多的 20% 机器</text>
+<rect x="304.9" y="174.4" width="855.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="304.9" y="174.4" width="636.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="949.7" y="192.9" font-size="13" fill="#646A73">90%</text>
+<text x="984.2" y="192.9" font-size="13" fill="#646A73">· 超过 90%</text>
+<text x="290.9" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">Meta SSD：UE 最多的 10% 盘</text>
+<rect x="304.9" y="216.4" width="855.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="304.9" y="216.4" width="566" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="879" y="234.9" font-size="13" fill="#646A73">80%</text>
+<text x="913.4" y="234.9" font-size="13" fill="#646A73">· 超过 80%</text>
+<text x="290.9" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">Meta 内存：CE 最多的 1% 服务器</text>
+<rect x="304.9" y="258.4" width="855.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="304.9" y="258.4" width="692" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1004.9" y="276.9" font-size="13" fill="#D83931" font-weight="bold">97.8%</text>
+<text x="1062.2" y="276.9" font-size="13" fill="#646A73">· 超过 97.8%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Schroeder 等（SIGMETRICS 2009）、Meza 等（SIGMETRICS 2015、DSN 2015）</text>
+</svg>

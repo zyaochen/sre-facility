@@ -1,0 +1,43 @@
+{
+ "type": "bars",
+ "title": "共因 1% 时两区同时停机是独立的 11 倍",
+ "subtitle": "每区不可用度 u = 0.1%（示意）；标注为相对完全独立的倍数",
+ "source": "来源：本篇 5.4 节 commoncause 输出；FAC-11 第 4.1 节",
+ "unit": " 分钟/年",
+ "rows": [
+  {
+   "label": "β = 0",
+   "value": 0.53,
+   "tone": "good",
+   "note": "x1"
+  },
+  {
+   "label": "β = 0.5%",
+   "value": 3.15,
+   "tone": "base",
+   "note": "x6"
+  },
+  {
+   "label": "β = 1%",
+   "value": 5.77,
+   "tone": "main",
+   "note": "x11"
+  },
+  {
+   "label": "β = 5%",
+   "value": 26.75,
+   "tone": "contrast",
+   "note": "x51"
+  },
+  {
+   "label": "β = 10%",
+   "value": 52.99,
+   "tone": "risk",
+   "note": "x101"
+  }
+ ],
+ "ref": {
+  "value": 5.26,
+  "label": "五个九 5.26 分钟"
+ }
+}

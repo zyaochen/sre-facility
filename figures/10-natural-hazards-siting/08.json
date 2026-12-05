@@ -1,0 +1,14 @@
+{
+ "type": "milestones",
+ "title": "电网四次雷击之后，持久盘的恢复拖了三天",
+ "subtitle": "Google Compute Engine europe-west1-b 持久盘事件，时间为美国太平洋时间（PDT）",
+ "source": "来源：Google Cloud Status Dashboard，Incident #15056（2015）",
+ "items": [
+  {"when": "08-13 09:19", "title": "电网四次连续雷击", "lines": ["存储系统短暂失电", "辅助电源很快接上"], "tone": "risk"},
+  {"when": "08-13 13:00", "title": "易受影响的盘不到 1%", "lines": ["服务部分恢复", "建议从快照恢复"], "tone": "risk"},
+  {"when": "08-14 13:52", "title": "读失败的盘不到 0.1%", "lines": ["部分块读失败"], "tone": "main"},
+  {"when": "08-14 16:53", "title": "读失败的盘不到 0.05%", "lines": ["降低更新频率"], "tone": "main"},
+  {"when": "08-16 09:35", "title": "最后一次状态更新", "lines": ["窗口共 72 小时 10 分"], "tone": "good"},
+  {"when": "08-18 02:18", "title": "发布事后分析", "lines": ["永久丢失不到 0.000001%"], "tone": "good"}
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "type": "bars",
+ "title": "按群体峰值部署，可多放 7.0%–39.1% 的机器",
+ "subtitle": "按集群观测峰值（占单机实测峰值之和的比例）而不是单机峰值规划，同样功率预算能多放的机器比例 = 1/峰值 − 1",
+ "source": "来源：Fan、Weber、Barroso，ISCA 2007，表 2 与表 3；本篇 calc/03.py 重算",
+ "unit": "%",
+ "rows": [
+  {"label": "Websearch（峰值 93.5%）", "value": 7.0, "tone": "base"},
+  {"label": "Mapreduce（峰值 90.1%）", "value": 11.0, "tone": "base"},
+  {"label": "Webmail（峰值 86.5%）", "value": 15.6, "tone": "base"},
+  {"label": "三者混合（峰值 85.4%）", "value": 17.1, "tone": "main"},
+  {"label": "真实数据中心（峰值 71.9%）", "value": 39.1, "tone": "main"}
+ ]
+}

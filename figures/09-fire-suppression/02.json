@@ -1,0 +1,14 @@
+{
+ "type": "bars",
+ "title": "密闭 1,000 m³ 机房里两柜 BBU 全部热失控就越过可燃下限",
+ "subtitle": "示意：每柜 16.2 kWh，产气按上界 2 L/Wh，完全混合、不排风、不燃烧；虚线为可燃下限 6%",
+ "source": "来源：Sandia SAND2023-00556R、FM Global DS 5-32、本篇 calc/09.py",
+ "unit": "%",
+ "ref": {"value": 6, "label": "LFL 6%"},
+ "rows": [
+  {"label": "25% LFL 排风控制线", "value": 1.5, "tone": "good", "note": "NFPA 1 第 52 章"},
+  {"label": "1 柜失控（32.4 m³）", "value": 3.14, "tone": "contrast"},
+  {"label": "2 柜失控（64.8 m³）", "value": 6.09, "tone": "risk"},
+  {"label": "3 柜失控（97.2 m³）", "value": 8.86, "tone": "risk"}
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "bars",
+  "title": "两个副本放进同一栋楼，多数派停机时间变成 334 倍",
+  "subtitle": "每栋楼不可用度 0.1%（示意）下各种副本摆放的年期望停机分钟数，横轴为对数刻度",
+  "source": "来源：本文共因模型与 calc/11.py（示意）",
+  "unit": " 分钟/年",
+  "log": true,
+  "rows": [
+    {"label": "两区主备，完全独立", "value": 0.53, "tone": "good"},
+    {"label": "三楼各一副本，完全独立", "value": 1.58, "tone": "good"},
+    {"label": "两区主备，共因 1%", "value": 5.77, "tone": "base"},
+    {"label": "三楼各一副本，区域共因 1%", "value": 6.80, "tone": "base"},
+    {"label": "三副本中两个同楼", "value": 525.6, "tone": "risk", "note": "334 倍"}
+  ]
+}

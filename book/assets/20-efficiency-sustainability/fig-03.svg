@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">现场省下的水，在火电电网的发电侧又用回来</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每 kWh IT 电量对应的耗水；A 为蒸发冷却（PUE 1.15、WUE 0.30），B 为零蒸发风冷（PUE 1.35），均为示意设计</text>
+<rect x="242.5" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="260.5" y="141" font-size="13" fill="#646A73">现场 WUE</text>
+<rect x="352.5" y="130" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="370.5" y="141" font-size="13" fill="#646A73">含发电侧 WUEsource</text>
+<text x="228.5" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">A · 火电为主（EWIF 1.8）</text>
+<rect x="242.5" y="160" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="160" width="98.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="349.4" y="174.5" font-size="13" fill="#646A73">0.3 L/kWh</text>
+<rect x="242.5" y="184" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="184" width="781.5" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1032" y="198.5" font-size="13" fill="#646A73">2.37 L/kWh</text>
+<text x="228.5" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">B · 火电为主（EWIF 1.8）</text>
+<rect x="242.5" y="224" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="224" width="4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="254.5" y="238.5" font-size="13" fill="#646A73">0 L/kWh</text>
+<rect x="242.5" y="248" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="248" width="801.2" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1051.7" y="262.5" font-size="13" fill="#646A73">2.43 L/kWh</text>
+<text x="228.5" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">A · 风光为主（EWIF 0）</text>
+<rect x="242.5" y="288" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="288" width="98.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="349.4" y="302.5" font-size="13" fill="#646A73">0.3 L/kWh</text>
+<rect x="242.5" y="312" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="312" width="98.9" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="349.4" y="326.5" font-size="13" fill="#646A73">0.3 L/kWh</text>
+<text x="228.5" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">B · 风光为主（EWIF 0）</text>
+<rect x="242.5" y="352" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="352" width="4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="254.5" y="366.5" font-size="13" fill="#646A73">0 L/kWh</text>
+<rect x="242.5" y="376" width="917.5" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="242.5" y="376" width="4" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="254.5" y="390.5" font-size="13" fill="#646A73">0 L/kWh</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：The Green Grid WP#35（2011）公式与 EWIF 1.8 L/kWh（美国总体），本篇 calc/20.py</text>
+</svg>

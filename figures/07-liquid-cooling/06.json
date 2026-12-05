@@ -1,0 +1,69 @@
+{
+ "type": "tree",
+ "title": "二次侧失流与微渗漏集中发生在四类物理薄弱点",
+ "subtitle": "拆解 TCS 回路现场故障根因；红色与橙色分支在投运首年及换件窗口最易暴露",
+ "source": "来源：OCP ACS Leak Detection WP、OCP UQD v2.0.0、Schneider WP 210",
+ "root": {
+  "label": "TCS 二次侧故障",
+  "sub": "失流降频 · 渗漏腐蚀",
+  "tone": "main",
+  "children": [
+   {
+    "label": "快插接头 UQD",
+    "tone": "risk",
+    "emph": true,
+    "children": [
+     {
+      "label": "盲插公差未锁紧",
+      "sub": "单托盘断流或脱扣喷溅"
+     },
+     {
+      "label": "软管悬垂侧向力",
+      "sub": "密封圈变形致慢速滴漏"
+     }
+    ]
+   },
+   {
+    "label": "异种材料不兼容",
+    "tone": "contrast",
+    "children": [
+     {
+      "label": "铜铝同回路电偶腐蚀",
+      "sub": "阳极指数差 >0.4 V"
+     },
+     {
+      "label": "廉价 O 型圈溶胀",
+      "sub": "地板下慢渗长期丢液"
+     }
+    ]
+   },
+   {
+    "label": "微通道与滤芯积垢",
+    "children": [
+     {
+      "label": "主滤芯压差爬升",
+      "sub": "Flow/ΔP 比值持续下滑"
+     },
+     {
+      "label": "施工焊渣与生物膜",
+      "sub": "50 μm 翅片局部堵塞"
+     }
+    ]
+   },
+   {
+    "label": "气塞与药剂失衡",
+    "tone": "base",
+    "children": [
+     {
+      "label": "排气不净进泵气蚀",
+      "sub": "瞬态流量跌落触发高温"
+     },
+     {
+      "label": "补纯水冲淡缓蚀剂",
+      "sub": "电导率与 pH 偏离窗口"
+     }
+    ]
+   }
+  ]
+ }
+}

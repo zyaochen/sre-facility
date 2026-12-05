@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Tier 四级的差别在路径条数和两项检验，不在百分比</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">按 Uptime Tier Standard: Topology 表 1 与第 2 节整理；N 指承担 IT 负载所需的容量组件数</text>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="135.4" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="166.4" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="262.4" width="1118" height="42" fill="#F0F4FF"/>
+<line x1="40" y1="178.4" x2="1160" y2="178.4" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="220.4" x2="1159" y2="220.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="262.4" x2="1159" y2="262.4" stroke="#82A7FC" stroke-width="1"/>
+<line x1="41" y1="304.4" x2="1159" y2="304.4" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="134.4" width="1120" height="212" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">等级</text>
+<text x="263" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">容量组件</text>
+<text x="436.7" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">电力主干</text>
+<text x="609" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">关键配电</text>
+<text x="781.4" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">计划维护</text>
+<text x="971.3" y="161.4" font-size="14" fill="#1F2329" font-weight="bold">单次故障</text>
+<text x="58" y="204.3" font-size="14" fill="#1F2329">Tier I 基本容量</text>
+<text x="263" y="204.3" font-size="14" fill="#1F2329">N</text>
+<text x="436.7" y="204.3" font-size="14" fill="#1F2329">1 路</text>
+<text x="609" y="204.3" font-size="14" fill="#1F2329">1 路</text>
+<text x="781.4" y="204.3" font-size="14" fill="#1F2329">全站停机</text>
+<text x="971.3" y="204.3" font-size="14" fill="#1F2329">影响负载</text>
+<text x="58" y="246.3" font-size="14" fill="#1F2329">Tier II 冗余组件</text>
+<text x="263" y="246.3" font-size="14" fill="#1F2329">N+1</text>
+<text x="436.7" y="246.3" font-size="14" fill="#1F2329">1 路</text>
+<text x="609" y="246.3" font-size="14" fill="#1F2329">1 路</text>
+<text x="781.4" y="246.3" font-size="14" fill="#1F2329">路径检修要停机</text>
+<text x="971.3" y="246.3" font-size="14" fill="#1F2329">组件故障可能影响</text>
+<text x="58" y="288.3" font-size="14" fill="#245BDB" font-weight="bold">Tier III 并行维护</text>
+<text x="263" y="288.3" font-size="14" fill="#245BDB" font-weight="bold">N+1</text>
+<text x="436.7" y="288.3" font-size="14" fill="#245BDB" font-weight="bold">1 主 1 备</text>
+<text x="609" y="288.3" font-size="14" fill="#245BDB" font-weight="bold">2 路同时在用</text>
+<text x="781.4" y="288.3" font-size="14" fill="#245BDB" font-weight="bold">不影响负载</text>
+<text x="971.3" y="288.3" font-size="14" fill="#245BDB" font-weight="bold">可能影响负载</text>
+<text x="58" y="330.3" font-size="14" fill="#1F2329">Tier IV 容错</text>
+<text x="263" y="330.3" font-size="14" fill="#1F2329">故障后仍有 N</text>
+<text x="436.7" y="330.3" font-size="14" fill="#1F2329">2 路同时在用</text>
+<text x="609" y="330.3" font-size="14" fill="#1F2329">2 路同时在用</text>
+<text x="781.4" y="330.3" font-size="14" fill="#1F2329">不影响负载</text>
+<text x="971.3" y="330.3" font-size="14" fill="#1F2329">不影响负载</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Uptime Institute Tier Standard: Topology（2018）</text>
+</svg>

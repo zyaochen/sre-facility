@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">压力测试矩阵：每类部件一种负载、一组判定信号</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">判定看计数器的前后差值和结果比对，跑完没宕机不算通过</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">部件</text>
+<text x="263.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">负载</text>
+<text x="627.8" y="155" font-size="14" fill="#1F2329" font-weight="bold">判定信号</text>
+<text x="963.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">不通过时</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">CPU</text>
+<text x="263.9" y="197.9" font-size="14" fill="#1F2329">stressapptest、OpenDCDiag</text>
+<text x="627.8" y="197.9" font-size="14" fill="#1F2329">比对错误为 0，无 MCE</text>
+<text x="963.3" y="197.9" font-size="14" fill="#1F2329">隔离复测</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">内存</text>
+<text x="263.9" y="239.9" font-size="14" fill="#1F2329">stressapptest 近全内存</text>
+<text x="627.8" y="239.9" font-size="14" fill="#1F2329">EDAC CE 与 UE 差值为 0</text>
+<text x="963.3" y="239.9" font-size="14" fill="#1F2329">隔离复测</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">磁盘与 SSD</text>
+<text x="263.9" y="281.9" font-size="14" fill="#1F2329">自检加 fio 校验</text>
+<text x="627.8" y="281.9" font-size="14" fill="#1F2329">校验错误为 0，SMART 不增</text>
+<text x="963.3" y="281.9" font-size="14" fill="#1F2329">退回</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">网卡与线缆</text>
+<text x="263.9" y="323.9" font-size="14" fill="#1F2329">满载流量</text>
+<text x="627.8" y="323.9" font-size="14" fill="#1F2329">CRC 差值为 0，速率达标</text>
+<text x="963.3" y="323.9" font-size="14" fill="#1F2329">换线缆光模块</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">GPU</text>
+<text x="263.9" y="365.9" font-size="14" fill="#1F2329">DCGM r3 或 r4</text>
+<text x="627.8" y="365.9" font-size="14" fill="#1F2329">Xid、显存错误、PCIe 重放</text>
+<text x="963.3" y="365.9" font-size="14" fill="#1F2329">维修复测</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">多机互联</text>
+<text x="263.9" y="407.9" font-size="14" fill="#1F2329">nccl-tests all-reduce</text>
+<text x="627.8" y="407.9" font-size="14" fill="#1F2329">busbw 不离群</text>
+<text x="963.3" y="407.9" font-size="14" fill="#1F2329">二分定位</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：stressapptest、OpenDCDiag、smartctl、fio、Linux 内核网络统计、NVIDIA DCGM 与 nccl-tests 文档</text>
+</svg>

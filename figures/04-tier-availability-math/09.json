@@ -1,0 +1,14 @@
+{
+ "type": "milestones",
+ "title": "一台 PDU 电弧拖累供电和制冷，7 小时 39 分钟后才结束",
+ "subtitle": "Google Cloud europe-west3-c，2024-10-23 至 24 日，美国太平洋时间；括号内为距电弧的分钟数",
+ "source": "来源：Google Cloud 事故报告 e3yQSE1ysCGjCVEn2q1h；分钟数由 calc/04.py 相减",
+ "items": [
+  {"when": "18:22", "title": "PDU 电弧", "lines": ["部分失电", "制冷受影响"], "tone": "risk"},
+  {"when": "18:39", "title": "收到告警", "lines": ["VM 故障（17）"]},
+  {"when": "20:43", "title": "主动下电", "lines": ["防热损伤并导流", "（141）"], "tone": "contrast"},
+  {"when": "21:44", "title": "恢复供电", "lines": ["负载转离故障部件", "（202）"]},
+  {"when": "00:30", "title": "流量放回", "lines": ["逐步引入（368）"]},
+  {"when": "02:01", "title": "事件结束", "lines": ["共 459 分钟"], "tone": "good"}
+ ]
+}

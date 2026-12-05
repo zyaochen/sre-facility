@@ -1,0 +1,49 @@
+{
+ "type": "milestones",
+ "title": "控制系统与 PLC 双重无响应，东京机房过热 165 分钟",
+ "subtitle": "AWS AP-NORTHEAST-1 2019-08-23（JST）：默认最大制冷与人工排风同时被 AHU PLC 阻断",
+ "source": "来源：AWS 东京区域服务事件摘要（2019-08-23）",
+ "items": [
+  {
+   "when": "切换前",
+   "title": "控制主机切换",
+   "lines": [
+    "第三方逻辑缺陷引发通信过载"
+   ],
+   "tone": "base"
+  },
+  {
+   "when": "12:36",
+   "title": "过热自动关机",
+   "lines": [
+    "最大制冷与 purge 排风均未生效"
+   ],
+   "tone": "risk",
+   "now": true
+  },
+  {
+   "when": "13:21",
+   "title": "幂等令牌报错",
+   "lines": [
+    "Auto Scaling 扩容受阻 90 分钟"
+   ],
+   "tone": "risk"
+  },
+  {
+   "when": "15:21",
+   "title": "重置 AHU PLC",
+   "lines": [
+    "165 分钟后制冷恢复、室温回落"
+   ],
+   "tone": "main"
+  },
+  {
+   "when": "18:30",
+   "title": "多数实例恢复",
+   "lines": [
+    "历时 354 分钟，少量受损机器退役"
+   ],
+   "tone": "good"
+  }
+ ]
+}

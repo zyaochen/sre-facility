@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">2N 检修一路时，系统退化为 N，再坏一处就掉电</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Tier III 与 Tier IV 都允许维护期风险升高；下方小字是每个状态下还剩的冗余</text>
+<rect x="40" y="172" width="181.2" height="118" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<circle cx="197.2" cy="198" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="197.2" y="202.5" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">正常 2N</text>
+<text x="60" y="241.9" font-size="14" fill="#646A73">A、B 两路各带一半</text>
+<text x="60" y="263.9" font-size="14" fill="#646A73">能容忍一路故障</text>
+<rect x="352.9" y="172" width="181.2" height="118" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="step"/>
+<circle cx="510.1" cy="198" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="510.1" y="202.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="372.9" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">B 路检修</text>
+<text x="372.9" y="241.9" font-size="14" fill="#646A73">A 路单独带全部负载</text>
+<text x="372.9" y="263.9" font-size="14" fill="#646A73">冗余降为 0</text>
+<rect x="665.9" y="172" width="181.2" height="118" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="step"/>
+<circle cx="823.1" cy="198" r="13" fill="#FEF1F1" stroke="#F54A45" stroke-width="2"/>
+<text x="823.1" y="202.5" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">3</text>
+<text x="685.9" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">A 路故障</text>
+<text x="685.9" y="241.9" font-size="14" fill="#646A73">负载失电</text>
+<text x="685.9" y="263.9" font-size="14" fill="#646A73">等待回切或修复</text>
+<rect x="978.8" y="172" width="181.2" height="118" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="198" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="1136" y="202.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">4</text>
+<text x="998.8" y="212.3" font-size="18" fill="#1F2329" font-weight="bold">恢复</text>
+<text x="998.8" y="241.9" font-size="14" fill="#646A73">撤回 B 路检修</text>
+<text x="998.8" y="263.9" font-size="14" fill="#646A73">或修好 A 路</text>
+<polyline points="227.2,231 336.9,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="336.9,225 346.9,231 336.9,237" fill="#8F959E"/>
+<text x="287.1" y="222" font-size="12" fill="#646A73" text-anchor="middle">计划开工</text>
+<polyline points="540.1,231 649.9,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="649.9,225 659.9,231 649.9,237" fill="#8F959E"/>
+<text x="600" y="222" font-size="12" fill="#646A73" text-anchor="middle">第二故障</text>
+<polyline points="853.1,231 962.8,231" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="962.8,225 972.8,231 962.8,237" fill="#8F959E"/>
+<text x="912.9" y="222" font-size="12" fill="#646A73" text-anchor="middle">回切 2 h / 修复 8 h</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Uptime Tier Standard: Topology 2.3.3、2.4.3；FAC-01 第 2.5 节</text>
+</svg>

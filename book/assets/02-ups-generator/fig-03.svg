@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">5 分钟放完，只拿得到 90 分钟放电量的 35.2%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">同一块 12 V 铅酸电池按恒功率放到 1.67 V/单体（25 ℃）时放出的能量 = 功率 × 时间</text>
+<text x="130.4" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">5 分钟放完</text>
+<rect x="144.4" y="128" width="1015.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="144.4" y="128" width="302.5" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="454.8" y="146.5" font-size="13" fill="#D83931" font-weight="bold">349.8 Wh</text>
+<text x="536.3" y="146.5" font-size="13" fill="#646A73">· 35.2%</text>
+<text x="130.4" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">10 分钟放完</text>
+<rect x="144.4" y="170" width="1015.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="144.4" y="170" width="452.6" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="605" y="188.5" font-size="13" fill="#646A73">523.5 Wh</text>
+<text x="130.4" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">15 分钟放完</text>
+<rect x="144.4" y="212" width="1015.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="144.4" y="212" width="536.8" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="689.1" y="230.5" font-size="13" fill="#646A73">620.8 Wh</text>
+<text x="130.4" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">30 分钟放完</text>
+<rect x="144.4" y="254" width="1015.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="144.4" y="254" width="667.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="820.3" y="272.5" font-size="13" fill="#646A73">772.5 Wh</text>
+<text x="130.4" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">60 分钟放完</text>
+<rect x="144.4" y="296" width="1015.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="144.4" y="296" width="783.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="935.7" y="314.5" font-size="13" fill="#646A73">906 Wh</text>
+<text x="130.4" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">90 分钟放完</text>
+<rect x="144.4" y="338" width="1015.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="144.4" y="338" width="859.9" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1012.3" y="356.5" font-size="13" fill="#245BDB" font-weight="bold">994.5 Wh</text>
+<text x="1093.7" y="356.5" font-size="13" fill="#646A73">· 100%</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：CSB HRL 12390W 数据手册恒功率放电表、本篇 calc/02.py</text>
+</svg>

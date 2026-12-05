@@ -1,0 +1,15 @@
+{
+ "type": "bars",
+ "title": "各级效率相乘，2008 年典型链路 60.8%，市售先进设备链路 84.9%",
+ "subtitle": "LBNL 2008 只算 UPS、变压器、PSU 三级；Barroso 2019 另含板上 VR；ECO 一行把 UPS 换成 99%，为示意",
+ "source": "来源：LBNL 2008 表 ES2/ES3、Barroso 等 2019 图 4.5、本篇 calc/01.py",
+ "unit": "%",
+ "rows": [
+  {"label": "LBNL 2008 典型交流", "value": 60.8, "tone": "risk"},
+  {"label": "LBNL 2008 实测交流", "value": 79.4, "tone": "base"},
+  {"label": "LBNL 2008 实测直流", "value": 84.6, "tone": "base"},
+  {"label": "Barroso 2019 交流", "value": 84.9, "tone": "main", "note": "四级"},
+  {"label": "交流 + ECO（示意）", "value": 86.7, "tone": "base"},
+  {"label": "Barroso 2019 直流", "value": 89.4, "tone": "base"}
+ ]
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 714" width="1200" height="714">
+<rect x="0" y="0" width="1200" height="714" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">双人执行的关键一步：读票、复诵、操作，再看电流是否真的转过去</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">一人读 MOP 并监护，一人核对铭牌后操作；以实测电流而不是手柄位置判定完成</text>
+<line x1="226.7" y1="186" x2="226.7" y2="650" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="126.7" y="128" width="200" height="58" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="actor"/>
+<text x="226.7" y="153" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">读票监护人</text>
+<text x="226.7" y="172" font-size="12" fill="#646A73" text-anchor="middle">读 MOP</text>
+<line x1="600" y1="186" x2="600" y2="650" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="500" y="128" width="200" height="58" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="actor"/>
+<text x="600" y="153" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">操作人</text>
+<text x="600" y="172" font-size="12" fill="#646A73" text-anchor="middle">执行</text>
+<line x1="973.3" y1="186" x2="973.3" y2="650" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="873.3" y="128" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="973.3" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">开关与表计</text>
+<text x="973.3" y="172" font-size="12" fill="#646A73" text-anchor="middle">现场设备</text>
+<rect x="40" y="204" width="85.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="82.8" y="220.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">定位与确认</text>
+<line x1="133.6" y1="216" x2="1160" y2="216" stroke="#EFF0F1" stroke-width="1"/>
+<text x="236.7" y="254.6" font-size="13" fill="#1F2329">圈出当前步骤号</text>
+<polyline points="226.7,263 252.7,263 252.7,281 240.7,281" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="240.7,275 230.7,281 240.7,287" fill="#8F959E"/>
+<text x="236.7" y="321.6" font-size="13" fill="#1F2329">读出：合上维护旁路开关</text>
+<polyline points="226.7,330 588,330" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="588,324 598,330 588,336" fill="#8F959E"/>
+<text x="610" y="362.6" font-size="13" fill="#1F2329">手指铭牌，核对编号</text>
+<polyline points="600,371 961.3,371" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="961.3,365 971.3,371 961.3,377" fill="#8F959E"/>
+<text x="590" y="403.6" font-size="13" fill="#1F2329" text-anchor="end">复诵开关编号与动作</text>
+<polyline points="600,412 238.7,412" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="238.7,406 228.7,412 238.7,418" fill="#8F959E"/>
+<rect x="40" y="428" width="85.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="82.8" y="444.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">操作与验证</text>
+<line x1="133.6" y1="440" x2="1160" y2="440" stroke="#EFF0F1" stroke-width="1"/>
+<text x="610" y="478.6" font-size="13" fill="#1F2329">合闸</text>
+<polyline points="600,487 961.3,487" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="961.3,481 971.3,487 961.3,493" fill="#8F959E"/>
+<text x="963.3" y="519.5" font-size="13" fill="#1F2329" text-anchor="end">旁路支路出现电流</text>
+<polyline points="973.3,528 612,528" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="612,522 602,528 612,534" fill="#8F959E"/>
+<text x="590" y="560.5" font-size="13" fill="#1F2329" text-anchor="end">报读数与开关状态</text>
+<polyline points="600,569 238.7,569" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="238.7,563 228.7,569 238.7,575" fill="#8F959E"/>
+<text x="236.7" y="601.5" font-size="13" fill="#1F2329">与预期比对，划掉步骤，签字记时</text>
+<polyline points="226.7,610 252.7,610 252.7,628 240.7,628" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="240.7,622 230.7,628 240.7,634" fill="#8F959E"/>
+<text x="40" y="690" font-size="12" fill="#646A73" data-role="source">来源：Uptime Institute Journal（Davis，2016）；DOE-HDBK-1028-2009 Vol. 2</text>
+</svg>

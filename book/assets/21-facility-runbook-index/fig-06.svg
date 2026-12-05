@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">失冷到第一批设备关机，五起事故在 47–212 分钟</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从触发事件到第一批设备关机的分钟数；前三起自动热关机，后两起运维方主动下电</text>
+<text x="255.4" y="159.7" font-size="14" fill="#1F2329" text-anchor="end">Azure South Central US 2018</text>
+<rect x="269.4" y="140.8" width="890.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="269.4" y="140.8" width="168" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="445.4" y="159.3" font-size="13" fill="#D83931" font-weight="bold">47 min</text>
+<text x="507" y="159.3" font-size="13" fill="#646A73">· 自动</text>
+<text x="255.4" y="201.7" font-size="14" fill="#1F2329" text-anchor="end">Google europe-west4-a 2026</text>
+<rect x="269.4" y="182.8" width="890.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="269.4" y="182.8" width="243" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="520.4" y="201.3" font-size="13" fill="#D83931" font-weight="bold">68 min</text>
+<text x="582" y="201.3" font-size="13" fill="#646A73">· 自动</text>
+<text x="255.4" y="243.7" font-size="14" fill="#1F2329" text-anchor="end">Azure Australia East 2023</text>
+<rect x="269.4" y="224.8" width="890.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="269.4" y="224.8" width="389.5" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="666.9" y="243.3" font-size="13" fill="#D83931" font-weight="bold">109 min</text>
+<text x="738.5" y="243.3" font-size="13" fill="#646A73">· 自动</text>
+<text x="255.4" y="285.7" font-size="14" fill="#1F2329" text-anchor="end">Google europe-west3-c 2024</text>
+<rect x="269.4" y="266.8" width="890.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="269.4" y="266.8" width="503.9" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="781.3" y="285.3" font-size="13" fill="#646A73">141 min</text>
+<text x="838.9" y="285.3" font-size="13" fill="#646A73">· 主动</text>
+<text x="255.4" y="327.7" font-size="14" fill="#1F2329" text-anchor="end">Google europe-west2-a 2022</text>
+<rect x="269.4" y="308.8" width="890.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="269.4" y="308.8" width="757.7" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="1035" y="327.3" font-size="13" fill="#646A73">212 min</text>
+<text x="1092.6" y="327.3" font-size="13" fill="#646A73">· 主动</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：FAC-04、FAC-06、FAC-08、FAC-10 第 5 章所引复盘，calc/21.py 复算</text>
+</svg>

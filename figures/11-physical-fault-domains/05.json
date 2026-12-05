@@ -1,0 +1,13 @@
+{
+  "type": "line",
+  "title": "半径 50 km 的灾害，87.3% 会同时波及 10 km 外的另一站",
+  "subtitle": "圆形灾害足迹、中心均匀分布的示意模型：击中 A 站的事件中同时击中 B 站的比例，随两站距离变化",
+  "source": "来源：本文几何模型与 calc/11.py（示意）",
+  "x": {"labels": ["1", "2", "5", "10", "20", "50", "100"], "title": "两站直线距离 (km)"},
+  "y": {"title": "同时击中比例", "unit": "%", "min": 0, "max": 100},
+  "series": [
+    {"name": "R = 5 km", "values": [87.3, 74.7, 39.1, 0, 0, 0, 0], "tone": "base", "labels": true},
+    {"name": "R = 25 km", "values": [97.5, 94.9, 87.3, 74.7, 50.5, 0, 0], "tone": "contrast", "labels": true},
+    {"name": "R = 50 km", "values": [98.7, 97.5, 93.6, 87.3, 74.7, 39.1, 0], "tone": "main", "labels": true}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "type": "flow",
+ "title": "分批卸载先砍发热大户，把控制面与带外留到最后",
+ "subtitle": "1,000 kW 混合机房示意序列：按无状态→训练→缓存→有状态存储→控制面递进，复电时严格逆序拉起",
+ "source": "来源：Kubernetes Node Shutdowns、PyTorch 异步 Checkpoint、Ceph 运维手册、本篇 calc/08.py",
+ "numbered": true,
+ "steps": [
+  {
+   "title": "T1 切无状态",
+   "metric": "750 kW",
+   "lines": ["28 ℃ 跨区切流限频", "15 s 削减 25% 发热"],
+   "tone": "good"
+  },
+  {
+   "title": "T2 停训练批处理",
+   "metric": "400 kW",
+   "lines": ["31 ℃ 抢存模型权重", "45 s 落盘后停 GPU"],
+   "tone": "main",
+   "emph": true
+  },
+  {
+   "title": "T3 排空缓存",
+   "metric": "220 kW",
+   "lines": ["34 ℃ 摘除缓存只读", "20 s 再降 180 kW"],
+   "tone": "base"
+  },
+  {
+   "title": "T4 冻结停存储",
+   "metric": "70 kW",
+   "lines": ["37 ℃ 设 noout 刷盘", "60 s 逐台停 OSD"],
+   "tone": "contrast",
+   "emph": true
+  },
+  {
+   "title": "T5 停控制面",
+   "metric": "0 kW",
+   "lines": ["40 ℃ 停 mon/etcd", "留带外守到终局"],
+   "tone": "risk"
+  }
+ ]
+}

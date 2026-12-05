@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">ERCOT 跟踪的大负载申请是历史峰值负荷的 4.5 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">申请量不是负载：发电侧 2000–2020 年申请的容量只有 13% 建成；单位：GW</text>
+<text x="334.8" y="165.3" font-size="14" fill="#1F2329" text-anchor="end">ERCOT 跟踪的大负载申请（2026-03-26）</text>
+<rect x="348.8" y="146.4" width="811.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="348.8" y="146.4" width="519.7" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="876.5" y="164.9" font-size="13" fill="#D46B08" font-weight="bold">410 GW</text>
+<text x="944.7" y="164.9" font-size="13" fill="#646A73">· 约 87% 为数据中心</text>
+<text x="334.8" y="207.3" font-size="14" fill="#1F2329" text-anchor="end">ERCOT 发电接入申请（2026-02-28）</text>
+<rect x="348.8" y="188.4" width="811.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="348.8" y="188.4" width="575" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="931.8" y="206.9" font-size="13" fill="#646A73">453.6 GW</text>
+<text x="334.8" y="249.3" font-size="14" fill="#1F2329" text-anchor="end">ERCOT 小时峰值负荷纪录（2026-07-22）</text>
+<rect x="348.8" y="230.4" width="811.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="348.8" y="230.4" width="115.5" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="472.2" y="248.9" font-size="13" fill="#245BDB" font-weight="bold">91.1 GW</text>
+<text x="334.8" y="291.3" font-size="14" fill="#1F2329" text-anchor="end">上一纪录（2023-08-10）</text>
+<rect x="348.8" y="272.4" width="811.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="348.8" y="272.4" width="108.4" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="465.1" y="290.9" font-size="13" fill="#646A73">85.5 GW</text>
+<line x1="464.2" y1="140.4" x2="464.2" y2="270.4" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="464.2" y1="302.4" x2="464.2" y2="306.4" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="464.2" y="324.4" font-size="12" fill="#646A73" text-anchor="middle">峰值 91.1 GW</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：ERCOT 2026-04-09 州众议院听证材料、EIA Today in Energy 2026-08-03</text>
+</svg>

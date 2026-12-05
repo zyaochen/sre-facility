@@ -1,0 +1,15 @@
+{
+ "type": "bars",
+ "title": "5 分钟放完，只拿得到 90 分钟放电量的 35.2%",
+ "subtitle": "同一块 12 V 铅酸电池按恒功率放到 1.67 V/单体（25 ℃）时放出的能量 = 功率 × 时间",
+ "source": "来源：CSB HRL 12390W 数据手册恒功率放电表、本篇 calc/02.py",
+ "unit": " Wh",
+ "rows": [
+  {"label": "5 分钟放完", "value": 349.8, "tone": "risk", "note": "35.2%"},
+  {"label": "10 分钟放完", "value": 523.5, "tone": "base"},
+  {"label": "15 分钟放完", "value": 620.8, "tone": "base"},
+  {"label": "30 分钟放完", "value": 772.5, "tone": "base"},
+  {"label": "60 分钟放完", "value": 906.0, "tone": "base"},
+  {"label": "90 分钟放完", "value": 994.5, "tone": "main", "note": "100%"}
+ ]
+}

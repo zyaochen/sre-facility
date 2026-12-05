@@ -1,0 +1,48 @@
+{
+ "type": "graph",
+ "title": "蓄冷罐靠斜温层隔离冷热水，冷机复产后旁路直供",
+ "subtitle": "二次泵与 CRAH 风机常态挂在 UPS 上（按本篇示意配比合计约占 IT 功率 8.0%）；冷机恢复后切旁路优先给机房降温",
+ "source": "来源：Uptime TUI809（2006）、Schneider WP 179（2014）、CED M04-028、本篇 calc/08.py",
+ "stages": [
+  {
+   "name": "一次冷源",
+   "nodes": [
+    {"id": "chiller", "title": "冷机群", "sub": "重启需 4–15 min"}
+   ]
+  },
+  {
+   "name": "蓄冷与旁路",
+   "nodes": [
+    {"id": "tes", "title": "分层蓄冷罐", "sub": "断电放冷 FOM 85%–95%", "tone": "main", "emph": true},
+    {"id": "bypass", "title": "复产旁路阀", "sub": "复产跳过储罐直供", "tone": "contrast"}
+   ]
+  },
+  {
+   "name": "输配（挂 UPS）",
+   "nodes": [
+    {"id": "pump", "title": "二次水泵", "sub": "UPS 增配约 2.5%", "tone": "good"}
+   ]
+  },
+  {
+   "name": "末端（挂 UPS）",
+   "nodes": [
+    {"id": "crah", "title": "CRAH 风机", "sub": "UPS 增配约 5.5%", "tone": "good"}
+   ]
+  },
+  {
+   "name": "负载空间",
+   "nodes": [
+    {"id": "hall", "title": "机柜冷通道", "sub": "进风稳在 18–27 ℃", "tone": "main"}
+   ]
+  }
+ ],
+ "edges": [
+  {"from": "chiller", "to": "tes"},
+  {"from": "chiller", "to": "bypass"},
+  {"from": "tes", "to": "pump"},
+  {"from": "bypass", "to": "pump"},
+  {"from": "pump", "to": "crah", "label": "供水"},
+  {"from": "crah", "to": "hall", "label": "送风"},
+  {"from": "crah", "to": "tes", "label": "回水入顶", "dashed": true}
+ ]
+}

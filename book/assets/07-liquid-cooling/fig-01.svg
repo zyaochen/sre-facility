@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 712" width="1200" height="712">
+<rect x="0" y="0" width="1200" height="712" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">CDU 隔开二次侧微通道与一次侧设施水两套回路</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">自上而下是热量从芯片排向大气的路径；CDU 板式换热器两侧水体物理隔离、水质与压力独立受控</text>
+<rect x="40" y="128" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#646A73" font-weight="bold">芯片与冷板</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">50–500 μm 通道</text>
+<rect x="217.6" y="144" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="177" font-size="14" fill="#1F2329" text-anchor="middle">GPU / CPU 裸片</text>
+<rect x="530.4" y="144" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="177" font-size="14" fill="#1F2329" text-anchor="middle">TIM 导热界面</text>
+<rect x="843.2" y="144" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="167" font-size="14" fill="#1F2329" text-anchor="middle">铜微通道冷板</text>
+<text x="993.6" y="187" font-size="12" fill="#646A73" text-anchor="middle">带走 60%–90% 热量</text>
+<polyline points="600,219 600,231" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,231 600,241 606,231" fill="#8F959E"/>
+<rect x="40" y="244" width="1120" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="284.8" font-size="18" fill="#646A73" font-weight="bold">机柜配液</text>
+<text x="60" y="306.2" font-size="12" fill="#646A73">TCS 二次侧</text>
+<rect x="217.6" y="260" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="293" font-size="14" fill="#1F2329" text-anchor="middle">UQD / UQDB 快插</text>
+<rect x="530.4" y="260" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="293" font-size="14" fill="#1F2329" text-anchor="middle">供回液 Manifold</text>
+<rect x="843.2" y="260" width="300.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="283" font-size="14" fill="#1F2329" text-anchor="middle">风冷尾热 10%–40%</text>
+<text x="993.6" y="303" font-size="12" fill="#646A73" text-anchor="middle">CRAH 或 RDHx 带走</text>
+<polyline points="600,335 600,347" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,347 600,357 606,347" fill="#8F959E"/>
+<rect x="40" y="360" width="1120" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="400.8" font-size="18" fill="#245BDB" font-weight="bold">CDU 隔离层</text>
+<text x="60" y="422.2" font-size="12" fill="#646A73">端差 2–6 ℃</text>
+<rect x="217.6" y="376" width="222.6" height="56" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="layer-chip"/>
+<text x="328.9" y="399" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">板式换热器</text>
+<text x="328.9" y="419" font-size="12" fill="#646A73" text-anchor="middle">FWS / TCS 零混水</text>
+<rect x="452.2" y="376" width="222.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="563.5" y="409" font-size="14" fill="#1F2329" text-anchor="middle">N+1 变频循环泵</text>
+<rect x="686.8" y="376" width="222.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="798.1" y="409" font-size="14" fill="#1F2329" text-anchor="middle">≤50 μm 主滤 + ＜5 μm 旁滤</text>
+<rect x="921.4" y="376" width="222.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="1032.7" y="409" font-size="14" fill="#1F2329" text-anchor="middle">露点 +2 ℃ 防凝露</text>
+<polyline points="600,451 600,463" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,463 600,473 606,463" fill="#8F959E"/>
+<rect x="40" y="476" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="508.8" font-size="18" fill="#646A73" font-weight="bold">一次侧设施水</text>
+<text x="60" y="530.2" font-size="12" fill="#646A73">FWS · W17–W45</text>
+<rect x="217.6" y="492" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="517" font-size="14" fill="#1F2329" text-anchor="middle">300–500 μm 粗滤</text>
+<rect x="530.4" y="492" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="517" font-size="14" fill="#1F2329" text-anchor="middle">电动比例调节阀</text>
+<rect x="843.2" y="492" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="517" font-size="14" fill="#1F2329" text-anchor="middle">定压缓冲罐 / 蓄冷罐</text>
+<polyline points="600,551 600,563" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="594,563 600,573 606,563" fill="#8F959E"/>
+<rect x="40" y="576" width="1120" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="608.8" font-size="18" fill="#646A73" font-weight="bold">室外冷源排热</text>
+<text x="60" y="630.2" font-size="12" fill="#646A73">随气候切换</text>
+<rect x="217.6" y="592" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="368" y="617" font-size="14" fill="#1F2329" text-anchor="middle">冷机 + 冷却塔</text>
+<rect x="530.4" y="592" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="680.8" y="617" font-size="14" fill="#1F2329" text-anchor="middle">水侧自然冷却板换</text>
+<rect x="843.2" y="592" width="300.8" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="993.6" y="617" font-size="14" fill="#1F2329" text-anchor="middle">干冷器 / 余热回收</text>
+<text x="40" y="688" font-size="12" fill="#646A73" data-role="source">来源：ASHRAE TC 9.9 (2019/2024)、OCP L-L CDU 规范 Rev 1.0、Schneider WP 133/210</text>
+</svg>

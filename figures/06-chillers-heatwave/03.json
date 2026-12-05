@@ -1,0 +1,86 @@
+{
+ "type": "graph",
+ "title": "低 ΔT 让回水经解耦管倒流，冷机全开仍升温",
+ "subtitle": "10 MW 一次—二次泵站（5×2,500 kW）：温差从 8.0 K 跌到 4.4 K 时，二次流量超一次总流量触发混水",
+ "source": "来源：Trane APP-PRC006B-EN、Schneider WP 132、本篇 calc/06.py",
+ "stages": [
+  {
+   "name": "冷源与板换",
+   "nodes": [
+    {
+     "id": "hx",
+     "title": "串联板换预冷",
+     "sub": "15/23 ℃ 下湿球 <18.7 ℃ 启用",
+     "tone": "good"
+    },
+    {
+     "id": "ch",
+     "title": "5 台冷机全开（12.0 ℃）",
+     "sub": "一次流 373.4 kg/s · 热载 55.0%"
+    }
+   ]
+  },
+  {
+   "name": "解耦桥",
+   "nodes": [
+    {
+     "id": "mix",
+     "title": "二次供水混水点",
+     "sub": "升至 13.38 ℃（+1.38 K）",
+     "tone": "risk",
+     "emph": true
+    },
+    {
+     "id": "byp",
+     "title": "解耦旁通管倒流",
+     "sub": "169.7 kg/s 热回水（16.4 ℃）",
+     "tone": "risk",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "name": "机房二次环",
+   "nodes": [
+    {
+     "id": "sec",
+     "title": "二次变频泵升频",
+     "sub": "总需求 543.2 kg/s"
+    },
+    {
+     "id": "crah",
+     "title": "CRAH 水阀开大",
+     "sub": "回水 16.4 ℃（ΔT=4.4 K）"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "hx",
+   "to": "ch"
+  },
+  {
+   "from": "ch",
+   "to": "mix"
+  },
+  {
+   "from": "byp",
+   "to": "mix"
+  },
+  {
+   "from": "mix",
+   "to": "sec"
+  },
+  {
+   "from": "sec",
+   "to": "crah"
+  },
+  {
+   "from": "crah",
+   "to": "byp",
+   "dashed": true,
+   "label": "流量赤字"
+  }
+ ]
+}
