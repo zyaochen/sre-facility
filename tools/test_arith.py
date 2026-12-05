@@ -35,6 +35,10 @@ class ArithTest(unittest.TestCase):
         self.assertAlmostEqual(cont, 18.4, places=1)
         self.assertAlmostEqual(arith.neutral_current(20, 20, 20), 0.0, places=9)
         self.assertAlmostEqual(arith.neutral_current(30, 20, 10), 17.32, places=2)
+        mean, rms, mult = arith.cyclic_rms(144, 48, 0.5)
+        self.assertAlmostEqual(mean, 96.0)
+        self.assertAlmostEqual(rms, 107.33, places=2)
+        self.assertAlmostEqual(mult, 1.25, places=4)
 
     def test_cooling(self):
         m3h, _ = arith.airflow(10, 12)
@@ -68,6 +72,15 @@ class ArithTest(unittest.TestCase):
         lam, s = arith.spares(100_000, 0.015, 14)
         self.assertAlmostEqual(lam, 57.53, places=2)
         self.assertEqual(s, 76)
+
+    def test_gpu_fleet_and_racks(self):
+        mtbf_h, surv = arith.job_mtbf(2048, 2.34, 24)
+        self.assertAlmostEqual(mtbf_h, 5.008, places=3)
+        self.assertAlmostEqual(surv, 0.00829, places=5)
+        lam_s, s, tot, ratio = arith.segmented_spares(128, 16, 2.34, 7)
+        self.assertAlmostEqual(lam_s, 2.0966, places=4)
+        self.assertEqual((s, tot), (8, 128))
+        self.assertAlmostEqual(ratio, 0.0625)
 
     def test_capacity_and_efficiency(self):
         self.assertAlmostEqual(arith.trigger(0.3, 3), 1 / 1.3**3)

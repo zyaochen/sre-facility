@@ -14,7 +14,7 @@
 - **备件数取泊松分位数**：补货周期内的期望需求 $`\lambda = N \times \text{AFR} \times L / 365`$，在途件数服从泊松分布，与返修时长的分布形状无关 [[6]](https://en.wikipedia.org/wiki/M/M/%E2%88%9E_queue)。10 万块盘、AFR 1.5%、补货 14 天，$`\lambda = 57.53`$，99% 不缺货要 76 块；补货周期拉到 60 天要 284 块。
 - **集中备件省一半以上**：50 个各有 2,000 块盘的站点各备 4 块，合计 200 块；集中成一个池，补货周期即使因运输多出 3 天（17 天），也只要 90 块。省下的库存换来的是站点等件的运输时间，这段时间加在机器的离池时间上。
 
-本篇是全书硬件可靠性维度的第三篇。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，本篇直接引用它的每日期望失效数和 AFR 1.5% 的示意值；[FAC-14](./14-burn-in-acceptance.md) 回答上线前能挡住哪些问题；本篇回答挡不住的那部分在机群里坏了以后，机器离开多久、要备多少件；固件缺陷与分批升级放在 [FAC-16](./16-firmware-bmc-fleet.md)，GPU 机群的故障统计与备机比例放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)（待写）。物理故障域维度里，备件池本身是一个被所有机器共享的资源，第 3.5 节会看到同批次失效怎样让它与机群同时失效。单机上 GPU 节点的 Xid 判定与自愈软件见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)，自动化修复的速率护栏见 [CTL-12](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)。
+本篇是全书硬件可靠性维度的第三篇。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，本篇直接引用它的每日期望失效数和 AFR 1.5% 的示意值；[FAC-14](./14-burn-in-acceptance.md) 回答上线前能挡住哪些问题；本篇回答挡不住的那部分在机群里坏了以后，机器离开多久、要备多少件；固件缺陷与分批升级放在 [FAC-16](./16-firmware-bmc-fleet.md)，GPU 机群的故障统计与备机比例放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，备件池本身是一个被所有机器共享的资源，第 3.5 节会看到同批次失效怎样让它与机群同时失效。单机上 GPU 节点的 Xid 判定与自愈软件见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)，自动化修复的速率护栏见 [CTL-12](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)。
 
 ![离池时间是七段之和，备件决定最长的那段](assets/15-repair-rma-spares/fig-01.svg)
 
@@ -405,7 +405,7 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 - 📎 [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：本篇 AFR 与每日期望失效数的出处。
 - 📎 [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：批次问题在上线前能拦住多少，返修件回池前的固件基线核对。
 - 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：带外管理与固件升级，Cyborg 一级的软件修复手段。
-- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)（待写）：GPU 机群的备机比例，与本篇的备件算术同源。
+- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 机群的备机比例，与本篇的备件算术同源。
 - 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：Cloudflare PDX-04 事故的完整经过。
 - 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
 - 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：维护窗口与现场操作的风险。

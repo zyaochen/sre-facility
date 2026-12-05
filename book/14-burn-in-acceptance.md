@@ -14,7 +14,7 @@
 - **静默数据损坏要筛一辈子**：Google 观察到每几千台机器里有几个会悄悄算错的「水银核心」（mercurial core）[[9]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf)；Meta 观察到的发生率约为千分之一的芯片 [[4]](https://arxiv.org/abs/2203.08989)。Meta 的停机筛查平均每 180 天轮到一台机器一次，在线筛查 15 天就能找出其中 70% 的缺陷 [[3]](https://engineering.fb.com/2022/03/17/production-engineering/silent-errors/)。
 - **加速卡验收按诊断级别分层**：NVIDIA DCGM 诊断的 r1 到 r4 四级，在 8 卡 Hopper 系统上的耗时分别少于 2.5 秒、10.5 分钟、35 分钟和 2.25 小时；DCGM 内置的 NCCL 测试只覆盖单机，多机集合通信要另跑 nccl-tests [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)。
 
-本篇落在全书的硬件可靠性维度。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，并检验了浴缸曲线在现场是否成立；本篇只引用它的结论，回答上线前能把哪一部分挡在门外。挡不住的部分进入机群之后，由 [FAC-15](./15-repair-rma-spares.md) 的维修闭环和备件池接手；固件版本分布与分批升级的纪律放在 [FAC-16](./16-firmware-bmc-fleet.md)；GPU 机群的故障统计放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)（待写）。物理故障域维度里，[FAC-11](./11-physical-fault-domains.md) 讲空间上的共享设施，本篇第 3 章讲时间上的共享：同一批次、同一版固件、同一天上电。单机上 MCE、EDAC 与 SDC 的检测机制见 [SYS-01](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)，GPU 节点的 Xid 与自愈见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)。
+本篇落在全书的硬件可靠性维度。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，并检验了浴缸曲线在现场是否成立；本篇只引用它的结论，回答上线前能把哪一部分挡在门外。挡不住的部分进入机群之后，由 [FAC-15](./15-repair-rma-spares.md) 的维修闭环和备件池接手；固件版本分布与分批升级的纪律放在 [FAC-16](./16-firmware-bmc-fleet.md)；GPU 机群的故障统计放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，[FAC-11](./11-physical-fault-domains.md) 讲空间上的共享设施，本篇第 3 章讲时间上的共享：同一批次、同一版固件、同一天上电。单机上 MCE、EDAC 与 SDC 的检测机制见 [SYS-01](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)，GPU 节点的 Xid 与自愈见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)。
 
 ![四类上线前问题各有拦截点，老化只拦得住其中一类](assets/14-burn-in-acceptance/fig-01.svg)
 
@@ -177,7 +177,7 @@ nccl-tests 报告算法带宽 algbw 与总线带宽 busbw。all-reduce 的 $`\te
   halving search among 64 nodes: 6 rounds
 ```
 
-时间预算：一批 128 台 8 卡节点，每台跑一次 r3 共 74.7 节点小时，跑一次 r4 共 288.0 节点小时；各节点并行时墙钟时间仍是 35 分钟或 2.25 小时。GPU 机群上线后的故障统计见 [FAC-18](./18-gpu-fleet-hardware-failures.md)（待写），节点层面的遥测与自愈见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)。
+时间预算：一批 128 台 8 卡节点，每台跑一次 r3 共 74.7 节点小时，跑一次 r4 共 288.0 节点小时；各节点并行时墙钟时间仍是 35 分钟或 2.25 小时。GPU 机群上线后的故障统计见 [FAC-18](./18-gpu-fleet-hardware-failures.md)，节点层面的遥测与自愈见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)。
 
 ## 第 3 章 · 批次问题：抽检、金丝雀与固件基线
 
@@ -378,7 +378,7 @@ dang 的说法是：两台服务器各自的 SSD 都失效了，都在 RAID 中�
 - 📎 [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：浴缸曲线在现场是否成立、AFR 的置信区间，以及 Backblaze 3TB 与 HPE 32,768 小时两起事件的完整经过。
 - 📎 [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：老化挡不住的那部分失效进入机群后，怎样判定、返修和备件。
 - 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件基线与分批升级的纪律。
-- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)（待写）：GPU 节点上线后的故障统计。
+- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 节点上线后的故障统计。
 - 📎 [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：老化区满载运行时的配电预算。
 - 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享设施，与本篇时间上的共享互为补充。
 - 📎 [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：单机上 MCE、EDAC 与 SDC 的检测与核下线。

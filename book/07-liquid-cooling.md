@@ -4,7 +4,7 @@
 >
 > 🎯 **这篇文档解决什么问题**：把后门换热器（RDHx）、冷板直冷（D2C）、单相与两相浸没放到同一套热力学与水力学标尺下拆解；算清 100–120 kW 机柜的风液分担、冷却液流量及 CDU 板换端差对 ASHRAE W 等级的反向约束；讲透二次侧 TCS 回路中分液器（Manifold）、快插接头（UQD）、微米级过滤、丙二醇缓蚀化学、漏液联动水锤及秒级失流温升的工程机理。
 >
-> 使用方式：第 1–4 章拆解物理机制与工程算术，第 5 章复盘三起公开液冷事故与一例复合故障推演；接手高密集群投运验收或值班排障可直接对照第 6 章 Runbook 逐条核查。百千瓦机柜配电改造归入 [FAC-17](./17-gpu-rack-power-density.md)（待写），风冷与蓄冷罐的分钟级热缓冲归入 [FAC-08](./08-thermal-ride-through.md)。文中公开资料核对于 2026 年 12 月。
+> 使用方式：第 1–4 章拆解物理机制与工程算术，第 5 章复盘三起公开液冷事故与一例复合故障推演；接手高密集群投运验收或值班排障可直接对照第 6 章 Runbook 逐条核查。百千瓦机柜配电改造归入 [FAC-17](./17-gpu-rack-power-density.md)，风冷与蓄冷罐的分钟级热缓冲归入 [FAC-08](./08-thermal-ride-through.md)。文中公开资料核对于 2026 年 12 月。
 
 ---
 
@@ -225,7 +225,7 @@ OCP 冷板漏液检测白皮书记述，美国某国家实验室早期液冷系�
 - 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：从本篇芯片冷板的秒级热容延伸至机房空气与蓄冷罐（TES）的分钟级缓冲。
 - 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：列头 CDU 共用环路及水冷柜与风冷存储同房混放构成的共因故障域。
 - 📎 [FAC-14｜硬件机群｜烧机、负载箱与投运验收（IST）：把早期失效留在上线前](./14-burn-in-acceptance.md)：液冷管网冲洗洁净度验收、假负载热测试（TTV）与整排联调。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)（待写）：百千瓦机柜另一半的 1,400 A 母线排、Power Shelf 与电网冲击改造。
+- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：百千瓦机柜另一半的 1,400 A 母线排、Power Shelf 与电网冲击改造。
 - 📎 [FAC-20｜AI 设施｜能效与水效：PUE、WUE、余热回收与算力碳足迹算术](./20-efficiency-sustainability.md)：温水液冷削减风扇功耗与冷却塔蒸发耗水、对接区域供暖的全站核算。
 - 📎 [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-18｜GPU 功率与热节流](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)（待写）：软件功率封顶与硬件毫秒级热节流在失流或水温漂移时的协同。
 - 📎 [SYS-20｜GPU 集群 SRE](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/) 与 [OBS-18｜GPU 与 RDMA 硬件遥测](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：冷却退化诱发 IB 重传与整柜掉线时的作业容错及带外遥测关联。

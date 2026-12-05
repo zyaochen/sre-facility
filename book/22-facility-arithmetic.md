@@ -1,10 +1,10 @@
 # FAC-22｜索引｜设施工程算术速查：七组公式、适用条件与复算脚本
 
-> **一句话**：前 20 篇正文里用到的设施算式收成七组、30 个子命令，都在 `tools/arith.py` 里；每条公式写明出处、成立的前提、正文里哪个案例让它失效，以及一行可以复跑的命令。
+> **一句话**：前 20 篇正文里用到的设施算式收成七组、33 个子命令，都在 `tools/arith.py` 里；每条公式写明出处、成立的前提、正文里哪个案例让它失效，以及一行可以复跑的命令。
 >
 > 🎯 **这篇文档解决什么问题**：容量评审时常见四个反直觉现象。2N 两路各自独立时年停机 0.43 分钟，共因只占单路故障的 1% 就升到 5.15 分钟；三路分布式冗余每路带到 70%，失去一路后幸存者是 105%；10 kW 机柜漏掉一半冷风，空调风机功耗是原来的 8 倍；年负载增长 30%、交付周期 5 年时，利用率到 26.9% 就要启动下一期。
 >
-> 使用方式：第 1–7 章按组列公式、适用条件、真实终端输出和对应正文篇；第 8 章是脚本约定与常见误用；容量与参数评审时直接翻到第 9 章的核对清单。FAC-17（待写）和 FAC-18（待写）的公式不在本篇。文中公开资料核对于 2026 年 12 月。
+> 使用方式：第 1–7 章按组列公式、适用条件、真实终端输出和对应正文篇；第 8 章是脚本约定与常见误用；容量与参数评审时直接翻到第 9 章的核对清单。文中公开资料核对于 2026 年 12 月。
 
 ## 导读 · 先给结论
 
@@ -16,16 +16,16 @@
 
 对应全书四个维度：电力连续性是第 1、2 章的冗余负载率、可用性与接力时间；热余量是第 3、4 章的风量、流量、升温速率与蓄冷；物理故障域是第 5 章的重现期、光纤时延与共因；硬件可靠性是第 6 章的 AFR 区间、加速因子、抽检与备件。第 7 章的容量提前量和水耗横跨电力与热两个维度。
 
-![七组 30 个子命令，每组回答一类设施问题](assets/22-facility-arithmetic/fig-01.svg)
+![七组 33 个子命令，每组回答一类设施问题](assets/22-facility-arithmetic/fig-01.svg)
 
 | 章 | 公式组 | 子命令 | 回答的线上问题 | 对应正文篇 |
 |---|---|---|---|---|
 | 1 | 供电冗余与可用性 | `nplus` `afterloss` `chain` `series` `parallel` `downtime` `betakoon` | 每路能带多满、失去一路后多满、冗余能换来多少分钟 | [FAC-01](./01-power-chain.md)、[FAC-04](./04-tier-availability-math.md) |
-| 2 | UPS、柴发与配电 | `relay` `gensets` `battlife` `kva3` `neutral` | 接力要几秒、柴发装几台、回路能带多少 kVA | [FAC-02](./02-ups-generator.md)、[FAC-03](./03-rack-power-budget.md) |
+| 2 | UPS、柴发与配电 | `relay` `gensets` `battlife` `kva3` `neutral` `rms` | 接力要几秒、柴发装几台、回路能带多少 kVA、摆动铜耗放大多少 | [FAC-02](./02-ups-generator.md)、[FAC-03](./03-rack-power-budget.md)、[FAC-17](./17-gpu-rack-power-density.md) |
 | 3 | 风冷 | `airflow` `bypass` `fan` | 一个机柜要多少风、漏风和提温的代价多大 | [FAC-05](./05-air-cooling-airflow.md) |
 | 4 | 液冷与失冷 | `liquid` `hammer` `rise` `tes` | 要多少流量、关阀会不会冲爆接头、失冷后几分钟到线 | [FAC-07](./07-liquid-cooling.md)、[FAC-08](./08-thermal-ride-through.md) |
 | 5 | 灾害与故障域 | `returnperiod` `rtt` `maxdist` `commoncause` | 寿命期里遇上几次、两个站点能隔多远、共因占多少 | [FAC-10](./10-natural-hazards-siting.md)、[FAC-11](./11-physical-fault-domains.md) |
-| 6 | 硬件机群 | `afr` `mtbf` `arrhenius` `sample` `spares` | 故障率可信吗、老化加速多少、抽几台、备几件 | [FAC-13](./13-hardware-failure-rates.md)、[FAC-14](./14-burn-in-acceptance.md)、[FAC-15](./15-repair-rma-spares.md) |
+| 6 | 硬件机群 | `afr` `mtbf` `arrhenius` `sample` `spares` `jobmtbf` `segspares` | 故障率可信吗、老化加速多少、备几件、万卡作业多久断一次 | [FAC-13](./13-hardware-failure-rates.md)、[FAC-14](./14-burn-in-acceptance.md)、[FAC-15](./15-repair-rma-spares.md)、[FAC-18](./18-gpu-fleet-hardware-failures.md) |
 | 7 | 容量规划与能效 | `trigger` `wue` | 什么利用率启动下一期、省下的水算不算数 | [FAC-19](./19-power-capacity-supply-chain.md)、[FAC-20](./20-efficiency-sustainability.md) |
 
 ## 第 1 章 · 供电冗余与可用性：独立假设决定了冗余值多少分钟
@@ -287,6 +287,25 @@ neutral 13.5 A
 ```
 
 平衡时为 0，失去一相时 24.0 A，与相电流相同。最后一行是 FAC-03 第 5.4 节 B 路检修时 A 侧的三相电流，中性线 13.5 A。
+
+### 2.6 周期阶跃负载的有效值与铜耗放大（`rms`）
+
+$$P_{\text{mean}} = d\,P_{\text{high}} + (1-d)\,P_{\text{low}}, \qquad P_{\text{rms}} = \sqrt{d\,P_{\text{high}}^{2} + (1-d)\,P_{\text{low}}^{2}}, \qquad \frac{I_{\text{rms}}^{2}R}{\bar{I}^{2}R} = \left(\frac{P_{\text{rms}}}{P_{\text{mean}}}\right)^{2}$$
+
+出处：Schneider WP 126 对 AI 同步阶跃负载热效应与配电选型的讨论[[36]](https://www.se.com/ww/en/download/document/SPD_WP126_EN/)；正文见 [FAC-17](./17-gpu-rack-power-density.md) 第 3.2、4.1、5.3 节。
+
+适用条件：线电压与功率因数在高低功率段近似恒定，周期短于母排与电子脱扣器的热时间常数（分钟级）。15 分钟有功均值只反映 $`P_{\text{mean}}`$，而母线槽温升与脱扣器热记忆积分正比于 $`I_{\text{rms}}^{2}`$。FAC-17 第 5.3 节的示意场景里，8 台机柜在峰值与谷值间对半摆动，有功均值只占额定 80%，热记忆积分却按 1.25 倍铜耗推过脱扣线。
+
+```text
+$ python3 tools/arith.py rms 120 40 0.5
+mean 80.0, RMS 89.4, I2R heating x1.25
+$ python3 tools/arith.py rms 120 20 0.5
+mean 70.0, RMS 86.0, I2R heating x1.51
+$ python3 tools/arith.py rms 120 20 0.7
+mean 90.0, RMS 101.0, I2R heating x1.26
+```
+
+单柜在 120 kW 与 40 kW 间对半摆动时，均值 80.0 kW、有效值 89.4 kW，导体发热是同均值稳态负载的 1.25 倍；谷值深跌到 20 kW 时放大到 1.51 倍。
 
 ## 第 3 章 · 风冷：风量按线性涨，风机功耗按三次方涨
 
@@ -670,6 +689,42 @@ mean demand 100.94, spares 125
 
 10 万块盘、AFR 1.5%、补货 14 天，平均需求 57.53，99% 要 76 块，99.9% 要 82 块；补货 3 天 21 块，60 天 284 块。500 块盘要 2 块（0.40%），比例不能按机群线性缩放。合成一个池、补货变 17 天时 90 块，比 50 站各备 4 块共 200 块少 55%。最后一行是 NFF 43% 时的拉下率 $`1.5\%/(1-0.43)`$。
 
+### 6.6 紧耦合训练作业串联 MTBF 与无中断存活率（`jobmtbf`）
+
+$$\lambda_{\text{job}} = \frac{N_{\text{node}}}{1000}\cdot\frac{r}{24}, \qquad \text{MTBF}_{\text{job}} = \frac{1}{\lambda_{\text{job}}}, \qquad S(t) = e^{-\lambda_{\text{job}}\,t}$$
+
+出处：Llama 3 训练集群报告（16,384 张 H100、54 天 419 次意外中断）[[37]](https://arxiv.org/abs/2407.21783)；正文见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 1.2、4.1 节。
+
+适用条件：全作业 $`N_{\text{node}}`$ 台节点串联耦合、单节点失效速率恒定为每千节点天 $`r`$ 次且彼此独立。共因掉电、交换机重启或坏节点反复重入（柠檬节点）会让实际中断偏离指数分布；软件检查点间隔寻优交由姊妹书 CTL-19 处理。
+
+```text
+$ python3 tools/arith.py jobmtbf 2048 2.34 24
+job MTBF 5.01 h, 24h survival 0.83%
+$ python3 tools/arith.py jobmtbf 2048 2.34 3
+job MTBF 5.01 h, 3h survival 54.93%
+$ python3 tools/arith.py jobmtbf 4096 2.34 24
+job MTBF 2.50 h, 24h survival 0.01%
+```
+
+2,048 台 8 卡节点在每千节点天 2.34 次硬件级中断下，全作业串联 MTBF 只有 5.01 小时，连续跑满 24 小时不中断的概率仅 0.83%；规模翻倍到 4,096 台节点时串联 MTBF 再减半到 2.50 小时。
+
+### 6.7 轨优化拓扑的分域备机池（`segspares`）
+
+$$\lambda_{\text{seg}} = \frac{N_{\text{seg}}}{1000}\cdot r \cdot L, \qquad S_{\text{seg}} = \min\Big\{S : \sum_{m=0}^{S}\frac{e^{-\lambda_{\text{seg}}}\lambda_{\text{seg}}^{m}}{m!} \ge p_{\text{seg}}\Big\}, \qquad p_{\text{seg}} = p_{\text{all}}^{1/K}$$
+
+出处：泊松分位数同 6.5 节[[32]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)，轨优化组网下的分域约束见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 3.2、4.2、5.3 节。
+
+适用条件：集群切成 $`K`$ 个不可跨借的热备域（如 SU / Rail 交换段），每域 $`N_{\text{seg}}`$ 台活跃节点，要求补货/维修周转 $`L`$ 天内全集群 $`K`$ 个域同时不断粮的联合概率达到 $`p_{\text{all}}`$。FAC-18 第 5.3 节的示意场景里，按全集群合池只备 48 台（每域 3 台），16 个域同时满配的联合概率跌到 6.1%。
+
+```text
+$ python3 tools/arith.py segspares 2048 1 2.34 7 0.99
+lambda/seg 33.55, 48/seg x 1 = 48 spares (2.34%)
+$ python3 tools/arith.py segspares 128 16 2.34 7 0.99
+lambda/seg 2.10, 8/seg x 16 = 128 spares (6.25%)
+```
+
+同样 2,048 台节点、7 天维修周转、99% 全集群不断粮：全域合池（$`K=1`$）只需 48 台备机（2.34%）；切成 16 个不可跨借的 128 节点段后，每段要备 8 台、合计 128 台（6.25%），备机开销涨到 2.67 倍。
+
 ## 第 7 章 · 容量规划与能效：提前量按增长率的指数算
 
 这两个式子都把一个看起来是常数的东西变成了变量：交付周期决定立项时点，电网决定冷却方式的真实耗水。
@@ -731,20 +786,20 @@ WUE_source 0.00 L/kWh
 | 章 | 子命令与参数（方括号内为默认值） |
 |---|---|
 | 1 | `nplus <N> [r=1]`、`afterloss <ρ> <k>`、`chain <η...>`、`series <A...>`、`parallel <A...>`、`downtime <A>`、`betakoon <q> <β> <k> <n>` |
-| 2 | `relay <确认s> <启动s> <并机s> <步数> <每步s>`、`gensets <站点kW> <单机kW> <f> [冗余=1]`、`battlife <寿命> <ΔT> <减半步长>`、`kva3 <V_LL> <A> [f=0.8]`、`neutral <Ia> <Ib> <Ic>` |
+| 2 | `relay <确认s> <启动s> <并机s> <步数> <每步s>`、`gensets <站点kW> <单机kW> <f> [冗余=1]`、`battlife <寿命> <ΔT> <减半步长>`、`kva3 <V_LL> <A> [f=0.8]`、`neutral <Ia> <Ib> <Ic>`、`rms <P_high> <P_low> [占空比=0.5]` |
 | 3 | `airflow <kW> <ΔT> [海拔m=0]`、`bypass <Q_IT> <β>`、`fan <转速比>` |
 | 4 | `liquid <kW> <ΔT> [介质=water40]`（另可写 `pg25`、`oil`）、`hammer <ρ> <a> <Δv>`、`rise <kW> <C kJ/℃>`、`tes <kW> <分钟> <ΔT_w> <FOM>` |
 | 5 | `returnperiod <T> <年数> [站点数=1]`、`rtt <km> <k>`、`maxdist <ms> <k>`、`commoncause <u> <β>` |
-| 6 | `afr <失效数> <盘日>`、`mtbf <小时>`、`arrhenius <T_使用> <T_应力> <eV>`、`sample <p> [c=0.95]`、`spares <N> <AFR> <补货天数> [目标=0.99]` |
+| 6 | `afr <失效数> <盘日>`、`mtbf <小时>`、`arrhenius <T_使用> <T_应力> <eV>`、`sample <p> [c=0.95]`、`spares <N> <AFR> <补货天数> [目标=0.99]`、`jobmtbf <节点数> <千节点天率> [小时=24]`、`segspares <每域节点数> <域数> <千节点天率> <周转天数> [目标=0.99]` |
 | 7 | `trigger <g> <L年>`、`wue <现场WUE> <PUE> <EWIF>` |
 
 在仓库根目录跑单测和几个错误输入：
 
 ```text
 $ python3 -m unittest discover -s tools -p 'test_arith.py'
-.......
+........
 ----------------------------------------------------------------------
-Ran 7 tests in 0.003s
+Ran 8 tests in 0.003s
 
 OK
 ```
@@ -867,6 +922,10 @@ error: unknown command nosuch
 [34] President's National Infrastructure Advisory Council. Addressing the Critical Shortage of Power Transformers to Ensure Reliability of the U.S. Grid (2024) [https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)
 
 [35] The Green Grid. Water Usage Effectiveness (WUE): A Green Grid Data Center Sustainability Metric, White Paper #35 (2011，Internet Archive 存档) [https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)
+
+[36] Stuart Sheehan, Allegia (Gia) Wiryawan. Guidance for Addressing AI Load Dynamics in Data Centers, White Paper 126 Rev 1 (Schneider Electric, 2025) [https://www.se.com/ww/en/download/document/SPD_WP126_EN/](https://www.se.com/ww/en/download/document/SPD_WP126_EN/)
+
+[37] Aaron Grattafiori et al. The Llama 3 Herd of Models (arXiv:2407.21783, 2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
 
 ---
 

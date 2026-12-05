@@ -336,7 +336,7 @@ A 侧 L1 到 32.5 A，是额定的 101.5%，中性线 13.5 A。在 30 ℃ 标定
 - 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：第 4.3 节 Flex 依赖的 UPS 过载容忍时间与柴发接力。
 - 📎 [FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径](./05-air-cooling-airflow.md)：第 2.2 节热通道温度的来源，以及送回风温度怎样随负载变化。
 - 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：一条 PDU 回路、一台 RPP、一台 SB 分别对应多大的故障域。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)（待写）：机柜功率升到几十 kW 以后，三相 PDU、母线和电源架的选型变化。
+- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：机柜功率升到几十 kW 以后，三相 PDU、母线和电源架的选型变化。
 - 📎 [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：第 4.4 节封顶控制器的采样、分层与优先级设计。
 - 📎 [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)（待写）：GPU 机柜里功率上限在芯片侧怎样落实。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：第 4.2 节的相关性在软件故障域中的对应。

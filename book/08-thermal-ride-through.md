@@ -14,7 +14,7 @@
 - **编排层需在 28–40 ℃ 主动分级卸载，把控制面与带外留到最后**：Dell iDRAC9 默认进风告警线为 42 ℃、严重告警线为 47 ℃ [[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)，等到硬件自保会引发脏页丢失、存储重平衡风暴与控制台失联。1,000 kW 混合机房按 28 ℃ 切无状态、31 ℃ 训练异步存盘停机 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)、34 ℃ 停缓存、37 ℃ 冻结刷盘停存储 [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)、40 ℃ 停控制面执行降载，触及 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍）。
 - **修冷源往往只需几小时，存储校验与逆序拉起却耗时十余小时**：2026 年 7 月 Google Cloud 荷兰 `europe-west4-a` 因 3 ms 电压暂降停掉水泵，大厅升至 44 ℃，6 组 NetApp 存储集群先于裸金属服务器高温关机；281 分钟后制冷恢复，网络、存储与裸金属服务器的恢复又持续到次日 08:42，客户影响窗口共 14 小时 55 分钟 [[21]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。回冷速率还受 ASHRAE 任意 15 分钟温变 ≤5 ℃ 限制 [[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)，超温运行曾使某站点随后 6 周硬件故障率升至常态 4 倍以上 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。
 
-本篇处在散热连续性维度的瞬态收口处：FAC-05 讲稳态风冷气流组织，FAC-06 讲一次侧冷机与热浪出力退化，FAC-07 讲液冷二次侧回路，本篇回答制冷中断后几分钟内怎样升温、蓄冷与有序退场。它与另外三个维度直接咬合：UPS 与柴发接力（[FAC-02](./02-ups-generator.md)）制造了「IT 不断电而空调断电」的前提；单区关机后区域控制面是否存活取决于物理故障域隔离（[FAC-11](./11-physical-fault-domains.md)）；高密 GPU 机柜则把设施热缓冲与软件功率封顶绑成同一个控制环（[FAC-17](./17-gpu-rack-power-density.md)（待写））。
+本篇处在散热连续性维度的瞬态收口处：FAC-05 讲稳态风冷气流组织，FAC-06 讲一次侧冷机与热浪出力退化，FAC-07 讲液冷二次侧回路，本篇回答制冷中断后几分钟内怎样升温、蓄冷与有序退场。它与另外三个维度直接咬合：UPS 与柴发接力（[FAC-02](./02-ups-generator.md)）制造了「IT 不断电而空调断电」的前提；单区关机后区域控制面是否存活取决于物理故障域隔离（[FAC-11](./11-physical-fault-domains.md)）；高密 GPU 机柜则把设施热缓冲与软件功率封顶绑成同一个控制环（[FAC-17](./17-gpu-rack-power-density.md)）。
 
 ![UPS 保住了满载发热，冷机重启却留下 11 分钟空窗](assets/08-thermal-ride-through/fig-01.svg)
 
@@ -310,7 +310,7 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
 - 📎 [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：液冷机柜断流后秒级热时间常数的来源，以及 CDU 双泵切换与风液混合热管理。
 - 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：单可用区失冷关机时，如何避免区域级控制面因与受损可用区共享物理设施而一起失效。
 - 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：批量读写 Redfish 温度传感器、下发软关机指令与带外独立管理网的高可用设计。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)（待写）：单柜功率迈向百千瓦级后，供电、蓄冷与液冷架构的系统性重构。
+- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：单柜功率迈向百千瓦级后，供电、蓄冷与液冷架构的系统性重构。
 - 📎 [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-19｜训练作业控制与检查点间隔](https://zyaochen.github.io/sre-control/19-training-job-control/)（待写）：T1 硬件功率封顶的闭环稳定性，以及 T2 训练检查点最优频率与抢存算术。
 - 📎 [SYS-15｜Kubelet QoS 与节点驱逐](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/) 与 [DATA-08｜etcd 与 ZooKeeper 控制面仲裁](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)：节点优雅关机锁、僵尸卷解挂以及共识控制面最后关停与最先拉起的仲裁条件。
 
