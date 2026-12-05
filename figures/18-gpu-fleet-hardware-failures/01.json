@@ -1,0 +1,20 @@
+{
+ "type": "bars",
+ "title": "Llama 3 意外中断近八成源于硬件与基础设施",
+ "subtitle": "16,384 张 H100 连续 54 天共 419 次意外中断的子系统分布（另有 47 次计划维护未计入）",
+ "source": "来源：Grattafiori et al., The Llama 3 Herd of Models (arXiv:2407.21783, Table 5) 与本文 calc/18.py",
+ "unit": " 次",
+ "rows": [
+  {"label": "Faulty GPU（坏卡/掉总线）", "value": 148, "tone": "risk", "note": "精确 35.3%（原表印 30.1%）"},
+  {"label": "GPU HBM3 显存故障", "value": 72, "tone": "risk", "note": "17.2%"},
+  {"label": "软件缺陷与外部依赖", "value": 56, "tone": "base", "note": "54 + 2 次（13.4%）"},
+  {"label": "网络交换机与线缆", "value": 35, "tone": "main", "note": "8.4%"},
+  {"label": "计划外宿主机维护", "value": 32, "tone": "main", "note": "7.6%"},
+  {"label": "宿主机其他硬件（含 7 次 NIC）", "value": 21, "tone": "main", "note": "7 项合计 5.0%"},
+  {"label": "GPU SRAM 片上缓存", "value": 19, "tone": "contrast", "note": "4.5%"},
+  {"label": "GPU 系统处理器（GSP）", "value": 17, "tone": "contrast", "note": "4.1%"},
+  {"label": "NCCL 看门狗超时（未知）", "value": 7, "tone": "base", "note": "1.7%"},
+  {"label": "静默数据损坏（SDC）", "value": 6, "tone": "risk", "note": "1.4%"},
+  {"label": "GPU 导热界面与温度传感器", "value": 6, "tone": "contrast", "note": "1.4%"}
+ ]
+}

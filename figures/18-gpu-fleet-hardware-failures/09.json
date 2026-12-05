@@ -1,0 +1,53 @@
+{
+ "type": "timeline",
+ "title": "Titan 贴片电阻硫化银腐蚀迫使更换 58.9% GPU",
+ "subtitle": "橡树岭国家实验室 Titan 超算 18,688 张 K20X GPU 近 7 年服役中的三轮大规模硬件返工与系统级 MTBF 演变",
+ "source": "来源：Ostrouchov et al., GPU Lifetimes on Titan Supercomputer (SC20, OSTI 1771896)",
+ "axis": {
+  "min": 2012.5,
+  "max": 2019.6,
+  "ticks": [2013, 2014, 2015, 2016, 2017, 2018, 2019],
+  "unit": " 年"
+ },
+ "lanes": [
+  {
+   "label": "连接器机械返工",
+   "spans": [
+    {"start": 2013.0, "end": 2014.1, "text": "两轮子卡 PCIe 连接器机械加固", "tone": "contrast"}
+   ]
+  },
+  {
+   "label": "稳定服役阶段",
+   "spans": [
+    {"start": 2014.1, "end": 2015.75, "text": "2015-Q4 前系统级 MTBF 高于 33 h", "tone": "good"}
+   ]
+  },
+  {
+   "label": "硫化银腐蚀爆发",
+   "spans": [
+    {"start": 2015.75, "end": 2017.0, "text": "2015-Q4 跌至 7.7 h，2016-Q4 坏 813 卡触底 2.7 h", "tone": "risk", "emph": true}
+   ]
+  },
+  {
+   "label": "万卡分批换件",
+   "spans": [
+    {"start": 2016.9, "end": 2018.1, "text": "更换约 11,000 张卡（占全机 58.9%）", "tone": "main"}
+   ]
+  },
+  {
+   "label": "新旧批次分化",
+   "spans": [
+    {"start": 2018.1, "end": 2019.5, "text": "2018-Q4 旧卡 MTBF 7.9 h 对新卡 96 h", "tone": "base"}
+   ]
+  }
+ ],
+ "markers": [
+  {"at": 2016.85, "label": "2016-Q4 谷底 2.7 h", "tone": "risk"},
+  {"at": 2018.1, "label": "换件收官（差 12.2 倍）", "tone": "main"}
+ ],
+ "legend": [
+  {"label": "批次腐蚀爆发", "tone": "risk"},
+  {"label": "分批 RMA 换卡", "tone": "main"},
+  {"label": "稳定运行期", "tone": "good"}
+ ]
+}

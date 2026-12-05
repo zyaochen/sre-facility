@@ -1,0 +1,49 @@
+{
+ "type": "bars",
+ "title": "单柜功率六年放大逾 16 倍且突破风冷上限",
+ "subtitle": "从 2020 年全球调查均值 8.4 kW 到 GB300 NVL72 的 142 kW，跨过 40.8 kW 风冷推荐边界",
+ "source": "来源：Uptime Institute (2020)、NVIDIA DGX H100/GB200/GB300 文档、OCP HPR V2、Microsoft (2025)",
+ "unit": " kW",
+ "rows": [
+  {
+   "label": "2020 全球均值",
+   "value": 8.4,
+   "tone": "base",
+   "note": "71% 受访站点常见密度低于 10 kW"
+  },
+  {
+   "label": "DGX H100 ×4",
+   "value": 40.8,
+   "tone": "contrast",
+   "note": "单台 10.2 kW，风冷推荐每柜上限"
+  },
+  {
+   "label": "ORv3 HPR 单架",
+   "value": 60.0,
+   "tone": "base",
+   "note": "6×12 kW 电源模块 N+1 可用输出"
+  },
+  {
+   "label": "GB200 NVL72",
+   "value": 120.0,
+   "tone": "main",
+   "note": "2020 均值的 14.3 倍，液风混合排热"
+  },
+  {
+   "label": "Fairwater 机柜",
+   "value": 140.0,
+   "tone": "main",
+   "note": "整排功率达 1,360 kW"
+  },
+  {
+   "label": "GB300 NVL72",
+   "value": 142.0,
+   "tone": "risk",
+   "note": "2020 均值的 16.9 倍"
+  }
+ ],
+ "ref": {
+  "value": 40.8,
+  "label": "DGX H100 风冷推荐上限 40.8 kW"
+ }
+}

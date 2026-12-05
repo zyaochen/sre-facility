@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">按全局池配 48 台分域备机时联合满配率仅 6.1%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">2,048 节点切为 16 个轨优化段（每段 128 台，r_f=2.34，周转 7 天，段均值 λ=2.10）时的单段与全群联合满足率</text>
+<text x="40" y="140" font-size="12" fill="#646A73">不缺机概率（%）</text>
+<line x1="79.6" y1="452" x2="874.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="874.1" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="874.1" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="874.1" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="874.1" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="874.1" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1 台(16)</text>
+<text x="193.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">2 台(32)</text>
+<text x="306.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">3 台(48)</text>
+<text x="420.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">4 台(64)</text>
+<text x="533.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">5 台(80)</text>
+<text x="647.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">6 台(96)</text>
+<text x="760.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">7 台(112)</text>
+<text x="874.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">8 台(128)</text>
+<text x="476.8" y="498" font-size="12" fill="#646A73" text-anchor="middle">每段热备节点数 s（括号内为 16 段合计备机台数）</text>
+<polyline points="79.6,338 193.1,256.7 306.6,200.3 420.1,170.6 533.6,158 647.1,153.8 760.6,152.3 874.1,152" fill="none" stroke="#BBBFC4" stroke-width="2.5"/>
+<circle cx="79.6" cy="338" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="358" font-size="12" fill="#646A73" font-weight="bold">38%</text>
+<circle cx="193.1" cy="256.7" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="201.1" y="276.7" font-size="12" fill="#646A73" font-weight="bold">65.1%</text>
+<circle cx="306.6" cy="200.3" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="314.6" y="220.3" font-size="12" fill="#646A73" font-weight="bold">83.9%</text>
+<circle cx="420.1" cy="170.6" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="420.1" y="158.6" font-size="12" fill="#646A73" font-weight="bold" text-anchor="middle">93.8%</text>
+<circle cx="533.6" cy="158" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="533.6" y="180" font-size="12" fill="#646A73" font-weight="bold" text-anchor="middle">98%</text>
+<circle cx="647.1" cy="153.8" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="639.1" y="173.8" font-size="12" fill="#646A73" font-weight="bold" text-anchor="end">99.4%</text>
+<circle cx="760.6" cy="152.3" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<text x="768.6" y="172.3" font-size="12" fill="#646A73" font-weight="bold">99.9%</text>
+<circle cx="874.1" cy="152" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,452 193.1,451.7 306.6,433.7 420.1,344 533.6,236 647.1,178.7 760.6,158.9 874.1,153.5" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="452" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="442" font-size="12" fill="#D83931" font-weight="bold">0%</text>
+<circle cx="193.1" cy="451.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="193.1" y="439.7" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.1%</text>
+<circle cx="306.6" cy="433.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="298.6" y="423.7" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">6.1%</text>
+<circle cx="420.1" cy="344" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="428.1" y="364" font-size="12" fill="#D83931" font-weight="bold">36%</text>
+<circle cx="533.6" cy="236" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="541.6" y="256" font-size="12" fill="#D83931" font-weight="bold">72%</text>
+<circle cx="647.1" cy="178.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="655.1" y="198.7" font-size="12" fill="#D83931" font-weight="bold">91.1%</text>
+<circle cx="760.6" cy="158.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="874.1" cy="153.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="886.1" y="153" font-size="13" fill="#646A73" font-weight="bold">单个 128 节点段不缺机概率 P_seg</text>
+<text x="886.1" y="169" font-size="12" fill="#646A73">100%</text>
+<text x="886.1" y="187" font-size="13" fill="#D83931" font-weight="bold">16 段同时满配联合概率 (P_seg)^16</text>
+<text x="886.1" y="203" font-size="12" fill="#D83931">99.5%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本文分域泊松与搁浅备机算例（calc/18.py）</text>
+</svg>

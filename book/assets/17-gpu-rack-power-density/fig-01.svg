@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 632" width="1200" height="632">
+<rect x="0" y="0" width="1200" height="632" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单柜功率跨过百千瓦同步改写电与冷四层边界</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">自下而上是单柜 120–142 kW 功率密度向机柜接入、行级母线与外部电网传导的四层物理约束</text>
+<rect x="40" y="128" width="926.4" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#646A73" font-weight="bold">站级与电网</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">0.2–3 Hz 同步</text>
+<rect x="196" y="144" width="190.2" height="56" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="291.1" y="167" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">数十 MW 同步阶跃</text>
+<text x="291.1" y="187" font-size="12" fill="#646A73" text-anchor="middle">冲击柴发与输电线</text>
+<rect x="398.2" y="144" width="177.1" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="486.8" y="177" font-size="14" fill="#1F2329" text-anchor="middle">热记忆按有效值积分</text>
+<rect x="587.3" y="144" width="171.8" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="673.2" y="177" font-size="14" fill="#1F2329" text-anchor="middle">65 J/卡电容滤尖峰</text>
+<rect x="771.1" y="144" width="179.3" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="860.7" y="177" font-size="14" fill="#1F2329" text-anchor="middle">斜率封顶 + 站级储能</text>
+<rect x="40" y="228" width="926.4" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#646A73" font-weight="bold">行级电与冷</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">960–1,360 kW</text>
+<rect x="196" y="244" width="185" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="288.5" y="277" font-size="14" fill="#1F2329" text-anchor="middle">1,406–1,992 A 母线槽</text>
+<rect x="393" y="244" width="167.2" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="476.6" y="277" font-size="14" fill="#1F2329" text-anchor="middle">575 kW 配电功率块</text>
+<rect x="572.3" y="244" width="184" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="664.3" y="267" font-size="14" fill="#1F2329" text-anchor="middle">787.3–1,228.0 L/min</text>
+<text x="664.3" y="287" font-size="12" fill="#646A73" text-anchor="middle">816 kW 液冷二次侧流量</text>
+<rect x="768.3" y="244" width="182.1" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="859.4" y="277" font-size="14" fill="#1F2329" text-anchor="middle">144 kW 残余风冷负荷</text>
+<rect x="40" y="328" width="926.4" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="394.8" font-size="18" fill="#646A73" font-weight="bold">机柜接入层</text>
+<text x="60" y="416.2" font-size="12" fill="#646A73">后部通道受限</text>
+<rect x="196" y="344" width="243.5" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="317.7" y="377" font-size="14" fill="#1F2329" text-anchor="middle">400/415/480 V 三相进线</text>
+<rect x="451.5" y="344" width="243.5" height="56" rx="8" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2" data-role="layer-chip"/>
+<text x="573.2" y="367" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">定制 125 A rPDU</text>
+<text x="573.2" y="387" font-size="12" fill="#646A73" text-anchor="middle">双条 143.8 kW 或母线直供</text>
+<rect x="706.9" y="344" width="243.5" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="828.7" y="377" font-size="14" fill="#1F2329" text-anchor="middle">分液管占一侧通道</text>
+<rect x="196" y="412" width="754.4" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="573.2" y="437" font-size="14" fill="#1F2329" text-anchor="middle">C21/C22 耐温 155 ℃</text>
+<rect x="40" y="480" width="926.4" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="520.8" font-size="18" fill="#245BDB" font-weight="bold">机柜内互联</text>
+<text x="60" y="542.2" font-size="12" fill="#646A73">120–142 kW</text>
+<rect x="196" y="496" width="179.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="285.8" y="529" font-size="14" fill="#1F2329" text-anchor="middle">72 卡 NVLink 铜背板</text>
+<rect x="387.6" y="496" width="179.6" height="56" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="layer-chip"/>
+<text x="477.4" y="519" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">8×33 kW 电源架</text>
+<text x="477.4" y="539" font-size="12" fill="#646A73" text-anchor="middle">N+N 单侧可用 132 kW</text>
+<rect x="579.2" y="496" width="179.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="669" y="529" font-size="14" fill="#1F2329" text-anchor="middle">50–54 V 直流母排</text>
+<rect x="770.8" y="496" width="179.6" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="860.6" y="529" font-size="14" fill="#1F2329" text-anchor="middle">冷板 + 风扇混合排热</text>
+<rect x="978.4" y="128" width="181.6" height="440" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="side"/>
+<text x="1069.2" y="162" font-size="18" fill="#245BDB" font-weight="bold" text-anchor="middle">全书四维定位</text>
+<rect x="994.4" y="184" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="211" font-size="14" fill="#1F2329" text-anchor="middle">电力连续性</text>
+<rect x="994.4" y="238" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="265" font-size="14" fill="#1F2329" text-anchor="middle">热余量</text>
+<rect x="994.4" y="292" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="319" font-size="14" fill="#1F2329" text-anchor="middle">物理故障域</text>
+<rect x="994.4" y="346" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="373" font-size="14" fill="#1F2329" text-anchor="middle">硬件可靠性</text>
+<text x="40" y="608" font-size="12" fill="#646A73" data-role="source">来源：NVIDIA GB200/GB300 文档、Schneider WP 126/213、Choukse et al. (2025) 与本文算例</text>
+</svg>

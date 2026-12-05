@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">异步负载互相抵消而同步训练把单柜波动直接放大</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">200 台机柜按 0.5 Hz 在 40% 与 100% 间切换：随机相位叠加稳定在 67.0%–73.0%，同相锁步整厅剧烈跳变</text>
+<text x="40" y="140" font-size="12" fill="#646A73">整厅总功率占标称峰值比例（%）</text>
+<line x1="79.6" y1="452" x2="916.7" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="916.7" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">25</text>
+<line x1="79.6" y1="332" x2="916.7" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">50</text>
+<line x1="79.6" y1="272" x2="916.7" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">75</text>
+<line x1="79.6" y1="212" x2="916.7" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<line x1="79.6" y1="152" x2="916.7" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">125</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.00</text>
+<text x="149.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.25</text>
+<text x="219.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.50</text>
+<text x="288.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.75</text>
+<text x="358.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1.00</text>
+<text x="428.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">1.25</text>
+<text x="498.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">1.50</text>
+<text x="567.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">1.75</text>
+<text x="637.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">2.00</text>
+<text x="707.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">2.25</text>
+<text x="777.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">2.50</text>
+<text x="847" y="474" font-size="12" fill="#646A73" text-anchor="middle">2.75</text>
+<text x="916.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">3.00</text>
+<text x="498.2" y="498" font-size="12" fill="#646A73" text-anchor="middle">时间 (s)</text>
+<polyline points="79.6,212 149.4,212 219.1,212 288.9,212 358.6,356 428.4,356 498.2,356 567.9,356 637.7,212 707.5,212 777.2,212 847,212 916.7,356" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="149.4" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="219.1" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="288.9" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="358.6" cy="356" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="428.4" cy="356" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="498.2" cy="356" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="567.9" cy="356" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="637.7" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="707.5" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="777.2" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="847" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="916.7" cy="356" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,289 149.4,284 219.1,286.9 288.9,286.9 358.6,279 428.4,284 498.2,281.1 567.9,281.1 637.7,289 707.5,284 777.2,286.9 847,286.9 916.7,279" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="289" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="149.4" cy="284" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="219.1" cy="286.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="288.9" cy="286.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="358.6" cy="279" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="428.4" cy="284" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="498.2" cy="281.1" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="567.9" cy="281.1" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="637.7" cy="289" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="707.5" cy="284" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="777.2" cy="286.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="847" cy="286.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="916.7" cy="279" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="928.7" y="283.5" font-size="13" fill="#2EA121" font-weight="bold">传统异步（随机相位）</text>
+<text x="928.7" y="360.5" font-size="13" fill="#D83931" font-weight="bold">同步训练（同相锁步）</text>
+<text x="358.6" y="378" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">集合通信同步跌至 40.0%</text>
+<text x="428.4" y="272" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">围绕均值 70.0% 平稳抵消</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：Schneider WP 213 摆幅范围与本文 200 柜叠加算例</text>
+</svg>
