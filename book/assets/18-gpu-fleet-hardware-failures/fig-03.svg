@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 788" width="1200" height="788">
+<rect x="0" y="0" width="1200" height="788" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">GPU 机群四层物理硬件的失效机理与波及半径</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">自下而上从 700 W 封装底座、HBM3 堆栈、柜内 NVLink 背板传导至跨机柜 400G/800G 光互联</text>
+<rect x="40" y="128" width="926.4" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="194.8" font-size="18" fill="#646A73" font-weight="bold">跨机光网络层</text>
+<text x="60" y="216.2" font-size="12" fill="#646A73">400G/800G 织网</text>
+<rect x="271.1" y="144" width="333.7" height="56" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="437.9" y="167" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">可插拔光模块与尾纤</text>
+<text x="437.9" y="187" font-size="12" fill="#646A73" text-anchor="middle">脏污占 17%–57%，热回流超 70 ℃ 闪断</text>
+<rect x="616.7" y="144" width="333.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="177" font-size="14" fill="#1F2329" text-anchor="middle">NIC-ToR 月失效 0.057%</text>
+<rect x="271.1" y="212" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="437.9" y="237" font-size="14" fill="#1F2329" text-anchor="middle">ToR 交换机月崩溃 0.051%</text>
+<rect x="616.7" y="212" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="237" font-size="14" fill="#1F2329" text-anchor="middle">单次抢修仅约 50% 一次修好</text>
+<rect x="40" y="280" width="926.4" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="346.8" font-size="18" fill="#646A73" font-weight="bold">柜内与板内互联</text>
+<text x="60" y="368.2" font-size="12" fill="#646A73">900–1,800 GB/s</text>
+<rect x="271.1" y="296" width="333.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="437.9" y="329" font-size="14" fill="#1F2329" text-anchor="middle">HGX 板载 NVLink / NVSwitch</text>
+<rect x="616.7" y="296" width="333.7" height="56" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="layer-chip"/>
+<text x="783.6" y="319" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">NVL72 逾 5,000 根铜缆</text>
+<text x="783.6" y="339" font-size="12" fill="#646A73" text-anchor="middle">18 计算托盘锁死单柜 72 卡域</text>
+<rect x="271.1" y="364" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="437.9" y="389" font-size="14" fill="#1F2329" text-anchor="middle">PCIe 线缆松动降宽至 x4</text>
+<rect x="616.7" y="364" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="389" font-size="14" fill="#1F2329" text-anchor="middle">单超犯节点占 96.9% NVLink 错</text>
+<rect x="40" y="432" width="926.4" height="140" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="498.8" font-size="18" fill="#646A73" font-weight="bold">HBM 与片上存储</text>
+<text x="60" y="520.2" font-size="12" fill="#646A73">80–192 GB 堆栈</text>
+<rect x="271.1" y="448" width="333.7" height="56" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="layer-chip"/>
+<text x="437.9" y="471" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">行重映射拦截 99.19%</text>
+<text x="437.9" y="491" font-size="12" fill="#646A73" text-anchor="middle">xid_63 245 次对 xid_64 仅 2 次</text>
+<rect x="616.7" y="448" width="333.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="481" font-size="14" fill="#1F2329" text-anchor="middle">单 Bank 满 8 行即触发 RMA</text>
+<rect x="271.1" y="516" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="437.9" y="541" font-size="14" fill="#1F2329" text-anchor="middle">SRAM 占 Llama 3 中断 4.5%</text>
+<rect x="616.7" y="516" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="541" font-size="14" fill="#1F2329" text-anchor="middle">33 张复发卡中位间隔 20 h</text>
+<rect x="40" y="584" width="926.4" height="140" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="650.8" font-size="18" fill="#245BDB" font-weight="bold">GPU 与宿主机底座</text>
+<text x="60" y="672.2" font-size="12" fill="#646A73">700 W 卡 / 120 kW 柜</text>
+<rect x="271.1" y="600" width="333.7" height="56" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
+<text x="437.9" y="623" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">核心供电与掉总线 Xid 79</text>
+<text x="437.9" y="643" font-size="12" fill="#646A73" text-anchor="middle">Llama 3 坏卡 148 次居首</text>
+<rect x="616.7" y="600" width="333.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="633" font-size="14" fill="#1F2329" text-anchor="middle">导热界面与传感器异常 6 次</text>
+<rect x="271.1" y="668" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="437.9" y="693" font-size="14" fill="#1F2329" text-anchor="middle">宿主机 DIMM 占柠檬机 20.5%</text>
+<rect x="616.7" y="668" width="333.7" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="783.6" y="693" font-size="14" fill="#1F2329" text-anchor="middle">PSU、NVMe 锁死与盲插水嘴</text>
+<rect x="978.4" y="128" width="181.6" height="596" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="side"/>
+<text x="1069.2" y="162" font-size="18" fill="#245BDB" font-weight="bold" text-anchor="middle">设施四维关联</text>
+<rect x="994.4" y="184" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="211" font-size="14" fill="#1F2329" text-anchor="middle">硬件可靠性</text>
+<rect x="994.4" y="238" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="265" font-size="14" fill="#1F2329" text-anchor="middle">热余量</text>
+<rect x="994.4" y="292" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="319" font-size="14" fill="#1F2329" text-anchor="middle">物理故障域</text>
+<rect x="994.4" y="346" width="149.6" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1069.2" y="373" font-size="14" fill="#1F2329" text-anchor="middle">电力连续性</text>
+<text x="40" y="764" font-size="12" fill="#646A73" data-role="source">来源：NVIDIA Xid/Row-Remap 手册、Meta Llama 3、Alibaba HPN、Microsoft CorrOpt 与本文整理</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 422" width="1200" height="422">
+<rect x="0" y="0" width="1200" height="422" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">液冷接走 85% 热量后整排仍剩 144 kW 空气尾热</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 8 柜 × 120 kW = 960 kW 计算排为例，拆解二次侧冷却液流量与同排不可忽略的残余风冷负荷</text>
+<rect x="40" y="128" width="215.7" height="230" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<text x="60" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">整排 IT 总热负荷</text>
+<text x="60" y="205.1" font-size="26" fill="#646A73" font-weight="bold">960 kW</text>
+<text x="60" y="237.9" font-size="14" fill="#646A73">8 台 120 kW 液冷机柜</text>
+<text x="60" y="259.9" font-size="14" fill="#646A73">全风冷需 150,720 CFM</text>
+<rect x="341.4" y="128" width="215.7" height="230" rx="12" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="step"/>
+<text x="361.4" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">冷板回路带走</text>
+<text x="361.4" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">85%</text>
+<text x="361.4" y="233.1" font-size="26" fill="#245BDB" font-weight="bold">816 kW</text>
+<text x="361.4" y="265.9" font-size="14" fill="#646A73">覆盖 GPU 与 CPU 主热源</text>
+<text x="361.4" y="287.9" font-size="14" fill="#646A73">折合单柜液冷 102 kW</text>
+<rect x="642.8" y="128" width="215.7" height="230" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<text x="662.8" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">二次侧供液总</text>
+<text x="662.8" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">流量</text>
+<text x="662.8" y="233.1" font-size="26" fill="#245BDB" font-weight="bold">10–15 ℃</text>
+<text x="662.8" y="265.9" font-size="14" fill="#646A73">纯水 10 ℃ 需 1,180.9</text>
+<text x="662.8" y="287.9" font-size="14" fill="#646A73">L/min</text>
+<text x="662.8" y="309.9" font-size="14" fill="#646A73">PG25 15 ℃ 需 818.7</text>
+<text x="662.8" y="331.9" font-size="14" fill="#646A73">L/min</text>
+<rect x="944.3" y="128" width="215.7" height="230" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<text x="964.3" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">空气侧残余 15%</text>
+<text x="964.3" y="205.1" font-size="26" fill="#D46B08" font-weight="bold">144 kW</text>
+<text x="964.3" y="237.9" font-size="14" fill="#646A73">网卡、存储与电源架损耗</text>
+<text x="964.3" y="259.9" font-size="14" fill="#646A73">15 ℃ 温升需 17,079 CFM</text>
+<polyline points="261.7,243 325.4,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="325.4,237 335.4,243 325.4,249" fill="#8F959E"/>
+<text x="298.6" y="234" font-size="12" fill="#646A73" text-anchor="middle">85:15 分流</text>
+<polyline points="563.2,243 626.8,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="626.8,237 636.8,243 626.8,249" fill="#8F959E"/>
+<text x="600" y="234" font-size="12" fill="#646A73" text-anchor="middle">CDU 换热</text>
+<polyline points="864.6,243 928.3,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="928.3,237 938.3,243 928.3,249" fill="#8F959E"/>
+<text x="901.4" y="234" font-size="12" fill="#646A73" text-anchor="middle">同排风道</text>
+<text x="40" y="398" font-size="12" fill="#646A73" data-role="source">来源：NVIDIA DGX H100/GB200 文档、ASHRAE 水冷物性与本文算例</text>
+</svg>

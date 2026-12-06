@@ -1,0 +1,112 @@
+{
+ "type": "graph",
+ "title": "单靠机柜电容或功耗地板挡不住秒级功率摆动",
+ "subtitle": "不同频段的功率跳变由电源架电容、编译器与 GPU 固件、斜率控制及站级储能分层拦截",
+ "source": "来源：Choukse et al. (2025)、NVIDIA GB300 博客、Google Cloud (2025)、WP 213 与本文算例",
+ "stages": [
+  {
+   "name": "负载激励频段",
+   "nodes": [
+    {
+     "id": "edp",
+     "title": "<50 ms 尖峰",
+     "sub": "冲至 110%–150% 额定值",
+     "tone": "contrast"
+    },
+    {
+     "id": "iter",
+     "title": "0.2–3 Hz 迭代",
+     "sub": "计算与通信在 40%–100% 切换",
+     "tone": "risk",
+     "emph": true
+    },
+    {
+     "id": "job",
+     "title": "秒至分钟启停",
+     "sub": "作业启动、检查点与异常退出",
+     "tone": "base"
+    }
+   ]
+  },
+  {
+   "name": "分层平抑机制",
+   "nodes": [
+    {
+     "id": "cap",
+     "title": "电源架电容",
+     "sub": "GB300 65 J/卡 (≥3.85 Hz)",
+     "tone": "main"
+    },
+    {
+     "id": "gpu",
+     "title": "编译器与功耗地板",
+     "sub": "削峰近 50% 或多耗电 10.5%",
+     "tone": "main"
+    },
+    {
+     "id": "bess",
+     "title": "斜率封顶 + 站级储能",
+     "sub": "Power Burner 缓降 + 电池吸收",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "name": "受保护设施与电网",
+   "nodes": [
+    {
+     "id": "bus",
+     "title": "母线与脱扣器",
+     "sub": "抑制 18.4% 额外 I²R 发热",
+     "tone": "base"
+    },
+    {
+     "id": "grid",
+     "title": "输电线与邻近机组",
+     "sub": "避开 <1 Hz 与 1–2.5 Hz 谐振",
+     "tone": "base"
+    },
+    {
+     "id": "gen",
+     "title": "柴发与 UPS 电池",
+     "sub": "防瞬态欠频与频繁抽电池",
+     "tone": "base"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "edp",
+   "to": "cap",
+   "label": "4,680 J/柜"
+  },
+  {
+   "from": "iter",
+   "to": "gpu",
+   "label": "留 ≥20%"
+  },
+  {
+   "from": "iter",
+   "to": "bess",
+   "label": "需 90.0 kJ"
+  },
+  {
+   "from": "job",
+   "to": "bess",
+   "label": "斜率升降"
+  },
+  {
+   "from": "cap",
+   "to": "bus"
+  },
+  {
+   "from": "gpu",
+   "to": "grid"
+  },
+  {
+   "from": "bess",
+   "to": "gen"
+  }
+ ]
+}

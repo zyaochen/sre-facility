@@ -1,0 +1,83 @@
+{
+ "type": "sequence",
+ "title": "弱阻尼与每秒暂降把数据中心推入 14.7 Hz 振荡",
+ "subtitle": "复现 Dominion Energy 披露的 115 kV 数据中心集群持续近 2 小时无功振荡与 STATCOM 人工平息过程",
+ "source": "来源：Mishra et al., Sustainable Energy, Grids and Networks 43 (2025) 与 ESIG (2026)",
+ "actors": [
+  {
+   "name": "数据中心负载",
+   "sub": "1 Hz 占空比激励"
+  },
+  {
+   "name": "站内 UPS 输入级",
+   "sub": "10–11 Hz 模态",
+   "tone": "risk"
+  },
+  {
+   "name": "115 kV 变电站",
+   "sub": "4,800 Hz 录波"
+  },
+  {
+   "name": "电网调度与 STATCOM",
+   "sub": "±125 MVAR",
+   "tone": "main"
+  }
+ ],
+ "sections": [
+  {
+   "at": 0,
+   "label": "背景周期激励与局部电网稳定裕度下降"
+  },
+  {
+   "at": 3,
+   "label": "锁入 14.6–14.8 Hz 极限环（02:05 至 03:58）"
+  },
+  {
+   "at": 6,
+   "label": "人工下调母线电压退出非线性限幅区"
+  }
+ ],
+ "messages": [
+  {
+   "from": "数据中心负载",
+   "to": "115 kV 变电站",
+   "text": "每秒触发 1 次电压暂降，每分钟放大约 10 秒"
+  },
+  {
+   "from": "115 kV 变电站",
+   "to": "站内 UPS 输入级",
+   "text": "邻近线路检修且 02:05 4 台水电机组停机降阻尼"
+  },
+  {
+   "from": "站内 UPS 输入级",
+   "to": "站内 UPS 输入级",
+   "text": "10–11 Hz 控制器模态负阻尼失稳"
+  },
+  {
+   "from": "站内 UPS 输入级",
+   "to": "115 kV 变电站",
+   "text": "触碰硬限幅器进入约 14.7 Hz 持续无功振荡"
+  },
+  {
+   "from": "115 kV 变电站",
+   "to": "电网调度与 STATCOM",
+   "text": "变电站人员报灯光闪烁，DFR 记录电压幅值摆动"
+  },
+  {
+   "from": "电网调度与 STATCOM",
+   "to": "电网调度与 STATCOM",
+   "text": "缺客户内部电力电子模型，无法自动定位控制器"
+  },
+  {
+   "from": "电网调度与 STATCOM",
+   "to": "115 kV 变电站",
+   "text": "03:58 将 STATCOM 从 0 改设为 -71 MVAR"
+  },
+  {
+   "from": "115 kV 变电站",
+   "to": "站内 UPS 输入级",
+   "text": "吸收无功压低母线电压，脱离饱和后振荡消失",
+   "reply": true
+  }
+ ]
+}

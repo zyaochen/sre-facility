@@ -1,7 +1,7 @@
 {
  "type": "bars",
- "title": "全书 20 份清单 242 项，前四个阶段各 48 项",
- "subtitle": "按 H1 标题里的阶段名汇总 Runbook 的检查项数；FAC-17、FAC-18 待写，计 0",
+ "title": "全书 22 份清单 266 项，前四个阶段各 48 项",
+ "subtitle": "按 H1 标题里的阶段名汇总 Runbook 的检查项数",
  "source": "来源：在仓库根目录运行第 1.1 节的盘点命令",
  "unit": " 项",
  "rows": [
@@ -9,7 +9,7 @@
   {"label": "制冷 FAC-05–08", "value": 48, "tone": "base"},
   {"label": "灾害与故障域 FAC-09–12", "value": 48, "tone": "base"},
   {"label": "硬件机群 FAC-13–16", "value": 48, "tone": "base"},
-  {"label": "AI 设施 FAC-19、20", "value": 25, "tone": "base"},
+  {"label": "AI 设施 FAC-17–20", "value": 49, "tone": "base"},
   {"label": "索引 FAC-21、22", "value": 25, "tone": "main", "note": "含本篇 12 项"}
  ]
 }

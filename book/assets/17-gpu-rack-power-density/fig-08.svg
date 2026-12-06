@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 888" width="1200" height="888">
+<rect x="0" y="0" width="1200" height="888" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">弱阻尼与每秒暂降把数据中心推入 14.7 Hz 振荡</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">复现 Dominion Energy 披露的 115 kV 数据中心集群持续近 2 小时无功振荡与 STATCOM 人工平息过程</text>
+<line x1="180" y1="186" x2="180" y2="824" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="80" y="128" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="180" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">数据中心负载</text>
+<text x="180" y="172" font-size="12" fill="#646A73" text-anchor="middle">1 Hz 占空比激励</text>
+<line x1="460" y1="186" x2="460" y2="824" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="360" y="128" width="200" height="58" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="actor"/>
+<text x="460" y="153" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">站内 UPS 输入级</text>
+<text x="460" y="172" font-size="12" fill="#646A73" text-anchor="middle">10–11 Hz 模态</text>
+<line x1="740" y1="186" x2="740" y2="824" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="640" y="128" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="740" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">115 kV 变电站</text>
+<text x="740" y="172" font-size="12" fill="#646A73" text-anchor="middle">4,800 Hz 录波</text>
+<line x1="1020" y1="186" x2="1020" y2="824" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="920" y="128" width="200" height="58" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="actor"/>
+<text x="1020" y="153" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">电网调度与 STATCOM</text>
+<text x="1020" y="172" font-size="12" fill="#646A73" text-anchor="middle">±125 MVAR</text>
+<rect x="40" y="204" width="238.2" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="159.1" y="220.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">背景周期激励与局部电网稳定裕度下降</text>
+<line x1="286.2" y1="216" x2="1160" y2="216" stroke="#EFF0F1" stroke-width="1"/>
+<text x="190" y="254.6" font-size="13" fill="#1F2329">每秒触发 1 次电压暂降，每分钟放大约</text>
+<text x="190" y="274.6" font-size="13" fill="#1F2329">10 秒</text>
+<polyline points="180,283 728,283" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="728,277 738,283 728,289" fill="#8F959E"/>
+<text x="730" y="315.6" font-size="13" fill="#1F2329" text-anchor="end">邻近线路检修且 02:05 4 台水电机组停机</text>
+<text x="730" y="335.6" font-size="13" fill="#1F2329" text-anchor="end">降阻尼</text>
+<polyline points="740,344 472,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="472,338 462,344 472,350" fill="#8F959E"/>
+<text x="470" y="376.6" font-size="13" fill="#1F2329">10–11 Hz 控制器模态负阻尼失稳</text>
+<polyline points="460,385 486,385 486,403 474,403" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="474,397 464,403 474,409" fill="#8F959E"/>
+<rect x="40" y="427" width="280.2" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="180.1" y="443.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">锁入 14.6–14.8 Hz 极限环（02:05 至 03:58）</text>
+<line x1="328.2" y1="439" x2="1160" y2="439" stroke="#EFF0F1" stroke-width="1"/>
+<text x="470" y="477.6" font-size="13" fill="#1F2329">触碰硬限幅器进入约 14.7 Hz 持续无功</text>
+<text x="470" y="497.6" font-size="13" fill="#1F2329">振荡</text>
+<polyline points="460,506 728,506" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="728,500 738,506 728,512" fill="#8F959E"/>
+<text x="750" y="538.5" font-size="13" fill="#1F2329">变电站人员报灯光闪烁，DFR 记录电压幅</text>
+<text x="750" y="558.5" font-size="13" fill="#1F2329">值摆动</text>
+<polyline points="740,567 1008,567" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1008,561 1018,567 1008,573" fill="#8F959E"/>
+<text x="1010" y="599.5" font-size="13" fill="#1F2329" text-anchor="end">缺客户内部电力电子模型，无法自动定位</text>
+<text x="1010" y="619.5" font-size="13" fill="#1F2329" text-anchor="end">控制器</text>
+<polyline points="1020,628 994,628 994,646 1006,646" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1006,640 1016,646 1006,652" fill="#8F959E"/>
+<rect x="40" y="670" width="225.5" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="152.8" y="686.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">人工下调母线电压退出非线性限幅区</text>
+<line x1="273.5" y1="682" x2="1160" y2="682" stroke="#EFF0F1" stroke-width="1"/>
+<text x="1010" y="720.5" font-size="13" fill="#1F2329" text-anchor="end">03:58 将 STATCOM 从 0 改设为 -71</text>
+<text x="1010" y="740.5" font-size="13" fill="#1F2329" text-anchor="end">MVAR</text>
+<polyline points="1020,749 752,749" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="752,743 742,749 752,755" fill="#8F959E"/>
+<text x="730" y="781.5" font-size="13" fill="#1F2329" text-anchor="end">吸收无功压低母线电压，脱离饱和后振荡</text>
+<text x="730" y="801.5" font-size="13" fill="#1F2329" text-anchor="end">消失</text>
+<polyline points="740,810 472,810" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="472,804 462,810 472,816" fill="#8F959E"/>
+<text x="40" y="864" font-size="12" fill="#646A73" data-role="source">来源：Mishra et al., Sustainable Energy, Grids and Networks 43 (2025) 与 ESIG (2026)</text>
+</svg>

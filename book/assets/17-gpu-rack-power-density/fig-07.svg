@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 478.2" width="1200" height="478.2">
+<rect x="0" y="0" width="1200" height="478.2" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单靠机柜电容或功耗地板挡不住秒级功率摆动</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">不同频段的功率跳变由电源架电容、编译器与 GPU 固件、斜率控制及站级储能分层拦截</text>
+<text x="180" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">负载激励频段</text>
+<text x="600" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">分层平抑机制</text>
+<text x="1020" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">受保护设施与电网</text>
+<polyline points="294,190.5 476,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,184.5 486,190.5 476,196.5" fill="#8F959E"/>
+<polyline points="294,296.8 417.5,296.8 417.5,275.5 476,275.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,269.5 486,275.5 476,281.5" fill="#8F959E"/>
+<polyline points="294,296.8 417.5,296.8 417.5,360.5 476,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,354.5 486,360.5 476,366.5" fill="#8F959E"/>
+<polyline points="294,381.8 356.5,381.8 356.5,360.5 476,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,354.5 486,360.5 476,366.5" fill="#8F959E"/>
+<polyline points="714,190.5 896,190.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,184.5 906,190.5 896,196.5" fill="#8F959E"/>
+<polyline points="714,275.5 896,275.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,269.5 906,275.5 896,281.5" fill="#8F959E"/>
+<polyline points="714,360.5 896,360.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,354.5 906,360.5 896,366.5" fill="#8F959E"/>
+<rect x="70" y="158" width="220" height="65" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="180" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">＜50 ms 尖峰</text>
+<text x="180" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">冲至 110%–150% 额定值</text>
+<rect x="70" y="264.2" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="180" y="292.1" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.2–3 Hz 迭代</text>
+<text x="180" y="311.9" font-size="12" fill="#646A73" text-anchor="middle">计算与通信在 40%–100% 切换</text>
+<rect x="70" y="349.2" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="180" y="377.1" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">秒至分钟启停</text>
+<text x="180" y="396.9" font-size="12" fill="#646A73" text-anchor="middle">作业启动、检查点与异常退出</text>
+<rect x="490" y="158" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="600" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">电源架电容</text>
+<text x="600" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">GB300 65 J/卡 (≥3.85 Hz)</text>
+<rect x="490" y="243" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="600" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">编译器与功耗地板</text>
+<text x="600" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">削峰近 50% 或多耗电 10.5%</text>
+<rect x="490" y="328" width="220" height="65" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="600" y="355.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">斜率封顶 + 站级储能</text>
+<text x="600" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">Power Burner 缓降 + 电池吸收</text>
+<rect x="910" y="158" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">母线与脱扣器</text>
+<text x="1020" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">抑制 18.4% 额外 I²R 发热</text>
+<rect x="910" y="243" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="270.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">输电线与邻近机组</text>
+<text x="1020" y="290.7" font-size="12" fill="#646A73" text-anchor="middle">避开 ＜1 Hz 与 1–2.5 Hz 谐振</text>
+<rect x="910" y="328" width="220" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="355.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">柴发与 UPS 电池</text>
+<text x="1020" y="375.7" font-size="12" fill="#646A73" text-anchor="middle">防瞬态欠频与频繁抽电池</text>
+<text x="385" y="181.5" font-size="12" fill="#646A73" text-anchor="middle">4,680 J/柜</text>
+<text x="355.8" y="287.8" font-size="12" fill="#646A73" text-anchor="middle">留 ≥20%</text>
+<text x="355.8" y="314.8" font-size="12" fill="#646A73" text-anchor="middle">需 90.0 kJ</text>
+<text x="416.2" y="378.5" font-size="12" fill="#646A73" text-anchor="middle">斜率升降</text>
+<text x="40" y="454.2" font-size="12" fill="#646A73" data-role="source">来源：Choukse et al. (2025)、NVIDIA GB300 博客、Google Cloud (2025)、WP 213 与本文算例</text>
+</svg>

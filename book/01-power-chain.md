@@ -356,7 +356,7 @@ Cloudflare 自己的教训落在软件侧：它测试过另外两个设施整体
 - 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：Tier 等级的完整定义、Tier 与可用性百分比的关系、共因失效对并联可用性的折扣。
 - 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：第 3.3 节列出的共用变压器、开关柜和控制器，怎样落进故障域清单。
 - 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：第 2.5 节维护期间冗余退化的作业流程控制。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)（待写）：第 1.5 节 48 V 电源架和更高电压直流母线在高密机柜里的演进。
+- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：第 1.5 节 48 V 电源架和更高电压直流母线在高密机柜里的演进。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：第 4.3 节串并联公式在软件系统中的用法，以及相关故障怎样让冗余失效。
 - 📎 [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从使用方角度看第 5 章这类设施事故，多可用区与多区域怎样分担风险。
 - 📎 [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：当第 4.1 节的单路负载接近额定时，用功率封顶控制环兜底。

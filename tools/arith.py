@@ -13,6 +13,7 @@
   python3 tools/arith.py battlife 12 10 8             # 12-year battery, +10 C, halves every 8 C
   python3 tools/arith.py kva3 415 32 0.8              # 3-phase V_LL, breaker A, continuous factor
   python3 tools/arith.py neutral 30 20 10             # wye phase currents -> neutral current
+  python3 tools/arith.py rms 144 48 0.5               # cyclic high, low, duty -> mean, RMS, I2R
   python3 tools/arith.py airflow 10 12                # 10 kW at dT 12 C -> m3/h, CFM
   python3 tools/arith.py airflow 10 12 1800           # ... at 1,800 m elevation
   python3 tools/arith.py bypass 2488 0.25             # IT airflow m3/h, bypass share -> supply
@@ -31,6 +32,8 @@
   python3 tools/arith.py arrhenius 25 55 0.7          # use C, stress C, activation eV -> AF
   python3 tools/arith.py sample 0.01 0.95             # defect share 1%, 95% detection -> n
   python3 tools/arith.py spares 10000 0.015 14        # fleet, AFR, lead days -> spares for 99%
+  python3 tools/arith.py jobmtbf 2048 2.34 24         # nodes, r/(1k node-d), hours -> MTBF, R(t)
+  python3 tools/arith.py segspares 128 16 2.34 7      # nodes/seg, K segs, r, lead days -> spares
   python3 tools/arith.py trigger 0.3 3                # growth 30%/yr, lead 3 yr -> start-at load
   python3 tools/arith.py wue 0.5 1.3 1.8              # site WUE, PUE, EWIF -> source WUE
 
@@ -121,6 +124,15 @@ def neutral_current(ia, ib, ic):
     """Neutral current of a 4-wire wye with unity-PF linear loads: |Ia + Ib<-120 + Ic<120|."""
     a = cmath.rect(1, math.radians(-120))
     return abs(ia + ib * a + ic * a * a)
+
+
+def cyclic_rms(high, low, duty=0.5):
+    """Two-level cyclic load: mean, RMS, and I^2*R conductor heating multiplier vs mean."""
+    if not 0 < duty <= 1 or high <= 0 or low < 0:
+        raise ValueError("need high > 0, low >= 0, duty in (0, 1]")
+    mean = duty * high + (1 - duty) * low
+    rms = math.sqrt(duty * high**2 + (1 - duty) * low**2)
+    return mean, rms, (rms / mean) ** 2
 
 
 def air_density(altitude_m):
@@ -255,6 +267,27 @@ def spares(n, afr_, lead_days, target=0.99):
     return lam, s
 
 
+def job_mtbf(nodes, rate_per_knode_day, hours=24.0):
+    """Tightly coupled job MTBF (h) = 24 / (N * r_f / 1000) and survival exp(-t / MTBF)."""
+    if nodes <= 0 or rate_per_knode_day <= 0 or hours < 0:
+        raise ValueError("need positive nodes and rate, non-negative hours")
+    mtbf_h = 24.0 / (nodes * rate_per_knode_day / 1000.0)
+    return mtbf_h, math.exp(-hours / mtbf_h)
+
+
+def segmented_spares(n_seg, k_segs, rate_per_knode_day, lead_days, target=0.99):
+    """Spares across K isolated segments: [P(D_seg <= s)]^K >= target."""
+    if n_seg <= 0 or k_segs < 1 or not 0 < target < 1:
+        raise ValueError("need n_seg > 0, k_segs >= 1, target in (0, 1)")
+    lam_seg = n_seg * rate_per_knode_day * lead_days / 1000.0
+    per_seg = target ** (1.0 / k_segs)
+    s = 0
+    while poisson_cdf(s, lam_seg) < per_seg:
+        s += 1
+    total = s * k_segs
+    return lam_seg, s, total, total / (n_seg * k_segs)
+
+
 def trigger(growth, lead_years):
     """Start the next block at utilization 1/(1+g)^L so it lands as capacity fills."""
     return 1 / (1 + growth) ** lead_years
@@ -298,6 +331,9 @@ def run(cmd, a):
         return f"{kva:.1f} kVA at rating, {cont:.1f} kVA continuous"
     if cmd == "neutral":
         return f"neutral {neutral_current(*f[:3]):.1f} A"
+    if cmd == "rms":
+        mean, rms, mult = cyclic_rms(f[0], f[1], f[2] if len(f) > 2 else 0.5)
+        return f"mean {mean:.1f}, RMS {rms:.1f}, I2R heating x{mult:.2f}"
     if cmd == "airflow":
         m3h, cfm = airflow(f[0], f[1], f[2] if len(f) > 2 else 0.0)
         return f"{m3h:,.0f} m3/h = {cfm:,.0f} CFM"
@@ -340,6 +376,16 @@ def run(cmd, a):
     if cmd == "spares":
         lam, s = spares(f[0], f[1], f[2], f[3] if len(f) > 3 else 0.99)
         return f"mean demand {lam:.2f}, spares {s}"
+    if cmd == "jobmtbf":
+        hrs = f[2] if len(f) > 2 else 24.0
+        mtbf_h, surv = job_mtbf(f[0], f[1], hrs)
+        return f"job MTBF {mtbf_h:.2f} h, {hrs:g}h survival {surv:.2%}"
+    if cmd == "segspares":
+        k = int(f[1])
+        lam_s, s, tot, ratio = segmented_spares(
+            f[0], k, f[2], f[3], f[4] if len(f) > 4 else 0.99
+        )
+        return f"lambda/seg {lam_s:.2f}, {s}/seg x {k} = {tot} spares ({ratio:.2%})"
     if cmd == "trigger":
         u = trigger(f[0], f[1])
         return f"start the next block at {u:.1%} of current capacity"

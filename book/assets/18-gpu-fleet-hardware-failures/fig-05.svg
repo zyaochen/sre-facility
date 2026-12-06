@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 524" width="1200" height="524">
+<rect x="0" y="0" width="1200" height="524" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">仅占 1.5% 的柠檬节点可制造逾四成机群中断</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">示意：2,048 节点中 98.5% 正常节点故障率 r0=2.00/千节点天，31 台柠檬节点（1.5%）失效率为 κ 倍时的影响</text>
+<rect x="327.9" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="345.9" y="141" font-size="13" fill="#646A73">31 台柠檬节点占总中断比例</text>
+<rect x="547" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="565" y="141" font-size="13" fill="#646A73">全机群有效故障率增幅</text>
+<text x="313.9" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">κ = 1×（均匀无柠檬机，MTBF 5.86 h）</text>
+<rect x="327.9" y="160" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="160" width="15.5" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="351.4" y="174.5" font-size="13" fill="#646A73">1.5%</text>
+<rect x="327.9" y="184" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="184" width="4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="339.9" y="198.5" font-size="13" fill="#646A73">0%</text>
+<text x="313.9" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">κ = 10×（轻度复发，MTBF 5.16 h）</text>
+<rect x="327.9" y="224" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="224" width="136.6" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="472.5" y="238.5" font-size="13" fill="#646A73">13.2%</text>
+<rect x="327.9" y="248" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="248" width="139.7" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="475.6" y="262.5" font-size="13" fill="#646A73">13.5%</text>
+<text x="313.9" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">κ = 20×（中度复发，MTBF 4.56 h）</text>
+<rect x="327.9" y="288" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="288" width="241.2" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="577.1" y="302.5" font-size="13" fill="#646A73">23.3%</text>
+<rect x="327.9" y="312" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="312" width="295" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="630.9" y="326.5" font-size="13" fill="#646A73">28.5%</text>
+<text x="313.9" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">κ = 35×（高频复发，MTBF 3.88 h）</text>
+<rect x="327.9" y="352" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="352" width="360.2" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="696.1" y="366.5" font-size="13" fill="#646A73">34.8%</text>
+<rect x="327.9" y="376" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="376" width="527.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="863.8" y="390.5" font-size="13" fill="#646A73">51%</text>
+<text x="313.9" y="442.9" font-size="14" fill="#1F2329" text-anchor="end">κ = 50×（顽固坏机，MTBF 3.38 h）</text>
+<rect x="327.9" y="416" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="416" width="447.1" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="783" y="430.5" font-size="13" fill="#646A73">43.2%</text>
+<rect x="327.9" y="440" width="832.1" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="327.9" y="440" width="760.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1096.7" y="454.5" font-size="13" fill="#646A73">73.5%</text>
+<text x="40" y="500" font-size="12" fill="#646A73" data-role="source">来源：锚定 Meta RSC-1/2 柠檬节点占比（1.2%–1.7%）的两总体混合模型（calc/18.py）</text>
+</svg>

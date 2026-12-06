@@ -1,0 +1,73 @@
+{
+ "type": "tree",
+ "title": "高密机柜供电与温升告警按时间尺度四路分流",
+ "subtitle": "值班排障先区分单柜冗余降级、行级有效值过热、残余风冷超温与集群级秒级摆动，再执行限流或隔离",
+ "source": "来源：NVIDIA BCM 11 运维手册、Schneider WP 110/126、ESIG (2026)、NERC 三级警示与本文第 6 章",
+ "root": {
+  "label": "AI 高密机柜电热告警",
+  "sub": "核对 BCM 与配电录波",
+  "children": [
+   {
+    "label": "单柜电源架告警",
+    "sub": "powershelfoverview",
+    "tone": "main",
+    "children": [
+     {
+      "label": "母排跌破 46 V 或缺相",
+      "sub": "N+N 单侧越 132 kW 封顶"
+     },
+     {
+      "label": "DGX H100 存活 PSU ≤4",
+      "sub": "禁切同源 UPS，先迁作业"
+     }
+    ]
+   },
+   {
+    "label": "行级母线与插接箱温升",
+    "sub": "对比 RMS 与 15 min 均值",
+    "tone": "contrast",
+    "children": [
+     {
+      "label": "RMS 超额定 80%–90%",
+      "sub": "下调 GPU 功耗墙防热记忆跳闸"
+     },
+     {
+      "label": "后部排风超 60–65 ℃",
+      "sub": "核查 C21/C22 线缆与插接箱降额"
+     }
+    ]
+   },
+   {
+    "label": "液冷正常但局部过热",
+    "sub": "liquidcoolingoverview",
+    "tone": "base",
+    "children": [
+     {
+      "label": "供回液流量低于 98.4 L/min",
+      "sub": "排查滤网压差与分液快插"
+     },
+     {
+      "label": "网卡与光模块先超温",
+      "sub": "补齐 15% 残余风量与盲板"
+     }
+    ]
+   },
+   {
+    "label": "站级功率振荡或转柴发",
+    "sub": "录波 ≥20 点/周波",
+    "tone": "risk",
+    "children": [
+     {
+      "label": "柴发带载遇作业启停",
+      "sub": "锁死斜率封顶，单步阶跃 <15%",
+      "emph": true
+     },
+     {
+      "label": "0.2–23 Hz 持续振荡",
+      "sub": "开 Power Smoothing 或限负荷查固件"
+     }
+    ]
+   }
+  ]
+ }
+}

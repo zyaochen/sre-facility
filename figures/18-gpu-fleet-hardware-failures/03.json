@@ -1,0 +1,80 @@
+{
+ "type": "layers",
+ "title": "GPU 机群四层物理硬件的失效机理与波及半径",
+ "subtitle": "自下而上从 700 W 封装底座、HBM3 堆栈、柜内 NVLink 背板传导至跨机柜 400G/800G 光互联",
+ "source": "来源：NVIDIA Xid/Row-Remap 手册、Meta Llama 3、Alibaba HPN、Microsoft CorrOpt 与本文整理",
+ "layers": [
+  {
+   "name": "跨机光网络层",
+   "note": "400G/800G 织网",
+   "tone": "base",
+   "items": [
+    {
+     "label": "可插拔光模块与尾纤",
+     "sub": "脏污占 17%–57%，热回流超 70 ℃ 闪断",
+     "tone": "risk",
+     "emph": true
+    },
+    "NIC-ToR 月失效 0.057%",
+    "ToR 交换机月崩溃 0.051%",
+    "单次抢修仅约 50% 一次修好"
+   ]
+  },
+  {
+   "name": "柜内与板内互联",
+   "note": "900–1,800 GB/s",
+   "items": [
+    "HGX 板载 NVLink / NVSwitch",
+    {
+     "label": "NVL72 逾 5,000 根铜缆",
+     "sub": "18 计算托盘锁死单柜 72 卡域",
+     "tone": "main",
+     "emph": true
+    },
+    "PCIe 线缆松动降宽至 x4",
+    "单超犯节点占 96.9% NVLink 错"
+   ]
+  },
+  {
+   "name": "HBM 与片上存储",
+   "note": "80–192 GB 堆栈",
+   "items": [
+    {
+     "label": "行重映射拦截 99.19%",
+     "sub": "xid_63 245 次对 xid_64 仅 2 次",
+     "tone": "good",
+     "emph": true
+    },
+    "单 Bank 满 8 行即触发 RMA",
+    "SRAM 占 Llama 3 中断 4.5%",
+    "33 张复发卡中位间隔 20 h"
+   ]
+  },
+  {
+   "name": "GPU 与宿主机底座",
+   "note": "700 W 卡 / 120 kW 柜",
+   "tone": "main",
+   "items": [
+    {
+     "label": "核心供电与掉总线 Xid 79",
+     "sub": "Llama 3 坏卡 148 次居首",
+     "tone": "risk",
+     "emph": true
+    },
+    "导热界面与传感器异常 6 次",
+    "宿主机 DIMM 占柠檬机 20.5%",
+    "PSU、NVMe 锁死与盲插水嘴"
+   ]
+  }
+ ],
+ "side": {
+  "title": "设施四维关联",
+  "items": [
+   "硬件可靠性",
+   "热余量",
+   "物理故障域",
+   "电力连续性"
+  ],
+  "tone": "main"
+ }
+}

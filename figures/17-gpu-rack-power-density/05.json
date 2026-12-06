@@ -1,0 +1,50 @@
+{
+ "type": "flow",
+ "title": "液冷接走 85% 热量后整排仍剩 144 kW 空气尾热",
+ "subtitle": "以 8 柜 × 120 kW = 960 kW 计算排为例，拆解二次侧冷却液流量与同排不可忽略的残余风冷负荷",
+ "source": "来源：NVIDIA DGX H100/GB200 文档、ASHRAE 水冷物性与本文算例",
+ "steps": [
+  {
+   "title": "整排 IT 总热负荷",
+   "metric": "960 kW",
+   "lines": [
+    "8 台 120 kW 液冷机柜",
+    "全风冷需 150,720 CFM"
+   ],
+   "tone": "base"
+  },
+  {
+   "title": "冷板回路带走 85%",
+   "metric": "816 kW",
+   "lines": [
+    "覆盖 GPU 与 CPU 主热源",
+    "折合单柜液冷 102 kW"
+   ],
+   "tone": "main",
+   "emph": true
+  },
+  {
+   "title": "二次侧供液总流量",
+   "metric": "10–15 ℃",
+   "lines": [
+    "纯水 10 ℃ 需 1,180.9 L/min",
+    "PG25 15 ℃ 需 818.7 L/min"
+   ],
+   "tone": "main"
+  },
+  {
+   "title": "空气侧残余 15%",
+   "metric": "144 kW",
+   "lines": [
+    "网卡、存储与电源架损耗",
+    "15 ℃ 温升需 17,079 CFM"
+   ],
+   "tone": "contrast"
+  }
+ ],
+ "labels": [
+  "85:15 分流",
+  "CDU 换热",
+  "同排风道"
+ ]
+}

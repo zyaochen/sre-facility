@@ -9,17 +9,17 @@
       "note": "21–22 · 2 篇",
       "tone": "base",
       "items": [
-        { "label": "清单与案例库", "sub": "242 项 / 43 起公开事故" },
-        { "label": "设施算术速查", "sub": "七组公式 / arith.py" }
+        { "label": "清单与案例库", "sub": "266 项 / 47 起公开案例" },
+        { "label": "设施算术速查", "sub": "七组 33 式 / arith.py" }
       ]
     },
     {
       "name": "AI 设施",
-      "note": "17–20 · 2 篇待写",
+      "note": "17–20 · 4 篇",
       "tone": "base",
       "items": [
-        { "label": "GPU 功率密度", "sub": "待写" },
-        { "label": "GPU 故障统计", "sub": "待写" },
+        { "label": "GPU 功率密度", "sub": "母排 / 风液混合 / 阶跃" },
+        { "label": "GPU 故障统计", "sub": "串联 MTBF / 分域备机" },
         { "label": "电力供应链", "sub": "电网接入 / 交期" },
         { "label": "能效与可持续", "sub": "PUE / WUE / 碳" }
       ]

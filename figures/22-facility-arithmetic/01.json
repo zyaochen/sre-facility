@@ -1,7 +1,7 @@
 {
  "type": "table",
- "title": "七组 30 个子命令，每组回答一类设施问题",
- "subtitle": "第 1–7 章各对应一组；FAC-17、FAC-18 待写，公式不在本表",
+ "title": "七组 33 个子命令，每组回答一类设施问题",
+ "subtitle": "第 1–7 章各对应一组，全部收在 tools/arith.py 中",
  "source": "来源：本篇 tools/arith.py 与第 1–7 章",
  "columns": [
   "章",
@@ -19,8 +19,8 @@
   [
    "2",
    "UPS、柴发与配电",
-   "relay gensets battlife kva3 neutral",
-   "FAC-02、FAC-03"
+   "relay gensets battlife kva3 neutral rms",
+   "FAC-02、FAC-03、FAC-17"
   ],
   [
    "3",
@@ -43,8 +43,8 @@
   [
    "6",
    "硬件机群",
-   "afr mtbf arrhenius sample spares",
-   "FAC-13、FAC-14、FAC-15"
+   "afr mtbf arrhenius sample spares jobmtbf segspares",
+   "FAC-13、FAC-14、FAC-15、FAC-18"
   ],
   [
    "7",
