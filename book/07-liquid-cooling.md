@@ -160,7 +160,7 @@ OCP 漏液检测与干预白皮书梳理了互补传感体系 [[11]](https://www
 - **45 ℃ 供液满载断流**：初始结温 61.1 ℃，断流后仅 23 s 即触及 87.0 ℃ 强制降频，平均升温 1.13 ℃/s，且高温漏电流使降频前芯片总功耗额外上涨 6%（25% 负载下上涨 10%，56 s 降频）。
 - **20 ℃ 供液满载与单泵部分失流**：20 ℃ 供液初始结温 46.0 ℃，于 34 s 触及 87.0 ℃ 降频；而仅停单泵使流量降至 68%（1.1 降至 0.75 L/min）时，稳态结温仅微升 0.7 ℃ 至 61.8 ℃，印证真正致命的是零流量断流而非温和减流 [[21]](https://doi.org/10.1115/1.4039137)。
 
-外推至当代高密加速卡（取硅裸片与 HBM 15 g、受热铜冷板核心 250 g、滞留 PG25 12 mL，合计局部等效热容 $`C_{\text{th}} = 154.7\ \text{J/K}`$ 示意参数，复算见 `calc/07.py` 第 4 节）：700 W GPU 断流绝热温升速率为 4.52 ℃/s，从 65.0 ℃ 出发经 2 s 74.0 ℃、4 s 83.1 ℃，4.4 s 即撞上 85 ℃ 降频线（6 s 85.2 ℃、10 s 85.7 ℃、15 s 86.4 ℃、23 s 87.4 ℃、34 s 88.8 ℃，无降频下 6.6 s 达 95 ℃ 热关断）；1,000 W GPU 温升速率达 6.46 ℃/s，2 s 升至 77.9 ℃，仅 3.1 s 即触发 85 ℃ 降频（4 s 85.1 ℃、6 s 85.5 ℃、10 s 86.1 ℃、15 s 86.9 ℃、23 s 88.2 ℃、34 s 90.0 ℃，无降频 4.6 s 达 95 ℃ 热关断，芯片热节流回路见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)（待写））。
+外推至当代高密加速卡（取硅裸片与 HBM 15 g、受热铜冷板核心 250 g、滞留 PG25 12 mL，合计局部等效热容 $`C_{\text{th}} = 154.7\ \text{J/K}`$ 示意参数，复算见 `calc/07.py` 第 4 节）：700 W GPU 断流绝热温升速率为 4.52 ℃/s，从 65.0 ℃ 出发经 2 s 74.0 ℃、4 s 83.1 ℃，4.4 s 即撞上 85 ℃ 降频线（6 s 85.2 ℃、10 s 85.7 ℃、15 s 86.4 ℃、23 s 87.4 ℃、34 s 88.8 ℃，无降频下 6.6 s 达 95 ℃ 热关断）；1,000 W GPU 温升速率达 6.46 ℃/s，2 s 升至 77.9 ℃，仅 3.1 s 即触发 85 ℃ 降频（4 s 85.1 ℃、6 s 85.5 ℃、10 s 86.1 ℃、15 s 86.9 ℃、23 s 88.2 ℃、34 s 90.0 ℃，无降频 4.6 s 达 95 ℃ 热关断，芯片热节流回路见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）。
 
 ![冷板断流按秒升温，千瓦芯片 3.1 秒触及降频](assets/07-liquid-cooling/fig-08.svg)
 
@@ -227,7 +227,7 @@ OCP 冷板漏液检测白皮书记述，美国某国家实验室早期液冷系�
 - 📎 [FAC-14｜硬件机群｜烧机、负载箱与投运验收（IST）：把早期失效留在上线前](./14-burn-in-acceptance.md)：液冷管网冲洗洁净度验收、假负载热测试（TTV）与整排联调。
 - 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：百千瓦机柜另一半的 1,400 A 母线排、Power Shelf 与电网冲击改造。
 - 📎 [FAC-20｜AI 设施｜能效与水效：PUE、WUE、余热回收与算力碳足迹算术](./20-efficiency-sustainability.md)：温水液冷削减风扇功耗与冷却塔蒸发耗水、对接区域供暖的全站核算。
-- 📎 [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-18｜GPU 功率与热节流](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)（待写）：软件功率封顶与硬件毫秒级热节流在失流或水温漂移时的协同。
+- 📎 [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-18｜GPU 功率与热节流](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：软件功率封顶与硬件毫秒级热节流在失流或水温漂移时的协同。
 - 📎 [SYS-20｜GPU 集群 SRE](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/) 与 [OBS-18｜GPU 与 RDMA 硬件遥测](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：冷却退化诱发 IB 重传与整柜掉线时的作业容错及带外遥测关联。
 
 ---

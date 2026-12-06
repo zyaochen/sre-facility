@@ -322,7 +322,7 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 
 以下为按机制构造的示意场景，数字为算例。
 
-某冷通道封闭机房送风 $`T_{\text{sup}} = 23\ \text{℃}`$，原装 A2 通用服务器。扩容时拆走 20U–28U 旧机未补 9U 盲板，在 29U–40U 上架 3 台 ASHRAE H1（允许上限 25 ℃）风冷 GPU 节点。高峰期 3 台节点延迟翻倍、GPU 降频 25%，BMS 冷通道均值 23.4 ℃ 却无告警。Redfish 采集显示 9U 敞口造成后方约 41.7 ℃ 热风倒灌，29U–40U 处 $`\text{SHI} = 0.25`$，按 $`\Delta T_{\text{srv}} = 14\ \text{℃}`$ 算得进风达 $`23 + (0.25/0.75)\times 14 = 27.7\ \text{℃}`$，越过 H1 允许上限 2.7 ℃ 触发热降频（见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)（待写））。补齐 9U 盲板将 `SHI` 压回 0.05 并把送风调至 20.5 ℃ 后，进风回到 18–22 ℃ 推荐区间。
+某冷通道封闭机房送风 $`T_{\text{sup}} = 23\ \text{℃}`$，原装 A2 通用服务器。扩容时拆走 20U–28U 旧机未补 9U 盲板，在 29U–40U 上架 3 台 ASHRAE H1（允许上限 25 ℃）风冷 GPU 节点。高峰期 3 台节点延迟翻倍、GPU 降频 25%，BMS 冷通道均值 23.4 ℃ 却无告警。Redfish 采集显示 9U 敞口造成后方约 41.7 ℃ 热风倒灌，29U–40U 处 $`\text{SHI} = 0.25`$，按 $`\Delta T_{\text{srv}} = 14\ \text{℃}`$ 算得进风达 $`23 + (0.25/0.75)\times 14 = 27.7\ \text{℃}`$，越过 H1 允许上限 2.7 ℃ 触发热降频（见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）。补齐 9U 盲板将 `SHI` 压回 0.05 并把送风调至 20.5 ℃ 后，进风回到 18–22 ℃ 推荐区间。
 
 ## 第 6 章 · Runbook：风冷热点排障、提温变更与 PUE 口径核查
 
@@ -351,7 +351,7 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 - 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：AI 训练与推理机柜怎样重塑风液混合散热比例与机房改造边界。
 - 📎 [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：第 4 章 PUE 之外的水耗指标 WUE（蒸发冷却的节电与耗水权衡）、范围二碳核算与电网需求响应。
 - 📎 [CTL-01｜控制论底座｜反馈回路解剖：传感、控制器与执行器，时延、增益、死区与迟滞](https://zyaochen.github.io/sre-control/01-feedback-loop-anatomy/)：第 5.1 节相邻 AHU 风阀打架与第 5.3 节 UPS 高增益振荡背后的反馈控制原理。
-- 📎 [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)（待写）：第 5.4 节局部热点触发单机热降频后，在同步分布式训练中怎样拖慢整个作业。
+- 📎 [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：第 5.4 节局部热点触发单机热降频后，在同步分布式训练中怎样拖慢整个作业。
 - 📎 [OBS-18｜AI 遥测与成本｜万卡硬件与通信遥测：DCGM SM 有效利用率、毫秒级功率/PFC 微突发高频采样与训练慢节点（Straggler）定位](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：如何把机柜进风温度、风扇占空比与 GPU 降频原因码关联起来定位慢节点。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：电源瞬态打停制冷、PLC 卡死阻断人工排风这类跨系统共因失效的分析方法。
 
