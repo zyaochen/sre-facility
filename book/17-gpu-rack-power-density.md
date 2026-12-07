@@ -169,7 +169,7 @@ $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad
 
 电力电子电源架与周期性算力负载的耦合已在北美电网引发多起持续振荡事件（电压暂降集体转备用见 [FAC-19](./19-power-capacity-supply-chain.md) 与 [FAC-20](./20-efficiency-sustainability.md)）。
 
-### 5.1 【公开事故】Dominion Energy 服务区数据中心引发的 14.7 Hz 极限环振荡与 0.4 Hz 输电热告警（2022–2026 披露）
+### 5.1 【公开事故】Dominion Energy 服务区数据中心引发的 14.7 Hz 极限环振荡与 0.4 Hz 输电热告警（2025–2026 年披露）
 
 Dominion Energy 团队在 2025 年测量论文[[20]](https://doi.org/10.1016/j.segan.2025.101735)、2026 年 NERC 技术会议[[21]](https://www.nerc.com/globalassets/our-work/workshops/msa-technical-conference-presentations.pdf)及 ESIG 大负荷扰动报告[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)中披露了两宗典型事件。
 
@@ -181,9 +181,9 @@ Dominion Energy 团队在 2025 年测量论文[[20]](https://doi.org/10.1016/j.s
 
 ### 5.2 【公开事故】ERCOT 大型电子负荷固件缺陷引发 23 Hz、50 MW 次同步振荡与限电处置（2024 年 10 月）
 
-ESIG 2026 年报告披露了德州 ERCOT 一座爬坡至 330 MW 的大型电力电子算力负荷次同步振荡事件（同期 AEP 电网亦观测到多座 AI 数据中心出现最高 20 MW 周期功率循环）[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。2024 年 10 月 25 日该站因通信故障在 24 s 内甩掉约 300 MW 负荷，低速 PMU 看似显示 7.5 Hz、25 MW 振荡；10 月 28 日负荷重超 300 MW 时，输电方调用每周波 20 点（1,200 Hz）高速录波器抓波，证实 7.5 Hz 系混叠假象，真实模态为约 23 Hz、峰峰值达 50 MW 的次同步振荡，足以威胁近区汽轮发电机大轴扭振安全。
+ESIG 2026 年报告披露了德州 ERCOT 一座爬坡至 330 MW 的大型电力电子算力负荷次同步振荡事件（同期 AEP 电网亦观测到多座 AI 数据中心出现最高 20 MW 周期功率循环）[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。2024 年 10 月 25 日该站因通信故障在 24 s 内甩掉约 300 MW 负荷，低速 PMU 看似显示 7.5 Hz、25 MW 振荡；10 月 28 日负荷重超 300 MW 时，输电方调用每周波 20 点（1,200 Hz）高速录波器抓波，确认真实模态为约 23 Hz（报告未说明 7.5 Hz 读数的成因，按采样率推断可能是低速 PMU 的混叠）、峰峰值达 50 MW 的次同步振荡，足以威胁近区汽轮发电机大轴扭振安全。
 
-ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位为部分电力电子设备运行旧版固件（固件批次治理见 [FAC-16](./16-firmware-bmc-fleet.md)）；全站升级固件后消除了 23 Hz 次同步振荡，谐波畸变显著改善但仍未达到 IEEE 519 谐波标准要求[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。针对此类风险，NERC 于 2026 年 5 月发布第 3 级最高警示，要求对 ≥20 MW 算力负荷分离建模 IT 与制冷负载并部署高速动态录波器[[23]](https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf)。
+ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位为部分电力电子设备运行旧版固件（固件批次治理见 [FAC-16](./16-firmware-bmc-fleet.md)）；全站升级固件后消除了 23 Hz 次同步振荡，谐波畸变显著改善但仍未达到 IEEE 519 谐波标准要求[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。针对此类风险，NERC 于 2026 年 5 月发布最高一级的第 3 级警示（基本行动，不是强制性可靠性标准，注册实体须确认并回报执行情况），建议对算力负荷（NERC 拟纳入注册的口径是 20 MW 及以上）把 IT 与非 IT 负载分开建模，并部署动态故障录波装置[[23]](https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf)。
 
 ### 5.3 【示意】按 15 分钟均值选型的 1,250 A 行级母线槽，在同步方波下触发热记忆脱扣
 
