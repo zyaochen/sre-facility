@@ -252,13 +252,13 @@ PDU 电弧闪络造成部分失电，同时波及制冷，机房升温；141 分
 
 2022 年 Dominion 因输电约束暂停劳登县新增数据中心负载 3 个月，2024 年 7 月通知客户新增大负载预计多花 12–36 个月[[17]](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)。审计报告没有失效经过和受影响兆瓦数；同一电力公司区域的多个园区共享这组约束。详见 [FAC-19](./19-power-capacity-supply-chain.md) 第 5.3 节。
 
-### 3.18 【公开事故】Dominion 片区电网数据中心，2024 年夏（2025 年论文披露）：14.7 Hz 与 0.4 Hz 强迫振荡
+### 3.18 【公开事故】Dominion 片区电网数据中心，2025 年论文披露：14.7 Hz 极限环振荡
 
-邻近输电线检修且 267 MW 水电停机后，一座大型数据中心的 AI 训练周期性负载叠加 UPS 整流控制器失稳，在片区激发约 20 MW 峰峰值的 14.7–14.8 Hz 振荡与约 10 MW 峰峰值的 0.4 Hz 强迫振荡，持续约 3 小时后经调参平息[[51]](https://doi.org/10.1016/j.segan.2025.101735)[[52]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失效的防线：训练周期阶跃与电力电子调压环在弱电网下的耦合。详见 [FAC-17](./17-gpu-rack-power-density.md) 第 5.1 节。
+邻近一条输电线停运、附近 4 台共 267 MW 水电机组降出力离线后，片区出现约 14.7 Hz（在 14.6–14.8 Hz 间漂移）的无阻尼电压与无功振荡，持续近 2 小时，调度员把电网侧 STATCOM 设为吸收 71 MVAR、压低母线电压后才平息；数据中心业主确认振荡来自站内 UPS 输入级：10–11 Hz 模态失稳、撞上控制器限幅后形成 14.7 Hz 极限环[[51]](https://doi.org/10.1016/j.segan.2025.101735)[[52]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失效的防线：UPS 输入级控制在弱电网下的稳定裕度，电网侧又看不到围墙内的控制参数。另一座 AI 训练数据中心约 10 MW、0.4 Hz 的强迫振荡是单独一宗事件，见 FAC-17 同节。详见 [FAC-17](./17-gpu-rack-power-density.md) 第 5.1 节。
 
-### 3.19 【公开事故】ERCOT 330 MW 计算负载，2024-10：23 Hz 次同步振荡与 300 MW 负荷削减
+### 3.19 【公开事故】ERCOT 330 MW 计算负载，2024-10：23 Hz 次同步振荡与限负荷至 300 MW
 
-一座 330 MW 计算中心新投运 80 MW 模块在远端线路跳闸后激发约 23 Hz、峰峰值 50 MW 的次同步振荡并伴随三次谐波；调度方紧急削减 300 MW 负荷至 30 MW 止血，升级固件后消除了 23 Hz 振荡（谐波仍未达 IEEE 519）[[52]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失效的防线：大计算负载整流固件未经弱网阻抗扫描与 ≥20 点/周波高速录波核验。详见 [FAC-17](./17-gpu-rack-power-density.md) 第 5.2 节。
+一座后来爬坡到 330 MW 的大型电力电子计算负载，2024-10-25 因场外通信故障在 24 s 内掉负荷约 300 MW，掉负荷前没有故障；10-28 负荷再超 300 MW 时，高速录波器（20 点/周波）录到约 23 Hz、峰峰值约 50 MW 的次同步振荡。ERCOT 令该站负荷降到 300 MW 及以下，23 Hz 振荡随之消失，三次谐波畸变仍明显；根因是部分设备运行旧固件，更新前一直限负荷，更新后谐波显著改善但仍未达 IEEE 519[[52]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失效的防线：电力电子设备的固件版本没有纳入并网核验，低速 PMU 又看不清真实振荡模态，要靠 20 点/周波的录波器才确认是 23 Hz。详见 [FAC-17](./17-gpu-rack-power-density.md) 第 5.2 节。
 
 ## 第 4 章 · 公开事故库（二）：制冷与热失控，火灾、水浸与外部灾害
 
@@ -266,7 +266,7 @@ PDU 电弧闪络造成部分失电，同时波及制冷，机房升温；141 分
 
 ![失冷到第一批设备关机，五起事故在 47–212 分钟](assets/21-facility-runbook-index/fig-06.svg)
 
-### 4.1 【公开事故】Facebook Prineville，2011 年夏（2013 年披露）：新风阀全关成内循环
+### 4.1 【公开事故】Facebook Prineville，2011 年夏（2011-11-17 披露）：新风阀全关成内循环
 
 控制序列的逻辑错误把新风需求置为 0，室外新风阀全关，单程直排风道变成闭式回流，蒸发喷淋 100% 满开，冷通道越过 26.7 ℃、相对湿度越过 95%，多台服务器重启，少量服务器因 PSU 损坏关机[[18]](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)。复盘推断，PSU 是在加大风量时被吹进了水滴。失效的防线是控制序列没有最小新风下限。详见 [FAC-05](./05-air-cooling-airflow.md) 第 5.1 节。
 
@@ -288,7 +288,7 @@ UPS 模块控制增益偏高，随负载增加产生功率振荡；IT 设备在 
 
 ### 4.6 【公开事故】OVHcloud 巴黎 P19，2017-06-29：水冷软管开裂打到风冷存储
 
-水冷回路一根柔性塑料软管开裂，冷却液喷入邻侧一个临时混放了五年的风冷存储柜，引发短路停机；语音告警系统当天升级后有缺陷，值班员 11 分钟后才到场止漏；阵列抢救失败，转为从备份恢复，约 28 小时 52 分钟后完成[[24]](https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/)。失效的防线是异构设备分房与告警通道。详见 [FAC-07](./07-liquid-cooling.md) 第 5.1 节。
+水冷回路一根柔性塑料软管开裂，冷却液喷入邻侧一个临时混放了五年的风冷存储柜，引发短路停机；语音告警系统当天升级后有缺陷，首名技术员 11 分钟后才到场；阵列抢救失败，转为从备份恢复，约 28 小时 52 分钟后完成[[24]](https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/)。失效的防线是异构设备分房与告警通道。详见 [FAC-07](./07-liquid-cooling.md) 第 5.1 节。
 
 ### 4.7 【公开事故】NCAR Cheyenne，2023-06 与 2023-11：服役末期的水冷系统
 
@@ -300,7 +300,7 @@ UPS 模块控制增益偏高，随负载增加产生功率振荡；IT 设备在 
 
 ### 4.9 【公开事故】OVHcloud 斯特拉斯堡 SBG2，2021-03-10：下令断电到能射水用了 92 分钟
 
-能源室起火；00:58 下达全站断电指令，OVH 人员先后停掉备用电源，供电公司 01:50 远程切断两路 20 kV 进线，02:30 现场才电气安全、开始大规模射水，此时 SBG2 已全面燃烧并向相邻楼蔓延；园区没有自动灭火，消防供水低于 60 m³/h，火在首警后 9 小时 27 分扑灭[[28]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。失效的防线是同时切断市电、柴发与电池的全站断电路径。详见 [FAC-09](./09-fire-suppression.md) 第 5.1 节。
+能源室起火；00:58 下达全站断电指令，OVH 人员先后停掉备用电源，供电方 01:50 远程切断两路 20 kV 进线，BEA-RI 估计到 02:30 现场才电气安全、能大规模射水，此时 SBG2 已全面燃烧并向相邻楼蔓延；园区没有自动灭火，消防供水低于 60 m³/h，火在首警后 9 小时 27 分扑灭[[28]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。失效的防线是同时切断市电、柴发与电池的全站断电路径。详见 [FAC-09](./09-fire-suppression.md) 第 5.1 节。
 
 ### 4.10 【公开事故】SK C&C 板桥数据中心与 Kakao，2022-10-15：锂电池室起火
 
@@ -312,7 +312,7 @@ UPS 模块控制增益偏高，随负载增加产生功率振荡；IT 设备在 
 
 ### 4.12 【公开事故】Google Compute Engine europe-west1-b，2015-08-13：四次雷击与写缓存
 
-电网四次连续雷击使存储系统短暂失电，一部分最近写入的数据位于更易受长时间或反复电池放电影响的存储上；约 5% 的标准持久盘出现过读写失败，永久丢失的数据不到该区已分配持久盘空间的 0.000001%，状态页窗口 72 小时 10 分[[31]](https://status.cloud.google.com/incident/compute/15056)。失效的防线是写缓存对反复放电的保持能力。详见 [FAC-10](./10-natural-hazards-siting.md) 第 5.1 节。
+电网四次连续雷击使存储系统短暂失电，一部分最近写入的数据位于更易受长时间或反复电池放电影响的存储上；约 5% 的标准持久盘出现过读写失败，永久丢失的数据不到该区已分配持久盘空间的 0.000001%；状态页窗口 72 小时 10 分，事后分析写明零星 I/O 错误一直持续到 8 月 17 日[[31]](https://status.cloud.google.com/incident/compute/15056)。失效的防线是写缓存对反复放电的保持能力。详见 [FAC-10](./10-natural-hazards-siting.md) 第 5.1 节。
 
 ### 4.13 【公开事故】Azure South Central US，2018-09-04：电压骤升停掉制冷
 
@@ -336,7 +336,7 @@ UPS 模块控制增益偏高，随负载增加产生功率振荡；IT 设备在 
 
 ## 第 5 章 · 公开事故库（三）：硬件批次、固件与维修闭环
 
-硬件类事故的共同点是潜伏：缺陷在发作之前不出现在任何故障率统计里，到检修、到点或重启那一刻才同时出现。下图把各篇案例里给出的潜伏时长放在一起，短的两天，长的按通电小时计是三年多到四年多。本章最后一节列出全书 25 个示意场景，它们是按机制构造的算例，单独成节，不与公开案例混排。
+硬件类事故的共同点是潜伏：缺陷在发作之前不出现在任何故障率统计里，到检修、到点或重启那一刻才同时出现。下图把各篇案例里给出的潜伏时长放在一起，短的两天，长的按通电小时计是三年多到四年多。本章最后一节列出全书 24 个示意场景，它们是按机制构造的算例，单独成节，不与公开案例混排。
 
 ![潜伏缺陷在检修、到点或重启那一刻才暴露](assets/21-facility-runbook-index/fig-07.svg)
 
@@ -354,11 +354,11 @@ Spark 解压流水线里，一个大小有效的文件经幂函数算出的结�
 
 ### 5.4 【公开事故】Hacker News，2022-07-08：主备 SSD 相隔约 7 小时失效
 
-主服务器约晚上 11 点（太平洋时间）宕机，切到备用服务器，备用服务器约早上 6 点也宕机，两者相隔约 7 小时，站点停机 7 小时 45 分钟[[42]](https://news.ycombinator.com/item?id=32030400)。两台服务器在不同机柜、不同电路上；托管商按资产记录估算盘的通电时间在 39,984 到 40,032 小时之间，40,000 小时固件缺陷是运营方认同、未经厂商确认的假说[[43]](https://news.ycombinator.com/item?id=32026571)。来源是讨论串里的说明，没有正式复盘。详见 [FAC-14](./14-burn-in-acceptance.md) 第 5.2 节。
+主服务器约晚上 11 点（太平洋时间）宕机，切到备用服务器，备用服务器约早上 6 点也宕机，两者相隔约 7 小时[[42]](https://news.ycombinator.com/item?id=32030400)，站点停机 7 小时 45 分钟[[43]](https://news.ycombinator.com/item?id=32026571)。两台服务器在不同机柜、不同电路上；托管商按资产记录估算盘的通电时间在 39,984 到 40,032 小时之间，40,000 小时固件缺陷是运营方认同、未经厂商确认的假说[[43]](https://news.ycombinator.com/item?id=32026571)。来源是讨论串里的说明，没有正式复盘。详见 [FAC-14](./14-burn-in-acceptance.md) 第 5.2 节。
 
 ### 5.5 【公开事故】Wikimedia Cloud VPS，2019-02-10 至 02-14：RAID 告警 3 天无人处理
 
-一台虚拟化宿主机的 RAID 告警自动生成了工单，3 天无人处理；第二台宿主机也报 RAID 问题后重启失败，64 台虚拟机不可达，团队这时才知道第一台也有问题，排空估算要 3 名工程师干一整天而被推迟[[44]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。从第一次告警到团队知情是 3 天 3 小时 13 分。失效的防线是工单认领时限，复盘还认为 24 小时厂商更换协议不够。详见 [FAC-15](./15-repair-rma-spares.md) 第 5.1 节。
+一台虚拟化宿主机的 RAID 告警自动生成了工单，3 天无人处理；第二台宿主机也报 RAID 问题后重启失败，64 台虚拟机不可达，团队这时才知道第一台也有问题，排空估算要 3 名工程师干一整天而被推迟[[44]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。从第一次告警到团队知情是 3 天 3 小时 13 分。失效的防线是工单认领时限，复盘还认为 24 小时厂商更换协议可能不够。详见 [FAC-15](./15-repair-rma-spares.md) 第 5.1 节。
 
 ### 5.6 【公开事故】Wikimedia labstore1001，2014-11-06：磁盘柜没有备件
 
@@ -372,21 +372,21 @@ pc1008 的错误计数全为 0、控制器状态正常，fio 随机读只有同�
 
 主数据中心供电短暂扰动，略超过 25% 的服务器重启；重启后起不来的服务器都属于同一个硬件类别，原因是一个已知固件问题让它们看不到自己的盘，几个 Redis 集群的成员分散在不同机柜仍然全部离线；不可用 2 小时 6 分钟[[48]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。失效的防线是固件版本与硬件类别在冗余组里的分布。详见 [FAC-16](./16-firmware-bmc-fleet.md) 第 5.1 节。
 
-### 5.9 【公开事故】Spectre 变种 2 微码，2018-01：发布、叫停与回退
+### 5.9 【厂商公告】Spectre 变种 2 微码，2018-01：发布、叫停与回退
 
 Red Hat 1 月 16 日发布更新，把微码回退到 2018 年 1 月 3 日之前最后一个已知良好的版本，原因是新微码可能导致系统不稳定[[49]](https://access.redhat.com/errata/RHSA-2018:0093)；1 月 22 日 Intel 建议停止部署这批微码，Microsoft 随后提供只关闭 CVE-2017-5715 缓解的带外更新[[50]](https://support.microsoft.com/help/4078130)。失效的防线是机群级发布前的浸泡，起作用的是事先准备好的回退路径。详见 [FAC-16](./16-firmware-bmc-fleet.md) 第 5.2 节。
 
 ### 5.10 【公开事故】橡树岭 Titan 超算，2015–2018：板载电阻硫化银腐蚀更换 58.9% GPU
 
-第二轮返工换入的 K20X 电路板批次因一颗贴片电阻硫化银（$`\mathrm{Ag_2S}`$）腐蚀，使全机系统级 GPU MTBF 从 `2015-Q4` 前高于 33 h 跌至 `2016-Q4` 的 2.7 h（单季坏 813 卡），累计滚动更换约 11,000 张卡（占 18,688 张的 58.9%），机柜顶层高温显著加速了老批次失效率[[53]](https://www.osti.gov/biblio/1771896)。详见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 5.1 节。
+第二轮返工换入的 K20X 电路板批次因一颗贴片电阻硫化银（$`\mathrm{Ag_2S}`$）腐蚀，使全机系统级 GPU MTBF 从 `2015-Q4` 前高于 33 h 跌至 `2016-Q4` 的 2.7 h（单季故障 813 次），累计滚动更换约 11,000 张卡（占 18,688 张的 58.9%），机柜顶层高温显著加速了老批次失效率[[53]](https://www.osti.gov/biblio/1771896)。详见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 5.1 节。
 
 ### 5.11 【公开事故】Imbue 4,088 卡 H100 集群，2024 年披露：开荒期停机、PCIe 降宽与缺盲板热回流
 
 511 台 8 卡主机点亮时约 10% 因接线或硬件故障无法启动，能启动的主机约 1/4 因内部线束松脱降宽至 `x4 < x16`，网络柜漏装盲板致大批光模块空载超 70 ℃、首轮压测涌出约 1,800 条误码与闪断告警[[54]](https://imbue.com/research/70b-infrastructure/)。失效的防线是上架盲板核查、PCIe 宽度强校验与满线速烤机验收。详见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 5.2 节。
 
-### 5.12 【示意】全书 25 个示意场景
+### 5.12 【示意】全书 24 个示意场景
 
-以下 25 节在原篇都标为【示意】，按机制构造，数字为算例，没有具名组织。它们适合直接拿来当演练题的初稿。其中 FAC-07 第 5.3 节的材料出自 OCP 白皮书里一个未具名实验室的经验和 Frontier 的设计论文，原篇因来源不是事故复盘而标为示意。
+以下 24 节在原篇都标为【示意】，按机制构造，数字为算例，没有具名组织。它们适合直接拿来当演练题的初稿。FAC-07 第 5.3 节（慢渗盲区与 18 MW 功率摆动）原篇已改标【公开事件·审计报告】，材料出自 OCP 白皮书里一个未具名实验室的经验和 Frontier 的设计论文，不是按机制构造的算例，不列入本表，也不计入前面的 47 起公开案例。
 
 | 篇·节 | 场景 | 机制 |
 |---|---|---|
@@ -396,7 +396,6 @@ Red Hat 1 月 16 日发布更新，把微码回退到 2018 年 1 月 3 日之前
 | [FAC-04](./04-tier-availability-math.md) 5.3 | 「2N 供电 99.9999%」设计报告的三处漏算 | 共因 β、单路检修暴露、单路径冷源串联 |
 | [FAC-05](./05-air-cooling-airflow.md) 5.4 | A2 冷通道混插 H1 节点并漏装盲板 | 回流抬高进风，触发热降频 |
 | [FAC-06](./06-chillers-heatwave.md) 5.3 | 市政断水叠加排污阀卡开 | 备水提前见底，冷凝器结垢 |
-| [FAC-07](./07-liquid-cooling.md) 5.3 | 慢渗盲区与 18 MW 功率摆动 | 检漏绳盲区，作业启停与管网延迟冲撞 |
 | [FAC-07](./07-liquid-cooling.md) 5.4 | 快插半锁紧叠加滤芯脏堵 | 单托盘流量跌落，秒级过热降频 |
 | [FAC-08](./08-thermal-ride-through.md) 5.4 | 训练与存储混合机房失冷 | 无序热保护对照自动分级卸载 |
 | [FAC-09](./09-fire-suppression.md) 5.4 | BBU 机柜热失控遇上气体灭火 | 保持期后可燃气积聚 |
@@ -517,7 +516,7 @@ ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok wit
 
 [17] Joint Legislative Audit and Review Commission. Data Centers in Virginia, JLARC Report 598 (2024) [https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)
 
-[18] Veerendra Mulay. Learning Lessons at the Prineville Data Center, Open Compute Project (2013) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
+[18] Veerendra Mulay. Learning Lessons at the Prineville Data Center, Open Compute Project (2011) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
 
 [19] Amazon Web Services. Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region (2019) [https://aws.amazon.com/message/56489/](https://aws.amazon.com/message/56489/)
 
@@ -583,9 +582,9 @@ ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok wit
 
 [50] Microsoft. KB4078130: Update to disable mitigation against Spectre, Variant 2 (2018) [https://support.microsoft.com/help/4078130](https://support.microsoft.com/help/4078130)
 
-[51] Chetan Mishra et al. Oscillations in Power Grid Emerging from Data Center Loads, Sustainable Energy, Grids and Networks 43, 101735 (2025) [https://doi.org/10.1016/j.segan.2025.101735](https://doi.org/10.1016/j.segan.2025.101735)
+[51] Chetan Mishra, Luigi Vanfretti, Jaime Delaree, T. J. Purcell, Kevin D. Jones. Understanding the inception of 14.7 Hz oscillations emerging from a data center, Sustainable Energy, Grids and Networks 43, 101735 (2025) [https://doi.org/10.1016/j.segan.2025.101735](https://doi.org/10.1016/j.segan.2025.101735)
 
-[52] Energy Systems Integration Group (ESIG). Reliability Guidelines and Lessons Learned from Large Load Disturbance Events (2026) [https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)
+[52] Energy Systems Integration Group (ESIG) Large Loads Task Force. Large Load Disturbance Events (2026) [https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)
 
 [53] George Ostrouchov et al. GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability, SC20 / OSTI 1771896 (2020) [https://www.osti.gov/biblio/1771896](https://www.osti.gov/biblio/1771896)
 
