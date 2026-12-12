@@ -1,7 +1,7 @@
 {
  "type": "milestones",
  "title": "从厂商公告到列入 KEV 用了 106 天",
- "subtitle": "AMI MegaRAC 两个 Redfish 认证绕过：后一个出现在前一个修复之后，两者登记相隔 602 天",
+ "subtitle": "AMI MegaRAC 两次 BMC 认证绕过：后一个出现在前一个修复之后，两者登记相隔 602 天",
  "source": "来源：NVD、AMI-SA-2025003、Eclypsium BMC&C Part 3、CISA KEV 目录；间隔由本文 calc/16.py 第 4 节计算",
  "items": [
   {"when": "2023-07-18", "title": "CVE-2023-34329", "lines": ["伪造 HTTP 头绕过认证"], "tone": "base"},

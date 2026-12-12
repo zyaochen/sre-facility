@@ -43,8 +43,8 @@
 <text x="750" y="558.5" font-size="13" fill="#1F2329">值摆动</text>
 <polyline points="740,567 1008,567" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="1008,561 1018,567 1008,573" fill="#8F959E"/>
-<text x="1010" y="599.5" font-size="13" fill="#1F2329" text-anchor="end">缺客户内部电力电子模型，无法自动定位</text>
-<text x="1010" y="619.5" font-size="13" fill="#1F2329" text-anchor="end">控制器</text>
+<text x="1010" y="599.5" font-size="13" fill="#1F2329" text-anchor="end">排查期间振荡持续近 2 小时，改由人工介</text>
+<text x="1010" y="619.5" font-size="13" fill="#1F2329" text-anchor="end">入调节母线电压</text>
 <polyline points="1020,628 994,628 994,646 1006,646" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="1006,640 1016,646 1006,652" fill="#8F959E"/>
 <rect x="40" y="670" width="225.5" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>

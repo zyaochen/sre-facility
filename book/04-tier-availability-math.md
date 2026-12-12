@@ -368,9 +368,9 @@ $$A_{\text{site}} = A_{\text{power}} \times A_{\text{cooling}}, \qquad U_{\text{
 
 [10] ISO/IEC. ISO/IEC 22237-1:2021 Information technology — Data centre facilities and infrastructures — Part 1: General concepts (2021) [https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf](https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf)
 
-[11] Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.). Site Reliability Engineering, Appendix A: Availability Table (Google, 2017) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
+[11] Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.). Site Reliability Engineering, Appendix A: Availability Table (Google, 2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
 
-[12] Marc Alvidrez. Site Reliability Engineering, Chapter 3: Embracing Risk (Google, 2017) [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
+[12] Marc Alvidrez. Site Reliability Engineering, Chapter 3: Embracing Risk (Google, 2016) [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
 
 [13] A. Mosleh, D. M. Rasmuson, F. M. Marshall. Guidelines on Modeling Common-Cause Failures in Probabilistic Risk Assessment, NUREG/CR-5485 (U.S. Nuclear Regulatory Commission, 1998) [https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)
 

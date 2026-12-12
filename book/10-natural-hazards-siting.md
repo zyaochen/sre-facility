@@ -134,7 +134,7 @@ $$N_D = N_G \cdot A_D \cdot C_D \cdot 10^{-6}$$
 
 $$A_D = L W + 2 (3H)(L + W) + \pi (3H)^2$$
 
-示意参数取一座 120 × 60 × 15 m 的机房楼：占地 7,200 m²，$`A_D`$ 为 29,762 m²，是占地的 4.1 倍。地闪密度 $`N_G`$ 取 3.0 次/km²·年，这是 DEHN 手册所附德国地闪密度图的最高一档[[7]](https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf)；孤立建筑 $`C_D = 1`$。结果是每年 0.0893 次，约 11.2 年一次，20 年内至少被直击一次的概率为 83.2%。周围有同高建筑时 $`C_D = 0.5`$，次数减半为 0.0446。
+示意参数取一座 120 × 60 × 15 m 的机房楼：占地 7,200 m²，$`A_D`$ 为 29,762 m²，是占地的 4.1 倍。地闪密度 $`N_G`$ 取 3.0 次/km²·年，这是 DEHN 手册所附德国地闪密度图的最高一档[[7]](https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf)；孤立建筑 $`C_D = 1`$。结果是每年 0.0893 次，约 11.2 年一次，按泊松过程计，20 年内至少被直击一次的概率为 83.2%。周围有同高建筑时 $`C_D = 0.5`$，次数减半为 0.0446。
 
 进线上的浪涌用另外两个式子。直击线路的收集面积是 $`A_L = 40 L_L`$，雷击落在线路附近、在线上感应出 1 kV 以上浪涌的收集面积是 $`A_I = 4000 L_L`$；线路长度未知时，手册建议按最坏情况 $`L_L = 1000`$ m 计。修正系数包括安装方式 $`C_I`$（架空 1，埋地 0.5）、环境 $`C_E`$（乡村 1，城市 0.1）和线路类型 $`C_T`$（经高/低压变压器接入的中高压线路为 0.2，低压线路为 1）[[7]](https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf)：
 

@@ -173,11 +173,11 @@ $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad
 
 Dominion Energy 团队在 2025 年测量论文[[20]](https://doi.org/10.1016/j.segan.2025.101735)、2026 年 NERC 技术会议[[21]](https://www.nerc.com/globalassets/our-work/workshops/msa-technical-conference-presentations.pdf)及 ESIG 大负荷扰动报告[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)中披露了两宗典型事件。
 
-第一宗发生在多座数据中心集中接入的 115 kV 片区。变电站 B、C、D2 值班员此前曾在某夏日白天发现照明异常闪烁；在重点复盘的典型夜间事件中，邻近一条输电线检修，凌晨 02:05 K 站 4 台共 267 MW 水电机组降出力停机，片区随即出现大幅持续振荡[[20]](https://doi.org/10.1016/j.segan.2025.101735)[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。4,800 Hz 采样数字故障录波器（DFR）捕获到中心频率约 14.7 Hz（在 14.8–14.6 Hz 漂移）的无阻尼电压与无功振荡。因电网看不到用户围墙内控制参数，振荡持续近 2 小时，直至 03:58 调度员将上游 ±125 MVAR 静止同步补偿器（STATCOM）从 `0` 改设为 -71 MVAR 吸收无功压低母线电压，振荡才平息[[20]](https://doi.org/10.1016/j.segan.2025.101735)。
+第一宗发生在多座数据中心集中接入的 115 kV 片区。变电站 B、C、D2 值班员此前曾在某夏日白天发现照明异常闪烁；在重点复盘的典型夜间事件中，邻近一条输电线检修，凌晨 02:05 K 站 4 台共 267 MW 水电机组降出力停机，片区随即出现大幅持续振荡[[20]](https://doi.org/10.1016/j.segan.2025.101735)[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。4,800 Hz 采样数字故障录波器（DFR）捕获到中心频率约 14.7 Hz（在 14.8–14.6 Hz 漂移）的无阻尼电压与无功振荡。振荡持续近 2 小时，直至 03:58 调度员将上游 ±125 MVAR 静止同步补偿器（STATCOM）从 `0` 改设为 -71 MVAR 吸收无功压低母线电压，振荡才平息[[20]](https://doi.org/10.1016/j.segan.2025.101735)。
 
 ![弱阻尼与每秒暂降把数据中心推入 14.7 Hz 振荡](assets/17-gpu-rack-power-density/fig-08.svg)
 
-时频小波分析证实：片区电网日常存在与失稳无关、每秒 1 次（1 Hz，每分钟内有约 10 s 加剧，论文推测可能源于某数据中心工作占空比）的周期电压暂降作持续外源激励；水电停机削弱电网短路比后，某座数据中心带调频功能的 UPS 输入级 10–11 Hz 模态阻尼转负发散，撞上控制器硬限幅器后锁入 14.7 Hz 非线性极限环，后经业主确认为站内 UPS 输入级所致[[20]](https://doi.org/10.1016/j.segan.2025.101735)。第二宗事件中，某 AI 训练数据中心注入 0.4 Hz（周期 2.5 s）、幅值约 10 MW 的有功强迫振荡，在邻近一条输电线停运后能量集中涌入剩余重载支路，直接触发 90% 输电热过载告警[[21]](https://www.nerc.com/globalassets/our-work/workshops/msa-technical-conference-presentations.pdf)。
+时频小波分析证实：片区电网日常存在与失稳无关、每秒 1 次（1 Hz，每分钟内有约 10 s 加剧，论文推测可能源于某数据中心工作占空比）的周期电压暂降作持续外源激励；水电停机削弱电网短路比后，某座数据中心的 UPS 输入级 10–11 Hz 模态阻尼转负发散，撞上控制器硬限幅器后锁入 14.7 Hz 非线性极限环，后经业主确认为站内 UPS 输入级所致[[20]](https://doi.org/10.1016/j.segan.2025.101735)。第二宗事件中，某 AI 训练数据中心注入 0.4 Hz（周期 2.5 s）、幅值约 10 MW 的有功强迫振荡，在邻近一条输电线停运后能量集中涌入剩余重载支路，直接触发 90% 输电热过载告警[[21]](https://www.nerc.com/globalassets/our-work/workshops/msa-technical-conference-presentations.pdf)。
 
 ### 5.2 【公开事故】ERCOT 大型电子负荷固件缺陷引发 23 Hz、50 MW 次同步振荡与限电处置（2024 年 10 月）
 
