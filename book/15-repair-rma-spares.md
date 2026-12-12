@@ -99,7 +99,7 @@ $$\text{拉下率} = \frac{\text{真实 AFR}}{1 - f_{\text{NFF}}}$$
 
 从硬件坏掉到机器重新接负载，最短的一段是换件本身，最长的是排队和等件。
 
-### 2.1 一个节点的时间线
+### 2.1 【公开事故】Azure 一个生产节点的时间线
 
 Narya 论文的表 1 记录了 Azure 一个生产节点的事件时间 [[8]](https://www.usenix.org/conference/osdi20/presentation/levy)。以节点代理崩溃为零点换算：
 
@@ -392,7 +392,7 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 - [ ] **重复故障机器单独处理**：同一台机器 14 天内第二次进入维修，标记为重复故障，换整机而不是再修一次；累计维修达到 3 次或机龄超过 5 年，进入退役评估 [[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)。
 - [ ] **隔离前做容量预检**：自动排空之前计算剩余容量，剩余容量低于服务的 N+1 时停止自动排空、转人工；Kubernetes 节点用 `kubectl drain <node> --ignore-daemonsets --delete-emptydir-data`，并确认相关工作负载都设置了 PodDisruptionBudget [[12]](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)。
 - [ ] **自动工单设认领时限**：监控自动创建的硬件工单超过 24 小时无人认领，自动升级到值班；同一团队名下同时有 2 张以上未处理的硬件工单时，提高优先级，避免 Cloud VPS 那样的问题叠加 [[14]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。
-- [ ] **故障日志随工单附上**：建工单时自动采集 `ipmi-sel`（或带外口的 `racadm getsel`）、`smartctl -x /dev/sdX`、`nvme smart-log /dev/nvmeX` 和 RAID 控制器的事件日志（如 `megacli -AdpEventLog -GetEvents -f events.log -aALL`）[[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)；缺日志时 RMA 难以发起，见第 5.3 节。
+- [ ] **故障日志随工单附上**：建工单时自动采集 `ipmi-sel`（或带外口的 `racadm getsel`）和 RAID 控制器的事件日志（如 `megacli -AdpEventLog -GetEvents -f events.log -aALL`）[[15]]，盘类故障再附 `smartctl -x /dev/sdX`、`nvme smart-log /dev/nvmeX` 的输出(https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)；缺日志时 RMA 难以发起，见第 5.3 节。
 - [ ] **同型号横向性能比较**：计数器全为 0 但服务指标异常的机器，用相同参数对比同批机器，例如 `fio --name=randread --rw=randread --direct=1 --ioengine=libaio --bs=8k --numjobs=16 --size=1G --runtime=600 --group_reporting`；低于同批中位数 70% 时按硬件退化处理，即使没有任何告警（pc1008 是 58.0%）[[25]](https://phabricator.wikimedia.org/T247787)。
 - [ ] **在修台数与离池时间**：每天计算进入维修的台数乘以平均在修天数；在修台数超过服务冗余余量的一半时，把巡检从每天一次改为每班一次，或临时启用整机换。
 - [ ] **统计 NFF 率**：每月统计拉下送修件中自测或厂商判为无故障的比例；超过 20% 时收紧判定条件或加复测，备件计算一律用拉下率 = 真实 AFR ÷（1 − NFF），例如 43% 时为 1.75 倍 [[4]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。
@@ -457,9 +457,9 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 
 [20] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure (Backblaze Blog, 2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
-[21] Matthew Prince. Post Mortem on Cloudflare Control Plane and Analytics Outage (Cloudflare Blog, 2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
+[21] Matthew Prince. Post mortem on the Cloudflare Control Plane and Analytics Outage (Cloudflare Blog, 2023-11-04) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
 
-[22] Microsoft. Microsoft finds underwater datacenters are reliable, practical and use energy sustainably (Microsoft Source, 2020) [https://news.microsoft.com/source/features/sustainability/project-natick-underwater-datacenter/](https://news.microsoft.com/source/features/sustainability/project-natick-underwater-datacenter/)
+[22] John Roach. Microsoft finds underwater datacenters are reliable, practical and use energy sustainably (Microsoft Source, 2020-09-14) [https://news.microsoft.com/source/features/sustainability/project-natick-underwater-datacenter/](https://news.microsoft.com/source/features/sustainability/project-natick-underwater-datacenter/)
 
 [23] Wikimedia Foundation. Incidents/20141106-Labstore (Wikitech incident report, 2014) [https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore](https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore)
 
