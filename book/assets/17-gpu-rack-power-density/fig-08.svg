@@ -5,7 +5,7 @@
 <line x1="180" y1="186" x2="180" y2="824" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
 <rect x="80" y="128" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
 <text x="180" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">数据中心负载</text>
-<text x="180" y="172" font-size="12" fill="#646A73" text-anchor="middle">1 Hz 占空比激励</text>
+<text x="180" y="172" font-size="12" fill="#646A73" text-anchor="middle">1 Hz 暂降来源未确认</text>
 <line x1="460" y1="186" x2="460" y2="824" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
 <rect x="360" y="128" width="200" height="58" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="actor"/>
 <text x="460" y="153" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">站内 UPS 输入级</text>
@@ -21,8 +21,8 @@
 <rect x="40" y="204" width="238.2" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
 <text x="159.1" y="220.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">背景周期激励与局部电网稳定裕度下降</text>
 <line x1="286.2" y1="216" x2="1160" y2="216" stroke="#EFF0F1" stroke-width="1"/>
-<text x="190" y="254.6" font-size="13" fill="#1F2329">每秒触发 1 次电压暂降，每分钟放大约</text>
-<text x="190" y="274.6" font-size="13" fill="#1F2329">10 秒</text>
+<text x="190" y="254.6" font-size="13" fill="#1F2329">系统存在每秒 1 次电压暂降（论文推测或</text>
+<text x="190" y="274.6" font-size="13" fill="#1F2329">源于数据中心占空比）</text>
 <polyline points="180,283 728,283" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="728,277 738,283 728,289" fill="#8F959E"/>
 <text x="730" y="315.6" font-size="13" fill="#1F2329" text-anchor="end">邻近线路检修且 02:05 4 台水电机组停机</text>

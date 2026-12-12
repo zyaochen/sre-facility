@@ -16,7 +16,7 @@
 - **机柜配电在 170 kW 与 400 kW 处存在两道物理分水岭**：液冷分液管占去机柜后部一侧通道后通常只容得下 2 条竖装 rPDU，标准 240/415 V 60 A（80% 降额，双条 69.0 kW）或 230/400 V 63 A（双条 87.2 kW）均喂不饱百千瓦单柜，需换定制 125 A rPDU（双条 143.8 kW）或改走电源架加 50–54 V 直流母排；内置交流电源模块（PSU）与柜内低压直流母排的实用上限分别约为 170 kW 与 400 kW，跨过 400 kW 后整流需外移至旁置 800 V 直流电源柜。
 - **液冷接走 85% 热量后，同排剩余 15% 空气尾热仍不可裸跑**：8 台 120 kW 机柜组成的 960 kW 计算排中，85% 液冷负荷（816 kW）在 10–15 ℃ 温差下需 787.3–1,228.0 L/min 冷却液流量，而网卡、光模块与电源架散出的 144 kW 残余空气热量在 15 ℃ 温升下仍需 17,079 CFM 风量，漏配风侧会导致光模块先于 GPU 过热闪断。
 - **同步训练抹平了多机柜统计复用，方波电流打出近两成额外焦耳热**：异步业务在 200 柜叠加后总功率窄幅落在 67.0%–73.0%，而同步训练在计算与集合通信间按 0.2–3 Hz 同相跳变，在万卡集群上形成数十兆瓦阶跃；在 40% 与 100% 间按 50% 占空比切换的方波平均功率为 70.0%，有效值却达 76.2%，导体 $`I^2 R`$ 发热比同均值稳态负载高出 18.4%。
-- **功率平抑按毫秒与秒级分层解耦**：GB300 电源架每卡 65 J（整柜 4,680 J）电解电容只能完全削平 3.85 Hz 以上波动与小于 50 ms 尖峰；面对 0.2 Hz（半周期需 90.0 kJ）至 3 Hz 的迭代摆动及作业启停，需叠加编译器重排、最低功耗地板、斜率封顶与功率燃烧器（Power Burner）或站级锂电储能。
+- **功率平抑按毫秒与秒级分层解耦**：GB300 电源架每卡 65 J（整柜 4,680 J）电解电容按单柜 48↔120 kW 方波估算只能完全削平 3.85 Hz 以上的波动；面对 0.2 Hz（半周期需 90.0 kJ）至 3 Hz 的迭代摆动及作业启停，需叠加编译器重排、最低功耗地板、斜率封顶与功率燃烧器（Power Burner）或站级锂电储能。
 
 落回全书四个核心维度：在电力连续性上，百千瓦单柜改写了分支断路器、电源架 N+N/N+1 冗余、行级 1,406–1,992 A 母线槽与 575 kW 功率块的选型边界，并把毫秒级阶跃压力传给 UPS 与柴发；在热余量上，40.8 kW 成为风冷工程分界，百千瓦机柜转为冷板液冷与残余风冷双回路耦合；在物理故障域上，一整排 960–1,360 kW 计算柜由铜背板 NVLink 域、行级母线与分液环路串联，单条母线脱扣或同源 UPS 停机即可中断整组分布式训练；在硬件可靠性上，每几秒重复的数十兆瓦级功率循环既加速配电触头老化，也在芯片裸片制造约 20 ℃ 热循环并诱发界面材料退化。
 
@@ -56,7 +56,7 @@ Uptime Institute 在 2020 年全球数据中心调查中统计，剔除 30 kW �
 
 单柜跨过 100 kW 时，施工交接最先撞上结构承重与高温排风两道机械门槛。
 
-其一是楼板与机架载荷。单台风冷 DGX H100 净重已达 130.45 kg；整柜液冷形态叠加 27 台计算/交换托盘、8 台电源架、铜母排与分液管后，满配柜重突破 1,800 kg（4,000 lb）[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。GB200 NVL72 柜体还额外焊接逾 100 lb 加固钢材，以承受盲插背部铜线匣时高达 6,000 lb（26.7 kN）的总体配合力[[5]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)。Schneider WP 110 给出的工程基线为：机架静载大于 2,270 kg、带载推行时的动载大于 1,600 kg，混凝土楼板按单柜超 3,000 kg 验算；传统活动静电地板易被压塌，高密机房普遍改用实心混凝土地面配架空母线与管廊，机柜外廓拓至至少 750 mm 宽、1,200 mm 深、48U 高。
+其一是楼板与机架载荷。单台风冷 DGX H100 净重已达 130.45 kg；整柜液冷形态叠加 27 台计算/交换托盘、8 台电源架、铜母排与分液管后，满配柜重突破 1,800 kg（4,000 lb）[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。GB200 NVL72 柜体还额外加装逾 100 lb 加固钢材，以承受盲插背部铜线匣时高达 6,000 lb（26.7 kN）的总体配合力[[5]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)。Schneider WP 110 给出的工程基线为：机架静载大于 2,270 kg、带载推行时的动载大于 1,600 kg，混凝土楼板按单柜超 3,000 kg 验算；活动地板在 AI 机房里主要用于走管与布线，其静动载能力（尤其搬运重柜时的动载）需单独评估，机柜外廓拓至至少 750 mm 宽、1,200 mm 深、48U 高。
 
 其二是热通道线缆与风向。当排风温度可能超过 60 ℃ 时，信号与电力线需做高温降额或迁至冷通道，架顶交换机需在采购阶段指定接口侧进风、电源侧排风（C2P）前置安装，避免倒吸热风[[2]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。同时标准 IEC 60320 C19/C20 电源插头耐温上限仅 65 ℃，高温排风叠加满载自发热易致护套软化，需替换为耐温 155 ℃ 的 C21/C22 高温连接器（C21 母头兼容设备端 C20 公座）[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。
 
@@ -93,14 +93,14 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 
 非 IEC 最高标准规格 240/415 V 60 A（80% 降额）单条仅 34.5 kW（双条 69.0 kW，距 120 kW 缺 51.0 kW，1N 需 4 条）；IEC 最高标准规格 230/400 V 63 A 单条 43.6 kW，装满 2 条共 87.2 kW，仍缺 32.8 kW[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。要喂饱 120 kW，只能定制 240/415 V 125 A（单条 71.9 kW，双条 143.8 kW）或 IEC 230/400 V 125 A（单条 86.6 kW，双条 173.2 kW），或换 1,400 mm 超深柜塞入第 3 条 100 A rPDU（单条 57.5 kW，双条 115.0 kW，3 条 1N 共 172.5 kW，即约 170 kW 上限）[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)；若上游用母线插接箱，密闭盒体内的断路器还需再扣一道环境温升降额。
 
-为此，GB200/GB300 NVL72 取消竖装插座 rPDU，由工业鞭线直供 8 台 1U 33 kW 电源架（每架 6×5.5 kW 单相风冷 PSU，8 架总装机 264 kW）[[4]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)[[7]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)，背部经菊花链 RJ45 同步均流与功率制动（Power Brake）。在 120 kW 的 GB200 上，4+4 构成双路 N+N 冗余，单侧 4 架输出 132 kW（1.10 倍余量）；但到 142 kW 的 GB300（或瞬态冲上 >150 kW 的 GB200）时，单侧 132 kW 已低于峰值，单路市电失电瞬间需靠 Power Brake 微秒级压降 GPU 功耗墙以防单侧过流保护。
+为此，GB200/GB300 NVL72 取消竖装插座 rPDU，由工业鞭线直供 8 台 1U 33 kW 电源架（每架 6×5.5 kW 单相风冷 PSU，8 架总装机 264 kW）[[4]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)[[7]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)。在 120 kW 的 GB200 上，4+4 构成双路 N+N 冗余，单侧 4 架输出 132 kW（1.10 倍余量）；但到 142 kW 的 GB300（或瞬态冲上 >150 kW 的 GB200）时，单侧 132 kW 已低于峰值，单路市电失电时，需提前下调 GPU 功耗墙，避免单侧电源架过载。
 
 ### 2.3 行级母线槽、功率块颗粒度与 10 kA 短路故障电流约束
 
 按 8 台 120 kW 机柜成排（960 kW，$`\mathrm{PF}=0.95`$）核算，行级三相总电流在 400 V、415 V、480 V 下分别达 1,459 A、1,406 A、1,215 A；Microsoft Fairwater 的 1,360 kW/排在 415 V 下更高达 1,992 A（480 V 下 1,722 A）。这倒逼上游配电做三项调整[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)：
 
-1. **列头功率块扩容至 575 kW 级**：传统 300 kW 列头 PDU 只够带 2.5 台 120 kW 机柜；Schneider 第 108 号参考设计采用 100% 连续额定的 800 A 主断路器（415 V 下 575 kVA/575 kW，按 575 kW 折 4.79 柜；$`\mathrm{PF}=0.95`$ 对应 546.3 kW 有功，折 4.55 柜，整柜接入最多带 4 台 120 kW 机柜），配 1,600–2,500 A 架空母线槽按柜插接。
-2. **机柜入口短路电流压在 10 kA 以内**：上游主变扩至 2.5–3.5 MVA 后低压预期短路电流剧增，一旦机柜入口超过 10 kA，既超出常规分支保护分断能力，又大幅抬高电弧闪络能量等级；需用高阻抗变压器或限流电抗器把机柜端故障电流限制在 10 kA 以下。
+1. **列头功率块扩容至 575 kW 级**：传统 300 kW 列头 PDU 只够带 2.5 台 120 kW 机柜；Schneider 第 108 号参考设计采用 100% 连续额定的 800 A 主断路器（415 V 下 575 kVA/575 kW，按 575 kW 折 4.79 柜；$`\mathrm{PF}=0.95`$ 对应 546.3 kW 有功，折 4.55 柜，整柜接入最多带 4 台 120 kW 机柜），下游按 2.3 节算出的 1,406–1,992 A 行级电流选架空母线槽按柜插接。
+2. **机柜入口短路电流压在 10 kA 以内**：上游变压器扩容后阻抗下降，低压侧预期短路电流随之增大，一旦机柜入口超过 10 kA，既超出常规分支保护分断能力，又大幅抬高电弧闪络能量等级；需用高阻抗变压器或限流电抗器把机柜端故障电流限制在 10 kA 以下。
 3. **CDU 独立不间断供电与谐波隔离**：行间 CDU 大功率变频泵会注入特征谐波干扰同母线设备，且满载失流 3–4 s 即撞上芯片热降频墙、滞留液持续受热还可能局部沸腾（见 [FAC-07](./07-liquid-cooling.md)），需独立挂接带滤波治理的在线式 UPS。
 
 ---
@@ -121,7 +121,7 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 
 ![液冷接走 85% 热量后整排仍剩 144 kW 空气尾热](assets/17-gpu-rack-power-density/fig-05.svg)
 
-- **二次侧液冷（85%，整排 816 kW、单柜 102 kW）**：10 ℃ 温差下纯水需 1,180.9 L/min（单柜 147.6 L/min）、PG25 需 1,228.0 L/min（单柜 153.5 L/min）；放宽至 15 ℃ 温差时纯水降至 787.3 L/min（单柜 98.4 L/min）、PG25 为 818.7 L/min（单柜 102.3 L/min）（BCM 11 手册轻载柜实测为 70.938 LPM、压差 31 kPa[[8]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)）。
+- **二次侧液冷（85%，整排 816 kW、单柜 102 kW）**：10 ℃ 温差下纯水需 1,180.9 L/min（单柜 147.6 L/min）、PG25 需 1,228.0 L/min（单柜 153.5 L/min）；放宽至 15 ℃ 温差时纯水降至 787.3 L/min（单柜 98.4 L/min）、PG25 为 818.7 L/min（单柜 102.3 L/min）（BCM 11 手册 `liquidcoolingoverview` 命令的示例输出为 70.938 LPM、压差 31 kPa[[8]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)）。
 - **空气侧尾热（15%，整排 144 kW、单柜 18 kW）**：单柜残余风热已是 2020 年全球风冷柜均值的 2.1 倍；整排 144 kW 按 15 ℃ 温升仍需行间空调或背门换热器提供 17,079 CFM（29,018 $`\text{m}^3/\text{h}`$；按 157 CFM/kW 则为 22,608 CFM）。旧机房液冷改造若误拆风道或漏封盲板，400G/800G 光模块会先于 GPU 越过 70 ℃ 触发训练通信闪断（遥测见 [OBS-18](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)）。
 
 ---
@@ -135,7 +135,7 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 训练前反向矩阵计算时 GPU 贴近 TDP 甚至在 `<50 ms` 内冲至 110%–150% 电设计功率（EDP），进入跨机 AllReduce 或写检查点时集体回落至约 40% 标称水平[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)[[17]](https://arxiv.org/abs/2508.14318)。三组生产实测印证了同一冲击量级：
 
 - **Meta Llama 3（16,384 张 H100）**：万卡同步等待集合通信、检查点及整作业启停，在站级制造数十兆瓦瞬时波动挑战电网极限；午间高温触发 DVFS 还造成 1%–2% 吞吐日内摆动[[15]](https://arxiv.org/abs/2407.21783)。
-- **Google TPU 训练集群**：批量同步作业每几秒重复一次数十兆瓦瞬时跳变并持续数周，除冲击变压器、母线、UPS 与柴发外，每次跳变还在裸片制造约 20 ℃ 热循环加速界面材料退化[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
+- **Google TPU 训练集群**：批量同步作业的功率波动达数十兆瓦，爬升几乎瞬时，可能每几秒重复一次并持续数周乃至数月，除冲击变压器、母线、UPS 与柴发外，每次跳变还在裸片制造约 20 ℃ 热循环加速界面材料退化[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
 - **GB200 单柜冲顶与 0.2–3 Hz 主频带**：Uptime 披露 GB200 机柜在低温液冷攒出热余量后，最坏瞬态可从 60–70 kW 跃升至 150 kW 以上（相对 132 kW 最大功率规格瞬时过载达 20%）[[19]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)；Choukse 等对生产 DGX H100 训练做频谱分析发现能量集中在 0.2–3 Hz，正中电网区域间（`<1 Hz`）与近区机组机电振荡模态（`1–2.5 Hz`）敏感带[[17]](https://arxiv.org/abs/2508.14318)。
 
 对比 200 台机柜在 0.5 Hz（周期 2.00 s，占空比 50%）下于 40.0% 与 100.0% 间切换的叠加曲线（横轴采样 0.00、0.25、0.50、0.75、1.00、1.25、1.50、1.75、2.00、2.25、2.50、2.75、3.00 s）：
@@ -159,9 +159,9 @@ $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad
 ![单靠机柜电容或功耗地板挡不住秒级功率摆动](assets/17-gpu-rack-power-density/fig-07.svg)
 
 1. **编译器指令重排**：Google 在 TPU 编译器中识别同步标志，将重计算算子摊平至通信窗口前后，削减近 50% 功率摆幅、把芯片热波动从 20 ℃ 压至 10 ℃，性能损耗 `<1%`，但挡不住长检查点或整作业停机[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
-2. **伴生虚负载与 GPU 硬件功耗地板（MPF）**：软件方案 Firefly 每 1 ms 监测并在通信间隙唤醒备用 GEMM 填谷（性能损耗 `<5%`）。GB200 硬件固件支持斜率限制、停机延时与最高 90% TDP 的 MPF，但拉满 MPF 会多耗电 10.5%，且 90% TDP 地板与 50 ms 窗口最低 110% TDP 的 EDP 之间仍留出 `≥20%` 动态死区——100 MW 作业仍残留至少 20 MW 摆动，单靠固件满足不了 10 MW 并网门槛[[17]](https://arxiv.org/abs/2508.14318)。
+2. **伴生虚负载与 GPU 硬件功耗地板（MPF）**：软件方案 Firefly 每 1 ms 监测并在通信间隙唤醒备用 GEMM 填谷（性能损耗 `<5%`）。GB200 硬件固件支持斜率限制、停机延时与最高 90% TDP 的 MPF，但论文用 StratoSim 对其生产训练波形仿真，地板设为 90% TDP 时总能耗增加 10.5%，且 90% TDP 地板与 50 ms 窗口最低 110% TDP 的 EDP 之间仍留出 `≥20%` 动态死区——论文举例：若电网要求 100 MW 作业的动态范围不超过 10 MW（10%），仅靠当前 GPU 功率平滑做不到[[17]](https://arxiv.org/abs/2508.14318)。
 3. **GB300 电源架内置 65 J/GPU 电容储能**：PSU 腾出一半体积塞入电解电容，72 卡整柜总储量 $`E_{\mathrm{rack}} = 65 \times 72 = 4,680\text{ J}`$[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)。对单柜 48↔120 kW（峰峰值 72 kW，半幅充放 36 kW）方波，4,680 J 最多支撑 $`4,680 / 36,000 = 130\text{ ms}`$，可完全削平的最低频率为 $`f_{\min} = 1/(2\times 0.130) = 3.85\text{ Hz}`$。而在 3 Hz、1 Hz、0.2 Hz 迭代主频下，单次半周期分别需 6.0 kJ、18.0 kJ 与 90.0 kJ（整柜电容的 19.2 倍）。
-4. **三段硬件协同与柜/站双层储能**：GB300 联合慢斜率启动、65 J/卡电容削 `<50 ms` 尖峰（实测 Megatron 训练峰值电网需求降 30%）及停机 Power Burner 缓降[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)；超算园区亦可采用柜内超级电容配站级高倍率锂电储能（BESS）覆盖秒至分钟级波动[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
+4. **三段硬件协同与柜/站双层储能**：GB300 联合慢斜率启动、65 J/卡电容削稳态期间的快速短时波动（实测 Megatron 训练峰值电网需求降 30%）及停机 Power Burner 缓降[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)；超算园区亦可采用柜内超级电容配站级高倍率锂电储能（BESS）覆盖秒至分钟级波动[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
 
 ---
 
@@ -181,9 +181,9 @@ Dominion Energy 团队在 2025 年测量论文[[20]](https://doi.org/10.1016/j.s
 
 ### 5.2 【公开事故】ERCOT 大型电子负荷固件缺陷引发 23 Hz、50 MW 次同步振荡与限电处置（2024 年 10 月）
 
-ESIG 2026 年报告披露了德州 ERCOT 一座爬坡至 330 MW 的大型电力电子算力负荷次同步振荡事件（同期 AEP 电网亦观测到多座 AI 数据中心出现最高 20 MW 周期功率循环）[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。2024 年 10 月 25 日该站因通信故障在 24 s 内甩掉约 300 MW 负荷，低速 PMU 看似显示 7.5 Hz、25 MW 振荡；10 月 28 日负荷重超 300 MW 时，输电方调用每周波 20 点（1,200 Hz）高速录波器抓波，确认真实模态为约 23 Hz（报告未说明 7.5 Hz 读数的成因，按采样率推断可能是低速 PMU 的混叠）、峰峰值达 50 MW 的次同步振荡，足以威胁近区汽轮发电机大轴扭振安全。
+ESIG 2026 年报告披露了德州 ERCOT 一座爬坡至 330 MW 的大型电力电子算力负荷次同步振荡事件（AEP 另在多座数据中心观测到最高 20 MW 的周期性功率循环）[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。2024 年 10 月 25 日该站因通信故障在 24 s 内甩掉约 300 MW 负荷，低速 PMU 看似显示 7.5 Hz、25 MW 振荡；10 月 28 日负荷重超 300 MW 时，输电方调用每周波 20 点（1,200 Hz）高速录波器抓波，确认真实模态为约 23 Hz（报告未说明 7.5 Hz 读数的成因，按采样率推断可能是低速 PMU 的混叠）、峰峰值达 50 MW 的次同步振荡，足以威胁近区汽轮发电机大轴扭振安全。
 
-ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位为部分电力电子设备运行旧版固件（固件批次治理见 [FAC-16](./16-firmware-bmc-fleet.md)）；全站升级固件后消除了 23 Hz 次同步振荡，谐波畸变显著改善但仍未达到 IEEE 519 谐波标准要求[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。针对此类风险，NERC 于 2026 年 5 月发布最高一级的第 3 级警示（基本行动，不是强制性可靠性标准，注册实体须确认并回报执行情况），建议对算力负荷（NERC 拟纳入注册的口径是 20 MW 及以上）把 IT 与非 IT 负载分开建模，并部署动态故障录波装置[[23]](https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf)。
+ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位为部分电力电子设备运行旧版固件（固件批次治理见 [FAC-16](./16-firmware-bmc-fleet.md)）；升级相关设备固件后解除了限电，23 Hz 次同步振荡不再出现，谐波畸变显著改善但仍未达到 IEEE 519 谐波标准要求[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。针对此类风险，NERC 于 2026 年 5 月发布最高一级的第 3 级警示（基本行动，不是强制性可靠性标准，注册实体须确认并回报执行情况），要求对算力负荷（NERC 拟纳入注册的口径是 20 MW 及以上、60 kV 及以上接入且 IT 负载超过 1 MW）把 IT 与非 IT 负载分开建模，并部署动态故障录波装置[[23]](https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf)。
 
 ### 5.3 【示意】按 15 分钟均值选型的 1,250 A 行级母线槽，在同步方波下触发热记忆脱扣
 
@@ -217,13 +217,13 @@ nvidia-smi --query-gpu=index,power.draw.instant,power.draw.average,enforced.powe
 - [ ] **电源线耐温与交换机风向核查**：排风超过 60–65 ℃ 时，将 65 ℃ 上限的 C19/C20 电源线换为耐温 155 ℃ 的 C21/C22 线缆，确认架顶交换机选配 C2P 前置冷风进风道。
 - [ ] **多 PSU 节点同源 UPS 排查**：对要求 6 颗 PSU 至少 4 颗带电（存活 PSU ≤4 临界）的 DGX H100 机柜，确认接入 ≥3 条 rPDU 构成 N+1；双 UPS 机房单套 UPS 检修前先排空同源双回路机柜作业。
 - [ ] **液冷柜双 rPDU 容量与短路电流复核**：仅容 2 条竖装 rPDU 的百千瓦机柜禁用标准 60 A（双条 69.0 kW）或 63 A（双条 87.2 kW），改配 125 A（双条 143.8 kW）或电源架，扣减插接箱温升降额并核验入口短路电流 `<10 kA`。
-- [ ] **电源架母排电压与均流巡检**：每日巡检 `powershelfoverview`，ORv3 51 V 母排跌破 46 V（54 V 跌破 52 V）立即告警；同架 PSU 电流偏差 `>15%` 或盲插差分压降抬升时重插更换，核实背部 RJ45 菊花链在位。
-- [ ] **N+N 电源架单侧降级 132 kW 封顶**：8×33 kW 电源架跌为单侧 4 架（上限 132 kW）时，对峰值 142 kW 的 GB300 或瞬态 `>150 kW` 的 GB200 校验硬件 Power Brake 并下调功耗墙 15%–20%。
+- [ ] **电源架母排电压与均流巡检**：每日巡检 `powershelfoverview`，ORv3 51 V 母排跌破 46 V（54 V 跌破 52 V）立即告警；同架 PSU 电流偏差 `>15%` 或盲插差分压降抬升时重插更换。
+- [ ] **N+N 电源架单侧降级 132 kW 封顶**：8×33 kW 电源架跌为单侧 4 架（上限 132 kW）时，对峰值 142 kW 的 GB300 或瞬态 `>150 kW` 的 GB200 下调功耗墙，使整柜峰值不超过单侧 132 kW。
 - [ ] **行级母线真有效值（RMS）与三相平衡监控**：列头同时采真有效值与 1 s 峰值电流，不单看 15 min 均值；任一相 RMS 超额定 80%–90% 或相间偏差 `>10%` 时限制新增训练并下发封顶。
 - [ ] **二次侧单柜流量底线核对**：120 kW 冷板柜满载（85% 液冷即 102 kW）按 15 ℃ 最大温差核查纯水流量 `≥98.4 L/min`（PG25 `≥102.3 L/min`；10 ℃ 温差纯水 `≥147.6 L/min`）；跌破底线 10% 时查 CDU 滤网压差与快插开度。
 - [ ] **液冷排 15% 残余风量与光模块壳温巡检**：960 kW 排持续保障 144 kW 空气尾热所需 `≥17,079 CFM` 风量；400G/800G 光模块超 65 ℃ 或电源架进风超 35 ℃ 时排查空 U 盲板与背门风量。
 - [ ] **转柴发（On-Generator）斜率闭锁**：BMS 柴发带载信号实时联动调度器，柴发供电期锁定作业启动与检查点恢复斜率，确保 1 s 内有功阶跃 `<15%` 在线柴发容量。
-- [ ] **0.2–3 Hz 摆动平滑与能耗核查**：百兆瓦园区开启编译器通信均衡与硬件启动斜率、Power Burner；若启用 90% TDP 最低功耗地板，核算 10.5% 额外电耗及残留 `≥20%` 动态范围。
+- [ ] **0.2–3 Hz 摆动平滑与能耗核查**：百兆瓦园区开启编译器通信均衡与硬件启动斜率、Power Burner；若启用 90% TDP 最低功耗地板，核算额外电耗（论文对其生产波形的仿真为 10.5%）及残留 `≥20%` 动态范围。
 - [ ] **并网点 ≥20 点/周波录波与 0.2–23 Hz 振荡止血**：并网点按 NERC 第 3 级警示部署动态故障录波装置，并参照 ERCOT 排障实践配置 `≥20 点/周波`（`≥1,200 Hz`）高速采样防混叠；检出 0.2–23 Hz 持续振荡时梯度压降集群功率上限，核查 UPS 调压参数与整流固件一致性。
 
 ---
