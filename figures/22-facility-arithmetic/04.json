@@ -2,7 +2,7 @@
  "type": "line",
  "title": "旁通占一半，空调风机功耗升到 8 倍",
  "subtitle": "固定阻力风道、无回流，风机功耗按送风放大倍数的三次方估算",
- "source": "来源：本篇 3.2 节 bypass 输出；Herrlin（LBNL）气流管理研究",
+ "source": "来源：本篇 3.2 节 bypass 输出；Herrlin（PG&E / ANCIS）气流管理研究",
  "x": {
   "labels": [
    "0",
