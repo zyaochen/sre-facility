@@ -8,9 +8,9 @@
 
 ## 导读 · 先给结论
 
-- **人为失误的三组数字口径不同**：Uptime 年报估计，人为失误直接或间接参与了三分之二到五分之四的重大停机，这是「参与」口径 [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。同一份年报的韧性调查里，40% 的受访组织说近三年遇到过人为失误造成的重大停机；在这些组织里，选「员工未遵循规程」的占 58%，比 2024 年高 10 个百分点，选「规程或流程本身有误」的占 45%；两项合计覆盖 85% [[2]](https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025)。
+- **人为失误的三组数字口径不同**：Uptime 年报估计，人为失误直接或间接参与了三分之二到五分之四的重大停机，这是「参与」口径 [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。同一份年报的韧性调查里，40% 的受访组织说近三年遇到过人为失误造成的重大停机；在这些组织里，选「员工未遵循规程」的占 58%，比 2024 年高 10 个百分点，选「规程或流程本身有误」的占 45% [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)；两项合计覆盖 85% [[2]](https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025)。
 - **单路检修窗口的停机有三条来路**：Uptime Tier 标准写明，冗余组件或一条配电路径停下检修时，剩余路径一旦故障，关键环境面临更高的中断风险 [[5]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。沿用 [FAC-04](./04-tier-availability-math.md) 的示意参数，8 h 窗口里在役路随机故障的概率是 0.090%；在役路距上次全面核查已过 30 天时，带着隐性故障的概率是 0.819%，为前者的 9.1 倍；10 个关键操作步、每步 0.05% 的操作失误合计 0.50%。
-- **公开复盘里，检修多半是把隐患翻出来**：Google Compute Engine 2016 年 us-central1-f 断网，起因是 35 天前一次 UPS 测试让路由设备一侧的电源模块被静默禁用 [[6]](https://status.cloud.google.com/incident/compute/16017)；Wikimedia eqsin 2018 年有一个机柜的上半部分在 A 路恢复后仍未来电，35 小时后 B 路按计划检修，站点全黑 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；Azure West Europe 2023 年两台 PDU 断路器的整定值停留在热负载测试时的 160 A，设计值是 380 A [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。三家的整改都指向同一件事：另一路停电之前先确认在役路真的健康。Azure 改为每次维护前预核断路器整定值，Google 用监控补上维护前人工巡检漏掉的电源模块状态，Wikimedia 要求重新放入流量之前先清告警。
+- **公开复盘里，检修多半是把隐患翻出来**：Google Compute Engine 2016 年 us-central1-f 断网，起因是 35 天前一次 UPS 测试让路由设备一侧的电源模块被静默禁用 [[6]](https://status.cloud.google.com/incident/compute/16017)；Wikimedia eqsin 2018 年有一个机柜的上半部分在 A 路恢复后仍未来电，35 小时后 B 路按计划检修，站点全黑 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；Azure West Europe 2023 年两台 PDU 断路器的整定值停留在热负载测试时的 160 A，设计值是 380 A [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。三家复盘的改进方向都指向同一件事：另一路停电之前先确认在役路真的健康。Azure 改为每次维护前预核断路器整定值，Google 用监控补上维护前人工巡检漏掉的电源模块状态，Wikimedia 在结论里写明重新放入流量之前先清告警（复盘的行动项一节为空）。
 - **双人确认的价值取决于独立性**：Uptime 的 MOP 要求每步写明预期结果并签字，建议同时记录时间，双人执行时一人读 MOP 并监护、另一人核对并操作，以电流是否真的转移判定完成 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)[[10]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)；美国能源部的人因手册指出，并肩进行的同步核验做不到真正独立 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。按本篇示意参数，同场核验只把关键步失误降到原来的 1/1.8，时间和地点分开的独立核验降到 1/6.9。
 - **LOTO 保护检修人员，冗余要另防共享控制回路**：OSHA 29 CFR 1910.147 规定了从停机准备到验证隔离的六步顺序 [[12]](https://www.law.cornell.edu/cfr/text/29/1910.147)，目的是保护检修人员不被意外送电或储能释放伤害。EPO 按设计可以越过数据中心全部冗余与容错 [[13]](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)；Cologix MIN1 2026 年 8 月 6 日两套 UPS 同时收到一条遗留远程 EPO 回路的信号，55 分钟后供电恢复 [[14]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。
 
@@ -130,7 +130,7 @@ GO/NO-GO  第 5 步实测电流与预期偏差 > 10% 或任一告警新出现 ->
 
 ### 2.3 以电流判定完成：跟着负载走
 
-Uptime 的事故报告库（AIRs）收录了二十年间超过 5,000 起数据中心事件和差错 [[10]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)。2016 年一篇基于这个库的文章讲了两个与 MOP 有关的例子。第一个取自库里的一份报告：UPS 厂商技术员在模块转旁路之前先分了输出断路器，负载失电；提交报告的站点事后改了整套做法，每次操作要两名技术员到场，一人读 MOP 并监护，另一人核对、执行并确认，两人都在完成的步骤上签字。第二个是作者自己的经历：夜间做预防性维护时把 UPS 转到维护旁路，MOP 要求目视确认旁路断路器已合，再分 UPS 输出断路器；团队完全按书面步骤操作，负载还是掉了。事后分析发现旁路断路器内部故障，手柄在合位，触头其实没有闭合，而这台断路器一年内刚通过一次侧注入试验（primary injection testing），上面还贴着测试合格的标签。文章的结论是，团队在切换过程中没有跟着负载走，没有确认电流已经转移到旁路断路器上；如果做了这一步，就能看到问题并启动回退。
+Uptime 的事故报告库（AIRs）收录了二十年间超过 5,000 起数据中心事件和差错 [[10]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)。2016 年一篇基于这个库的文章讲了两个与 MOP 有关的例子。第一个是文章演示怎样检索这个库时用的案例研究，文章注明 AIRs 报告受保密协议约束，这段案例研究是假设的（hypothetical）：UPS 厂商技术员在模块转旁路之前先分了输出断路器，负载失电；案例里提交报告的站点事后改了整套做法，每次操作要两名技术员到场，一人读 MOP 并监护，另一人核对、执行并确认，两人都在完成的步骤上签字。第二个是作者自己的经历：夜间做预防性维护时把 UPS 转到维护旁路，MOP 要求目视确认旁路断路器已合，再分 UPS 输出断路器；团队完全按书面步骤操作，负载还是掉了。事后分析发现旁路断路器内部故障，手柄在合位，触头其实没有闭合，而这台断路器一年内刚通过一次侧注入试验（primary injection testing），上面还贴着测试合格的标签。文章的结论是，团队在切换过程中没有跟着负载走，没有确认电流已经转移到旁路断路器上；如果做了这一步，就能看到问题并启动回退。
 
 双人规则管的是动作有没有做对，跟着负载走管的是动作有没有生效。美国能源部《人因绩效改进手册》第 2 卷把这些动作拆成可训练的工具 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)：STAR 自检（停、想、做、复核）；三方沟通，即下令、复诵、确认；位置保持，例如把当前步骤号圈起来表示进行中，完成后在圈上划一道斜线，防止漏步和重复。
 
@@ -212,7 +212,7 @@ $$q = 0.2 \times q(30\text{ d}) + 0.8 \times q(1\text{ d}) \approx 0.186\%$$
   FAC-04 reference: both paths down in normal 2N operation = 0.43 min/yr
 ```
 
-![窗前核查加独立核验，把单窗停机概率从 1.41% 降到 0.35%](assets/12-facility-ops-human-error/fig-06.svg)
+![窗前核查加独立核验，单窗停机概率从 1.41% 最低降到 0.35%](assets/12-facility-ops-human-error/fig-06.svg)
 
 场景 A 没有窗前核查、白天单人操作，单窗 1.41%，全年 13.5 分钟，其中随机第二故障只占 0.090 个百分点。场景 B 加上覆盖 80% 的窗前核查，降到 0.77%、7.4 分钟。场景 C 与 B 相同，只是把窗口挪到凌晨 03:00 业务低谷，操作失误按第 4.2 节的时段系数升到 1.194%，全年 14.1 分钟，比完全不做窗前核查的 A 还多。场景 D 在 B 的基础上对关键步做时间和地点分开的独立核验，单窗 0.35%，全年 3.3 分钟。这是假设窗口内 10 个关键步都能做到独立核验的结果；第 4.1 节会讲到窗口内连续倒闸很难在时间上分开，只能做到并肩核验时，操作失误项是 0.275%，不是 0.072%，单窗 0.55%，全年 5.3 分钟。
 
