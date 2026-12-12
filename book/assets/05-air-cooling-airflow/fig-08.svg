@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
 <rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">新风阀误关把单程风道变成热湿内循环，吹湿电源致死机</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">新风阀误关把单程风道变成热湿内循环，电源很可能被吹湿致停机</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Prineville 机房故障链：控制序列缺陷叠加大风量应急，复盘推断水滴很可能被吹进 PSU</text>
 <rect x="40" y="144.8" width="179.2" height="186" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="step"/>
 <circle cx="195.2" cy="170.8" r="13" fill="#FEF1F1" stroke="#F54A45" stroke-width="2"/>
@@ -49,5 +49,5 @@
 <polygon points="729.6,231.8 739.6,237.8 729.6,243.8" fill="#8F959E"/>
 <polyline points="930.8,237.8 964.8,237.8" fill="none" stroke="#8F959E" stroke-width="2"/>
 <polygon points="964.8,231.8 974.8,237.8 964.8,243.8" fill="#8F959E"/>
-<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Open Compute Project 2013 复盘（Prineville Data Center）</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：Open Compute Project 2011 复盘（Prineville Data Center）</text>
 </svg>

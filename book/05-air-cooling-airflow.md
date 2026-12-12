@@ -64,7 +64,7 @@
 
 ### 1.4 量化气流质量的三个无量纲指标：RCI、SHI 与 RTI
 
-Magnus Herrlin 在 LBNL 2010 报告中整理了气流管理的常用指标，下面三个中 RCI 与 RTI 是美国能源部 Air Management Tool 采用的两个高层指标，SHI 出自 Sharma 等 2002 年 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)：
+Magnus Herrlin 在 PG&E 2010 年的研究报告中整理了气流管理的常用指标，下面三个中 RCI 与 RTI 是美国能源部 Air Management Tool 采用的两个高层指标，SHI 出自 Sharma 等 2002 年 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)：
 
 1. **机柜冷却指数（$`\text{RCI}_{\text{HI}}`$ 与 $`\text{RCI}_{\text{LO}}`$）**：汇总全部 $`n`$ 个进风测点 $`T_x`$ 对推荐与允许区间的偏离，高温端为
 
@@ -192,7 +192,7 @@ $$Q_{\text{supply}} = \frac{Q_{\text{IT}}}{1 - \beta}, \qquad T_{\text{ret}} = T
 
 ![旁通占一半时送风翻倍，空调风机功耗升至 8 倍](assets/05-air-cooling-airflow/fig-04.svg)
 
-严密封闭（$`\beta = 5\%`$）只需 1.05× 风量（2,618 m³/h）、风机功 1.17×；未封闭 40% 旁通（WP 135 基线）需 1.67× 风量（4,146 m³/h）、风机功 4.63×；漏掉一半风（50%）需 2.00× 风量（4,975 m³/h）、风机功达 8.00×；PG&E 改造前均值 2.72×（$`\beta = 63.2\%`$，6,760 m³/h）理论风机倍率达 20.07×，压回 1.20× 后风量削减 55.9%，按三次方定律风机功可降约 91%（1.20 是 PG&E 算法估计的可达值；PG&E 2007 报告实测的 75% 风机节电对应约 37% 的风量削减，两者不是同一组数据） [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
+严密封闭（$`\beta = 5\%`$）只需 1.05× 风量（2,618 m³/h）、风机功 1.17×；未封闭 40% 旁通（WP 135 基线）需 1.67× 风量（4,146 m³/h）、风机功 4.63×；漏掉一半风（50%）需 2.00× 风量（4,975 m³/h）、风机功达 8.00×；PG&E 改造前均值 2.72×（$`\beta \approx 63.2\%`$，约 6,766 m³/h）理论风机倍率约 20.1×，压回 1.20× 后风量削减 55.9%，按三次方定律风机功可降约 91%（1.20 是 PG&E 算法估计的可达值；PG&E 2007 报告实测的 75% 风机节电对应约 37% 的风量削减，两者不是同一组数据） [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
 
 ### 3.3 回流温升算术：为什么提温 4 ℃ 就让机柜顶部越过 32 ℃
 
@@ -224,7 +224,7 @@ $`T_{\text{sup}} = 20\ \text{℃}`$ 时，顶部即便因漏装盲板出现 $`\t
 
 $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \left(\frac{N_2}{N_1}\right)^{2}, \qquad \frac{P_{\text{fan},2}}{P_{\text{fan},1}} = \left(\frac{N_2}{N_1}\right)^{3}$$
 
-进风从 25 ℃ 升至约 32.8 ℃ 使风扇提速 30%（$`1.30\times`$）时，风扇功耗增至 $`1.30^3 = 2.197`$ 倍（+119.7%）[[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)。Moss 与 Bean 在 WP 138 中实测主流重负载机型从 17 ℃ 升至 35 ℃ 整机功耗增加超 80 W，而锁死转速测得的半导体漏电温漂不到 0.9 W/℃；联测表明 IT 加制冷的总电耗最低点落在 24–27 ℃，超过 29 ℃ 后未封闭列间系统的制冷电耗本身也因大风量而反转上升 [[10]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。Dell 白皮书同样确认服务器风扇在约 24 ℃ 触及最低转速平台 [[11]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。
+进风从 25 ℃ 升至约 32.8 ℃ 使风扇提速 30%（$`1.30\times`$）时，风扇功耗增至 $`1.30^3 = 2.197`$ 倍（+119.7%）[[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)。Moss 与 Bean 在 WP 138 中实测主流重负载机型从 17 ℃ 升至 35 ℃ 整机功耗增加超 80 W，而锁死风扇转速时测得的整机功耗温漂不到 0.9 W/℃（原文推测来自半导体漏电）；联测表明 IT 加制冷的总电耗最低点落在 24–27 ℃，超过 29 ℃ 后未封闭列间系统的制冷电耗本身也因大风量而反转上升 [[10]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。Dell 白皮书同样确认服务器风扇在约 24 ℃ 触及最低转速平台 [[11]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。
 
 `calc/05.py` 第 6 节对 1,000 台 2U 服务器（20 ℃ 非风扇负载 480.0 W、漏电 0.9 W/℃；≤25 ℃ 风扇 40% 占空比耗电 20.0 W，>25 ℃ 每度 +5% 占空比按三次方计功；制冷 $`\text{COP} = 3.2 + 0.12\,(T_{\text{in}} - 18)`$；配电损耗 10%，示意）复算如下：
 
@@ -255,7 +255,7 @@ PUE 定义为数据中心总设施能耗与 IT 设备能耗之比 [[12]](https:/
 
 $$\text{PUE} = \frac{E_{\text{total}}}{E_{\text{IT}}} = 1 + \frac{E_{\text{cooling}} + E_{\text{power\_loss}} + E_{\text{misc}}}{E_{\text{IT}}}$$
 
-分子包含 IT 用电之外的全部冷站、末端风机、变压器与 UPS/PDU 损耗、照明安防与 BMS。由于配电与制冷损耗恒正，PUE 理论下限为 1.0（向 The Green Grid 正式报告时小于 1.0 的申报会被自动驳回）[[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；余热回收外供另走 ERE 指标 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，厂区自发可再生能源与市电同取源权重 1.0，均不得扣减分子；混用天然气或区域冷源时按源能源权重折算（美国口径：电力 1.0、天然气 0.31、燃油 0.30、区域冷冻水 0.31、蒸汽 0.43；跨地区比较用全球协调口径，天然气与燃油 0.35、区域冷冻水与蒸汽 0.4）[[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)。
+分子包含 IT 用电之外的全部冷站、末端风机、变压器与 UPS/PDU 损耗、照明安防与 BMS。由于配电与制冷损耗恒正，PUE 理论下限为 1.0（向 The Green Grid 正式报告时小于 1.0 的申报会被自动驳回）[[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；余热回收外供另走 ERE 指标 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，厂区自发可再生能源与市电同取源权重 1.0，均不得扣减分子；混用天然气或区域冷源时按源能源权重折算（美国口径：电力 1.0、天然气 0.31、燃油 0.30、区域冷冻水 0.31、蒸汽 0.43；跨地区比较用全球协调口径，天然气与燃油 0.35、区域冷冻水与蒸汽 0.4）[[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf) [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。
 
 行业水位可对照两条公开基线：
 - **全球广泛样本**：Uptime Institute 2026 年调查（$`n = 644`$）行业平均年化 PUE 为 1.52（2007 年 2.50 → 2014 年 1.65 → 2020 年后停滞在 1.52–1.59，27% 受访者仍在运维超 15 年老机房；大型旗舰中心均值 1.45）[[15]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)。
@@ -295,17 +295,17 @@ $$\text{PUE} = \frac{E_{\text{total}}}{E_{\text{IT}}} = 1 + \frac{E_{\text{cooli
 
 室外冷机与热浪事故归入 [FAC-06](./06-chillers-heatwave.md)。本章聚焦风阀控制、AHU 的 PLC 控制面及配电与风机的跨系统耦合。
 
-### 5.1 【公开事故】Facebook Prineville 数据中心，2011 年夏（2013-08-07 披露）：新风阀误关至 0% 引发高湿内循环结露
+### 5.1 【公开事故】Facebook Prineville 数据中心，2011 年夏（2011-11-17 披露）：新风阀误关至 0% 引发高湿内循环结露
 
 OCP 官方复盘记录了 Prineville 数据中心投运初期的两起风路故障（该设施顶层采用无冷机 100% 新风加直接蒸发喷淋，日常 PUE 1.06–1.1）[[19]](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)。其一是昼夜温湿度剧变时相邻 AHU 列控制打架：一列新风阀开在 70%，邻列关到 20%–30%，引起送风冷热分层。其二发生在 6 月下旬：室外气象突变时，运行控制序列中的逻辑错误把新风需求置为 0，室外新风阀全关（0%），单程直排风道变成闭式回流循环；热排风被抽回前端触发蒸发喷淋 100% 满开，冷通道温度越过 80 °F（26.7 ℃）、相对湿度越过 95%（按 26.7 ℃、95% RH 推算露点约 25.8 ℃），导致多台服务器重启、少量服务器因 PSU 损坏自动关机。
 
-![新风阀误关把单程风道变成热湿内循环，吹湿电源致死机](assets/05-air-cooling-airflow/fig-08.svg)
+![新风阀误关把单程风道变成热湿内循环，电源很可能被吹湿致停机](assets/05-air-cooling-airflow/fig-08.svg)
 
 实验舱复现（97% RH 下 10 分钟从 15 ℃ 升至 30 ℃，升温速率 1.5 ℃/min）显示：发热的主板与 PSU 电路板始终高于露点、没有结露，结露出现在机箱以及 PSU 内电容、电感等未发热元件表面；现场还观察到冷态混凝土楼板结露、AC/DC 线缆与接头上挂有水珠。复盘据此推断，PSU 失效很可能是运维人员为缓解问题加大风量时，把水滴吹进了 PSU 电路板。团队随后修正控制序列、设死最小新风下限禁止风阀全关，并在 PSU 关键区域涂覆三防漆 [[19]](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)。
 
 ### 5.2 【公开事故】AWS 东京区域（AP-NORTHEAST-1），2019-08-23：控制系统故障叠加 AHU PLC 无响应，过热 165 分钟
 
-2019 年 8 月 23 日 AWS 东京区域一个可用区局部过热，部分 EC2 宿主机过热断电，从 12:36 部分宿主机开始过热断电，到 15:21 现场重置 PLC 恢复制冷，历时 165 分钟 [[20]](https://aws.amazon.com/message/56489/)。完整时间线与对可用区控制面的影响见 [FAC-08](./08-thermal-ride-through.md) 第 5.2 节；这里只看风路控制链为什么三道防线一起失效。
+2019 年 8 月 23 日 AWS 东京区域一个可用区局部过热，部分 EC2 宿主机过热断电，从 12:36 JST 部分宿主机开始过热断电，到 15:21 JST 现场重置 PLC 恢复制冷，历时 165 分钟 [[20]](https://aws.amazon.com/message/56489/)。完整时间线与对可用区控制面的影响见 [FAC-08](./08-thermal-ride-through.md) 第 5.2 节；这里只看风路控制链为什么三道防线一起失效。
 
 ![控制系统与 PLC 双重无响应，东京机房过热 165 分钟](assets/05-air-cooling-airflow/fig-09.svg)
 
@@ -371,7 +371,7 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 
 [7] Paul Lin, Victor Avelar, John Niemann. Implementing Hot and Cold Air Containment in Existing Data Centers, White Paper 153 Rev 0 (Schneider Electric, 2013) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN)
 
-[8] Magnus K. Herrlin. Data Center Air Management Research (Lawrence Berkeley National Laboratory, 2010) [https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)
+[8] Magnus K. Herrlin. Data Center Air Management Research (PG&E Emerging Technologies Program, Application Assessment Report #0912, 2010) [https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)
 
 [9] Lawrence Berkeley National Laboratory & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
 
@@ -393,7 +393,7 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 
 [18] DMTF. Redfish Fan schema v1.6.0 (2025) [https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml](https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml)
 
-[19] Veerendra Mulay. Learning Lessons at the Prineville Data Center (Open Compute Project, 2013) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
+[19] Veerendra Mulay. Learning Lessons at the Prineville Data Center (Open Compute Project, 2011) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
 
 [20] Amazon Web Services. Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region (2019) [https://aws.amazon.com/message/56489/](https://aws.amazon.com/message/56489/)
 

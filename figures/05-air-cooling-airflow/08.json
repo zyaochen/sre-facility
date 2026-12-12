@@ -1,8 +1,8 @@
 {
  "type": "flow",
- "title": "新风阀误关把单程风道变成热湿内循环，吹湿电源致死机",
+ "title": "新风阀误关把单程风道变成热湿内循环，电源很可能被吹湿致停机",
  "subtitle": "Prineville 机房故障链：控制序列缺陷叠加大风量应急，复盘推断水滴很可能被吹进 PSU",
- "source": "来源：Open Compute Project 2013 复盘（Prineville Data Center）",
+ "source": "来源：Open Compute Project 2011 复盘（Prineville Data Center）",
  "numbered": true,
  "steps": [
   {
