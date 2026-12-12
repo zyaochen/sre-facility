@@ -160,7 +160,7 @@ NVIDIA DCGM 诊断（前身为 NVVS）的设计目标之一，是在生产环境
 
 几个插件与验收直接相关 [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)：diagnostic 插件做大矩阵乘并遍历显存读写，期间监控 Xid、温度越限、不可纠正显存错误；targeted_power 把 GPU 推向 TDP 并维持，检验它能否在功率负载下工作；PCIe 插件在每卡 PCIe 重放次数超过 `max_pcie_replays`（默认 80）时判失败，targeted_stress 测试里同名参数默认 160；memtest 从 DCGM 2.4.0 起作为 Level 4 测试加入。DCGM 文档也写明了自己的边界：它不打算提供全面的硬件诊断，不替代现场诊断工具，也不负责 RMA 流程。
 
-多机互联在 DCGM 里覆盖不到：NCCL Tests 插件只运行单机测试，不支持多机 [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)。多机用 nccl-tests 本身，例如 README 里的示例：8 个节点、每节点 8 卡共 64 个 MPI 进程跑 all-reduce，消息从 8 字节翻倍扫到 8 GiB [[19]](https://github.com/NVIDIA/nccl-tests)：
+常规 dcgmi diag 覆盖不到多机互联：NCCL Tests 插件只运行单机测试，不支持多机；DCGM 4.3.0 起另有多节点诊断（dcgmi mndiag），但只支持 GB200 NVL 和 GB300 NVL [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)。多机用 nccl-tests 本身，例如 README 里的示例：8 个节点、每节点 8 卡共 64 个 MPI 进程跑 all-reduce，消息从 8 字节翻倍扫到 8 GiB [[19]](https://github.com/NVIDIA/nccl-tests)：
 
 ```text
 $ mpirun -np 64 -N 8 ./build/all_reduce_perf -b 8 -e 8G -f 2 -g 1
@@ -241,7 +241,7 @@ $$P = 1 - (1 - p)^n, \qquad n_{95} = \left\lceil \frac{\ln 0.05}{\ln(1 - p)} \ri
 
 ![通电小时缺陷的公告先于到点，升级窗口以月计](assets/14-burn-in-acceptance/fig-09.svg)
 
-所以对这类缺陷，验收能做的是核对。HPE 3 月发公告时按出货日期推算，除 SimpliVity OmniCube 外，最早的盘到 2020 年 10 月才到点，中间有六到七个月，这段时间里起作用的只有一件事：知道机群和库存里每块盘的型号、固件和通电小时。入场时为每块盘记录这三项，把型号与固件版本和厂商公告逐条比对，落在受影响范围内的，上线前先升级；对已经在机群里的盘，按 $`(\text{阈值} - \text{当前通电小时}) / 24`$ 计算剩余天数，通电 35,000 小时的盘距 40,000 小时还剩 208.3 天。最容易漏的是三类盘：备件库里的盘（在库期间不通电，上线后带着旧固件开始计时）、从其他集群调拨来的旧机器、厂商返修换回来的盘，它们和新采购的批次一样要过一遍固件基线核对。Cisco 的通告提醒了一个读数细节：用 smartmontools 读通电小时数之前，要先对目标盘跑一次短自检，再从自检日志第一行读 Lifetime 小时数 [[8]](https://www.cisco.com/c/en/us/support/docs/field-notices/705/fn70545.html)。
+所以对这类缺陷，验收能做的是核对。HPE 3 月发公告时按出货日期推算，最早的盘到 2020 年 10 月才到点（5 月的修订版加入 SimpliVity OmniCube，称其当时已有风险），中间有六到七个月，这段时间里起作用的只有一件事：知道机群和库存里每块盘的型号、固件和通电小时。入场时为每块盘记录这三项，把型号与固件版本和厂商公告逐条比对，落在受影响范围内的，上线前先升级；对已经在机群里的盘，按 $`(\text{阈值} - \text{当前通电小时}) / 24`$ 计算剩余天数，通电 35,000 小时的盘距 40,000 小时还剩 208.3 天。最容易漏的是三类盘：备件库里的盘（在库期间不通电，上线后带着旧固件开始计时）、从其他集群调拨来的旧机器、厂商返修换回来的盘，它们和新采购的批次一样要过一遍固件基线核对。Cisco 的通告提醒了一个读数细节：用 smartmontools 读通电小时数之前，要先对目标盘跑一次短自检，再从自检日志第一行读 Lifetime 小时数 [[8]](https://www.cisco.com/c/en/us/support/docs/field-notices/705/fn70545.html)。
 
 固件版本对故障率的影响不止于这类定时缺陷。Maneas 等人的 SSD 数据里，较早的固件版本可能与明显更高的更换率相关，作者据此强调固件更新的重要性 [[2]](https://www.usenix.org/conference/fast20/presentation/maneas)。验收时的固件基线就是这条结论的落地：新到的批次统一升到基线版本，再进入老化；固件分批升级的纪律见 [FAC-16](./16-firmware-bmc-fleet.md)。
 
@@ -344,7 +344,7 @@ Meta（当时的 Facebook）在 2021 年 2 月的论文里完整记录了一起 
 
 dang 的说法是：两台服务器各自的 SSD 都失效了，都在 RAID 中，都无法从阵列重建；两台服务器物理上分开、互不连接，他认为盘的品牌和型号相近 [[25]](https://news.ycombinator.com/item?id=32030400)。托管商 M5 的工程师补充：两组镜像分别在两台服务器里，服务器在同一排的不同机柜，接在来自不同配电盘的不同电路上；盘是 SanDisk Optimus Lightning II，在服务器里用了 4.5 年，按资产记录估算通电时间在 39,984 到 40,032 小时之间，因为是按录入和交付时间推算，无法精确 [[24]](https://news.ycombinator.com/item?id=32026571)。dang 认为这个解释说得通：主服务器写入多、备用服务器写入少，两块盘磨损程度不应相近，磨损解释不了几小时内相继失效；而两台服务器同时装机，两块盘有可能同期生产，几小时内先后到达 40,000 小时完全说得通 [[24]](https://news.ycombinator.com/item?id=32026571)。dang 后来也说明，不确定四块盘是否都因同一原因失效 [[25]](https://news.ycombinator.com/item?id=32030400)。40,000 小时是运营方认同的假说，讨论串里没有厂商确认，本篇不把它写成已证实的根因。
 
-这起事故把第 3.4 节的问题摆得很清楚：物理故障域分得很开，不同机柜、不同电路、不同配电盘，冗余依然在几小时内全部失去。两台服务器先后在晚上约 11 点和早上约 6 点宕机，相隔约 7 小时，比托管商估算通电时间时的 48 小时误差区间（39,984 到 40,032 小时）还窄；若 40,000 小时的假说成立，两台服务器的盘是在同一个到点窗口里先后失效，共享的那个东西是上电的时间。能拦住它的是第 3.3 节的固件基线核对；dang 在回复里写道，这类知识通常掌握在有经验的基础设施老手手里，8 小时的停机作为学到这一课的代价并非不合理 [[25]](https://news.ycombinator.com/item?id=32030400)。
+这起事故把第 3.4 节的问题摆得很清楚：物理故障域分得很开，不同机柜、不同电路、不同配电盘，冗余依然在几小时内全部失去。两台服务器先后在晚上约 11 点和早上约 6 点宕机，相隔约 7 小时，比托管商估算通电时间时的 48 小时误差区间（39,984 到 40,032 小时）还窄；若 40,000 小时的假说成立，两台服务器的盘是在同一个到点窗口里先后失效，共享的那个东西是上电的时间。能拦住它的是第 3.3 节的固件基线核对和第 3.4 节的批次多样性。有评论者指出冗余组应分散厂商和型号，dang 回复说这类知识通常掌握在有经验的基础设施老手手里，8 小时的停机作为学到这一课的代价并非不合理 [[25]](https://news.ycombinator.com/item?id=32030400)。
 
 ### 5.3 【示意】一批 GPU 节点的上架验收：r1 全过，r3 和多机 all-reduce 各拦下一台
 
@@ -430,7 +430,7 @@ dang 的说法是：两台服务器各自的 SSD 都失效了，都在 RAID 中�
 
 [20] NVIDIA. nccl-tests: Performance reported by NCCL tests (PERFORMANCE.md, GitHub) [https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md)
 
-[21] Backblaze. Understanding 3TB Hard Drive Failure: Key Insights from Our Storage Pod Data (Backblaze Blog, 2015) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
+[21] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure (Backblaze Blog, 2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
 [22] Dell Technologies. SanDisk D417 for model number(s) LT0200MO, LT0400MO, LT0800MO, LT1600MO, LT0200WM, LT0400WM, LT0800WM, LT0800RO and LT1600RO, driver details (2020) [https://www.dell.com/support/home/EN-US/drivers/driversdetails?driverid=8H6HJ](https://www.dell.com/support/home/EN-US/drivers/driversdetails?driverid=8H6HJ)
 
