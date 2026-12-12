@@ -1,6 +1,6 @@
 {
  "type": "milestones",
- "title": "电网四次雷击之后，持久盘的恢复拖了三天",
+ "title": "电网四次雷击之后，持久盘的零星报错持续到 8 月 17 日",
  "subtitle": "Google Compute Engine europe-west1-b 持久盘事件，时间为美国太平洋时间（PDT）",
  "source": "来源：Google Cloud Status Dashboard，Incident #15056（2015）",
  "items": [

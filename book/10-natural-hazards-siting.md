@@ -98,7 +98,7 @@ ASCE 24-14 是美国建筑规范引用的防洪设计标准，它按洪水设计
 
 ![柴发放在高处不够，油罐和油泵在地下室照样断油](assets/10-natural-hazards-siting/fig-03.svg)
 
-### 2.3 Sandy 2012 年的曼哈顿下城：没有官方复盘的媒体记录
+### 2.3 【公开事故·媒体报道】Sandy 2012 年的曼哈顿下城：没有官方复盘的媒体记录
 
 Sandy 期间托管机房的经过没有运营方发布的正式复盘，以下事实来自 Availability Digest 2012 年 12 月对当时媒体报道的汇编[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)，以及 GigaOm 的现场报道[[15]](https://www.squarespace.com/press-coverage/2012-10-31-how-good-prep-and-a-bucket-brigade-kept-peer-1-online-during-hurricane-sandy)，两者在细节上并不完全一致（例如 Peer 1 的柴发所在楼层，一份写 17 层、一份写 18 层），这里只作简述。
 
@@ -216,7 +216,7 @@ FM DS 5-32 的抗震条款落在同一批设备上：消防管道与气瓶组、
 
 europe-west1-b 可用区位于比利时圣吉斯兰（St. Ghislain）[[22]](https://cloud.google.com/compute/docs/regions-zones)。Google 发布在状态页上的事后分析写道，太平洋夏令时 8 月 13 日 09:19，为这座欧洲数据中心供电的当地电网遭到四次连续雷击，承载 GCE 持久盘容量的存储系统短暂失电[[5]](https://status.cloud.google.com/incident/compute/15056)。
 
-![电网四次雷击之后，持久盘的恢复拖了三天](assets/10-natural-hazards-siting/fig-08.svg)
+![电网四次雷击之后，持久盘的零星报错持续到 8 月 17 日](assets/10-natural-hazards-siting/fig-08.svg)
 
 复盘里的经过可以按时间排开[[5]](https://status.cloud.google.com/incident/compute/15056)：
 
@@ -224,7 +224,7 @@ europe-west1-b 可用区位于比利时圣吉斯兰（St. Ghislain）[[22]](http
 - 状态页把事件开始记为 09:25，11:14 发布第一条公告（距雷击 1 小时 55 分），提示该区实例可能遇到读错误。
 - 13:00 的更新说，易受影响的持久盘不到该区的 1%，服务部分恢复，建议受影响客户从快照恢复。
 - 8 月 14 日 13:52，出现部分块读失败的持久盘降到 0.1% 以下；16:53 降到 0.05% 以下，此后降低更新频率。
-- 8 月 16 日 09:35 发布最后一次状态更新，状态页窗口共 72 小时 10 分，约三天；8 月 18 日 02:18 发布事后分析。
+- 8 月 16 日 09:35 发布最后一次状态更新，状态页窗口共 72 小时 10 分，约三天；事后分析的摘要则写明，部分持久盘的零星 I/O 错误从 8 月 13 日一直持续到 8 月 17 日（周一）。8 月 18 日 02:18 发布事后分析。
 - 整个事件期间，约 5% 的标准持久盘至少出现过一次读或写失败；只有 09:19 时已经存在的标准持久盘受影响，SSD 持久盘、快照和本地 SSD 都没有受影响，任何时候都可以从已有快照重建持久盘。
 - 绝大多数情况下数据最终写入了稳定存储，但需要人工介入才能让系统恢复正常服务；极少数最近的写入无法恢复，永久丢失的数据不到该区已分配持久盘空间的 0.000001%。
 
@@ -268,7 +268,7 @@ Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web
 
 把两份通告的时间放在一起：从 3:08 到手动启动是 46 分钟，从手动启动到 UPS 恢复供电又用了 3 小时 50 分，通告记录的中断时段（3:08–7:44）合计 4 小时 36 分；到 8:04 确认服务恢复，距 3:08 为 4 小时 56 分。推断：OCCTO 记录的全域停电时刻是 3:25[[8]](https://www.occto.or.jp/assets/iinkai/hokkaido_kensho/files/181219_hokkaido_saishu_gaiyou.pdf)，如果石狩的特高压供电在 3:08 到 3:25 之间的某个时刻中断，而这些 UPS 在 3:54 手动启动前已经关机，它们的电池最多撑了约 29 到 46 分钟；通告没有给出精确的断电时刻，也没有给出 UPS 关机的时刻。
 
-对本篇的意义有两点。第一，地震没有伤到这座数据中心本身，它带来的是一次持续两天多的全域停电，考验的是燃料储备和补油：48 小时的满载储备之所以够用，部分是因为第二天就恢复了约一半所需电量的市电；石狩市、经济产业省等协调的补油又把余量延到了 9 月 13 日上午。第二，真正造成服务中断的，是柴发控制回路这一个点，与 [FAC-02](./02-ups-generator.md) 里多起「柴发没有接上、UPS 电池放完」的事故同一类型，外部灾害只是让它在最不能出错的时候暴露出来。
+对本篇的意义有两点。第一，地震没有伤到这座数据中心本身，它带来的是一次持续两天多的全域停电，考验的是燃料储备和补油：可供柴发连续运行 48 小时的储备之所以够用，部分是因为第二天就恢复了约一半所需电量的市电；石狩市、经济产业省等协调的补油又把余量延到了 9 月 13 日上午。第二，真正造成服务中断的，是柴发控制回路这一个点，与 [FAC-02](./02-ups-generator.md) 里多起「柴发没有接上、UPS 电池放完」的事故同一类型，外部灾害只是让它在最不能出错的时候暴露出来。
 
 ### 5.4 【示意】河边园区的地下油泵
 
@@ -285,7 +285,7 @@ Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web
 - [ ] **洪水暴露复核**：用当地洪水图（美国为 FEMA 洪泛区图）核对每个站点的场地标高与 100 年、500 年一遇洪水位的差值；低于 500 年水位加 0.3 m 的站点列入风险清单，并编制洪水应急预案[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)[[11]](https://www.fema.gov/about/glossary/flood-zones)。
 - [ ] **寿命期概率表**：对每个站点按 $`1-(1-1/T)^N`$ 计算剩余寿命期内遇到设计洪水的概率，`python3 calc/10.py` 可复算；30 年概率超过 5%（即重现期低于约 585 年）的站点，在容灾规划里按会整站中断处理。
 - [ ] **燃油链标高**：逐项列出主油罐、输油泵、油泵配电、日用油箱、注油口的楼层与标高，任何一项低于设计洪水位，柴发的续航按日用油箱容量计算，不按主油罐计算[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)。
-- [ ] **燃料小时数与补油**：现场燃料少于 24 小时满载运行的，要有书面补油计划，写明供应商、道路中断时的替代路线和政府协调联系人；每年核对一次实际耗油率[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)[[9]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)。
+- [ ] **燃料小时数与补油**：现场燃料不够柴发运行 24 小时的，要有书面补油计划，写明供应商、道路中断时的替代路线和政府协调联系人；每年核对一次实际耗油率[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)[[9]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)。
 - [ ] **排水泵后备电源**：确认地下室集水坑水泵接在柴发后备回路上，告警送到有人值守的位置；逆止阀每年检查一次[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。
 - [ ] **柴发自动启动回路**：每季度做一次断开市电的真实切换测试，记录从失电到柴发带载的秒数；控制回路故障告警接入值班系统。超过 UPS 后备时间的一半仍未带载，则把手动启动流程写进值班手册并演练（季度频率与「一半」阈值为本篇建议值）[[24]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775)。
 - [ ] **UPS 电池与反复失电**：雷暴季节用 `upsc <ups>@<host>` 查看 `ups.status`（OL 为市电、OB 为电池）、`battery.charge` 和 `battery.runtime`；一次放电后电池未必充满（UPS 电池的充电时间以厂商规格为准；RAID 缓存电池按 HP 的说法需要 30 分钟到 2 小时），这段时间再失电的风险在值班交接里写明[[17]](https://community.hpe.com/hpeb/attachments/hpeb/itrc-275/11210/3/HP%20Smart%20Array-c00687518.pdf)。
@@ -304,7 +304,7 @@ Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web
 - 📎 [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：另一类会带走整栋楼的灾害。
 - 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：可用区之间的距离与共享设施。
 - 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障让冗余打折的方法论。
-- 📎 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Azure 与 Google 都选择等待原地恢复而不切区，背后是 RPO 的取舍。
+- 📎 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Azure 选择原地恢复数据而不切到其他数据中心，背后是 RPO 的取舍；Google 的复盘则提醒客户自己准备切换到另一个可用区。
 - 📎 [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：站点距离与同步复制时延的算术。
 - 📎 [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：已确认写入丢失之后，快照与恢复演练怎样兜底。
 
