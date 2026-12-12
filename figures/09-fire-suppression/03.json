@@ -2,7 +2,7 @@
  "type": "tree",
  "title": "UL 9540A 按电芯、模组、单元、安装四级测热失控蔓延",
  "subtitle": "叶子为该级产出的数据（第 4 版）；第 6 版自 2027 年 1 月 1 日生效，非住宅产品一律做安装级大尺度火试",
- "source": "来源：UL FSRI 2021 报告 Table E1、UL Solutions《Understanding UL 9540A and NFPA 855》",
+ "source": "来源：UL FSRI 2021 报告 Table E1、UL Solutions《Understanding UL 9540A, NFPA 855 and Large-Scale Fire Testing for Battery Energy Storage Systems》",
  "root": {
   "label": "UL 9540A",
   "sub": "热失控火灾蔓延测试",

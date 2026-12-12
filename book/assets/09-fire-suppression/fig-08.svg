@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 466" width="1200" height="466">
 <rect x="0" y="0" width="1200" height="466" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">OVH 从下令断电到能射水用了 92 分钟</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">横轴以 2021-03-10 00:35 首个火警为 t=0（分钟）；00:58 下令断电，02:30 现场电气安全并开始大规模射水</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">横轴以 2021-03-10 00:35 首个火警为 t=0（分钟）；00:58 下令断电，BEA-RI 估计 02:30 现场电气安全并开始大规模射水</text>
 <rect x="40" y="129" width="14" height="14" rx="3" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
 <text x="62" y="141" font-size="13" fill="#646A73">火势</text>
 <rect x="121.6" y="129" width="14" height="14" rx="3" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
