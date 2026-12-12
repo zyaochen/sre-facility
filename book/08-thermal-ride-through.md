@@ -2,7 +2,7 @@
 
 > **一句话**：市电切换柴发或毫秒级晃电时，挂在双变换 UPS 后的 IT 设备零中断满载发热，而接在柴发母线上的冷机重启带载需 4–15 分钟；单柜功率从 5 kW 升至 40 kW 时，机房从 22 ℃ 升到 32 ℃ 的缓冲时间从 9.1 分钟缩至 1.1 分钟，若无蓄冷罐与分阶段主动卸载，硬件会在冷源恢复前无序断电，把业务恢复拖长到十几个小时。
 >
-> 🎯 **这篇文档解决什么问题**：制冷中断现场常出现四类误判：以为柴发 60 秒合闸就等于恢复制冷，忽略了冷机控制器断电超过 4–5 ms 就会触发 10–15 分钟的重启周期；只按空气体积算温升，或反过来高估机架钢铁在最初几十秒的吸热能力；依赖 BMC 默认 42 ℃ 告警、47 ℃ 严重告警阈值兜底，导致交换机与存储先于计算掉电、带外控制台失联；冷源恢复后猛开冷机，4 分钟降温 13 ℃，远超 ASHRAE 任意 15 分钟 5 ℃ 的温变上限。本篇拆解冷热时间常数错配、气固耦合热容、连续制冷与分层蓄冷罐算术、五层温度阈值与有序卸载次序，并用公开复盘逐项验证。
+> 🎯 **这篇文档解决什么问题**：制冷中断现场常出现四类误判：以为柴发 60 秒合闸就等于恢复制冷，忽略了冷机控制器断电超过 4–5 ms 就会触发 10–15 分钟的重启周期；只按空气体积算温升，或反过来高估机架钢铁在最初几十秒的吸热能力；依赖 BMC 出厂告警阈值（如 Dell 手册示例中的 42 ℃ 告警、47 ℃ 严重告警）兜底，导致交换机与存储先于计算掉电、带外控制台失联；冷源恢复后猛开冷机，4 分钟降温 13 ℃，远超 ASHRAE 任意 15 分钟 5 ℃ 的温变上限。本篇拆解冷热时间常数错配、气固耦合热容、连续制冷与分层蓄冷罐算术、五层温度阈值与有序卸载次序，并用公开复盘逐项验证。
 >
 > 使用方式：第 1 章建立瞬态热模型，拆解空气与服务器固体热容；第 2 章讲 Uptime 连续制冷分级、水泵风机进 UPS 与分层蓄冷罐；第 3 章对齐五层热阈值、分批卸载与逆序复电；第 4 章给出可复算算例；第 5 章复盘 Google Cloud 荷兰 2026、AWS 东京 2019 与 Azure 美东 2022 三起事故并附推演；值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
 
@@ -11,7 +11,7 @@
 - **UPS 保住了满载发热，冷源却留下 4–15 分钟产冷空窗**：Schneider Electric WP 179（Rev 1）指出，市电中断时 IT 负载由 UPS 持续供电排热，而冷机控制器只能耐受不到 1/4 工频周期（50 Hz 为 5 ms，60 Hz 为 4 ms）的断电；哪怕柴发 60 秒合闸，标准冷机自检建压并恢复产冷仍需 10–15 分钟，快启冷机也需 4–5 分钟 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)。IT 设备靠备用电源继续运行、冷却设备要等柴发供电后才能重启，这段少冷或无冷的时段是机房升温的起点 [[9]](https://doi.org/10.1109/ITHERM.2018.8419583)。
 - **撑住分钟级窗口的是气流耦合的服务器金属热容，但高密机柜把窗口压进读秒级**：按第 4 章 100 柜机房算例，单柜净空气热容仅 38.2 kJ/℃，而 545 kg 钢架与服务器的名义固体热容达 314.5 kJ/℃（空气的 8.2 倍）。Pardey 与 VanGilder 实测 2U 服务器瞬态换热有效度在 0.85–1 之间 [[8]](https://doi.org/10.1109/ITHERM.2014.6892433)。按单柜有效耦合热容 274.3 kJ/℃ 从 22 ℃ 起算，5 kW/柜升至 32 ℃（A1）和 40 ℃（关机线）分别有 9.1 分钟和 16.5 分钟；40 kW/柜则缩至 1.1 分钟（69 秒）和 2.1 分钟（123 秒）。
 - **Uptime 三类连续制冷中仅 Class A 消除断电温升，蓄冷容积取决于温差与分层效率**：TUI809 将连续制冷分为无 UPS 的 Class C、仅风机进 UPS 的 Class B，以及风机与二次泵进 UPS 配蓄冷罐的 Class A [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)；仅 Tier IV 强制要求连续制冷 [[3]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf) [[4]](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)。立式分层蓄冷罐分层效率因子（FOM）通常为 85%–95% [[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)；2,000 kW 冷负荷下将温差从 6.0 ℃ 拉大到 8.3 ℃（FOM 按 0.85→0.90）并配 5 分钟快启冷机，储水体积可从 84.4 m³ 压至 19.2 m³。
-- **编排层需在 28–40 ℃ 主动分级卸载，把控制面与带外留到最后**：Dell iDRAC9 默认进风告警线为 42 ℃、严重告警线为 47 ℃ [[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)，等到硬件自保会引发脏页丢失、存储重平衡风暴与控制台失联。1,000 kW 混合机房按 28 ℃ 切无状态、31 ℃ 训练异步存盘停机 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)、34 ℃ 停缓存、37 ℃ 冻结刷盘停存储 [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)、40 ℃ 停控制面执行降载，触及 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍）。
+- **编排层需在 28–40 ℃ 主动分级卸载，把控制面与带外留到最后**：Dell iDRAC9 RACADM 手册示例输出中进风告警线为 42 ℃、严重告警线为 47 ℃ [[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)，等到硬件自保会引发脏页丢失、存储重平衡风暴与控制台失联。1,000 kW 混合机房按 28 ℃ 切无状态、31 ℃ 训练异步存盘停机 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)、34 ℃ 停缓存、37 ℃ 冻结刷盘停存储 [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)、40 ℃ 停控制面执行降载，触及 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍）。
 - **修冷源往往只需几小时，存储校验与逆序拉起却耗时十余小时**：2026 年 7 月 Google Cloud 荷兰 `europe-west4-a` 因 3 ms 电压暂降停掉水泵，大厅升至 44 ℃，6 组 NetApp 存储集群先于裸金属服务器高温关机；281 分钟后制冷恢复，网络、存储与裸金属服务器的恢复又持续到次日 08:42，客户影响窗口共 14 小时 55 分钟 [[21]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。回冷速率还受 ASHRAE 任意 15 分钟温变 ≤5 ℃ 限制 [[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)，超温运行曾使某站点随后 6 周硬件故障率升至常态 4 倍以上 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。
 
 本篇处在散热连续性维度的瞬态收口处：FAC-05 讲稳态风冷气流组织，FAC-06 讲一次侧冷机与热浪出力退化，FAC-07 讲液冷二次侧回路，本篇回答制冷中断后几分钟内怎样升温、蓄冷与有序退场。它与另外三个维度直接咬合：UPS 与柴发接力（[FAC-02](./02-ups-generator.md)）制造了「IT 不断电而空调断电」的前提；单区关机后区域控制面是否存活取决于物理故障域隔离（[FAC-11](./11-physical-fault-domains.md)）；高密 GPU 机柜则把设施热缓冲与软件功率封顶绑成同一个控制环（[FAC-17](./17-gpu-rack-power-density.md)）。
@@ -24,7 +24,7 @@
 | 第 2 章 · 设施侧续命 | 蓄冷罐建多大，水泵风机怎样进 UPS 不跳闸 | Uptime Class A/B/C、斜温层 FOM、复产旁路、防回冷冲击 | Tier IV 标准、分层蓄冷算术 |
 | 第 3 章 · 阈值与有序关机 | 进风几度开始卸载，先停谁、后停谁、复电先起谁 | ASHRAE 5/20 限值、五层热阈值对齐、保控制面卸载 | Redfish、K8s 优雅关机、Slurm、Ceph |
 | 第 4 章 · 可复算算例 | 怎样算出升温分钟数、水罐体积和降载积分收益 | 有效热容公式、零温漂蓄冷公式、含延迟分段积分 | `calc/08.py` |
-| 第 5 章 · 公开事故与推演 | 真实云机房失冷谁先死、为何恢复要十几个小时 | 3 ms 暂降停泵、PLC 死锁、UPS 振荡停空调、存储超时 | 官方事故复盘 |
+| 第 5 章 · 公开事故与推演 | 真实云机房失冷谁先死、为何恢复要十几个小时 | 3 ms 暂降停泵、PLC 失去响应、UPS 振荡停空调、存储超时 | 官方事故复盘 |
 | 第 6 章 · Runbook | 日常核查哪些配置，失冷告警后每分钟做什么 | 12 项量化检查与分级处置 | `ipmitool`、Redfish、`nvidia-smi`、`ceph` |
 
 ## 第 1 章 · 绝热升温机制：UPS 保住了发热，冷源却掉了链子
@@ -115,7 +115,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 但服务器 BMC、内核与芯片并不会在 32 ℃ 通知集群迁移，而是各守一套偏高的本地自保阈值：
 
-- **带外 BMC 进风层**：DMTF Redfish `Sensor` 模型（v1.1.0）定义 `UpperCaution`、`UpperCritical` 与致命级 `UpperFatal` 三级上限及 `DwellTime` 防抖 [[12]](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)。以 Dell PowerEdge R7615 的 iDRAC9 默认配置为例，主板进风告警线（upper non-critical，对应 Redfish `UpperCaution`）为 42 ℃、严重线（upper critical，对应 `UpperCritical`）为 47 ℃（出风为 70/75 ℃）[[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)。若靠默认 BMC 告警才发现失冷，进风已达 42 ℃，按 10 kW/柜算例距 47 ℃ 严重告警线仅剩约 2 分钟；手册没有说明越过该线后 BMC 是否自动断电。
+- **带外 BMC 进风层**：DMTF Redfish `Sensor` 模型（v1.1.0）定义 `UpperCaution`、`UpperCritical` 与致命级 `UpperFatal` 三级上限及 `DwellTime` 防抖 [[12]](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)。以 Dell iDRAC9 RACADM 手册 `getsensorinfo` 的示例输出为例（阈值标为可写，手册没有说明这是出厂默认值），主板进风告警线（upper non-critical，对应 Redfish `UpperCaution`）为 42 ℃、严重线（upper critical，对应 `UpperCritical`）为 47 ℃（出风为 70/75 ℃）[[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)。若靠默认 BMC 告警才发现失冷，进风已达 42 ℃，按 10 kW/柜算例距 47 ℃ 严重告警线仅剩约 2 分钟；手册没有说明越过该线后 BMC 是否自动断电。
 - **Linux 内核热管理层**：`/sys/class/thermal/thermal_zone*/` 暴露 `active`、`passive`、`hot` 与 `critical` 触发点；跨过 `critical` 时内核直接发起 `power-off` 并在超时后强制断电，不等待分布式状态收敛 [[15]](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)。
 - **CPU/GPU 硅片硬件层**：NVIDIA `nvidia-smi` 定义 `GPU Max Operating Temp`、`GPU Slowdown Temp`（硬件降频节流，见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）与 `GPU Shutdown Temp`（硬件直接断电），并给出距最高工作温度（Max Operating Temp）的余量 `T.Limit Temp` [[14]](https://docs.nvidia.com/deploy/nvidia-smi/)。进风越过 35–40 ℃ 时，满载 GPU 常先于 BMC 42 ℃ 线触发降频或掉卡，导致训练集合通信（NCCL）超时挂死。
 
@@ -136,9 +136,9 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 有序卸载遵循两条准则：先砍状态迁移成本最低的发热大户以拉平温升斜率；把存储、核心网络、共识控制面与带外管理留到最后。以稳态进风 22 ℃ 的混合机房为例（取同通道至少 3 柜 BMC 进风中位数并设 15 s 防抖）：
 
 - **T1 = 28 ℃（越过 27 ℃ 推荐带）：切走无状态流量并限频封顶**。通过 GSLB/网关将无状态服务切往异地可用区（见 [SRE-13](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)、[CTL-06](https://zyaochen.github.io/sre-control/06-load-shedding/)），并下发 CPU/GPU 功率封顶（见 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)），约 15 秒削减 25% 发热。跨区切流的前提是对端留够冗余：据 CNN 获得的 Twitter 工程副总裁内部备忘录，2022 年 9 月 5 日 Twitter 因极端天气失去萨克拉门托（`SMF`）数据中心区域，`SMF` 物理设备全部关停；亚特兰大与波特兰数据中心仍在运行，但整体处于「非冗余状态」，再失去其中一个就可能无法为全部用户提供服务 [[24]](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)。这是媒体转述的内部备忘录，不是 Twitter 的公开复盘；Twitter 发言人对 CNN 表示当时用户访问未受影响。
-- **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[17]](https://slurm.schedmd.com/scancel.html)（见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。PyTorch 报告指出，传统 `torch.save()` 存百亿模型需 30 分钟，分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)（见 [SYS-19](https://zyaochen.github.io/sre-system/19-ai-storage-checkpoint/)）。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
+- **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[17]](https://slurm.schedmd.com/scancel.html)（见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。PyTorch 报告指出，传统 `torch.save()` 存单个 11B 模型最长可达 30 分钟（PyTorch 1.13），分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)（见 [SYS-19](https://zyaochen.github.io/sre-system/19-ai-storage-checkpoint/)）。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
 - **T3 = 34 ℃（逼近 A2 上限 35 ℃）：排空缓存与只读副本**。旁路缓存集群，停止缓存与数据库非仲裁只读节点，K8s 节点按优先级驱逐普通 Pod，总功率降至满载约五分之一。
-- **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后，用单条命令原子更新 `OSDMap`：`ceph osd set noout nobackfill norebalance norecover nodown pause` [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)，执行 `sync` 后逐台 `systemctl stop ceph-osd.target` 并下电 [[20]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
+- **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后，逐条设置冻结标志（`ceph osd set noout`，再依次设 `norecover`、`norebalance`、`nobackfill`、`nodown`、`pause`；已发布版本的 `osd set` 每次只接受一个标志，单条命令设多个标志的写法 2026-11 才合入 Ceph main 分支） [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)，执行 `sync` 后逐台 `systemctl stop ceph-osd.target` 并下电 [[20]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
 - **T5 = 40 ℃（A3 上限，抢在 BMC 42/47 ℃ 前）：停共识控制面**。最后依次关停 `ceph-mon.target`、`etcd` 仲裁节点（见 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)）与业务交换机，仅留低功耗带外与串口探针监测回冷。
 
 ![分批卸载先砍发热大户，把控制面与带外留到最后](assets/08-thermal-ride-through/fig-07.svg)
@@ -162,7 +162,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 | 20 kW/柜 | 31.4 ℃/min | 13.5 ℃/min | 4.37 ℃/min | 2.3 min（137 s） | 3.0 min | 4.1 min（247 s） |
 | 40 kW/柜 | 62.8 ℃/min | 27.1 ℃/min | 8.75 ℃/min | 1.1 min（69 s） | 1.5 min | 2.1 min（123 s） |
 | 80 kW/柜（同热容） | 125.6 ℃/min | 54.2 ℃/min | 17.50 ℃/min | 0.6 min（34 s） | 0.7 min | 1.0 min（62 s） |
-| 80 kW/柜（1 吨重柜校验） | 125.6 ℃/min | 35.8 ℃/min | 10.00 ℃/min | 1.0 min（60 s） | 1.3 min | 1.8 min（108 s） |
+| 80 kW/柜（1 吨重柜校验） | 125.6 ℃/min | 35.8 ℃/min | 9.97 ℃/min | 1.0 min（60 s） | 1.3 min | 1.8 min（108 s） |
 
 末行校验了总重 1,000 kg（200 kg 机架 + 800 kg 服务器，$`c_{\text{eff}} = 481.2\text{ kJ/℃}`$）的重型 80 kW AI 机柜，耦合斜率仍达 $`10.0\text{ ℃/min}`$，到 32 ℃ 仅 60 秒、到 40 ℃ 仅 108 秒（1.8 分钟）。跨过 20 kW/柜后，人工电话审批已来不及介入，热卸载只能走自动闭环。
 
@@ -242,9 +242,9 @@ $ python3 08.py
 
 复盘列出的整改包括：调查冷冻水泵控制系统的冗余配置、为制冷偏离配置早期告警阈值、GCVE 改进快速热失控下的自动关机触发，以及调查 DRUPS 未接管与第 3 列过载原因；为冷机控制器加装的是设施方处置期间部署的临时便携式 UPS。
 
-### 5.2 【公开事故】AWS 东京 `ap-northeast-1`（2019-08-23）：温控切换缺陷与 PLC 死锁引发超温掉电及可用区控制面退化
+### 5.2 【公开事故】AWS 东京 `ap-northeast-1`（2019-08-23）：温控主机切换触发缺陷、控制系统与 PLC 失去响应引发超温掉电及可用区控制面退化
 
-2019 年 8 月 23 日，AWS 东京（`ap-northeast-1`）单可用区局部温控故障导致 EC2 与 EBS 受损近 6 小时 [[22]](https://aws.amazon.com/message/56489/)。环境控制系统主备切换触发第三方逻辑缺陷，高频通信将控制主机与空调底层 PLC 双双锁死：数据中心一小部分区域既未按失效安全设计转入最大制冷（其余大部分区域已正常切入），也无法手动开启紧急排风（purge），同时失去远程温度可视性（见 [FAC-12](./12-facility-ops-human-error.md)）。
+2019 年 8 月 23 日，AWS 东京（`ap-northeast-1`）单可用区局部温控故障导致 EC2 与 EBS 受损近 6 小时 [[22]](https://aws.amazon.com/message/56489/)。环境控制系统主备切换触发第三方逻辑缺陷，过量交互使控制系统失去响应，部分空调机组的 PLC 也失去响应（复盘说缺陷机理仍在与厂商排查）：数据中心一小部分区域既未按失效安全设计转入最大制冷（其余大部分区域已正常切入），也无法手动开启紧急排风（purge），同时失去远程温度可视性（见 [FAC-12](./12-facility-ops-human-error.md)）。
 
 JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及该可用区 EC2 控制面，且区域内带幂等令牌（idempotency token）的 `RunInstances` 调用（含依赖它的 Auto Scaling 扩容）也开始报错，持续 90 分钟至 14:51（复盘未说明原因；受影响可用区的新实例启动失败持续到 16:05 EC2 控制面子系统恢复）。现场人工逐台排查、复位受影响设备与无响应的 PLC 后于 15:21（165 分钟）复冷，又经 189 分钟（至 18:30，累计 354 分钟）恢复大部分实例与卷，少数过热宿主机永久损坏退役。
 
@@ -257,7 +257,7 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
 推演 50 柜 40 kW GPU 训练（2,000 kW）与 20 柜 Ceph 存储及控制面（200 kW）同厅部署且无蓄冷罐场景（一次冷机晃电重启需 8 分钟）：
 
 - **无序硬扛路径**：GPU 区 69 秒越过 32 ℃，约 110 秒热通道超 60 ℃ 致光模块闪断、NCCL 挂死空转；130–150 秒部分 GPU 触及 `GPU Shutdown Temp` 掉卡，热端存储柜越过 BMC 47 ℃ 严重告警后陆续热关机（示意），存活节点拉起回填加速升温，随后全厅断电、控制台失联，8 分钟复冷后仍需数小时做存储 Scrub 并丢失数小时训练算力。
-- **自动分级卸载路径**：冷通道 BMC 进风中位数第 40 秒破 28 ℃ 自动切走推理流量并限功耗；约第 62 秒破 31 ℃ 向 Slurm 广播 `SIGUSR1`，异步检查点 40 秒内拷出并落盘，约第 102 秒关停 2,000 kW 训练节点。全厅热负荷下降 90% 至 200 kW，升温斜率缩至十分之一；第 8 分钟冷机复产时存储进风仍低于 35 ℃，零脏页、零失联，15 分钟即可重拉作业。
+- **自动分级卸载路径**：冷通道 BMC 进风中位数第 40 秒破 28 ℃ 自动切走推理流量并限功耗；约第 62 秒破 31 ℃ 向 Slurm 广播 `SIGUSR1`，异步检查点 40 秒内拷出并落盘，约第 102 秒关停 2,000 kW 训练节点。全厅热负荷下降 90% 至 200 kW，升温斜率缩至十分之一；第 8 分钟冷机复产时存储柜进风约 37–40 ℃（已越过 T4 冻结线，仍低于 BMC 42 ℃ 告警线），零脏页、零失联，15 分钟即可重拉作业。
 
 ## 第 6 章 · Runbook：制冷中断应急处置与日常热缓冲巡检
 
@@ -265,7 +265,7 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
 
 - [ ] **核查制冷动力与控制器的 UPS 覆盖边界**：逐一核对单线图上二次冷冻水泵、CRAH/行级空调风机、CDU 循环泵、电动旁路切换阀及冷机/水泵 PLC 控制电源是否常态挂在在线式 UPS 后（而非靠断电后再切入的 ATS）。若水泵或冷机控制板未进 UPS，按 Class C/B 风险建档，重算失冷最初 60 秒与冷机重启 10–15 分钟的两峰温升预算。
 - [ ] **巡检蓄冷罐斜温层厚度与复产旁路阀联动逻辑**：对配有分层冷冻水蓄冷罐的站点，每周读取罐体高度方向间隔约 0.6 m 的温度传感器阵列，确认冷热交界斜温层厚度稳定在 0.23–0.38 m（9–15 英寸）区间、折算 FOM 不低于 0.85；若斜温层明显展宽，排查隔离阀内漏或布水器破损。每半年演练一次冷机复产后电动旁路阀自动切出蓄冷罐、冷水直供机房的动作时序。
-- [ ] **对齐带外 BMC 进风告警线与编排层 T1–T5 阈值**：用 Redfish 或 IPMI 批量读取全机群进风传感器阈值，避免保留出厂 42 ℃ 告警 / 47 ℃ 严重告警的盲区配置；可将 BMC `UpperCaution` 下调至 33–35 ℃ 作为硬件侧冗余哨兵，同时保持软件编排层在 28 / 31 / 34 / 37 / 40 ℃ 分级接管：
+- [ ] **对齐带外 BMC 进风告警线与编排层 T1–T5 阈值**：用 Redfish 或 IPMI 批量读取全机群进风传感器阈值，避免沿用 42 ℃ 告警 / 47 ℃ 严重告警这类远高于 T1–T5 的盲区配置；可将 BMC `UpperCaution` 下调至 33–35 ℃ 作为硬件侧冗余哨兵，同时保持软件编排层在 28 / 31 / 34 / 37 / 40 ℃ 分级接管：
   ```bash
   # 通过 Redfish 读取机柜服务器进风温度与当前各级硬件阈值
   curl -sk -u "$BMC_USER:$BMC_PASS" \

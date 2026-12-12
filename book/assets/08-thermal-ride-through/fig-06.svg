@@ -16,10 +16,10 @@
 <text x="60" y="290.2" font-size="12" fill="#646A73">出厂默认进风阈值偏高</text>
 <rect x="280" y="244" width="426" height="56" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="layer-chip"/>
 <text x="493" y="267" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">UpperCritical 严重告警</text>
-<text x="493" y="287" font-size="12" fill="#646A73" text-anchor="middle">Dell iDRAC 进风默认 47 ℃ 报红灯</text>
+<text x="493" y="287" font-size="12" fill="#646A73" text-anchor="middle">Dell iDRAC 手册示例：进风 47 ℃ 报红灯</text>
 <rect x="718" y="244" width="426" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
 <text x="931" y="267" font-size="14" fill="#1F2329" text-anchor="middle">UpperCaution 告警</text>
-<text x="931" y="287" font-size="12" fill="#646A73" text-anchor="middle">Dell iDRAC 进风默认 42 ℃ 才报黄灯</text>
+<text x="931" y="287" font-size="12" fill="#646A73" text-anchor="middle">Dell iDRAC 手册示例：进风 42 ℃ 才报黄灯</text>
 <rect x="40" y="328" width="1120" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
 <text x="60" y="368.8" font-size="18" fill="#245BDB" font-weight="bold">编排主动卸载层</text>
 <text x="60" y="390.2" font-size="12" fill="#646A73">软件接管热时间常数</text>
