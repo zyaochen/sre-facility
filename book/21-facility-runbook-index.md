@@ -557,7 +557,7 @@ ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok wit
 
 [37] Cloudflare. Cloudflare Dashboard and API Outage on April 15, 2020, Cloudflare Blog (2020) [https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/](https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/)
 
-[38] Backblaze. Understanding 3TB Hard Drive Failure: Key Insights from Our Storage Pod Data, Backblaze Blog (2015) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
+[38] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure, Backblaze Blog (2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
 [39] Hewlett Packard Enterprise. Customer Bulletin a00092491en_us: Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 32,768 Hours of Operation (2019) [https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)
 

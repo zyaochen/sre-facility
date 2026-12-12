@@ -370,7 +370,7 @@ HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 
 
 [9] Hewlett Packard Enterprise. Customer Bulletin a00092491en_us: HPE SAS Solid State Drives - Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 32,768 Hours of Operation (2019, rev. 2024) [https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)
 
-[10] Backblaze. Understanding 3TB Hard Drive Failure: Key Insights from Our Storage Pod Data (Backblaze Blog, 2015) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
+[10] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure (Backblaze Blog, 2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
 [11] Andy Klein. What We've Learned from Running 61,590 Hard Drives in Our Data Center, Q1 2016 Drive Stats (Backblaze Blog, 2016) [https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/](https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/)
 

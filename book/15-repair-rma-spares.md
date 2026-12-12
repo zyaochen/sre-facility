@@ -455,7 +455,7 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 
 [19] Craig C. Sherbrooke. METRIC: A Multi-Echelon Technique for Recoverable Item Control (RAND RM-5078-PR, 1966) [https://www.rand.org/pubs/research_memoranda/RM5078.html](https://www.rand.org/pubs/research_memoranda/RM5078.html)
 
-[20] Backblaze. Understanding 3TB Hard Drive Failure: Key Insights from Our Storage Pod Data (Backblaze Blog, 2015) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
+[20] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure (Backblaze Blog, 2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
 [21] Matthew Prince. Post Mortem on Cloudflare Control Plane and Analytics Outage (Cloudflare Blog, 2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
 
