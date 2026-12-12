@@ -296,7 +296,7 @@ Google 的论文从另一个角度说明了同一件事：一部分核要使用�
   Fleetscanner 59 s per test, lifetime 127 machine-years
   Ripple 40 ms per test, 38.6 machines busy all month
   Ripple total coverage 77%, Fleetscanner + Ripple unique = 100%
-  20,000 CPUs x 1/1000 = 20 defective; intake coverage 50% -> 10 escape; 180-day cadence -> mean wait 90 days
+  20,000 CPUs x 1/1000 = 20 defective; intake coverage 50% -> 10 escape; 180-day cadence -> mean wait 90 days if strictly periodic, 180 days if random
   sample 100 of a lot at p=0.1%: detect 9.5%, miss 90.5%
 ```
 

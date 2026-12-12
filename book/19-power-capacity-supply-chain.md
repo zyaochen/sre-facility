@@ -196,7 +196,7 @@ headroom: 100 MW at 35 MW, g=30%: 4.00 years
 building chain alone: 33 months
   A order transformer after study: 55 months = 4.6 years; trigger at g=30% 30.0%, at g=10% 64.6%
   B pre-order transformer at site selection: 37 months = 3.1 years; trigger at g=30% 44.5%, at g=10% 74.5%
-  C new transmission line needed: 87 months = 7.25 years; trigger at g=30% 14.9%, at g=10% 50.1%
+  C new transmission line needed: 87 months = 7.3 years; trigger at g=30% 14.9%, at g=10% 50.1%
 ```
 
 ![关键路径在变压器和输电线路，建楼的 33 个月不是瓶颈](assets/19-power-capacity-supply-chain/fig-08.svg)

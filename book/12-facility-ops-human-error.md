@@ -173,7 +173,7 @@ $$q(\tau) = 1 - e^{-\lambda_s \tau}$$
 
 ```text
 == 2. Single-path window: random second fault vs latent silent fault (illustrative)
-  FAC-04 path: MTBF=8,891 h, lambda=0.985 /yr
+  FAC-04 path: MTBF+MTTR=8,891 h, lambda=0.985 /yr
   random second fault in one 8 h window = 0.090%
   silent-fault rate lambda_s = 0.1 /yr per path
   last full verification   1 d ago: latent q = 0.027%  (0.3x random)

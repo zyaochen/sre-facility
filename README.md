@@ -32,6 +32,7 @@
 | `tools/check_book.py` | 全书门禁：标题格式、开篇与导读、内联引用与参考文献一一对应、配图标题与 spec 对齐、Runbook 清单、篇幅和禁用词 |
 | `tools/build_figures.py` | 从 spec 生成 SVG；`--check` 校验已提交的 SVG 与 spec 是否一致 |
 | `tools/arith.py` | 复算书里的七组 33 条设施工程算术，只依赖 Python 标准库 |
+| `calc/NN.py` | 每篇一个复算脚本（FAC-01～FAC-21），正文里注明「按 `calc/NN.py` 复算」的数字和代码块输出由它打印，只依赖 Python 标准库，在仓库根目录用 `python3 calc/NN.py` 运行 |
 | `tools/test_check_book.py`、`tools/test_arith.py` | 上面两个脚本的单测 |
 | `mkdocs.yml`、`docs-site/` | 在线阅读站的配置、构建钩子及其单测、样式和锁定依赖 |
 | `.github/workflows/` | `check.yml` 跑 ruff、单测和门禁；`pages.yml` 构建在线版并在推送 `main` 后发布 |
@@ -42,6 +43,7 @@
 python3 -m unittest discover -s tools      # check_book 与 arith 的单测
 python3 -m unittest discover -s docs-site  # MkDocs 构建钩子的单测
 python3 tools/check_book.py --all          # 22 篇加总览，共 23 份 Markdown 的门禁
+python3 calc/19.py                         # 复算某一篇正文里的全部算例
 python3 tools/arith.py afterloss 0.6 2     # 复算示例：两路各带 60%，失去一路后的负载率
 ```
 
@@ -52,7 +54,7 @@ CI 在每次推送和 PR 上运行 `ruff`、单测和 `check_book.py --all`，�
 ## 限制
 
 - 事实只用公开来源：Uptime Institute、ASHRAE、IEC、NFPA、NERC 等机构的标准与报告，会议论文，厂商公告，以及云厂商与运营方公开发布的事故复盘，正文每个事实带内联引用。书里不包含任何私有系统的未公开信息。
-- 算例是示意：没有公开出处的参数都标明了「示意」，算式写在正文里，可以用 `tools/arith.py` 复算。它们不代表任何特定机房或机群的读数，也不能代替设备厂商的选型计算。
+- 算例是示意：没有公开出处的参数都标明了「示意」，算式写在正文里，可以用 `tools/arith.py` 或该篇的 `calc/NN.py` 复算。它们不代表任何特定机房或机群的读数，也不能代替设备厂商的选型计算。
 - Runbook 命令上线前先演练：`ipmitool`、Redfish 接口、BMC 与 PDU 的字段名随厂商和固件版本变化，阈值也随地区标准变化。切换、断电和固件升级这类操作，先在测试环境或按现场 MOP 核验。
 - 配图的排版引擎没有随本仓开源，`tools/build_figures.py` 需要它才能重新生成 SVG；渲染好的 SVG 已全部提交在 `book/assets/` 下，阅读不受影响。
 

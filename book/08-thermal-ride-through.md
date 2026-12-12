@@ -189,7 +189,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 分段降载不仅把到 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍），更让第 11–13 分钟（标准冷机复产时刻）的温度停在 35.9–36.9 ℃，使有状态存储与控制面免于停机冷启。`python3 spec/calc/08.py` 关键输出如下：
 
 ```text
-$ python3 08.py
+$ python3 calc/08.py
 == 1. Per-rack and 100-rack hall thermal capacities (anchored to WP 179 + ITherm 2014)
   per-rack net air share (31.8 m^3): 38.2 kJ/C
   per-rack nominal solid mass (125 kg steel + 420 kg IT = 545 kg): 314.5 kJ/C (8.2x air)
