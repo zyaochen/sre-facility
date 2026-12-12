@@ -10,7 +10,7 @@
 
 - **AFR 的分母是盘日**：Backblaze 的年化失效率按「失效数 ÷（盘日 ÷ 365）× 100」计算 [[1]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)。2026 年第二季度，354,415 块数据盘累计 31,553,350 盘日、失效 1,498 块，季度 AFR 为 1.73%；建档以来累计 558,148,607 盘日、21,609 块失效，终身 AFR 为 1.41% [[2]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)。按 95% 置信区间算，同一季度全机群的 AFR 在 1.65% 到 1.82% 之间；只有 1 万盘日的型号坏 1 块，区间是 0.09% 到 20.34%。
 - **标称与现场差几倍**：Schroeder 与 Gibson 在 FAST 2007 分析了约 10 万块盘的更换记录，数据手册的 MTTF 对应的年失效率最多 0.88%，现场年更换率常见 2%–4%，个别系统达到 13% [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。今天的数据中心盘标称 MTBF 250 万小时、AFR 0.35%，数据手册注明这是在 220 TB/年、40℃ 下的总体估计，不预测单块盘 [[4]](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)。
-- **浴缸曲线在现场不完整**：FAST 2007 的数据里看不到显著的早期失效，更换率从第二年起逐年上升 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；Backblaze 三次按盘龄重算，失效率峰值从 2013 年数据的 13.73%（3 年 3 个月）推迟到 2025 年数据的 4.25%（10 年 3 个月）[[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。NetApp 的 140 万块企业级 SSD 里，失效率先上升 12–15 个月、再下降 6–12 个月才稳定 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)。
+- **浴缸曲线在现场不完整**：FAST 2007 的数据里看不到显著的早期失效，更换率从第二年起逐年上升 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；Backblaze 三次按盘龄重算，失效率峰值从 2013 年数据的 13.73%（3 年 3 个月）推迟到 2025 年数据的 4.25%（10 年 3 个月）[[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。NetApp 的 140 万块企业级 SSD 里，3D-TLC 和 eMLC 盘的失效率先上升 12–15 个月、再下降 6–12 个月才稳定 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)。
 - **DRAM 错误常见而集中**：Google 2009 年的机群里约三分之一的机器每年至少有 1 次可纠正错误（CE），每年有 1.3% 的机器遇到不可纠正错误（UE）[[7]](https://doi.org/10.1145/1555349.1555372)；Meta 2015 年的数据里，CE 最多的 1% 服务器占全部 CE 的 97.8% 以上 [[8]](https://doi.org/10.1109/DSN.2015.57)。出现 CE 的内存条，同月或下个月出 UE 的概率升高 9–400 倍（同月 27–400 倍，下个月 9–47 倍），绝对值仍只有每月 0.1%–2.3% [[7]](https://doi.org/10.1145/1555349.1555372)。
 - **独立假设会整批失效**：HPE 2019 年 11 月的客户公告写明，部分 SAS SSD 固件在通电满 32,768 小时时失效，数据不可恢复，同时上线的盘很可能几乎同时失效 [[9]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)。Backblaze 2012 年起上架的 4,829 块 Seagate 3TB 盘，2014 年当年失效 47.2% [[10]](https://www.backblaze.com/blog/3tb-hard-drive-failure/)。
 
@@ -298,7 +298,7 @@ Backblaze 在 2015 年发布的分析里记录 [[10]](https://www.backblaze.com/
 
 ![同批次、同固件让独立失效的假设不再成立](assets/13-hardware-failure-rates/fig-09.svg)
 
-从统计口径看，这起事件有三点值得记下。第一，年失效率 2.7%、5.4%、47.2% 的序列里，前两年看不出异常，第三年是前一年的 8.7 倍；按机群终身平均做的容量规划，到第三年会严重低估这一型号的换盘量。第二，2014 年 7 月平均每天坏 6.1 块，加上被拔下的 273 块，换盘和数据迁移的工作量远大于失效数本身。第三，failed 与 removed 分开统计，让 AFR 只反映了一部分损失，读这类报告要把两者一起看。批次问题在上线前能拦住多少，接 [FAC-14](./14-burn-in-acceptance.md)。
+从统计口径看，这起事件有三点值得记下。第一，年失效率 2.7%、5.4%、47.2% 的序列里，前两年的年度数字不高，但 Backblaze 记下的第一个信号在 2013 年 5 月（当月 27 块失效，约占当时在役这批盘的 0.5%），第三年是前一年的 8.7 倍；按机群终身平均做的容量规划，到第三年会严重低估这一型号的换盘量。第二，2014 年 7 月平均每天坏 6.1 块，加上被拔下的 273 块，换盘和数据迁移的工作量远大于失效数本身。第三，failed 与 removed 分开统计，让 AFR 只反映了一部分损失，读这类报告要把两者一起看。批次问题在上线前能拦住多少，接 [FAC-14](./14-burn-in-acceptance.md)。
 
 ### 5.2 【厂商公告】HPE SAS SSD 固件，2019-11 与 2020-03：公告预计通电满 32,768 小时的盘将几乎同时失效
 
