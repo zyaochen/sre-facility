@@ -70,6 +70,7 @@
 <text x="435" y="506.9" font-size="14" fill="#1F2329">全机非计划宕机</text>
 <text x="435" y="528.9" font-size="14" fill="#1F2329">MTTF</text>
 <text x="625.6" y="517.9" font-size="14" fill="#1F2329">1,621 h 升至 2,192 h</text>
-<text x="893.7" y="517.9" font-size="14" fill="#1F2329">供电模块靶向更换后降 75%</text>
+<text x="893.7" y="506.9" font-size="14" fill="#1F2329">靶向更换故障部件后供电故障降</text>
+<text x="893.7" y="528.9" font-size="14" fill="#1F2329">75%</text>
 <text x="40" y="584" font-size="12" fill="#646A73" data-role="source">来源：Meta (2024a/2024b)、Hu et al. (NSDI 2024)、An et al. (SC24)、Qian et al. (SIGCOMM 2024)、OLCF (2025)</text>
 </svg>

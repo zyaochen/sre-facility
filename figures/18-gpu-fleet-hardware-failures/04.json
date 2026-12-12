@@ -6,9 +6,9 @@
  "unit": " h",
  "log": true,
  "series": [
-  {"name": "RSC-2 成熟集群 (r_f=2.34)", "tone": "good"},
+  {"name": "RSC-2 轻载集群 (r_f=2.34)", "tone": "good"},
   {"name": "Llama 3 意外中断口径 (r_f=3.79)", "tone": "main"},
-  {"name": "RSC-1 高压集群 (r_f=6.50)", "tone": "risk"}
+  {"name": "RSC-1 重载集群 (r_f=6.50)", "tone": "risk"}
  ],
  "rows": [
   {"label": "64 卡（8 节点）", "values": [1282.05, 791.83, 461.54]},
