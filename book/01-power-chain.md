@@ -2,7 +2,7 @@
 
 > **一句话**：电能从中压进线走到处理器，要经过七层变换与开关；冗余拓扑决定某一层坏掉以后剩下的容量够不够，而负载率、维护状态和两路之间共用的设备，决定这份冗余在出事那一刻是否还在。
 >
-> 🎯 **这篇文档解决什么问题**：设施侧有几类反直觉现象：2N 两路各带 60% 负载，看起来都在额定以内，失去一路后幸存的一路要扛 120%；服务器两根电源线分别插在 A、B 两路，A 路计划停电时服务器照样掉电，原因是 B 路那颗 PSU 早就坏了，或者两根线插在了同一路；UPS 开 ECO 模式能多出 2–5 个点效率，代价是负载平时直接挂在市电上；两路市电和 10 台柴发同时在场，一次变压器接地故障触发的保护动作把它们一起带走。本篇把供电链逐层拆开，给出每种冗余拓扑的负载上限和退化方式，再把隐藏单点和三起公开事故对上号。
+> 🎯 **这篇文档解决什么问题**：设施侧有几类反直觉现象：2N 两路各带 60% 负载，看起来都在额定以内，失去一路后幸存的一路要扛 120%；服务器两根电源线分别插在 A、B 两路，A 路计划停电时服务器照样掉电，原因是 B 路那颗 PSU 早就坏了，或者两根线插在了同一路；UPS 开 ECO 模式能多出 2–5 个点效率，代价是负载平时直接挂在市电上；两路市电和 10 台柴发同时在场，按复盘的推测，一次变压器接地故障触发的保护动作把它们一起带走。本篇把供电链逐层拆开，给出每种冗余拓扑的负载上限和退化方式，再把隐藏单点和三起公开事故对上号。
 >
 > 使用方式：第 1 章逐层讲供电链每一级的作用和典型电压；第 2 章讲 N、N+1、2N、2(N+1)、分布式冗余与块冗余的负载上限和维护退化；第 3 章讲双路供电的隐藏单点；第 4 章给可复算的剩余容量、效率链和组合可用性算例；第 5 章对照 AWS 2012、AWS 2011、Cloudflare 2023 三起有官方复盘的事故和一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
 
@@ -12,7 +12,7 @@
 - **链路效率是各级效率的乘积，LBNL 2008 年的「典型」链路约 60.8%，Barroso 等 2019 年列出的市售先进设备链路约 84.9%**：LBNL 2008 年给出的典型交流链路是 UPS 85%、变压器 98%、PSU 73%，相乘约 61% [[6]](https://datacenters.lbl.gov/sites/default/files/DC%20Power%20Demo_2008.pdf)；Barroso 等 2019 年给出的交流链路是 97%、97%、94%、96% 四级，相乘约 85% [[1]](https://doi.org/10.1007/978-3-031-01761-2_4)。同样输出 1,000 kW，按这两条链路折算，前者的链路输入是 1644 kW，后者是 1178 kW（不含上游变压器和冷却）；两组数据的分级口径不同，见第 4 章。
 - **冗余越深，单元的常态负载上限越低**：N+1 并联时每个模块的上限是 $`N/(N+1)`$，Schneider WP 75 的 240 kW 算例里 2×240 kW 是 50%、5×60 kW 是 80% [[7]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)；2N 每路不超过 50%，三路分布式冗余每路不超过 66.7%，2(N+1) 在 N=1 时每个模块常态只带 25%。维护期间这些余量会先被用掉，Uptime Institute 的 Tier 标准明确写了维护时风险升高 [[8]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。
 - **双路供电在三处汇合成单点**：上游共用的开关柜或变压器、给单电源设备用的 STS、已坏未告警或处于休眠的那颗 PSU。Tier 标准指出，在关键电源路径上为单电源设备装 STS 的拓扑很可能同时通不过容错和可并行维护两项检验 [[8]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)；Dell 服务器的 hot spare 功能会让一颗 PSU 休眠，由另一颗承担 100% 负载 [[9]](https://www.dell.com/support/manuals/en-us/poweredge-r740xd/per740xd_ism_pub/hot-spare-feature?guid=guid-2a62986e-cda9-448b-b972-390e1f408be2&lang=en-us)。
-- **公开事故里出问题的多是切换与保护环节**：AWS 2012 年 us-east-1 一个机房的发电机各自未能输出稳定电压，约 7% 的区域内 EC2 实例掉电 [[10]](https://aws.amazon.com/message/67457/)；AWS 2011 年 EU West 一台 PLC 没有把部分发电机并上，AWS 当时判断原因是它检测到了接地故障 [[11]](https://aws.amazon.com/message/2329B7/)；Cloudflare 2023 年 PDX-04 的一次接地故障让保护动作停掉了全部柴发，按说能撑约 10 分钟的电池 4 分钟后开始失效 [[12]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Uptime 的年度调查也显示，现场配电问题一直是造成严重停机最常见的原因 [[13]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。
+- **公开事故里出问题的多是切换与保护环节**：AWS 2012 年 us-east-1 一个机房的发电机各自未能输出稳定电压，约 7% 的区域内 EC2 实例掉电 [[10]](https://aws.amazon.com/message/67457/)；AWS 2011 年 EU West 一台 PLC 没有把部分发电机并上，AWS 当时判断原因是它检测到了接地故障 [[11]](https://aws.amazon.com/message/2329B7/)；Cloudflare 2023 年 PDX-04 的复盘推测，一次接地故障让保护动作停掉了全部柴发（这段写在复盘的推测一节，运营商未确认），按说能撑约 10 分钟的电池 4 分钟后开始失效 [[12]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Uptime 的年度调查也显示，现场配电问题一直是造成严重停机最常见的原因 [[13]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。
 
 本篇是全书电力连续性维度的起点：它画出供电链的地图，并给出冗余拓扑的负载算术。UPS 后备分钟数和柴发带载留给 FAC-02，机柜三相与断路器留给 FAC-03，Tier 等级与组合可用性留给 FAC-04。另外三个维度在这里只露出接口：两路共用的开关柜和变压器属于物理故障域（FAC-11），PSU 故障率和更换周期属于硬件可靠性（FAC-13、FAC-15），制冷设备是否接在 UPS 后面决定了热余量能撑多久（FAC-08）。
 
@@ -264,7 +264,7 @@ $$\eta_{\text{chain}} = \prod_i \eta_i, \qquad P_{\text{in}} = \frac{P_{\text{ou
 
 脚本按原始各级数值重算，结果与两份文献的取整值一致（60.8% 对 61%，79.4% 对 79%，84.6% 对 85%，84.9% 对 85%，89.4% 对 89%）。带 eco-mode 字样的几行是示意：把 Barroso 交流链里的 UPS 从 97% 换成 WP 157 给出的旁路效率上限 99%，链路效率从 84.9% 到 86.7%，送 1,000 kW 到芯片时输入从 1178 kW 降到 1154 kW，少取 24 kW。
 
-两个口径要注意。第一，LBNL 的三级不含 VR，Barroso 的四级含 VR，两者的 61% 与 85% 不是同一口径，若把 VR 也算进 LBNL 的链路，差距还会更大。第二，每级效率随负载率变化。第 2 章的冗余拓扑让 UPS 常态只带 25%–80%，第 1 章的 PSU 在双路均流下常在 25% 附近，实际链路效率取决于这些设备在各自效率曲线上的位置。WP 75 也提醒，轻载 UPS 的效率通常低于接近满载的 UPS，具体数值因厂商而异 [[7]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。冗余和效率在这里正面冲突，PUE 的口径与测量见 FAC-05 和 FAC-20。
+两个口径要注意。第一，LBNL 的三级不含 VR，Barroso 的四级含 VR，两者的 61% 与 85% 不是同一口径，若把 VR 也算进 LBNL 的链路，差距还会更大。第二，每级效率随负载率变化。第 2 章的冗余拓扑让 UPS 常态只带 25%–80%，第 3.1 节示意例子里的 PSU 在双路均流下只在 25% 负载，实际链路效率取决于这些设备在各自效率曲线上的位置。WP 75 也提醒，轻载 UPS 的效率通常低于接近满载的 UPS，具体数值因厂商而异 [[7]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。冗余和效率在这里正面冲突，PUE 的口径与测量见 FAC-05 和 FAC-20。
 
 ![各级效率相乘，2008 年典型链路 60.8%，市售先进设备链路 84.9%](assets/01-power-chain/fig-07.svg)
 
