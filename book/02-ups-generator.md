@@ -340,7 +340,7 @@ Cat 3516 规格书（1600 ekW / 2000 kVA、50 Hz、备用额定、低油耗版�
 
 ### 5.3 【公开事故】Azure South Central US，2024-12-26：转柴发途中电池故障
 
-复盘原文 [[13]](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0) 写道：18:40 UTC，一条埋地高压线路发生相对地短路，给数据中心供电的断路器跳开，市电失去。按设计，配电系统转到柴发，转换期间由 UPS 电池带载；受影响的三个数据大厅中有两个转换成功，第三个在转柴发途中出现 UPS 电池故障，负载在转换中掉电。复盘没有给出掉载的具体时刻，从「转换途中掉载」看，电池几乎没有提供后备时间，第 5 章开头的图里按 0 分钟记（推断）。
+复盘原文 [[13]](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0) 写道：18:40 UTC，一条埋地高压线路发生相对地短路，给数据中心供电的断路器跳开，市电失去。按设计，配电系统转到柴发，转换期间由 UPS 电池带载；受影响的三个数据大厅中有两个转换成功，第三个在转柴发途中出现 UPS 电池故障，负载在转换中掉电。复盘时间线把受影响数据大厅的失电记在 18:40 UTC，与市电失去是同一分钟；结合「转换途中掉载」，电池几乎没有提供后备时间，第 5 章开头的图里按 0 分钟记（时间线只精确到分钟）。
 
 恢复时，安全评估先于送电，20:13 开始恢复；通过对故障 UPS 做旁路，在柴发上手动给 IT 负载重新送电，20:35 基础设施开始恢复，20:56 供电完全恢复。存储方面，一个标准存储单元下的多台网络交换机在断电后无法工作，靠备件替换和重新配置才恢复；计算方面，有一部分主机因启动过程中的竞态条件和一个引导程序缺陷恢复缓慢。事件在 12 月 27 日 19:30 宣布缓解。整改项包括：确认 UPS 电池健康后再把负载从柴发切回市电（已完成）；按全球电池标准和维护流程审视这次 UPS 电池故障的性质，以降低整个机群同类问题的风险。
 
@@ -354,7 +354,7 @@ AWS 2012 年 us-east-1 与 Cloudflare 2023 年 PDX-04 的完整经过见 FAC-01 
 - Cloudflare PDX-04，2023-11-02：复盘在注明未获运营商确认的推测一节里写道，电池按说能撑约 10 分钟，这段时间本意是覆盖从断电到柴发自动启动之间的空档；Cloudflare 从自己设备的失效看，约 4 分钟后电池就开始失效 [[17]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。11:44 到 12:01 之间，柴发没有完全重启，UPS 电池耗尽，设施的全部用户失电。柴发为何要现场手动重启、夜班人手等经过见 FAC-01 第 5.3 节。
 - Google Compute Engine europe-west1-b，2015-08-13：当地电网四次连续雷击，造成存储系统短暂失电；自动辅助系统很快恢复了供电，存储系统也设计了电池后备，但一部分最近写入的数据位于更容易受长时间或反复电池放电影响的存储系统上，最终永久丢失的数据不到该区持久磁盘空间的 0.000001% [[25]](https://status.cloud.google.com/incident/compute/15056)。整改项之一是继续升级硬件，提高瞬时断电期间缓存数据的保持能力。
 
-反复放电值得单独核对：Google 2015 的复盘直接写到长时间或反复的电池放电，AWS 2012 两次失电相隔 33 分钟（第二次时电池是否充满是推断），Cloudflare 2023 一起没有反复放电。电池的设计时长按一次完整放电计算，连续几次短时失电会在电池充满之前再次消耗它。
+反复放电值得单独核对：Google 2015 的复盘直接写到长时间或反复的电池放电，AWS 2012 两次失电相隔 33 分钟（第二次时电池是否充满是推断），Cloudflare 2023 的复盘没有写到反复放电。电池的设计时长按一次完整放电计算，连续几次短时失电会在电池充满之前再次消耗它。
 
 ### 5.5 【示意】雷雨夜两次闪断，第二次柴发没接上
 
@@ -431,7 +431,7 @@ AWS 2012 年 us-east-1 与 Cloudflare 2023 年 PDX-04 的完整经过见 FAC-01 
 
 [17] Matthew Prince. Post mortem on the Cloudflare Control Plane and Analytics Outage (Cloudflare Blog, 2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
 
-[18] UL Solutions. UL 9540A Test Method (n.d.) [https://www.ul.com/services/ul-9540a-test-method](https://www.ul.com/services/ul-9540a-test-method)
+[18] UL Solutions. UL 9540A Test Method for Battery Energy Storage Systems (BESS) (n.d.) [https://www.ul.com/services/ul-9540a-test-method](https://www.ul.com/services/ul-9540a-test-method)
 
 [19] IEEE. IEEE 1188-2025 Recommended Practice for Maintenance, Testing, and Replacement of Valve-Regulated Lead-Acid (VRLA) Batteries for Stationary Applications (2025) [https://standards.ieee.org/ieee/1188/11656/](https://standards.ieee.org/ieee/1188/11656/)
 

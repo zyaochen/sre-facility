@@ -3,11 +3,11 @@
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">串联规模越过万卡后作业级 MTBF 压入小时级</text>
 <text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">不同 GPU 规模下的同步训练作业级 MTBF（小时，log10 对数坐标；8 卡/节点，按串联公式反比坍缩）</text>
 <rect x="248" y="130" width="12" height="12" rx="3" fill="#34C724"/>
-<text x="266" y="141" font-size="13" fill="#646A73">RSC-2 成熟集群 (r_f=2.34)</text>
+<text x="266" y="141" font-size="13" fill="#646A73">RSC-2 轻载集群 (r_f=2.34)</text>
 <rect x="467.8" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
 <text x="485.8" y="141" font-size="13" fill="#646A73">Llama 3 意外中断口径 (r_f=3.79)</text>
 <rect x="725" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
-<text x="743" y="141" font-size="13" fill="#646A73">RSC-1 高压集群 (r_f=6.50)</text>
+<text x="743" y="141" font-size="13" fill="#646A73">RSC-1 重载集群 (r_f=6.50)</text>
 <text x="234" y="198.9" font-size="14" fill="#1F2329" text-anchor="end">64 卡（8 节点）</text>
 <rect x="248" y="160" width="912" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
 <rect x="248" y="160" width="813.1" height="20" rx="4" fill="#34C724" data-role="bar"/>

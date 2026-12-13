@@ -124,7 +124,7 @@ $$A_{\text{parallel}} = 1 - \prod_i (1 - A_i)$$
 
 出处：同 1.4 节[[8]](https://standards.ieee.org/ieee/3006.7/4446/)；正文见 FAC-01 第 4.3 节。
 
-适用条件：路径完全独立、转移总能成功。FAC-01 第 5.1 节的 AWS 2012 年事故里每台发电机投入时都没能输出稳定电压；第 5.3 节的 Cloudflare PDX-04 一次接地保护断开了两路市电和全部发电机。结果只能当下限。
+适用条件：路径完全独立、转移总能成功。FAC-01 第 5.1 节的 AWS 2012 年事故里每台发电机投入时都没能输出稳定电压；第 5.3 节的 Cloudflare PDX-04 按复盘推测是一次接地保护同时断开了两路市电和全部发电机。结果只能当下限。
 
 ```text
 $ python3 tools/arith.py parallel 0.9991002 0.9991002
@@ -212,7 +212,7 @@ $$N = \left\lceil \frac{P_{\text{site}}}{P_{\text{unit}} \cdot f} \right\rceil, 
 
 出处：Uptime Tier Standard: Topology 第 2.5、3.3 节引用 ISO 8528-1 的三种额定[[13]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)；正文见 FAC-02 第 3.4、4.4 节。
 
-适用条件：$`f`$ 是可无限时长运行的出力比例，持续额定 1.0，基本额定按 ISO 8528-1 取 0.7，备用额定没有厂商认证时不能计入；不含分步加载、海拔和环温降额。台数挡不住共用的保护逻辑：FAC-01 第 5.3 节 Cloudflare PDX-04 的 10 台发电机被同一次接地保护一起停掉。
+适用条件：$`f`$ 是可无限时长运行的出力比例，持续额定 1.0，基本额定按 ISO 8528-1 取 0.7，备用额定没有厂商认证时不能计入；不含分步加载、海拔和环温降额。台数挡不住共用的保护逻辑：FAC-01 第 5.3 节 Cloudflare PDX-04 按复盘推测 10 台发电机被同一次接地保护一起停掉。
 
 ```text
 $ python3 tools/arith.py gensets 10000 1600 1.0
@@ -292,7 +292,7 @@ neutral 13.5 A
 
 $$P_{\text{mean}} = d\,P_{\text{high}} + (1-d)\,P_{\text{low}}, \qquad P_{\text{rms}} = \sqrt{d\,P_{\text{high}}^{2} + (1-d)\,P_{\text{low}}^{2}}, \qquad \frac{I_{\text{rms}}^{2}R}{\bar{I}^{2}R} = \left(\frac{P_{\text{rms}}}{P_{\text{mean}}}\right)^{2}$$
 
-出处：Schneider WP 126 对 AI 同步阶跃负载热效应与配电选型的讨论[[36]](https://www.se.com/ww/en/download/document/SPD_WP126_EN/)；正文见 [FAC-17](./17-gpu-rack-power-density.md) 第 3.2、4.1、5.3 节。
+出处：Schneider WP 126 对 AI 同步阶跃负载、断路器热记忆与配电选型的讨论[[36]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)（有效值与铜耗比由电工基本定义推导）；正文见 [FAC-17](./17-gpu-rack-power-density.md) 第 4.1、4.2、5.3 节。
 
 适用条件：线电压与功率因数在高低功率段近似恒定，周期短于母排与电子脱扣器的热时间常数（分钟级）。15 分钟有功均值只反映 $`P_{\text{mean}}`$，而母线槽温升与脱扣器热记忆积分正比于 $`I_{\text{rms}}^{2}`$。FAC-17 第 5.3 节的示意场景里，8 台机柜在峰值与谷值间对半摆动，有功均值只占额定 80%，热记忆积分却按 1.25 倍铜耗推过脱扣线。
 
@@ -315,7 +315,7 @@ mean 90.0, RMS 101.0, I2R heating x1.26
 
 $$Q = \frac{P}{\rho(h) \cdot c_p \cdot \Delta T}, \qquad \rho(h) = 1.20\,(1 - 2.25577\times10^{-5} h)^{4.25588}$$
 
-出处：Schneider WP 156 采用 125 CFM/kW（温升 14 ℃）[[19]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)，海拔修正按标准大气；正文见 [FAC-05](./05-air-cooling-airflow.md) 第 2.3、3.1 节。
+出处：Schneider WP 156 采用 125 CFM/kW（按海平面空气物性折合温升约 14 ℃）[[19]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)，海拔修正按标准大气；正文见 [FAC-05](./05-air-cooling-airflow.md) 第 2.3、3.1 节。
 
 适用条件：热量全部由空气显热带走，$`\Delta T`$ 是服务器进出风温差，$`Q`$ 是穿过服务器的净风量，不含旁通和回流。FAC-05 第 5.4 节的示意场景里，漏装 9U 盲板让热风倒灌，进风从 23 ℃ 升到 27.7 ℃，风量够也压不住热点。
 
@@ -336,7 +336,7 @@ $ python3 tools/arith.py airflow 10 12 2400
 
 $$Q_{\text{supply}} = \frac{Q_{\text{IT}}}{1-\beta}, \qquad \frac{P_{\text{fan}}}{P_{\text{fan},0}} = \frac{1}{(1-\beta)^3}$$
 
-出处：Herrlin 的 LBNL 气流管理研究[[2]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)；正文见 FAC-05 第 3.2 节。
+出处：Herrlin 为 PG&E 编制的气流管理研究报告 #0912[[2]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)；正文见 FAC-05 第 3.2 节。
 
 适用条件：固定阻力风道、没有回流，风机功耗按三次方估，实际有变频下限和效率曲线，三次方是上界。PG&E 实测的 75% 风机节电对应约 37% 的风量削减，与 2.72 倍压回 1.20 倍的估算不是同一组数据。
 
@@ -363,7 +363,7 @@ $`Q_{\text{IT}}`$ 取 3.1 节未取整的 2,487.6 m³/h。5% 旁通这里输出 
 
 $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \left(\frac{N_2}{N_1}\right)^2, \qquad \frac{P_2}{P_1} = \left(\frac{N_2}{N_1}\right)^3$$
 
-出处：LBNL 与 DOE FEMP 的数据中心设计最佳实践指南[[20]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)；正文见 FAC-05 第 3.4 节。
+出处：NREL 与 DOE FEMP 的数据中心设计最佳实践指南[[20]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)；正文见 FAC-05 第 3.4 节。
 
 适用条件：同一台风机、同一条阻力曲线、密度不变；低转速下驱动效率下降，实际节电小于三次方。容易错的是读数：FAC-05 第 3.4 节的示意机房，进风从 25 ℃ 提到 32 ℃，总输入从 679.8 kW 升到 812.5 kW，PUE 却从 1.348 降到 1.305，因为服务器风扇算在分母里。
 
@@ -578,7 +578,7 @@ $$\text{AFR} = \frac{F}{D / 365}, \qquad \text{区间：}\ \frac{\chi^2_{\alpha/
 
 出处：Backblaze 2016 年第三季度报告的 AFR 公式[[26]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)，2026 年第二季度的汇总数据[[27]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)，NIST/SEMATECH 手册 8.4.5.1 的卡方区间[[4]](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)；正文见 [FAC-13](./13-hardware-failure-rates.md) 第 1.1、1.3 节。
 
-适用条件：失效率恒定、相互独立（泊松），分母是盘日而不是季末盘数。FAC-13 第 5.1 节的 ST3000DM001 年失效率 2.7%、5.4%，以及 2014 年按盘数计的当年失效比例 47.2%，前两年看不出异常。脚本给双侧 95% 区间，零失效时上界相当于 97.5% 单侧；FAC-13 用 95% 单侧，所以 1 万盘日零失效这里是 13.46%，FAC-13 是 10.93%，5 万盘日是 2.69% 对 2.19%。
+适用条件：失效率恒定、相互独立（泊松），分母是盘日而不是季末盘数。FAC-13 第 5.1 节的 ST3000DM001 在 2012、2013 年的年失效率为 2.7%、5.4%，2014 年按盘数计当年失效比例升至 47.2%；前两年的全年汇总率尚未显出后期暴涨（尽管 2013 年 5 月已出现月度失效抬头的首个信号）。脚本给双侧 95% 区间，零失效时上界相当于 97.5% 单侧；FAC-13 用 95% 单侧，所以 1 万盘日零失效这里是 13.46%，FAC-13 是 10.93%，5 万盘日是 2.69% 对 2.19%。
 
 ```text
 $ python3 tools/arith.py afr 1498 31553350
@@ -597,7 +597,7 @@ $ python3 tools/arith.py afr 0 50000
 AFR 0.00%, 95% CI [0.00%, 2.69%]
 ```
 
-全机群一个季度区间只有 1.65%–1.82%；1 万盘日坏 1 块是 0.09%–20.34%，同一个 3.65% 积累到 100 万盘日收窄到 2.97%–4.44%。第五行是 FAC-13 反推盘日的 ST10000NM0086，下界 5.85% 仍是全机群的 3 倍多。
+全机群一个季度区间只有 1.65%–1.82%；1 万盘日坏 1 块是 0.09%–20.34%，同一个 3.65% 积累到 100 万盘日收窄到 2.97%–4.44%。第五行是 Backblaze Q2 2026 原表列出 86,092 盘日的 ST10000NM0086，下界 5.85% 仍是全机群的 3 倍多。
 
 ![小样本的 AFR 只能看区间，不能排序](assets/22-facility-arithmetic/fig-07.svg)
 
@@ -693,7 +693,7 @@ mean demand 100.94, spares 125
 
 $$\lambda_{\text{job}} = \frac{N_{\text{node}}}{1000}\cdot\frac{r}{24}, \qquad \text{MTBF}_{\text{job}} = \frac{1}{\lambda_{\text{job}}}, \qquad S(t) = e^{-\lambda_{\text{job}}\,t}$$
 
-出处：Llama 3 训练集群报告（16,384 张 H100、54 天 419 次意外中断）[[37]](https://arxiv.org/abs/2407.21783)；正文见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 1.2、4.1 节。
+出处：Meta RSC 集群可靠性研究（提出串联 MTTF 缩放式并给出 RSC-2 轻载集群归因故障率 $`r_f = 2.34`$ 次/千节点天）[[38]](https://arxiv.org/abs/2410.21680)，以及 Llama 3 训练集群报告（16,384 张 H100、54 天 419 次意外中断，折合 3.79 次/千节点天）[[37]](https://arxiv.org/abs/2407.21783)；正文见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 1.2、1.3、3.1 节。
 
 适用条件：全作业 $`N_{\text{node}}`$ 台节点串联耦合、单节点失效速率恒定为每千节点天 $`r`$ 次且彼此独立。共因掉电、交换机重启或坏节点反复重入（柠檬节点）会让实际中断偏离指数分布；软件检查点间隔寻优交由姊妹书 CTL-19 处理。
 
@@ -706,13 +706,13 @@ $ python3 tools/arith.py jobmtbf 4096 2.34 24
 job MTBF 2.50 h, 24h survival 0.01%
 ```
 
-2,048 台 8 卡节点在每千节点天 2.34 次硬件级中断下，全作业串联 MTBF 只有 5.01 小时，连续跑满 24 小时不中断的概率仅 0.83%；规模翻倍到 4,096 台节点时串联 MTBF 再减半到 2.50 小时。
+按 Meta RSC-2 轻载集群每千节点天 2.34 次归因节点故障计算，2,048 台 8 卡节点全作业串联 MTBF 只有 5.01 小时，连续跑满 24 小时不中断的概率仅 0.83%；规模翻倍到 4,096 台节点时串联 MTBF 再减半到 2.50 小时（若按 Llama 3 405B 折算的 3.79 次/千节点天代入，2,048 节点 MTBF 约为 3.09 小时）。
 
 ### 6.7 轨优化拓扑的分域备机池（`segspares`）
 
 $$\lambda_{\text{seg}} = \frac{N_{\text{seg}}}{1000}\cdot r \cdot L, \qquad S_{\text{seg}} = \min\Big\{S : \sum_{m=0}^{S}\frac{e^{-\lambda_{\text{seg}}}\lambda_{\text{seg}}^{m}}{m!} \ge p_{\text{seg}}\Big\}, \qquad p_{\text{seg}} = p_{\text{all}}^{1/K}$$
 
-出处：泊松分位数同 6.5 节[[32]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)，轨优化组网下的分域约束见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 3.2、4.2、5.3 节。
+出处：泊松分位数同 6.5 节[[32]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)，轨优化组网下的分域约束见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 第 4.1、4.2、5.3 节。
 
 适用条件：集群切成 $`K`$ 个不可跨借的热备域（如 SU / Rail 交换段），每域 $`N_{\text{seg}}`$ 台活跃节点，要求补货/维修周转 $`L`$ 天内全集群 $`K`$ 个域同时不断粮的联合概率达到 $`p_{\text{all}}`$。FAC-18 第 5.3 节的示意场景里，按全集群合池只备 48 台（每域 3 台），16 个域同时满配的联合概率跌到 6.1%。
 
@@ -733,7 +733,7 @@ lambda/seg 2.10, 8/seg x 16 = 128 spares (6.25%)
 
 $$u^* = \frac{1}{(1+g)^{L}}$$
 
-出处：正文 [FAC-19](./19-power-capacity-supply-chain.md) 第 4.1–4.3 节；区域增长率对照取 PJM 2026 年负荷预测的年增长 3.6%[[33]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，大型变压器交期取 NIAC 报告的约 120 周、范围 80–210 周[[34]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)。
+出处：正文 [FAC-19](./19-power-capacity-supply-chain.md) 第 4.1–4.3 节；区域增长率对照取 PJM 2026 年负荷预测的夏季峰值 10 年年均增长 3.6%[[33]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，大型变压器交期取 NIAC 报告的约 120 周、范围 80–210 周[[34]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)。
 
 适用条件：固定增长率、通电一次给足，$`L`$ 取并行链里最长的一条。增长率误差随提前量放大，缓冲算法见 [CTL-10](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)；$`L`$ 也会变，FAC-19 第 5.3 节记录了 2022 年 Dominion 暂停劳登县新增数据中心负载。
 
@@ -760,7 +760,7 @@ start the next block at 14.9% of current capacity
 
 $$\text{WUE}_{\text{source}} = \text{EWIF} \times \text{PUE} + \text{WUE}$$
 
-出处：The Green Grid WP#35，EWIF 推荐值风光 0、燃气 0.8、燃煤 2.2、核电 3.3、美国火电总体 1.8 L/kWh[[35]](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)；正文见 FAC-20 第 1.1–1.3 节。
+出处：The Green Grid WP#35，EWIF 推荐值光伏与风电 0、燃气 0.8、燃煤 2.2、核电 3.3、美国火电总体 1.8 L/kWh[[35]](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)；正文见 FAC-20 第 1.1–1.3 节。
 
 适用条件：EWIF 取电网年平均，WUE 分子是现场加湿与冷却用水，分母是 IT 能耗。FAC-20 第 1.2 节的反例：拿年报总耗水除以数据中心总用电得到的约 1.00 L/kWh，分子含办公室用水、分母不是 IT 用电，不是 WUE。
 
@@ -828,7 +828,7 @@ error: unknown command nosuch
 
 算式和现场对不上时，先问哪条前提在现场不成立，再决定换模型还是换参数。
 
-## 第 9 章 · Runbook：容量与控制器参数评审核对清单
+## 第 9 章 · Runbook：容量与设施参数评审核对清单
 
 - [ ] **UPS 模块负载率**：按模块数跑 `python3 tools/arith.py nplus <N> <r>`，再乘 0.9 红线。实测单模块负载高于结果时，补模块或把负载迁出（1.1 节）。
 - [ ] **失去一路后的负载**：按每路当前峰值跑 `python3 tools/arith.py afterloss <ρ> <k>`。输出超过 100% 时不放行单路检修，先调平或减载（1.2 节）。
@@ -855,7 +855,7 @@ error: unknown command nosuch
 
 [1] A. Mosleh, D. M. Rasmuson, F. M. Marshall. Guidelines on Modeling Common-Cause Failures in Probabilistic Risk Assessment, NUREG/CR-5485 (U.S. Nuclear Regulatory Commission, 1998) [https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)
 
-[2] Magnus K. Herrlin. Data Center Air Management Research (Lawrence Berkeley National Laboratory, 2010) [https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)
+[2] Magnus K. Herrlin. Data Center Air Management Research, Application Assessment Report #0912 (Pacific Gas and Electric Company Emerging Technologies Program / ANCIS Incorporated, 2010) [https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)
 
 [3] Paul Lin, Simon Zhang, Jim VanGilder. Data Center Temperature Rise During a Cooling System Outage, White Paper 179 Rev 1 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)
 
@@ -891,7 +891,7 @@ error: unknown command nosuch
 
 [19] Kevin Brown, Wendy Torell, Victor Avelar. Choosing the Optimal Data Center Power Density, White Paper 156 Rev 0 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)
 
-[20] Lawrence Berkeley National Laboratory & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
+[20] Otto Van Geet, David Sickinger (NREL) & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
 
 [21] Open Compute Project. Base Specification for Single-Phase Propylene Glycol-Based Cold Plate Coolants (PG 25), Version 1.0.0 (2026) [https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/](https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/)
 
@@ -923,9 +923,11 @@ error: unknown command nosuch
 
 [35] The Green Grid. Water Usage Effectiveness (WUE): A Green Grid Data Center Sustainability Metric, White Paper #35 (2011，Internet Archive 存档) [https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)
 
-[36] Stuart Sheehan, Allegia (Gia) Wiryawan. Guidance for Addressing AI Load Dynamics in Data Centers, White Paper 126 Rev 1 (Schneider Electric, 2025) [https://www.se.com/ww/en/download/document/SPD_WP126_EN/](https://www.se.com/ww/en/download/document/SPD_WP126_EN/)
+[36] Stuart Sheehan, Allegia (Gia) Wiryawan. Retrofitting Existing Power Systems for AI Clusters, White Paper 126 Version 1 (Schneider Electric, 2025) [https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)
 
 [37] Aaron Grattafiori et al. The Llama 3 Herd of Models (arXiv:2407.21783, 2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
+
+[38] Apostolos Kokolis, Michael Kuchnik, John Hoffman et al. Revisiting Reliability in Large-Scale Machine Learning Research Clusters (IEEE HPCA 2025 / arXiv:2410.21680) [https://arxiv.org/abs/2410.21680](https://arxiv.org/abs/2410.21680)
 
 ---
 

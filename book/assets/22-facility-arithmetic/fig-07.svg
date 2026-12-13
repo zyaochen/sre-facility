@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
 <rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">小样本的 AFR 只能看区间，不能排序</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">卡方区间，双侧 95%；86,066 盘日由 AFR 与失效数反推</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">卡方区间，双侧 95%；31,553,350 与 86,092 盘日均取自 Backblaze Q2 2026 原表</text>
 <rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
 <rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
 <rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
@@ -26,10 +26,10 @@
 <text x="455.7" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">3</text>
 <text x="707.9" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">10.03%</text>
 <text x="854.5" y="239.9" font-size="14" fill="#1F2329">2.07%–29.30%</text>
-<text x="58" y="281.9" font-size="14" fill="#1F2329">86,066</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">86,092</text>
 <text x="455.7" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">22</text>
 <text x="707.9" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">9.33%</text>
-<text x="854.5" y="281.9" font-size="14" fill="#1F2329">5.85%–14.13%</text>
+<text x="854.5" y="281.9" font-size="14" fill="#1F2329">5.85%–14.12%</text>
 <text x="58" y="323.9" font-size="14" fill="#1F2329">1,000,000</text>
 <text x="455.7" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">100</text>
 <text x="707.9" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">3.65%</text>

@@ -51,5 +51,5 @@
 <polyline points="780,512 860,512" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
 <rect x="860" y="492" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="node"/>
 <text x="960" y="516.9" font-size="14" fill="#1F2329" text-anchor="middle">爆燃防护与疏散</text>
-<text x="40" y="572" font-size="12" fill="#646A73" data-role="source">来源：UL FSRI 2021 报告 Table E1、UL Solutions《Understanding UL 9540A and NFPA 855》</text>
+<text x="40" y="572" font-size="12" fill="#646A73" data-role="source">来源：UL FSRI 2021 报告 Table E1、UL Solutions《Understanding UL 9540A, NFPA 855 and Large-Scale Fire Testing for Battery Energy Storage Systems》</text>
 </svg>

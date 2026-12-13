@@ -2,7 +2,7 @@
  "type": "graph",
  "title": "旁通空耗冷风，回流把热排风喂回进风口",
  "subtitle": "从空调送风到回风的三条路径；旁通稀释回风温差，回流推高机柜进风温度",
- "source": "来源：Herrlin 2010 (LBNL) 与 Schneider Electric WP 135",
+ "source": "来源：Herrlin 2010 (PG&E) 与 Schneider Electric WP 135",
  "stages": [
   {
    "name": "送风侧",

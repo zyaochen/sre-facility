@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
 <rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
 <text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">145 dB 喷嘴要 22.4 m 外直达声才降到 110 dB</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">顶棚喷嘴半球辐射直达声 Lp = Lw − 10·log10(2πr²)，忽略混响，实际声压只会更高</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">顶棚喷嘴半球辐射直达声 Lp = Lw − 10·log10(2πr²)，忽略混响，并把总声功率直接与单频带阈值比较，只作数量级估算</text>
 <text x="40" y="140" font-size="12" fill="#646A73">直达声压级（dB）</text>
 <line x1="79.6" y1="452" x2="918.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
 <text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">90</text>

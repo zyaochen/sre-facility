@@ -5,7 +5,7 @@
  "source": "来源：Schroeder 等（SIGMETRICS 2009）、Meza 等（SIGMETRICS 2015、DSN 2015）",
  "unit": "%",
  "rows": [
-  {"label": "Google 2009：错误最多的 20% 机器", "value": 90, "tone": "base", "note": "超过 90%"},
+  {"label": "Google 2009：有错误机器里最多的 20%", "value": 90, "tone": "base", "note": "超过 90%"},
   {"label": "Meta SSD：UE 最多的 10% 盘", "value": 80, "tone": "base", "note": "超过 80%"},
   {"label": "Meta 内存：CE 最多的 1% 服务器", "value": 97.8, "tone": "risk", "note": "超过 97.8%"}
  ]

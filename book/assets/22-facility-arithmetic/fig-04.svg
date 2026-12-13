@@ -36,5 +36,5 @@
 <circle cx="1040.4" cy="211.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
 <text x="1052.4" y="212.2" font-size="13" fill="#245BDB" font-weight="bold">空调风机功耗</text>
 <text x="1052.4" y="228.2" font-size="12" fill="#245BDB">20.07x</text>
-<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本篇 3.2 节 bypass 输出；Herrlin（LBNL）气流管理研究</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：本篇 3.2 节 bypass 输出；Herrlin（PG&amp;E / ANCIS）气流管理研究</text>
 </svg>

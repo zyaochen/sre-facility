@@ -16,8 +16,8 @@
    "name": "带外 BMC 硬件层",
    "note": "出厂默认进风阈值偏高",
    "items": [
-    {"label": "UpperCritical 严重告警", "sub": "Dell iDRAC 进风默认 47 ℃ 报红灯", "tone": "risk", "emph": true},
-    {"label": "UpperCaution 告警", "sub": "Dell iDRAC 进风默认 42 ℃ 才报黄灯", "tone": "contrast"}
+    {"label": "UpperCritical 严重告警", "sub": "Dell iDRAC 手册示例：进风 47 ℃ 报红灯", "tone": "risk", "emph": true},
+    {"label": "UpperCaution 告警", "sub": "Dell iDRAC 手册示例：进风 42 ℃ 才报黄灯", "tone": "contrast"}
    ]
   },
   {
