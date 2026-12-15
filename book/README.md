@@ -92,6 +92,9 @@
 | 跳板与访问审计、软件供应链 | FAC-16 只讲 BMC 的暴露面、补丁节奏和带外网隔离 | [SRE-Security](https://zyaochen.github.io/sre-security/) SEC-13、SEC-16 |
 | 带外逃生通道的监控、硬件遥测采集 | FAC-05 只讲读哪些进风温度，FAC-16 只讲带外网的设计要点 | [SRE-Observability](https://zyaochen.github.io/sre-observability/) OBS-05、OBS-18 |
 | 功率封顶控制器、弃载、配置推送与渐进发布的控制回路、预测缓冲、自动化修复的速率护栏、训练作业调度 | FAC-03、FAC-17、FAC-20 只讲配电与功率的物理面，封顶与降频回路引到 CTL-17、CTL-18；FAC-08 失冷时的弃载与封顶引到 CTL-06、CTL-17；FAC-16 的分批升级引到 CTL-13、CTL-14；FAC-15 的维修速率护栏引到 CTL-12；FAC-18 的作业弹性与检查点引到 CTL-19；FAC-19 的增长率误差引到 CTL-10 | 姊妹书 [SRE-Control](https://zyaochen.github.io/sre-control/) CTL-06、CTL-10、CTL-12、CTL-13、CTL-14、CTL-17、CTL-18、CTL-19 |
+| GPU 算力池化、万卡训练容错与检查点、在线推理显存、模型网关与 AI 单位经济学 | FAC-17–20 只讲高密液冷供电、物理失效率与机房电力供应链，上层 AI 平台外链 | [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) |
+| 应用进程内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | 本书聚焦物理机房与硬件机群，应用进程运行时外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
+| IaC 状态管理、CI/CD 交付流水线、多集群治理、混沌工程与区域级冷启动 | FAC-01、FAC-19、FAC-20 只讲物理故障域与电力基建，软件平台交付与冷启动自举外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
 
 ## 限制
 
