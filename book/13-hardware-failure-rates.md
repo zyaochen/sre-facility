@@ -1,16 +1,14 @@
 # FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径
 
-> **一句话**：机群里的硬件故障率是一个带口径的统计量：分子是谁判定的失效，分母是盘日还是盘数，样本有多少盘日，三样不写清楚，两份报告里的数字没法放在一起比。数据手册的 MTBF 只给出一个总体速率，现场 AFR 常是它的几倍；浴缸曲线在现场很少完整出现；DRAM 错误集中在少数机器上；同批次、同固件的盘会一起坏，冗余算术里的独立假设在这里失效。
+> 机群里的硬件故障率是一个带口径的统计量：分子是谁判定的失效、分母是盘日还是盘数、样本覆盖多少盘日，三项不写清就无法横向对比。数据手册的 MTBF 只给出理想工况下的总体速率，现场 AFR 常是它的数倍；浴缸曲线在现场很少完整出现；DRAM 错误高度集中在少数机器；同批次、同固件的盘更会集体到点失效，打破冗余算术的独立假设。
 >
-> 🎯 **这篇文档解决什么问题**：线上常见四个反直觉现象。第一，厂商标称 MTBF 250 万小时、AFR 0.35%，机群里实际每年坏掉的比例常常是它的几倍，没有人违约。第二，某个新型号上架一个季度 AFR 是 0%，换算成置信区间，上界可以超过 10%。第三，教科书里的浴缸曲线，在 FAST 2007 约 10 万块盘的更换记录里看不到平坦的谷底，SSD 的早期失效期长到一年以上。第四，「三分之一的机器每年都有内存可纠正错误」和「1% 的服务器占了 97.8% 的错误」可以同时成立，按平均值做的告警阈值会同时漏掉坏机器、误伤好机器。
->
-> 使用方式：第 1 章讲 AFR 的分子、分母、置信区间和一个机群每天坏几块；第 2 章讲 MTBF 标称值与现场 AFR 的换算和差距；第 3 章检验浴缸曲线在磁盘和 SSD 上是否成立；第 4 章讲 DRAM 的 CE、UE 口径与集中度；第 5 章用 Backblaze 3TB 硬盘批次这起公开事件与 HPE SSD 固件计时缺陷的厂商公告说明独立假设怎样失效。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月，算例由 `calc/13.py` 复算。
+> 本篇逐一拆解 AFR 置信区间、MTBF 与现场更换率换算、磁盘与 SSD 浴缸曲线、DRAM CE/UE 集中度，并结合 Backblaze 3TB 硬盘批次事件与 HPE SSD 固件计时缺陷说明相关失效边界。文中公开资料核对于 2026 年 12 月，算例由 `calc/13.py` 复算。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **AFR 的分母是盘日**：Backblaze 的年化失效率按「失效数 ÷（盘日 ÷ 365）× 100」计算 [[1]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)。2026 年第二季度，354,415 块数据盘累计 31,553,350 盘日、失效 1,498 块，季度 AFR 为 1.73%；建档以来累计 558,148,607 盘日、21,609 块失效，终身 AFR 为 1.41% [[2]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)。按 95% 置信区间算，同一季度全机群的 AFR 在 1.65% 到 1.82% 之间；只有 1 万盘日的型号坏 1 块，区间是 0.09% 到 20.34%。
 - **标称与现场差几倍**：Schroeder 与 Gibson 在 FAST 2007 分析了约 10 万块盘的更换记录，数据手册的 MTTF 对应的年失效率最多 0.88%，现场年更换率常见 2%–4%，个别系统达到 13% [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。今天的数据中心盘标称 MTBF 250 万小时、AFR 0.35%，数据手册注明这是在 220 TB/年、40℃ 下的总体估计，不预测单块盘 [[4]](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)。
-- **浴缸曲线在现场不完整**：FAST 2007 的数据里看不到显著的早期失效，更换率从第二年起逐年上升 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；Backblaze 三次按盘龄重算，失效率峰值从 2013 年数据的 13.73%（3 年 3 个月）推迟到 2025 年数据的 4.25%（10 年 3 个月）[[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。NetApp 的 140 万块企业级 SSD 里，3D-TLC 和 eMLC 盘的失效率先上升 12–15 个月、再下降 6–12 个月才稳定 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)。
+- **浴缸曲线在现场不完整**：FAST 2007 的数据里看不到明显的早期失效，更换率从第二年起逐年上升 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；Backblaze 三次按盘龄重算，失效率峰值从 2013 年数据的 13.73%（3 年 3 个月）推迟到 2025 年数据的 4.25%（10 年 3 个月）[[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。NetApp 的 140 万块企业级 SSD 里，3D-TLC 和 eMLC 盘的失效率先上升 12–15 个月、再下降 6–12 个月才稳定 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)。
 - **DRAM 错误常见而集中**：Google 2009 年的机群里约三分之一的机器每年至少有 1 次可纠正错误（CE），每年有 1.3% 的机器遇到不可纠正错误（UE）[[7]](https://doi.org/10.1145/1555349.1555372)；Meta 2015 年的数据里，CE 最多的 1% 服务器占全部 CE 的 97.8% 以上 [[8]](https://doi.org/10.1109/DSN.2015.57)。出现 CE 的内存条，同月或下个月出 UE 的概率升高 9–400 倍（同月 27–400 倍，下个月 9–47 倍），绝对值仍只有每月 0.1%–2.3% [[7]](https://doi.org/10.1145/1555349.1555372)。
 - **独立假设会整批失效**：HPE 2019 年 11 月的客户公告写明，部分 SAS SSD 固件在通电满 32,768 小时时失效，数据不可恢复，同时上线的盘很可能几乎同时失效 [[9]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)。Backblaze 2012 年起上架的 4,829 块 Seagate 3TB 盘，2014 年当年失效 47.2% [[10]](https://www.backblaze.com/blog/3tb-hard-drive-failure/)。
 
@@ -149,7 +147,7 @@ FAST 2007 的论文标题就是一个问题：MTTF 100 万小时对你意味着�
 
 ![标称 AFR 不到 0.9%，现场更换率加权平均 3.01%](assets/13-hardware-failure-rates/fig-02.svg)
 
-Backblaze 的终身 AFR 是 1.41% [[2]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)，是 0.35% 的 4.0 倍，等效 MTBF 约 62.1 万小时。这个比较只能看量级：Backblaze 的机群混合了多代型号，其中很多型号的标称值并不是 0.35%，失效判定也包含了 SMART 预测。
+Backblaze 的终身 AFR 是 1.41% [[2]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)，是 0.35% 的 4.0 倍，等效 MTBF 约 62.1 万小时。这个比较只能看量级：Backblaze 的机群混合了多代型号，其中不少型号的标称值并非 0.35%，失效判定也包含了 SMART 预测。
 
 ### 2.3 差距从哪里来
 
@@ -169,9 +167,9 @@ NIST/SEMATECH 手册对浴缸曲线的描述是：早期失效期（也称婴儿
 
 ### 3.2 磁盘：早期失效弱，磨损来得早
 
-FAST 2007 的两篇论文给出了不同侧面。Schroeder 与 Gibson 的数据里，没有显著的早期失效：一个高性能计算站点的文件系统节点前 12 个月一块盘都没换，计算节点的早期失效只出现在第一个月，而且不高于手册的稳态值；更换率从第一年起持续上升，在一个数据集里从第 1 年到第 2 年、第 2 年到第 3 年几乎各翻一番 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。作者据此建议在新的可靠性标准里加入磨损，因为提前出现的磨损对寿命内更换率的影响大于早期失效。
+FAST 2007 的两篇论文给出了不同侧面。Schroeder 与 Gibson 的数据里没有明显的早期失效：一个高性能计算站点的文件系统节点前 12 个月一块盘都没换，计算节点的早期失效只出现在第一个月，而且不高于手册的稳态值；更换率从第一年起持续上升，在一个数据集里从第 1 年到第 2 年、第 2 年到第 3 年几乎各翻一番 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。作者据此建议在新的可靠性标准里加入磨损，因为提前出现的磨损对寿命内更换率的影响大于早期失效。
 
-Pinheiro 等人的数据则看得到早期失效：3 个月、6 个月和 1 年三个点显示，1 年 AFR 比前 3 个月显著下降 [[14]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。两组数据的差别从何而来，两篇论文都没有给出解释。
+Pinheiro 等人的数据则看得到早期失效：3 个月、6 个月和 1 年三个点显示，1 年 AFR 低于前 3 个月 [[14]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。两组数据的差别从何而来，两篇论文都没有给出解释。
 
 Backblaze 三次按盘龄重算了自己的数据。2013 年的数据最接近教科书：0–18 个月 AFR 5.1%，18 个月到 3 年降到 1.4%，3–4 年升到 11.8%；按 2013 年的数据推算，盘活到六年的预期概率是 50%，2021 年重算时是 88% [[16]](https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/)。2025 年的重算覆盖约 317,230 块盘，13 年连续数据，按季度分桶的盘龄计算 AFR：0–1 年约 1.30%，此后大部分寿命里失效率相当平稳，接近寿命末端才陡升 [[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。
 
@@ -209,7 +207,7 @@ Google 的 Schroeder、Lagisetty 与 Merchant 在 FAST 2016 发表了 6 年、�
 
 ### 3.4 故障间隔不服从指数分布
 
-FAST 2007 还检验了两次换盘之间的间隔。它不服从指数分布，有显著的自相关和长程相关，最佳拟合是 Weibull 或 Gamma 分布，形状参数都小于 1（HPC1 数据上 Weibull 为 0.71–0.76，Gamma 为 0.59–0.65），小于 1 意味着失效率递减 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。放在机群里的含义是：刚换完一块盘，短时间内再换一块的概率高于指数模型的预期；隔了很久没换，下一次反而更远。
+FAST 2007 还检验了两次换盘之间的间隔。它不服从指数分布，具有明显的自相关与长程相关，最佳拟合为 Weibull 或 Gamma 分布，且形状参数都小于 1：HPC1 数据上 Weibull 为 0.71–0.76，Gamma 为 0.59–0.65，小于 1 意味着失效率递减 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。放在机群里的含义是：刚换完一块盘，短时间内再换一块的概率高于指数模型的预期；隔了很久没换，下一次反而更远。
 
 ```text
 == 5. Weibull time between replacements (Schroeder & Gibson fits: Weibull shape 0.71-0.76, Gamma 0.59-0.65; 0.7 and 0.8 below are two illustrative values)
@@ -304,11 +302,11 @@ Backblaze 在 2015 年发布的分析里记录 [[10]](https://www.backblaze.com/
 
 HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 [[9]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)：一家 SSD 制造商通知 HPE，部分 HPE SAS SSD 型号的固件存在缺陷，固件版本早于 HPD8 的盘会在通电满 32,768 小时（即 3 年 270 天 8 小时）时失效；失效后盘和数据都无法恢复；同时投入使用的盘很可能几乎同时失效。公告列出受影响的产品线包括 ProLiant、Synergy、Apollo 服务器和若干存储产品，强烈建议立即升级到 HPD8 固件，并提供查询通电小时数和检测固件的脚本。公告还写明，在没有容错的 RAID 0 里会丢数据，在有容错的 RAID 里，同时失效的盘数超过容错能力时同样需要从备份恢复。
 
-2020 年 3 月 20 日，HPE 发布了另一份公告 a00097382：另一批 SAS SSD 型号在固件 HPD7 之前的版本上，会在通电满 40,000 小时（4 年 206 天 16 小时）时失效，同样不可恢复，同样提示同时投入使用的盘会几乎同时失效；公告说明，按出货时间推算，这批盘最早在 2020 年 10 月进入风险期，SimpliVity OmniCube 除外（公告称其当时已有风险）[[20]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。
+2020 年 3 月 20 日，HPE 发布了另一份公告 a00097382：另一批 SAS SSD 型号在固件 HPD7 之前的版本上，会在通电满 40,000 小时（4 年 206 天 16 小时）时失效且不可恢复，同样提示同时投入使用的盘会几乎同时失效。公告说明，按出货时间推算，这批盘最早在 2020 年 10 月进入风险期，SimpliVity OmniCube 除外（公告称其当时已有风险）[[20]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。
 
 32,768 是 2 的 15 次方；公告没有披露缺陷的技术细节，本篇不推测其机制。对机群统计的意义在于：这类失效在到点之前完全不出现在 AFR 里。一个季度一个季度地看，受影响型号的 AFR 可能一直很低；到点那一天，同一批上架的盘一起失效，第 3.4 节的 Weibull 聚集还只是倍数关系，这里是同一时刻。
 
-能提前发现它的不是故障率看板，而是两张清单：按固件版本统计的盘数分布，以及按上架日期统计的通电小时数分布。一个 RAID 组或副本组里，如果所有盘的型号、固件版本相同、通电小时数相差不到一天，它在冗余意义上更接近一块盘。固件分批升级和版本分布的治理接 [FAC-16](./16-firmware-bmc-fleet.md)。
+提前发现它要靠两张清单而非故障率看板：按固件版本统计的盘数分布，以及按上架日期统计的通电小时数分布。一个 RAID 组或副本组里，如果所有盘的型号、固件版本相同、通电小时数相差不到一天，它在冗余意义上更接近一块盘。固件分批升级和版本分布的治理接 [FAC-16](./16-firmware-bmc-fleet.md)。
 
 ### 5.3 【示意】看板上的小样本新型号
 
@@ -337,18 +335,18 @@ HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 
 
 ## 延伸阅读
 
-- 📎 [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：早期失效与问题批次怎样在上线前拦截。
-- 📎 [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：用本篇的每日期望失效数决定备件池与修复时间。
-- 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件版本分布与分批升级，对应第 5.2 节。
-- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 机群的故障率统计与本篇口径方法相同。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享设施，与本篇部件层面的共享互为补充。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
-- 📎 [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：静默损坏与校验和，本篇只讲物理失效率。
-- 📎 [DATA-18｜AI 数据底座｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：纠删码重建带宽与重建窗口。
-- 📎 [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：单机上 MCE 与 EDAC 的检测机制。
-- 📎 [SYS-04｜内核｜文件系统与存储 I/O：VFS、脏页回写、io_uring、blk-mq 与 NVMe 尾延迟](https://zyaochen.github.io/sre-system/04-vfs-block-nvme/)：NVMe 设备在单机 I/O 栈里的表现。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
-- 📎 [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](https://zyaochen.github.io/sre-runbook/17-reliability-metrics/)：度量口径与粒度的通用讨论。
+- [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：早期失效与问题批次怎样在上线前拦截。
+- [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：用本篇的每日期望失效数决定备件池与修复时间。
+- [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件版本分布与分批升级，对应第 5.2 节。
+- [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 机群的故障率统计与本篇口径方法相同。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享设施，与本篇部件层面的共享互为补充。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
+- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：静默损坏与校验和，本篇只讲物理失效率。
+- [DATA-18｜AI 数据底座｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：纠删码重建带宽与重建窗口。
+- [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：单机上 MCE 与 EDAC 的检测机制。
+- [SYS-04｜内核｜文件系统与存储 I/O：VFS、脏页回写、io_uring、blk-mq 与 NVMe 尾延迟](https://zyaochen.github.io/sre-system/04-vfs-block-nvme/)：NVMe 设备在单机 I/O 栈里的表现。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
+- [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](https://zyaochen.github.io/sre-runbook/17-reliability-metrics/)：度量口径与粒度的通用讨论。
 
 ## 参考文献
 

@@ -1,16 +1,14 @@
 # FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露
 
-> **一句话**：设施侧的人为失误常常发生在计划内的检修窗口里：停下一路以后，2N 只剩 N，而在役那一路上常常早已带着没人发现的隐患。缩短窗口只能压住随机第二故障；压住隐患靠开窗前核查，压住操作失误靠写明每步预期结果的 MOP 和真正独立的第二个人。
+> 设施侧的人为失误常常发生在计划内检修窗口里：停下一路以后，2N 只剩 N，而在役那一路往往早已带着未被发现的隐患。缩短窗口只能压住随机第二故障；压住隐患靠开窗前核查，压住操作失误靠写明每步预期结果的 MOP 与真正独立的第二人核验。
 >
-> 🎯 **这篇文档解决什么问题**：线上常见四个反直觉现象。第一，Uptime 年报里「三分之二到五分之四」「40%」「58%」三组数字口径各不相同，混着引用会把「参与」读成「主因」。第二，按本篇示意参数，2N 机房计划检修时，另一路上潜伏的隐患比随机的第二故障更可能导致停机；检修把潜伏了数十小时到月余的隐患翻出来的事故，Azure、Google Cloud、Wikimedia 都有官方复盘。第三，两个人站在同一面开关柜前看同一块表，漏看高度相关，双人确认的效果远小于两个 10% 相乘。第四，上锁挂牌（LOTO）保护的是检修人员，不保护在役负载；EPO 这类共享控制回路一个信号就能越过两路冗余。
->
-> 使用方式：第 1 章拆解 Uptime 人为失误统计的口径；第 2 章讲 SCP、SOP、MOP、EOP 的分工和一份 MOP 的结构；第 3 章把单路检修窗口的风险拆成三项并逐项计算；第 4 章讲双人核验的依赖、夜间窗口与人手、LOTO 和 EPO；第 5 章复盘 Azure West Europe、Google Compute Engine us-central1-f、Cologix MIN1 三起公开事故和一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月，算例由 `calc/12.py` 复算。
+> 本篇拆解 Uptime 人为失误统计口径、SCP/SOP/MOP/EOP 规程分层、单路检修窗口的三项风险算术，以及双人核验、LOTO 与 EPO 共享控制回路边界，并对照 Azure West Europe、Google us-central1-f 与 Cologix MIN1 三起公开事故。文中公开资料核对于 2026 年 12 月，算例由 `calc/12.py` 复算。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **人为失误的三组数字口径不同**：Uptime 年报估计，人为失误直接或间接参与了三分之二到五分之四的重大停机，这是「参与」口径 [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。同一份年报的韧性调查里，40% 的受访组织说近三年遇到过人为失误造成的重大停机；在这些组织里，选「员工未遵循规程」的占 58%，比 2024 年高 10 个百分点，选「规程或流程本身有误」的占 45% [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)；两项合计覆盖 85% [[2]](https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025)。
 - **单路检修窗口的停机有三条来路**：Uptime Tier 标准写明，冗余组件或一条配电路径停下检修时，剩余路径一旦故障，关键环境面临更高的中断风险 [[5]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。沿用 [FAC-04](./04-tier-availability-math.md) 的示意参数，8 h 窗口里在役路随机故障的概率是 0.090%；在役路距上次全面核查已过 30 天时，带着隐性故障的概率是 0.819%，为前者的 9.1 倍；10 个关键操作步、每步 0.05% 的操作失误合计 0.50%。
-- **公开复盘里，检修多半是把隐患翻出来**：Google Compute Engine 2016 年 us-central1-f 断网，起因是 35 天前一次 UPS 测试让路由设备一侧的电源模块被静默禁用 [[6]](https://status.cloud.google.com/incident/compute/16017)；Wikimedia eqsin 2018 年有一个机柜的上半部分在 A 路恢复后仍未来电，35 小时后 B 路按计划检修，站点全黑 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；Azure West Europe 2023 年两台 PDU 断路器的整定值停留在热负载测试时的 160 A，设计值是 380 A [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。三家复盘的改进方向都指向同一件事：另一路停电之前先确认在役路真的健康。Azure 改为每次维护前预核断路器整定值，Google 用监控补上维护前人工巡检漏掉的电源模块状态，Wikimedia 在结论里写明重新放入流量之前先清告警（复盘的行动项一节为空）。
+- **公开复盘里，检修多半是把隐患翻出来**：Google Compute Engine 2016 年 us-central1-f 断网，起因是 35 天前一次 UPS 测试让路由设备一侧的电源模块被静默禁用 [[6]](https://status.cloud.google.com/incident/compute/16017)。Wikimedia eqsin 2018 年有一个机柜的上半部分在 A 路恢复后仍未来电，35 小时后 B 路按计划检修，站点全黑 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。Azure West Europe 2023 年两台 PDU 断路器的整定值停留在热负载测试时的 160 A，设计值是 380 A [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。三家复盘的改进方向都指向同一件事：另一路停电之前先确认在役路真的健康。Azure 改为每次维护前预核断路器整定值，Google 用监控补上维护前人工巡检漏掉的电源模块状态，Wikimedia 在结论里写明重新放入流量之前先清告警（复盘的行动项一节为空）。
 - **双人确认的价值取决于独立性**：Uptime 的 MOP 要求每步写明预期结果并签字，建议同时记录时间，双人执行时一人读 MOP 并监护、另一人核对并操作，以电流是否真的转移判定完成 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)[[10]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)；美国能源部的人因手册指出，并肩进行的同步核验做不到真正独立 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。按本篇示意参数，同场核验只把关键步失误降到原来的 1/1.8，时间和地点分开的独立核验降到 1/6.9。
 - **LOTO 保护检修人员，冗余要另防共享控制回路**：OSHA 29 CFR 1910.147 规定了从停机准备到验证隔离的六步顺序 [[12]](https://www.law.cornell.edu/cfr/text/29/1910.147)，目的是保护检修人员不被意外送电或储能释放伤害。EPO 按设计可以越过数据中心全部冗余与容错 [[13]](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)；Cologix MIN1 2026 年 8 月 6 日两套 UPS 同时收到一条遗留远程 EPO 回路的信号，55 分钟后供电恢复 [[14]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。
 
@@ -104,7 +102,7 @@ Schneider Electric 第 4 号白皮书的划分可以互相印证 [[15]](https://
 
 ### 2.2 一份 MOP 的骨架
 
-同一篇 Uptime 文章列出了 MOP 的组成 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)：基本信息（标题、说明、作者、批准人签字、日期、唯一编号、版本控制）；前提条件，即开工前要完成的动作；安全要求，包括 LOTO 及其验证；每一步写明预期结果，例如哪个告警会响、哪盏指示灯会变；每一行留出执行人签名栏，并建议记录时间；回退计划逐步写明怎样回到初始状态，放在核验步骤或 Go/No-Go 检查点之后；MOP 至少每年复审一次，基础设施变更后也要复审。Schneider 第 4 号白皮书补充了一项：每份 MOP 带一个反馈栏，记录实际执行和书面步骤之间的偏差，改进写进新版本 [[15]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8RNGL7_EN)。
+同一篇 Uptime 文章列出了 MOP 的核心组成 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)：基本信息（标题、说明、作者、批准人签字、日期、唯一编号、版本控制）、开工前的前提条件以及含 LOTO 验证的安全要求。操作正文须为每一步写明预期结果（例如哪个告警会响、哪盏指示灯会变），逐行留出执行人签名栏并建议记录时间。回退计划须放在核验步骤或 Go/No-Go 检查点之后，逐步写明如何回到初始状态；MOP 至少每年复审一次，基础设施变更后也要复审。Schneider 第 4 号白皮书补充了一项：每份 MOP 带一个反馈栏，记录实际执行和书面步骤之间的偏差，改进写进新版本 [[15]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8RNGL7_EN)。
 
 下面是一份 UPS 转外部维护旁路的 MOP 片段。动作序列取自 ABB DPA 500 外部维护旁路柜（MBC）用户手册第 6.2 节，柜内三台断路器为 UPS 输入断路器 UIB、维护旁路断路器 MBB、维护隔离断路器 MIB，由钥匙联锁控制，手册步骤中用到钥匙 A-1 与 B-1 [[16]](https://library.e.abb.com/public/4c57ded9ad3d4297b9c4b75819b8feb6/94-1100-00002852_MBC%20user%20manual_091621.pdf)。前提条件和预期结果两栏是示意写法：
 
@@ -126,7 +124,7 @@ GO/NO-GO  第 5 步实测电流与预期偏差 > 10% 或任一告警新出现 ->
 
 手册里另有一条提示值得照抄进 MOP：返回正常运行之前，UPS 要先处于旁路模式，否则开关顺序不对会损坏设备；返回序列共 9 步 [[16]](https://library.e.abb.com/public/4c57ded9ad3d4297b9c4b75819b8feb6/94-1100-00002852_MBC%20user%20manual_091621.pdf)。
 
-钥匙联锁把一部分顺序错误变成物理上做不到的事。Staco Energy 的技术说明把维护旁路的保护分成三级 [[17]](https://www.stacoenergy.com/images/staco/literature_finder/english/ups/firstlinep/white-paper/Technical%20Paper%20TP-001%20UPS.P.Pl%20MBP%20Interlocks.pdf)：第一级是 UL 认证要求的防倒送保护，防止按错顺序时把 UPS 输出电压倒送回市电（Staco 自家的电子联锁同时防止误操作损坏 UPS），但挡不住有人按错顺序切断负载；第二级是钥匙授权，只有持钥匙的人能操作，顺序仍可能错；第三级是完整的授权加顺序控制，用 Kirk 钥匙锁和其他装置让操作人只能按正确顺序走，同时防倒送和防甩负载，代价最高。验收维护旁路柜时，先问清楚它属于哪一级，MOP 里写明哪些顺序靠联锁保证、哪些只靠人。
+钥匙联锁把一部分顺序错误变成物理上做不到的事。Staco Energy 的技术说明把维护旁路的保护分成三级 [[17]](https://www.stacoenergy.com/images/staco/literature_finder/english/ups/firstlinep/white-paper/Technical%20Paper%20TP-001%20UPS.P.Pl%20MBP%20Interlocks.pdf)。第一级是 UL 认证要求的防倒送保护，防止按错顺序时把 UPS 输出电压倒送回市电（Staco 自家的电子联锁同时防止误操作损坏 UPS），但挡不住有人按错顺序切断负载。第二级是钥匙授权，只有持钥匙的人能操作，顺序仍可能错。第三级是完整的授权加顺序控制，用 Kirk 钥匙锁和其他装置让操作人只能按正确顺序走，同时防倒送和防甩负载，代价最高。验收维护旁路柜时，先问清楚它属于哪一级，MOP 里写明哪些顺序靠联锁保证、哪些只靠人。
 
 ### 2.3 以电流判定完成：跟着负载走
 
@@ -230,7 +228,7 @@ $$P_{\text{MOP}} = 1 - (1 - p)^m$$
 
 按每步 0.05%（示意），10 步 0.50%，20 步 1.00%，40 步 1.98%。步骤越多，越需要第二个人。
 
-DOE 手册区分了几种第二人核验 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。同行检查（peer-checking）是两人同时同地，在动作之前防止执行人出错；同步核验（concurrent verification）也是两人同时同地，在动作前、中、后分别确认部件状态，手册明说，由于两人并肩工作，做不到真正的独立；独立核验（independent verification）由另一个人在时间和距离上与执行动作分开，不依赖执行人的口头确认，自己去查部件状态，手册认为它发现差错的概率高于前两者。距离上分开的标准是，两人彼此听不到、看不到。
+DOE 手册区分了几种第二人核验 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。同行检查（peer-checking）是两人同时同地，在动作之前防止执行人出错。同步核验（concurrent verification）也是两人同时同地，在动作前、中、后分别确认部件状态，手册明说由于两人并肩工作，做不到真正的独立。独立核验（independent verification）由另一个人在时间和距离上与执行动作分开，不依赖执行人的口头确认，自己去查部件状态，手册认为它发现差错的概率高于前两者。距离上分开的标准是，两人彼此听不到、看不到。
 
 两个人的漏看为什么会相关？他们看同一块表、读同一份写错的步骤、共享同一个「刚才应当做对了」的预期。用 [FAC-04](./04-tier-availability-math.md) 第 4.1 节 $`\beta`$ 因子的形式描述这种依赖：核验人有比例 $`\beta`$ 的漏看与执行人同源，其余部分独立，独立漏看概率为 $`p_2`$，则：
 
@@ -324,7 +322,7 @@ Google Cloud 状态页的 #16017 事故报告 [[6]](https://status.cloud.google.
 
 整改包括：立即审计机群里同型号的全部网络设备，确认没有被禁用的电源模块；增强监控，检测电源模块被禁用的情况，补上人工巡检漏掉的部分；修改设备配置，使供电中断不再导致电源模块被禁用；让数据面在控制面故障时继续转发。前两条分别对应窗前核查的一次性清零和覆盖率提升，第三条直接消除了这一类隐性故障的来源，即把 $`\lambda_s`$ 降下来。
 
-图中另外两起：Wikimedia eqsin 2018 年那次在 [FAC-03](./03-rack-power-budget.md) 第 5.2 节有完整复盘，从 10 月 13 日 03:07 带着未清告警重新放入流量，到 10 月 14 日 14:15 B 路按计划失电，隐患至少潜伏了 35 小时 8 分钟（35.1 h；A 路恢复送电时机柜内断路器就已跳开，确切起点复盘没有写），站点离线约 130 分钟 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；IEEE 论文里的小型机房，柴发在市电中断前已经 14 天（336 h）不可用 [[20]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)，该案例没有公开机构名称，只作为机制佐证。
+图中另外两起案件也指向潜伏隐患。Wikimedia eqsin 2018 年那次在 [FAC-03](./03-rack-power-budget.md) 第 5.2 节有完整复盘：从 10 月 13 日 03:07 带着未清告警重新放入流量，到 10 月 14 日 14:15 B 路按计划失电，隐患至少潜伏了 35 小时 8 分钟（35.1 h；A 路恢复送电时机柜内断路器就已跳开，确切起点复盘未写），站点离线约 130 分钟 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。IEEE 论文里的小型机房，柴发在市电中断前已经 14 天（336 h）不可用 [[20]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)，该案例没有公开机构名称，只作为机制佐证。
 
 ### 5.3 【公开事故】Cologix MIN1，2026-08-06：共享电气间里的遗留远程 EPO 回路
 
@@ -375,18 +373,18 @@ Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事�
 
 ## 延伸阅读
 
-- 📎 [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：Wikimedia eqsin 的完整复盘，以及单路检修时按相电流与降额核对余量的方法。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：64 h 单路窗口与随机第二故障的基础算术，$`\beta`$ 因子模型的出处。
-- 📎 [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：Azure Australia East 冷机重启闭锁的完整经过。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：EOP 的手动动作要在多少分钟内完成。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享基础设施，与本篇时间上的共享互为补充。
-- 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件变更的分批与回退纪律。
-- 📎 [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](https://zyaochen.github.io/sre-runbook/09-change-management/)：软件变更的评审、灰度与冻结，可与设施 MOP 对照。
-- 📎 [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](https://zyaochen.github.io/sre-runbook/08-postmortem/)：读公开复盘时怎样区分写明的事实和推断。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
-- 📎 [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](https://zyaochen.github.io/sre-runbook/25-executable-runbooks/)：把规程做成可执行、带签字与证据的形式。
-- 📎 [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率护栏](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：软件自动化里的「过快或过广」护栏，对应设施侧的顺序联锁。
-- 📎 [OBS-05｜信号与采集｜观测系统自身的独立故障域：Dead Man's Switch 心跳、带外控制面解耦、断网逃生通道与公开监控失明复盘](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)：告警被静音或监控失明时怎样被发现，对应本篇的隐患项。
+- [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：Wikimedia eqsin 的完整复盘，以及单路检修时按相电流与降额核对余量的方法。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：64 h 单路窗口与随机第二故障的基础算术，$`\beta`$ 因子模型的出处。
+- [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：Azure Australia East 冷机重启闭锁的完整经过。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：EOP 的手动动作要在多少分钟内完成。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享基础设施，与本篇时间上的共享互为补充。
+- [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件变更的分批与回退纪律。
+- [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](https://zyaochen.github.io/sre-runbook/09-change-management/)：软件变更的评审、灰度与冻结，可与设施 MOP 对照。
+- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](https://zyaochen.github.io/sre-runbook/08-postmortem/)：读公开复盘时怎样区分写明的事实和推断。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
+- [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](https://zyaochen.github.io/sre-runbook/25-executable-runbooks/)：把规程做成可执行、带签字与证据的形式。
+- [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率护栏](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：软件自动化里的「过快或过广」护栏，对应设施侧的顺序联锁。
+- [OBS-05｜信号与采集｜观测系统自身的独立故障域：Dead Man's Switch 心跳、带外控制面解耦、断网逃生通道与公开监控失明复盘](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)：告警被静音或监控失明时怎样被发现，对应本篇的隐患项。
 
 ## 参考文献
 

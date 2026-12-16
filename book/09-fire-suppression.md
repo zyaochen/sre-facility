@@ -1,12 +1,10 @@
 # FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁
 
-> **一句话**：数据中心的火多从电源室起，UPS、电池和配电柜是主要火源；气体灭火只在密闭房间里维持约 10 分钟的抑制浓度，对锂电池热失控既不能冷却也不能阻止复燃；消防员射水前要先断掉市电、柴发和电池三路电源，OVH 斯特拉斯堡从下令断电到具备射水条件用了 92 分钟，整栋 SBG2 在这段时间里烧毁。对 SRE 来说，一栋楼就是一个可能整体消失的故障域，冗余设计要按这个前提来做。
+> 数据中心的火多从电源室起，UPS、电池和配电柜是主要火源。气体灭火只在密闭房间里维持约 10 分钟的抑制浓度，对锂电池热失控既不能冷却也不能阻止复燃；消防员射水前要先断掉市电、柴发和电池三路电源，OVH 斯特拉斯堡从下令断电到具备射水条件用了 92 分钟，整栋 SBG2 在此期间烧毁。
 >
-> 🎯 **这篇文档解决什么问题**：火灾现场有四个反直觉现象。一是火灾探测完全正常，楼照样烧光，OVH 的吸气式探测器在 15 分钟内报遍了六层楼，但楼里没有任何自动灭火系统；二是消防员到场后不能马上射水，数据中心为可用性准备的多路电源恰好是射水的障碍；三是灭火系统本身会让硬盘失效，ING 罗马尼亚的一次放气测试让主数据中心停了 10 小时；四是对锂电池用洁净气体灭火，压不住热失控，可燃气照样在密闭空间里积聚，UL 的试验里喷放 43 分钟后仍然爆燃。本篇按火源、探测、灭火、副作用四段拆开讲，再用三起公开事故逐项对照。
->
-> 使用方式：第 1 章讲火源与锂电池热失控，第 2 章讲早期烟雾探测，第 3 章讲气体与水两类灭火方式的算术和失效边界，第 4 章讲噪声、断电和整楼损毁这三种副作用；第 5 章是 OVH、Kakao、ING 三起公开事故与一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 对 SRE 而言，一栋楼就是一个可能整体消失的故障域，冗余设计要按此前提构建。本篇按火源、早期探测、气体与水两类灭火方式的算术及失效边界、噪声与断电副作用四段展开，再用 OVH、Kakao、ING 三起公开事故逐项对照。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **火源集中在电源室**：FM Global 数据中心防损规范把带电设备与线缆、UPS 电池和柴发燃油系统列为主要火源，并指出带电设备引起的火在断电之前无法彻底扑灭[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。OVH 斯特拉斯堡的火几乎同时从一间电池室和一台 UPS 起[[2]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)，SK C&C 板桥数据中心的火从地下三层电池室起[[3]](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)，Google Cloud europe-west9 的火也烧在电池室[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
 - **气体灭火有固定的有效期**：NFPA 2001 要求洁净气体在受保护高度上维持设计浓度的 85% 至少 10 分钟[[5]](https://www.nfpa.org/news-blogs-and-articles/blogs/2021/03/12/room-integrity-for-gaseous-fire-suppression-systems)，FM 据此指出气体不提供冷却、只能释放一次，锂电池可能在数小时后复燃，因此不建议用卤代烃或惰性气体保护装有锂电池 BBU 的机房[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。UL FSRI 的全尺寸试验里，8.0% 浓度的 Novec 1230 喷放 43 分钟后，积聚的电池气体在集装箱内爆燃[[6]](https://fsri.org/sites/default/files/2021-07/UL9540AInstallationDemo_Report_Final_4-12-21.pdf)。
@@ -39,7 +37,7 @@ FM 把电气故障列为数据中心最可能的起火源，本篇引用的三�
 
 ### 1.2 锂电池热失控：自己产热、自己产可燃气
 
-铅酸电池起火已经足够麻烦，锂离子电池又多了两个性质。其一，热失控一旦开始，电芯内部持续放热，相邻电芯被加热后接力失控；FM 指出机柜里装有多个 BBU 时，存在相邻 BBU 过热导致连续热失控的可能，火更大、损失更重，并且有复燃风险[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。压住外部火焰并不等于停止反应。其二，热失控会喷出大量可燃气体。Sandia 国家实验室为地下设施做的锂电池安全白皮书汇总了多项测量：排出气体含氢气、一氧化碳和烃类，各研究测得的混合气可燃下限（LFL）从 5.4% 到 15% 不等，保守取 6%；按 NFPA 1 第 52 章要求通风把可燃气浓度压在 25% LFL 以下，即 1.5%；产气总量保守取 2 L/Wh（文中说明这是 2 倍工程余量）；氟化氢（HF）产量在磷酸铁锂电池中为每 Wh 25 到 198 mg[[11]](https://www.osti.gov/servlets/purl/2432253)。
+铅酸电池起火已经足够麻烦，锂离子电池又多了两个性质。其一，热失控一旦开始，电芯内部持续放热，相邻电芯被加热后接力失控；FM 指出机柜里装有多个 BBU 时，存在相邻 BBU 过热导致连续热失控的可能，火更大、损失更重，并且有复燃风险[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。压住外部火焰并不等于停止反应。其二，热失控会喷出大量可燃气体。Sandia 国家实验室为地下设施做的锂电池安全白皮书汇总了多项测量：排出气体含氢气、一氧化碳和烃类，各研究测得的混合气可燃下限（LFL）从 5.4% 到 15% 不等，保守取 6%。按 NFPA 1 第 52 章要求，通风须把可燃气浓度压在 25% LFL 以下，即 1.5%；产气总量保守取 2 L/Wh（文中说明这是 2 倍工程余量）；氟化氢（HF）产量在磷酸铁锂电池中为每 Wh 25 到 198 mg[[11]](https://www.osti.gov/servlets/purl/2432253)。
 
 把这几个数放进机房里算一下。FM 给出的 BBU 容量算法是单电芯 Ah × V / 1000 得到 kWh，再乘以每模组电芯数和每柜模组数[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。示意参数取 3.6 V、2.5 Ah 的电芯，每模组 300 颗，每柜 6 个模组：
 
@@ -66,7 +64,7 @@ UL 9540A 是评估电池储能系统热失控火灾蔓延的测试方法，它�
 
 ![UL 9540A 按电芯、模组、单元、安装四级测热失控蔓延](assets/09-fire-suppression/fig-03.svg)
 
-对数据中心来说，这套测试的意义在于给出两组设计输入：模组级的产气速率决定电池室排风量，单元级和安装级的热通量决定柜间距、防火墙和喷淋强度。采购锂电 UPS 或 BBU 时，要的不是一张合格证书，而是这几级的测试报告本身，以及报告里的试验条件（是否带喷淋、喷水强度、柜间距）是否和自家机房一致。
+对数据中心来说，这套测试的意义在于给出两组设计输入：模组级的产气速率决定电池室排风量，单元级和安装级的热通量决定柜间距、防火墙和喷淋强度。采购锂电 UPS 或 BBU 时，只看合格证书不够，还要审查这几级的测试报告本身，以及报告里的试验条件（是否带喷淋、喷水强度、柜间距）是否和自家机房一致。
 
 ## 第 2 章 · 早期探测：在明火之前发现，但探测不等于灭火
 
@@ -157,17 +155,17 @@ BEA-RI 在 OVH 报告里引用了自己对另一起锂电池集装箱火灾的�
 
 机械硬盘的磁头偏离磁道中心不到百万分之一英寸就会出问题，声波让盘体振动，磁头偏离磁道，读写先变慢，再报错，严重时磁头划伤盘面[[19]](https://availabilitydigest.com/public_articles/1109/ing-fire-suppression-outage.pdf)。Siemens 的研究排除了压力变化和温度下降，确认气体灭火导致的存储故障来自噪声：噪声超过约 95 dB 就要考虑轻微扰动，超过 110 dB 可能导致性能明显下降；500 Hz 到 8 kHz 及以上都敏感，其中 1.6 kHz 到 8 kHz 最关键；标准喷嘴直射气流产生的远超 140 dB 的噪声可能直接损坏硬盘，但这个量级从未被系统测试过[[7]](https://www.sensecosystems.com/wp-content/uploads/2016/04/Noise-in-Datacentre-Risk-White-Paper-Rev-Sept-2015-1.pdf)。Siemens 在实际放气测试中没有观察到数据丢失或永久损坏，它的静音喷嘴在 500 Hz 到 8 kHz 范围内平均降噪 14 dB[[7]](https://www.sensecosystems.com/wp-content/uploads/2016/04/Noise-in-Datacentre-Risk-White-Paper-Rev-Sept-2015-1.pdf)。
 
-Johnson Controls 与密歇根理工大学测试了 12 块企业级硬盘，记录每块盘在 500 Hz 到 10 kHz 各三分之一倍频程里读写性能下降 50% 时的声压：平均曲线约为 110 dB，个别硬盘在 85 dB 就开始变慢；传统孔板喷嘴的声功率可超过 145 dB，稳压喷放技术约 138 dB；他们建议数据中心在硬盘位置把 500 Hz 到 10 kHz 各频段的声压控制在 110 dBZ 以下[[8]](https://www.johnsoncontrols.com/-/media/project/jci-global/johnson-controls/us-region/united-states-johnson-controls/fire-suppression/gaseous-systems-and-control-panels/documents/bts_whitepaper_impactofsoundoncomputerharddiskdrivesandriskmitigationmeasures.pdf)。
+Johnson Controls 与密歇根理工大学测试了 12 块企业级硬盘，记录每块盘在 500 Hz 到 10 kHz 各三分之一倍频程里读写性能下降 50% 时的声压：平均曲线约为 110 dB，个别硬盘在 85 dB 就开始变慢。传统孔板喷嘴的声功率可超过 145 dB，稳压喷放技术约 138 dB；他们建议数据中心在硬盘位置把 500 Hz 到 10 kHz 各频段的声压控制在 110 dBZ 以下[[8]](https://www.johnsoncontrols.com/-/media/project/jci-global/johnson-controls/us-region/united-states-johnson-controls/fire-suppression/gaseous-systems-and-control-panels/documents/bts_whitepaper_impactofsoundoncomputerharddiskdrivesandriskmitigationmeasures.pdf)。
 
 喷嘴给的是声功率级 $`L_W`$，硬盘处受到的是声压级 $`L_p`$。只算顶棚喷嘴向下半球辐射的直达声：
 
 $$L_p = L_W - 10\log_{10}(2\pi r^2)$$
 
-在 2 m 处减去 14.0 dB。145 dB 的喷嘴在 1、2、3、5、10 m 处的直达声依次为 137.0、131.0、127.5、123.0、117.0 dB，要到 22.4 m 外才降到 110 dB；138 dB 的喷嘴依次为 130.0、124.0、120.5、116.0、110.0 dB，要 10.0 m。反过来，若要在 2 m 处不超过 110 dB，喷嘴声功率不能超过 124.0 dB；按 FM 在没有硬盘数据时的缺省值 100 dB，则不能超过 114.0 dB。这个公式忽略了房间混响（会让声压更高），同时把喷嘴的声功率级直接拿来和单个三分之一倍频程的 110 dBZ 阈值比较（Johnson Controls 未说明 145 dB、138 dB 是总声级还是频带峰值，若为总声级则会高估单频带声压），所以这些数字只是数量级估算，不是下界；实际设计要按厂商声学计算方法或 FM 认证资料计算。
+在 2 m 处减去 14.0 dB。145 dB 的喷嘴在 1、2、3、5、10 m 处的直达声依次为 137.0、131.0、127.5、123.0、117.0 dB，要到 22.4 m 外才降到 110 dB；138 dB 的喷嘴依次为 130.0、124.0、120.5、116.0、110.0 dB，要 10.0 m。反过来，若要在 2 m 处不超过 110 dB，喷嘴声功率不能超过 124.0 dB；按 FM 在没有硬盘数据时的缺省值 100 dB，则不能超过 114.0 dB。这个公式忽略了房间混响（会让声压更高），同时把喷嘴的声功率级直接拿来和单个三分之一倍频程的 110 dBZ 阈值比较；Johnson Controls 未说明 145 dB、138 dB 是总声级还是频带峰值，若为总声级则会高估单频带声压。因此这些数字只是数量级估算而非下界，实际设计要按厂商声学计算方法或 FM 认证资料计算。
 
 ![145 dB 喷嘴要 22.4 m 外直达声才降到 110 dB](assets/09-fire-suppression/fig-07.svg)
 
-FM 的对策清单可以直接用于验收[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)：惰性气体用稳压阀控制出口压力；选用列入认证的降噪喷嘴，按认证资料中的喷嘴声压级和硬盘受损阈值确定最小径向距离，没有硬盘数据时取 100 dB；惰性气体喷放时间尽量放到 60 到 120 秒；没有降噪喷嘴时，增加喷嘴数量降低单嘴流量，惰性气体喷放时间放到 90 到 120 秒，小孔径喷嘴离机柜至少 2 m、大孔径至少 3 m；不用气动警笛；为容易受噪声影响的硬盘准备业务连续性方案。Availability Digest 的建议里也有一条是改用不那么敏感的硬盘或固态盘[[19]](https://availabilitydigest.com/public_articles/1109/ing-fire-suppression-outage.pdf)，SSD 没有磁头和盘片，这个机制随存储介质更替而减弱。
+FM 的对策清单可以直接用于验收[[1]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。惰性气体须用稳压阀控制出口压力，选用列入认证的降噪喷嘴，按认证资料中的喷嘴声压级和硬盘受损阈值确定最小径向距离（没有硬盘数据时取 100 dB），并将惰性气体喷放时间尽量放到 60 到 120 秒。若没有降噪喷嘴，应增加喷嘴数量降低单嘴流量，喷放时间放到 90 到 120 秒，小孔径喷嘴离机柜至少 2 m、大孔径至少 3 m；同时不用气动警笛，并为易受噪声影响的硬盘准备业务连续性方案。Availability Digest 的建议里也有一条是改用不那么敏感的硬盘或固态盘[[19]](https://availabilitydigest.com/public_articles/1109/ing-fire-suppression-outage.pdf)，SSD 没有磁头和盘片，这个机制随存储介质更替而减弱。
 
 ### 4.2 射水前要先断电，而电源偏偏断不掉
 
@@ -198,7 +196,7 @@ FM 的对策清单可以直接用于验收[[1]](https://fireprotectionsupport.nl
 - t+0（00:35）：安保值班室收到 SBG2 能源室火警，00:37 保安在能源室看到浓黑烟，00:39 疏散，t+7（00:42）报警；
 - t+15 分钟内：SBG2 所有楼层的吸气式探测器报警；
 - t+23（00:58）：全站断电指令下达（报告未写明下令方）；t+24（00:59）首批消防到场，看到能源室内有电弧，水枪待命；
-- t+38（01:13）、t+53（01:28）：OVH 人员先后停掉 SBG2 和其余三栋的备用电源；01:28 消防在 SBG2 立面部署水源，并报告火已蔓延到整个二层（法文 premier étage，即起火底层之上一层；报告第 V.2 节把这一节点记为 01:42）；01:42 有两支水枪在作业，01:49 因水量不足请求消防船支援；
+- t+38（01:13）、t+53（01:28）：OVH 人员先后停掉 SBG2 和其余三栋的备用电源；01:28 消防在 SBG2 立面部署水源，并报告火已蔓延到整个二层（法文 premier étage，起火底层之上一层；报告第 V.2 节记为 01:42）；01:42 有两支水枪在作业，01:49 因水量不足请求消防船支援；
 - t+75（01:50）：供电公司在上游变电站远程切断两路 20 kV 进线；
 - t+85（02:00）：SBG2 全面燃烧；02:14 楼内仍有电；
 - t+115（02:30）：BEA-RI 估计此时现场才电气安全，对应大规模射水开始的时刻，此时 SBG2 已全面燃烧并向相邻楼蔓延；
@@ -264,15 +262,15 @@ OVH 官方的事故页面把起火时间写为 00:47，本篇时间线统一采�
 
 ## 延伸阅读
 
-- 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：锂电 UPS 的后备时长与寿命，以及本篇第 4.2 节里电池为何是最后一个断不掉的电源。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：烟雾预警后关空调会让机房以多快的速度升温。
-- 📎 [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：另一类会整体带走一栋楼的外部灾害。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：楼、园区与可用区之间共享什么、隔多远。
-- 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：灭火系统测试与 EPO 误触这类设施变更的流程控制。
-- 📎 [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：放气噪声之外的硬盘故障率基线。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/) 与 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Google Cloud europe-west9 火灾与区域副本分布的完整讨论。
-- 📎 [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](https://zyaochen.github.io/sre-runbook/12-multi-active-cells/)：整栋楼消失后流量和数据怎样在其他故障域里接住。
-- 📎 [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：备份放在哪个故障域、恢复演练怎样算时间，整楼损毁时这些决定了数据能否找回。
+- [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：锂电 UPS 的后备时长与寿命，以及本篇第 4.2 节里电池为何是最后一个断不掉的电源。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：烟雾预警后关空调会让机房以多快的速度升温。
+- [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：另一类会整体带走一栋楼的外部灾害。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：楼、园区与可用区之间共享什么、隔多远。
+- [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：灭火系统测试与 EPO 误触这类设施变更的流程控制。
+- [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：放气噪声之外的硬盘故障率基线。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/) 与 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Google Cloud europe-west9 火灾与区域副本分布的完整讨论。
+- [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](https://zyaochen.github.io/sre-runbook/12-multi-active-cells/)：整栋楼消失后流量和数据怎样在其他故障域里接住。
+- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：备份放在哪个故障域、恢复演练怎样算时间，整楼损毁时这些决定了数据能否找回。
 
 ## 参考文献
 

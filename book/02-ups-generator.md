@@ -1,18 +1,16 @@
 # FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败
 
-> **一句话**：市电断开后，柴发自动启动、并机、分步加载只要几十秒，UPS 电池设计上留的几分钟，复盘写明是给自动接力用的，但自动接力正常时只用掉其中一小部分，余下的时间只在自动接力失败、要靠人工处置时才派上用场；本篇引用的四份公开复盘里，从失电到负载掉电只隔了 4–7 分钟，都没能在这段时间内完成接力。
+> 市电断开后，柴发自动启动、并机、分步加载只需几十秒，UPS 电池留出的几分钟在自动接力正常时只用掉一小部分，其余时间只在自动接力失败、需人工介入时派上用场。
 >
-> 🎯 **这篇文档解决什么问题**：电源侧有几类反直觉现象：按说能撑约 10 分钟的电池，4 分钟后就开始让设备掉电；同一块铅酸电池 5 分钟放完时，放出的能量只有 90 分钟放完时的 35.2%，在第 4.1 节的算例里，负载减半，时长却能拉长到约 2.6 倍；柴发按 N+1 配了台数，启动判据和并机控制却集中在一台 PLC 上，柴发本身完好，就是接不上负载；铭牌功率一样的两台柴发，一台按备用额定、一台按持续额定，能算进 Tier III 容量的出力并不一样。本篇把 UPS、电池、柴发、燃料四段拆开，给出电池时长、接力时间预算和燃料储量的算法，再用官方复盘核对每一段在哪里断开。
->
-> 使用方式：第 1 章讲 UPS 的类型与运行模式，回答断电瞬间有没有间隙；第 2 章讲电池为什么撑不到标称时间；第 3 章讲柴发的启动带载、并机控制、额定与燃料；第 4 章给可复算的电池组配置、接力预算和燃料算例；第 5 章对照 Google Cloud 2026、Azure 2026 与 2024 三份复盘，再补 AWS 2012、Cloudflare 2023、Google 2015 三起事故里与电池相关的部分。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 本篇逐段拆解 UPS 模式、电池倍率与老化、柴发并机与额定及现场燃料储量，并用多份公开事故复盘核对失电到掉电 4–7 分钟内每一环在哪里断开。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **UPS 的类型决定断电那一刻有没有间隙**：IEC 62040-3 用 AAA-BB-CC 三段描述 UPS 的输出性能，在线双变换 UPS 断电时不动任何开关，转换时间 0 ms，分类为 VFI-SS-11；后备式、在线互动式和双变换的旁路节能模式要先检测断电再切换，通常需要将近 10 ms [[1]](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TNM3Y_EN)。大于 10 kVA 的场合，双变换是最常见的类型。
 - **电池时长不等于容量除以功率**：一块 12 V 铅酸电池按恒功率 5 分钟放完时放出 349.8 Wh，90 分钟放完时放出 994.5 Wh，前者只有后者的 35.2% [[2]](https://csb-battery.com/wp-content/uploads/2024/07/CSB-Datasheet-HRL12390W-%E2%80%93-053124.pdf)。UPS 用的是放电曲线最陡的那一段，按 Peukert 形式在恒功率表上拟合，5–60 分钟区间的指数约 1.62（改用同一手册的恒流表约 1.50），比铅酸电池常被引用的 1.1–1.3 大得多，阀控 AGM 电池常被写成 1.05–1.15 [[3]](https://en.wikipedia.org/wiki/Peukert%27s_law)。电池容量低于额定的 80% 时，IEEE 450 与 1188 建议更换 [[4]](https://www.vertiv.com/globalassets/shared/ups-battery-maintenance-solutions-ebook-chapter-1-4-0.pdf)；环境温度每升高 8–10 ℃，使用寿命约减半 [[5]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-A5AJXY_EN)。
 - **柴发自动带载按秒计，多台并机很难保证在 10 秒内完成**：NFPA 110 的 Level 1、Type 10 要求 10 秒内由备用电源带上全部应急负载，其中通常有 1–3 秒是防误启动的确认延时 [[6]](https://techcomm.rehlko.com/techcomm/pdf/Rehlko_G26-27__Understanding_NFPA%20110_WP.pdf)。Cummins 的白皮书指出，10 秒不够让多台机组完成启动、同步和合闸 [[7]](https://mart.cummins.com/imagelibrary/data/assetfiles/0056567.pdf)；ISO 8528-5 按平均有效压力把加载分成最多六步 [[8]](https://mart.cummins.com/imagelibrary/data/assetfiles/0058623.pdf)。本篇的示意时间线是确认 3 s、启动 10 s、并机 5 s、分 4 步各 5 s，共 38 s。
 - **额定与燃料决定柴发能跑多久**：Uptime 的 Tier 标准把现场发电视为数据中心的主电源，要求 Tier III、IV 的柴发在 N 负载下连续运行时数不受限，基本额定机组按 ISO 8528-1 降到 70% 才算无限时长，各级都要求 12 小时现场储油 [[9]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。按 Cat 3516 规格书给出的油耗，10 MW 负载在 8 台柴发上跑 12 小时需要 31,721 L，约 3.2 万升 [[10]](https://emc.cat.com/pubdirect.ashx?media_string_id=SS-9599243-1000006026-062.pdf)。
-- **公开事故里，电池时长与控制逻辑一起失守**：Google Cloud 2026 年 europe-west2-b 的 PLC 因欠压传感接在断开的断路器上游，没有给柴发发启动命令，约 5 分钟的 UPS 电池放完后整个机房掉电 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)；Azure 2026 年 West US 的柴发启动了，控制系统却没把负载转过去，电池撑了几分钟 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)；Azure 2024 年 South Central US 有一个机房模块在转柴发途中出现 UPS 电池故障，负载直接掉了 [[13]](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0)。Uptime 的年度分析也写道，很多停机发生在 UPS 或柴发没有响应电网扰动的时候 [[14]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。
+- **公开事故里，电池时长与控制逻辑一起失守**：Google Cloud 2026 年 europe-west2-b 的 PLC 因欠压传感接在断开的断路器上游，没有给柴发发启动命令，约 5 分钟的 UPS 电池放完后整个机房掉电 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。Azure 2026 年 West US 的柴发正常启动，控制系统却没把负载转过去，电池撑了几分钟 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)。Azure 2024 年 South Central US 有一个机房模块在转柴发途中出现 UPS 电池故障，负载直接掉了 [[13]](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0)。Uptime 的年度分析也指出，不少停机发生在 UPS 或柴发未能响应电网扰动的时候 [[14]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。
 
 本篇落在全书电力连续性维度的时间轴上：FAC-01 画出了供电链的拓扑，本篇回答市电断开后负载靠什么撑、能撑多久、接力在哪一步会断。机柜配电与断路器留给 FAC-03，Tier 等级与组合可用性留给 FAC-04。另外三个维度在这里各有一个接口：制冷设备通常不在 UPS 后面，柴发接上之前机房已经开始升温，热时间常数见 FAC-08；锂电池热失控与灭火属于物理故障域，见 FAC-09；电池与柴发的定期测试、维护期间的风险暴露，作业流程见 FAC-12。
 
@@ -69,7 +67,7 @@ UPS 被当作保护设备，它自己的失效容易被忽略。Azure 2023 年 9
 
 1.9 秒在供电侧很短，在服务侧却足以让主机重启。这次事件后续的影响主要来自主机启动环节的 BIOS 缺陷，属于软件与固件范畴；对本篇的意义在于，UPS 与 STS 之间的切换逻辑是一个独立的失效来源，它与电池是否充足无关。
 
-对 SRE 来说，UPS 的工作状态可以从 SNMP 读到。RFC 1628 定义的 UPS-MIB 里，`upsOutputSource` 给出当前输出来自哪里，取值包括 `normal(3)`、`bypass(4)`、`battery(5)`；`upsSecondsOnBattery` 给出切到电池以后经过的秒数；`upsEstimatedMinutesRemaining` 给出按当前负载估算的剩余分钟数，市电正常时它表示「如果现在断电」能撑多久 [[16]](https://www.rfc-editor.org/rfc/rfc1628)。
+对 SRE 来说，UPS 的工作状态可以从 SNMP 读到。RFC 1628 定义的 UPS-MIB 中，`upsOutputSource` 给出当前输出源，取值包括 `normal(3)`、`bypass(4)`、`battery(5)`。`upsSecondsOnBattery` 记录切到电池后经过的秒数；`upsEstimatedMinutesRemaining` 按当前负载估算剩余分钟数，市电正常时它表示「如果现在断电」能撑多久 [[16]](https://www.rfc-editor.org/rfc/rfc1628)。
 
 ```bash
 # poll one UPS through the standard UPS-MIB (RFC 1628); community and host from env
@@ -183,7 +181,7 @@ Cummins Power Topic #5590 对控制结构的意见很明确：依赖一台主控
 
 ![启动与并机集中在一处控制，N+1 台柴发就共用一个单点](assets/02-ups-generator/fig-06.svg)
 
-这张图里标红的三处，在公开复盘里都出过问题：AWS 2011 年 EU West 的一台 PLC 没有把一部分发电机并网，复盘的初步判断是它检测到的一次大接地故障让它没能完成任务，当时仍在与供应商确认 [[22]](https://aws.amazon.com/message/2329B7/)，FAC-01 第 5.2 节有完整经过；Google Cloud 2026 年 europe-west2-b 的主备 PLC 运行同一套逻辑、共用同一组上游电压传感，两台都判断市电正常 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)；Azure 2026 年 West US 的柴发按设计启动了，控制系统里的级联故障阻止了负载自动转到柴发 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)。后两起见第 5 章。
+这张图里标红的三处，在公开复盘里都出过问题。AWS 2011 年 EU West 的一台 PLC 没有把一部分发电机并网，复盘的初步判断是它检测到的一次大接地故障让它没能完成任务，当时仍在与供应商确认 [[22]](https://aws.amazon.com/message/2329B7/)（完整经过见 FAC-01 第 5.2 节）。Google Cloud 2026 年 europe-west2-b 的主备 PLC 运行同一套逻辑、共用同一组上游电压传感，两台都判断市电正常 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。Azure 2026 年 West US 的柴发按设计启动，但控制系统里的级联故障阻止了负载自动转到柴发 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)。后两起见第 5 章。
 
 Cummins 也给出了兜底：关键场合要有预先写好的手动操作序列，让值守人员能手动启动机组、发起同步、合上并机断路器；手动模式下保护功能仍然有效，机组与母线相位不一致时控制器不会让断路器合闸 [[7]](https://mart.cummins.com/imagelibrary/data/assetfiles/0056567.pdf)。手动序列能否在 UPS 电池放完之前做完，是第 4.2 节要算的事。
 
@@ -275,7 +273,7 @@ $$P_{\text{block}} = \frac{P_{\text{DC}}}{n_{\text{string}} \cdot n_{\text{block
     Google europe-west2 2026 (06:53 -> 07:00): 7 min
 ```
 
-这些数字是复盘时间戳之差，口径并不完全相同：AWS 2012 是第二次市电失去到服务器开始掉电 [[20]](https://aws.amazon.com/message/67457/)；Cloudflare 2023 是约 11:40 的接地故障到 Cloudflare 自己的路由器离线，复盘写的是电池在约 4 分钟后开始失效，接地故障时刻与电池时长都出自复盘注明未获运营商确认的推测一节 [[17]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)；Azure 2026 是变压器故障到用户开始受影响 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)；Google 2026 是电力扰动到影响开始 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。共同点是，四起事故都没有在 4–7 分钟内完成接力；AWS 2012、Cloudflare 2023 与 Google 2026 的复盘写到了现场人员在这段时间里的处置，Azure 2026 的复盘没有写。
+这些数字是复盘时间戳之差，口径并不完全相同。AWS 2012 是第二次市电失去到服务器开始掉电 [[20]](https://aws.amazon.com/message/67457/)。Cloudflare 2023 是约 11:40 的接地故障到 Cloudflare 路由器离线，复盘写的是电池在约 4 分钟后开始失效，接地故障时刻与电池时长均出自注明未获运营商确认的推测一节 [[17]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Azure 2026 是变压器故障到用户开始受影响 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)，Google 2026 是电力扰动到影响开始 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。共同点是，四起事故都没有在 4–7 分钟内完成接力；AWS 2012、Cloudflare 2023 与 Google 2026 的复盘写到了现场人员在这段时间里的处置，Azure 2026 的复盘没有写。
 
 AWS 2012 与 Google 2026 两份复盘的整改项都落在同一件事上：让人工处置在电池时长之内可完成。AWS 2012 年扩大了现场 7×24 工程人员，确保必要时能在 UPS 放完之前手动切到发电机 [[20]](https://aws.amazon.com/message/67457/)；Google 2026 年更新了应急操作规程，加入在 UPS 电池时长内手动恢复市电、手动重启柴发、手动转换到其他市电的步骤，并要求现场团队每个班次演练两次 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。把这些整改反过来读，就是一条可检查的要求：人工接力的实测时长，要短于电池在老化状态下的时长，第 6 章 Runbook 把它列为一项。
 
@@ -385,15 +383,15 @@ AWS 2012 年 us-east-1 与 Cloudflare 2023 年 PDX-04 的完整经过见 FAC-01 
 
 ## 延伸阅读
 
-- 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：本篇第 5.4 节两起事故的完整经过，以及 ECO 模式效率、STS 转换时间与 ITI 曲线。
-- 📎 [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：柴发分步加载以后，负载怎样落到机柜回路上，断路器的持续降额怎样计算。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：第 3.4 节 Tier 对柴发和燃料的要求，放回完整的等级定义里。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：UPS 只保 IT 负载时，柴发接上之前冷机停转的那几十秒到几分钟里机房升温多少。
-- 📎 [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：第 2.2 节锂电 UPS 的热失控与 UL 9540A 测试结果怎样用于防火设计。
-- 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：第 5.1 节单路维护状态下的风险，以及柴发测试、电池更换的作业流程。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：主备 PLC 共用传感器这类共因故障，在软件系统里的对应物。
-- 📎 [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从使用方角度看第 5 章的设施事故，单可用区负载怎样分担风险。
-- 📎 [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：第 5.1 节和第 5.4 节里，非正常断电后存储恢复慢、最近写入数据丢失的数据侧机制。
+- [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：本篇第 5.4 节两起事故的完整经过，以及 ECO 模式效率、STS 转换时间与 ITI 曲线。
+- [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：柴发分步加载以后，负载怎样落到机柜回路上，断路器的持续降额怎样计算。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：第 3.4 节 Tier 对柴发和燃料的要求，放回完整的等级定义里。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：UPS 只保 IT 负载时，柴发接上之前冷机停转的那几十秒到几分钟里机房升温多少。
+- [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：第 2.2 节锂电 UPS 的热失控与 UL 9540A 测试结果怎样用于防火设计。
+- [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：第 5.1 节单路维护状态下的风险，以及柴发测试、电池更换的作业流程。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：主备 PLC 共用传感器这类共因故障，在软件系统里的对应物。
+- [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从使用方角度看第 5 章的设施事故，单可用区负载怎样分担风险。
+- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：第 5.1 节和第 5.4 节里，非正常断电后存储恢复慢、最近写入数据丢失的数据侧机制。
 
 ## 参考文献
 

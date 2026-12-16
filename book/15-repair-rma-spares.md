@@ -1,12 +1,10 @@
 # FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间
 
-> **一句话**：一台机器因硬件故障离开资源池多久，是七段时间之和：检测、判定、隔离、工单、更换或 RMA、验证、回池。换件本身往往只要一小时，长的是排队和等件；有现场备件时，坏件返修在途多少天都不占机器，没有备件时，补货周期直接叠进离池时间。备件池按补货周期内的泊松需求定，按平均值备货，44.1% 的补货周期会缺货；判定环节的误报和「没找到问题」会把需求抬高，同批次失效能让按平均故障率备的池子几天内见底。
+> 一台机器因硬件故障离开资源池多久，取决于检测、判定、隔离、工单、更换或 RMA、验证与回池七段时间之和。换件本身往往只需一小时，拉长周期的是排队和等件：有现场备件时返修在途不占机器，缺件时补货周期直接叠进离池时间。
 >
-> 🎯 **这篇文档解决什么问题**：线上常见四个反直觉现象。第一，告警多不等于维修多：Meta 统计的主板告警，每 100 条里有 32.0 条在复查时被判为误报，最后只有 5.2 条变成维修工单。第二，判为误报放回生产的机器并不安全：因过热信号被判误报的服务器，30% 在 30 天内再次报出同一信号；送回厂商的硬盘，厂商检测不出问题的比例可以到 43%。第三，按补货周期内的平均坏件数备货，10 万块盘、AFR 1.5%、补货 14 天时只有 55.9% 的概率不缺货，要 99% 得备 76 块。第四，小站点的备件比例反而高：同样 99% 的满足率，2,000 块盘的单站要备 0.20%，10 万块盘集中一池只要 0.076%。
->
-> 使用方式：第 1 章讲故障判定，包括告警漏斗、先软后硬的升级阶梯、瞬态故障与没找到问题（NFF）；第 2 章按时间拆开隔离、工单、更换、验证每一段，并用 Little 定律算在修台数；第 3 章用泊松模型算备件池，讨论补货周期、机群规模、集中与分散和模型失效的条件；第 4 章比较原地修、整机换和弃用不修三种做法的成本落点；第 5 章用 Wikimedia 的三起事件和 Cloudflare 的一起事件说明闭环卡在哪一段，另有一个批次失效耗尽备件池的示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月，算例由 `calc/15.py` 复算。
+> 备件池按补货周期内的泊松需求定，误报和「没找到问题」（NFF）会抬高实际拉下率，同批次失效则可能在几天内耗尽按平均故障率配置的库存。文中公开资料核对于 2026 年 12 月，算例由 `calc/15.py` 复算。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **多数告警在有人动手之前就结束了**：Meta 2017 年两周的主板告警里，自动修复系统 FBAR 修好 38.6%，判为误报 32.0%，转给下一级 18.5%；下一级用固件更新和重装系统又修好其中 45.6%，最终只有约 5% 成为维修工单 [[1]](https://research.facebook.com/publications/hardware-remediation-at-scale/)。Microsoft 的 Autopilot 只给机器三种处置：重启、重装、更换，按机器近期的维修历史逐级升级 [[2]](https://doi.org/10.1145/1243418.1243426)。
 - **离池时间里最长的是等**：Barroso 等写道，大规模机群可以把技术员的工作安排成每天巡检一遍待修机器，在修复时延可接受的前提下提高修复速率 [[3]](https://doi.org/10.2200/S00874ED3V01Y201809CAC046)；Autopilot 的技术员每一到两周巡检一次，把坏机换成备机 [[2]](https://doi.org/10.1145/1243418.1243426)。按本篇的示意参数，有现场备件时一台机器离池 29 小时，没有备件、等返修件到货时是 77 小时。
@@ -68,7 +66,7 @@ Azure 2020 年在 OSDI 发表的 Narya 把这条阶梯往前推了一步：在�
 
 ### 1.3 瞬态故障：排空以后信号就消失
 
-FBAR 那 32.0% 的误报，Meta 进一步查了 [[1]](https://research.facebook.com/publications/hardware-remediation-at-scale/)。很多误报是只在重载下出现的故障：机器被排空、不再接生产负载，故障信号随之消失，FBAR 复查时看不到，就按误报关闭，把机器放回生产，过不久故障再次出现。论文的典型例子是 PROCHOT，一个本来用于指示处理器或内存过热并触发降频的信号，论文推测，导热材料随时间老化的机器在重载时会触发它。被判为误报的 PROCHOT 机器，30% 在 30 天内再次检测到 PROCHOT。内存可纠正与不可纠正错误、网络 CRC 错误也有同样的特点。
+FBAR 那 32.0% 的误报，Meta 进一步查了 [[1]](https://research.facebook.com/publications/hardware-remediation-at-scale/)。其中一类常见误报其实是只在重载下出现的故障：机器被排空、不再接生产负载，故障信号随之消失，FBAR 复查时看不到，就按误报关闭，把机器放回生产，过不久故障再次出现。论文的典型例子是 PROCHOT，一个本来用于指示处理器或内存过热并触发降频的信号，论文推测，导热材料随时间老化的机器在重载时会触发它。被判为误报的 PROCHOT 机器，30% 在 30 天内再次检测到 PROCHOT。内存可纠正与不可纠正错误、网络 CRC 错误也有同样的特点。
 
 Meta 的办法是在修复流程里加压复现：用 CoreMark、stream-scaling、MPrime、stressapptest、SPEC CPU2006 和 iperf3 制造合成负载。256 GB 内存的机器，stressapptest 在 3 小时内能复现全部已检测到的内存错误，内存越大需要的时间越长；iperf3 能复现全部 CRC 错误；PROCHOT 只能复现约 65%，因为并非所有 PROCHOT 都由重载引起 [[1]](https://research.facebook.com/publications/hardware-remediation-at-scale/)。论文还提到一个检测手段本身的副作用：事件写入系统事件日志（SEL）会触发系统管理中断，期间除一个核外所有处理器核暂停，所以他们正在把内存可纠正错误的监控改用 EDAC。
 
@@ -76,9 +74,9 @@ Microsoft 的 Vishwanath 与 Nagappan 在 SoCC 2010 分析了 10 万台以上服
 
 ### 1.4 没找到问题（NFF）
 
-NFF 指拉下来送修或送测的部件，检测下来没有故障。硬盘有三组公开数字：Schroeder 与 Gibson 在 FAST 2007 写道，一家硬盘厂商报告，客户退回的盘有 43% 找不到问题 [[4]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；Pinheiro 等在同年的 FAST 论文里引用 Elerath 与 Shah 的研究，用户现场判为失效的盘返厂后有 15%–60% 没有缺陷，Hughes 等对 3,477 块盘的研究里有 20%–30% 属于 no problem found [[5]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。
+NFF 指拉下来送修或送测的部件，检测下来没有故障。硬盘有三组公开数字：Schroeder 与 Gibson 在 FAST 2007 写道，一家硬盘厂商报告，客户退回的盘有 43% 找不到问题 [[4]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。Pinheiro 等在同年的 FAST 论文里引用 Elerath 与 Shah 的研究，用户现场判为失效的盘返厂后有 15%–60% 没有缺陷；Hughes 等对 3,477 块盘的研究里，也有 20%–30% 属于 no problem found [[5]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。
 
-两篇论文给出的原因相同：用户和厂商对坏盘的定义不同。用户常按读完所有扇区、看是否有操作超时来判，阈值怎么定决定了结果，很多站点抱着宁可错换的心态，测试比这更严 [[4]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。Pinheiro 等还指出，失效有时是盘、控制器、线缆的组合问题，一块在某个用户环境里失效的盘，换个测试环境可能完全正常；他们也见过测试仪一直放行、在现场却每次都失效的盘，所以那篇论文把失效定义为「作为维修流程的一部分被换下」[[5]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。
+两篇论文给出的原因相同：用户和厂商对坏盘的定义不同。用户常按读完所有扇区、看是否有操作超时来判，阈值怎么定决定了结果，部分站点出于宁可错换的策略，测试比这更严 [[4]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。Pinheiro 等还指出，失效有时是盘、控制器、线缆的组合问题，一块在某个用户环境里失效的盘，换个测试环境可能完全正常；他们也见过测试仪一直放行、在现场却每次都失效的盘，所以那篇论文把失效定义为「作为维修流程的一部分被换下」[[5]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。
 
 NFF 对备件池的影响可以直接算出来。备件按拉下来的件数消耗，不按真正坏了的件数：
 
@@ -164,7 +162,7 @@ Autopilot 的状态机里有一个 Probation 状态：维修动作完成后，�
 
 ### 2.5 在修的机器有多少台
 
-在修台数可以用 Little 定律算：系统中的平均数量等于平均到达率乘以每个对象在系统中的平均停留时间，这个关系与到达和服务时间的分布无关 [[17]](https://en.wikipedia.org/wiki/Little%27s_law)。以 1 万台服务器、每年 8% 的服务器出现至少一次硬件事件为例（8% 来自 Vishwanath 与 Nagappan 的统计 [[9]](https://doi.org/10.1145/1807128.1807161)，这里按每台每年最多进一次维修近似，重复故障会让实际数字更高）：
+在修台数可以用 Little 定律算：系统中的平均数量等于平均到达率乘以每个对象在系统中的平均停留时间，这个关系与到达和服务时间的分布无关 [[17]](https://en.wikipedia.org/wiki/Little%27s_law)。以 1 万台服务器、每年 8% 的服务器出现至少一次硬件事件为例，其中 8% 取自 Vishwanath 与 Nagappan 的统计 [[9]](https://doi.org/10.1145/1807128.1807161)，此处按每台每年最多进一次维修近似（重复故障会让实际数字更高）：
 
 ```text
 == 4. Machines in the repair pipeline (Little's law), illustrative 10,000 servers, AFR 8%
@@ -377,7 +375,7 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 
 以下为按机制构造的示意场景，数字为算例。
 
-一个 10 万块盘的机群按第 3.2 节的参数备了 76 块，满足率 99%。其中 2 万块是同一季度采购的同一型号。上线第三年，这个型号的失效率变成每年 47.2%，与 Backblaze 那批 Seagate 3TB 盘 2014 年的数字相同 [[20]](https://www.backblaze.com/blog/3tb-hard-drive-failure/)。每天的需求从 4.11 块变成 29.15 块，76 块 2.6 天用完，RMA 补货要 14 天。看板上的全机群 AFR 只是从 1.5% 升到 10.6%（推断：$`(80{,}000 \times 1.5\% + 20{,}000 \times 47.2\%) / 100{,}000`$），而备件池的缺口在第三天就出现了。
+一个 10 万块盘的机群按第 3.2 节的参数备了 76 块，满足率 99%。其中 2 万块是同一季度采购的同一型号。上线第三年，这个型号的失效率变成每年 47.2%，与 Backblaze 那批 Seagate 3TB 盘 2014 年的数字相同 [[20]](https://www.backblaze.com/blog/3tb-hard-drive-failure/)。每天的需求从 4.11 块变成 29.15 块，76 块 2.6 天用完，RMA 补货要 14 天。看板上的全机群 AFR 仅从 1.5% 升到 10.6%，即按推断式 $`(80{,}000 \times 1.5\% + 20{,}000 \times 47.2\%) / 100{,}000`$ 折算的均值，而备件池的缺口在第三天就出现了。
 
 真实事件里，一次性坏件多于现场库存的例子见 Cloudflare 2023 年 11 月的 PDX-04 事故：设施恢复供电、逐路合闸时发现 Cloudflare 机柜的断路器有故障，坏掉的数量超过了设施现场的库存，只能另行调货；复盘写明不清楚这些断路器是被接地故障或随后的浪涌损坏，还是断电前就已损坏、断电后才被发现，直到 22:48（UTC）才更换完毕、恢复两路市电 [[21]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。完整经过见 [FAC-01](./01-power-chain.md) 第 5.3 节。
 
@@ -392,8 +390,8 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 - [ ] **重复故障机器单独处理**：同一台机器 14 天内第二次进入维修，标记为重复故障，换整机而不是再修一次；累计维修达到 3 次或机龄超过 5 年，进入退役评估 [[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)。
 - [ ] **隔离前做容量预检**：自动排空之前计算剩余容量，剩余容量低于服务的 N+1 时停止自动排空、转人工；Kubernetes 节点用 `kubectl drain <node> --ignore-daemonsets --delete-emptydir-data`，并确认相关工作负载都设置了 PodDisruptionBudget [[12]](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)。
 - [ ] **自动工单设认领时限**：监控自动创建的硬件工单超过 24 小时无人认领，自动升级到值班；同一团队名下同时有 2 张以上未处理的硬件工单时，提高优先级，避免 Cloud VPS 那样的问题叠加 [[14]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。
-- [ ] **故障日志随工单附上**：建工单时自动采集 `ipmi-sel`（或带外口的 `racadm getsel`）和 RAID 控制器的事件日志（如 `megacli -AdpEventLog -GetEvents -f events.log -aALL`）[[15]]，盘类故障再附 `smartctl -x /dev/sdX`、`nvme smart-log /dev/nvmeX` 的输出(https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)；缺日志时 RMA 难以发起，见第 5.3 节。
-- [ ] **同型号横向性能比较**：计数器全为 0 但服务指标异常的机器，用相同参数对比同批机器，例如 `fio --name=randread --rw=randread --direct=1 --ioengine=libaio --bs=8k --numjobs=16 --size=1G --runtime=600 --group_reporting`；低于同批中位数 70% 时按硬件退化处理，即使没有任何告警（pc1008 是 58.0%）[[25]](https://phabricator.wikimedia.org/T247787)。
+- [ ] **故障日志随工单附上**：建工单时自动采集 `ipmi-sel`（或带外口 `racadm getsel`）和 RAID 控制器事件日志，例如 `megacli -AdpEventLog -GetEvents -f events.log -aALL` [[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)。盘类故障再附 `smartctl -x /dev/sdX` 与 `nvme smart-log /dev/nvmeX` 输出；缺日志时 RMA 难以发起，见第 5.3 节。
+- [ ] **同型号横向性能比较**：计数器全为 0 但服务指标异常的机器，用相同参数对比同批机器，例如 `fio --name=randread --rw=randread --direct=1 --ioengine=libaio --bs=8k --numjobs=16 --size=1G --runtime=600 --group_reporting`。结果低于同批中位数 70% 时按硬件退化处理，即使没有任何告警（pc1008 是 58.0%）[[25]](https://phabricator.wikimedia.org/T247787)。
 - [ ] **在修台数与离池时间**：每天计算进入维修的台数乘以平均在修天数；在修台数超过服务冗余余量的一半时，把巡检从每天一次改为每班一次，或临时启用整机换。
 - [ ] **统计 NFF 率**：每月统计拉下送修件中自测或厂商判为无故障的比例；超过 20% 时收紧判定条件或加复测，备件计算一律用拉下率 = 真实 AFR ÷（1 − NFF），例如 43% 时为 1.75 倍 [[4]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。
 - [ ] **备件水位按泊松分位数**：每种部件按 $`\lambda = N \times \text{拉下率} \times L / 365`$ 计算 99% 分位数作为目标库存；当前库存低于目标时触发补货，低于 λ 时升级处理，例如 10 万块盘、1.5%、14 天时目标 76 块、λ 为 57.53。
@@ -402,18 +400,18 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 
 ## 延伸阅读
 
-- 📎 [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：本篇 AFR 与每日期望失效数的出处。
-- 📎 [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：批次问题在上线前能拦住多少，返修件回池前的固件基线核对。
-- 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：带外管理与固件升级，Cyborg 一级的软件修复手段。
-- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 机群的备机比例，与本篇的备件算术同源。
-- 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：Cloudflare PDX-04 事故的完整经过。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
-- 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：维护窗口与现场操作的风险。
-- 📎 [SYS-20｜AI 系统｜异构调度与万卡节点 SRE：DRA/MIG、DCGM 遥测、Xid/ECC 自愈、降频与静默损坏](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)：GPU 节点的故障判定与自愈软件。
-- 📎 [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率护栏](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：自动修复的速率护栏与爆炸半径。
-- 📎 [DATA-18｜AI 数据底座｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：换盘之后的重建带宽与重建窗口。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
-- 📎 [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：Little 定律与排队论的通用讨论。
+- [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：本篇 AFR 与每日期望失效数的出处。
+- [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：批次问题在上线前能拦住多少，返修件回池前的固件基线核对。
+- [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：带外管理与固件升级，Cyborg 一级的软件修复手段。
+- [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 机群的备机比例，与本篇的备件算术同源。
+- [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：Cloudflare PDX-04 事故的完整经过。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
+- [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：维护窗口与现场操作的风险。
+- [SYS-20｜AI 系统｜异构调度与万卡节点 SRE：DRA/MIG、DCGM 遥测、Xid/ECC 自愈、降频与静默损坏](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)：GPU 节点的故障判定与自愈软件。
+- [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率护栏](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：自动修复的速率护栏与爆炸半径。
+- [DATA-18｜AI 数据底座｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：换盘之后的重建带宽与重建窗口。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
+- [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：Little 定律与排队论的通用讨论。
 
 ## 参考文献
 

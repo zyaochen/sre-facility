@@ -1,18 +1,16 @@
 # FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑
 
-> **一句话**：电能从中压进线走到处理器，要经过七层变换与开关；冗余拓扑决定某一层坏掉以后剩下的容量够不够，而负载率、维护状态和两路之间共用的设备，决定这份冗余在出事那一刻是否还在。
+> 电能从中压进线走到处理器，需经过七层变换与开关。冗余拓扑决定某一层失效后剩余容量是否足够，而常态负载率、维护状态与两路之间的共用设备，决定这份冗余在故障瞬间是否真实在场。
 >
-> 🎯 **这篇文档解决什么问题**：设施侧有几类反直觉现象：2N 两路各带 60% 负载，看起来都在额定以内，失去一路后幸存的一路要扛 120%；服务器两根电源线分别插在 A、B 两路，A 路计划停电时服务器照样掉电，原因是 B 路那颗 PSU 早就坏了，或者两根线插在了同一路；UPS 开 ECO 模式能多出 2–5 个点效率，代价是负载平时直接挂在市电上；两路市电和 10 台柴发同时在场，按复盘的推测，一次变压器接地故障触发的保护动作把它们一起带走。本篇把供电链逐层拆开，给出每种冗余拓扑的负载上限和退化方式，再把隐藏单点和三起公开事故对上号。
->
-> 使用方式：第 1 章逐层讲供电链每一级的作用和典型电压；第 2 章讲 N、N+1、2N、2(N+1)、分布式冗余与块冗余的负载上限和维护退化；第 3 章讲双路供电的隐藏单点；第 4 章给可复算的剩余容量、效率链和组合可用性算例；第 5 章对照 AWS 2012、AWS 2011、Cloudflare 2023 三起有官方复盘的事故和一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 本篇逐层拆解供电链，给出 N、N+1、2N、2(N+1)、分布式冗余与块冗余的负载上限和退化路径，排查双路供电中的隐藏单点，并用三起有官方复盘的公开事故验证每层边界。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **供电链至少有七层，每层都有自己的电压和失效方式**：市电在变电站从 110 kV 以上降到中压（通常低于 50 kV），再在园区或楼内降到 1,000 V 以下的低压，经 UPS、配电单元送到机柜 [[1]](https://doi.org/10.1007/978-3-031-01761-2_4)。中压取值按地区分两套，IEC 60038 的 Series I 有 10、20、35 kV，北美的 Series II 有 12.47、13.8、34.5 kV [[2]](https://www.sis.se/api/document/preview/569923/)；低压在北美多为 480/277 V，在欧洲和多数地区为 400/230 V [[3]](https://download.se.com/files?p_Doc_Ref=SPD_NRAN-6CN8PK_EN)。机柜内部，OCP Open Rack V3 的电源架输出标称 51 V 直流 [[4]](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)，服务器里再降到 12 V，最后由板上稳压器供给处理器 [[5]](https://www.ti.com/lit/pdf/ssztdb4)。
 - **链路效率是各级效率的乘积，LBNL 2008 年的「典型」链路约 60.8%，Barroso 等 2019 年列出的市售先进设备链路约 84.9%**：LBNL 2008 年给出的典型交流链路是 UPS 85%、变压器 98%、PSU 73%，相乘约 61% [[6]](https://datacenters.lbl.gov/sites/default/files/DC%20Power%20Demo_2008.pdf)；Barroso 等 2019 年给出的交流链路是 97%、97%、94%、96% 四级，相乘约 85% [[1]](https://doi.org/10.1007/978-3-031-01761-2_4)。同样输出 1,000 kW，按这两条链路折算，前者的链路输入是 1644 kW，后者是 1178 kW（不含上游变压器和冷却）；两组数据的分级口径不同，见第 4 章。
 - **冗余越深，单元的常态负载上限越低**：N+1 并联时每个模块的上限是 $`N/(N+1)`$，Schneider WP 75 的 240 kW 算例里 2×240 kW 是 50%、5×60 kW 是 80% [[7]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)；2N 每路不超过 50%，三路分布式冗余每路不超过 66.7%，2(N+1) 在 N=1 时每个模块常态只带 25%。维护期间这些余量会先被用掉，Uptime Institute 的 Tier 标准明确写了维护时风险升高 [[8]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。
 - **双路供电在三处汇合成单点**：上游共用的开关柜或变压器、给单电源设备用的 STS、已坏未告警或处于休眠的那颗 PSU。Tier 标准指出，在关键电源路径上为单电源设备装 STS 的拓扑很可能同时通不过容错和可并行维护两项检验 [[8]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)；Dell 服务器的 hot spare 功能会让一颗 PSU 休眠，由另一颗承担 100% 负载 [[9]](https://www.dell.com/support/manuals/en-us/poweredge-r740xd/per740xd_ism_pub/hot-spare-feature?guid=guid-2a62986e-cda9-448b-b972-390e1f408be2&lang=en-us)。
-- **公开事故里出问题的多是切换与保护环节**：AWS 2012 年 us-east-1 一个机房的发电机各自未能输出稳定电压，约 7% 的区域内 EC2 实例掉电 [[10]](https://aws.amazon.com/message/67457/)；AWS 2011 年 EU West 一台 PLC 没有把部分发电机并上，AWS 当时判断原因是它检测到了接地故障 [[11]](https://aws.amazon.com/message/2329B7/)；Cloudflare 2023 年 PDX-04 的复盘推测，一次接地故障让保护动作停掉了全部柴发（这段写在复盘的推测一节，运营商未确认），按说能撑约 10 分钟的电池 4 分钟后开始失效 [[12]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Uptime 的年度调查也显示，现场配电问题一直是造成严重停机最常见的原因 [[13]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。
+- **公开事故里出问题的多是切换与保护环节**：AWS 2012 年 us-east-1 一个机房的发电机各自未能输出稳定电压，约 7% 的区域内 EC2 实例掉电 [[10]](https://aws.amazon.com/message/67457/)。AWS 2011 年 EU West 一台 PLC 没有把部分发电机并上，AWS 当时判断原因是它检测到了接地故障 [[11]](https://aws.amazon.com/message/2329B7/)。Cloudflare 2023 年 PDX-04 的复盘推测，一次接地故障触发保护停掉了全部柴发（该节注明运营商未确认），按说能撑约 10 分钟的电池 4 分钟后开始失效 [[12]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Uptime 的年度调查也显示，现场配电问题一直是造成严重停机最常见的原因 [[13]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。
 
 本篇是全书电力连续性维度的起点：它画出供电链的地图，并给出冗余拓扑的负载算术。UPS 后备分钟数和柴发带载留给 FAC-02，机柜三相与断路器留给 FAC-03，Tier 等级与组合可用性留给 FAC-04。另外三个维度在这里只露出接口：两路共用的开关柜和变压器属于物理故障域（FAC-11），PSU 故障率和更换周期属于硬件可靠性（FAC-13、FAC-15），制冷设备是否接在 UPS 后面决定了热余量能撑多久（FAC-08）。
 
@@ -53,7 +51,7 @@ Uptime Institute 的 Tier 标准对市电的定位值得一提：它把现场发
 
 Barroso 等把 UPS 的作用拆成三件事：内含一个在市电与发电机之间选择输入的转换开关；带储能，桥接从市电失去到发电机可用之间的时间；对输入电力做调理，去掉电压尖峰、跌落和谐波 [[1]](https://doi.org/10.1007/978-3-031-01761-2_4)。传统做法是双变换：输入交流先整流成直流，挂在接有电池组的内部直流母线上，再逆变回交流送往 PDU。市电失去时直流母线由电池维持，输出不中断。他们也指出，传统双变换结构可能把流经功率的 15% 变成热，而较新的设计在较宽的负载范围内能做到 96–98%。
 
-很多双变换 UPS 提供 ECO 模式（各厂商叫法不同）。Schneider WP 157 对比了两种运行方式：在线模式下 UPS 持续用逆变器重新生成输出电压，市电扰动时不需要换路径；ECO 模式下负载平时走旁路，直接由市电供电，逆变器处于待命状态，市电一旦异常才切换到逆变器 [[15]](https://www.facilitiesnet.com/whitepapers/pdfs/apc_022812.pdf)。旁路路径的效率通常是 98%–99%，UPS 本身在线效率是 94%–97%，所以 ECO 能多出 2–5 个点的 UPS 效率；折算到整个数据中心，能耗下降 2–4%。
+主流双变换 UPS 通常提供 ECO 模式（各厂商叫法不同）。Schneider WP 157 对比了两种运行方式：在线模式下 UPS 持续用逆变器重新生成输出电压，市电扰动时不需要换路径；ECO 模式下负载平时走旁路，直接由市电供电，逆变器处于待命状态，市电一旦异常才切换到逆变器 [[15]](https://www.facilitiesnet.com/whitepapers/pdfs/apc_022812.pdf)。旁路路径的效率通常是 98%–99%，UPS 本身在线效率是 94%–97%，所以 ECO 能多出 2–5 个点的 UPS 效率；折算到整个数据中心，能耗下降 2–4%。
 
 ![ECO 模式多出 2–5 个点效率，代价是负载平时直连市电](assets/01-power-chain/fig-03.svg)
 
@@ -119,7 +117,7 @@ $$\rho_{\max} = \frac{N}{N+r}$$
 
 $$\rho_{\max} = \frac{k-1}{k}$$
 
-三套时是 66.7%，四套时是 75%。比 2N 的 50% 高，省下的是 UPS 模块数量。WP 75 列出的代价也很具体：设计依赖 STS 正常工作，STS 本身是单点且失效模式复杂；大型装置里 UPS、STS、PDU 数量多，要让各套系统负载均衡、并且随时清楚哪套系统在给哪些负载供电，管理难度大；运行模式和模式之间的转换很多，很难把每种模式在故障条件下都测一遍。
+三套时是 66.7%，四套时是 75%。比 2N 的 50% 高，省下的是 UPS 模块数量。WP 75 列出的代价也很具体：设计依赖 STS 正常工作，STS 本身是单点且失效模式复杂；大型装置里 UPS、STS、PDU 数量多，要让各套系统负载均衡、并且随时清楚哪套系统在给哪些负载供电，管理难度大；运行模式及模式间的转换组合繁多，很难把每种模式在故障条件下都测一遍。
 
 最后一条对 SRE 尤其重要。三路分布式冗余的均衡是靠人维护的：三路都随着新机柜上架爬到 70%，每路离 100% 还有 30 个点，看起来余量充足；失去一路时，它的负载按接线关系分到另外两路，按均分估算每路是 105%。如果接线不均，某一路分到的会更多。
 
@@ -149,7 +147,7 @@ $$\rho_{\max} = \frac{k-1}{k}$$
 
 第三种情况来自节能功能。Dell PowerEdge 服务器的 hot spare 功能开启后，冗余 PSU 中的一颗进入休眠，活动 PSU 承担 100% 的系统负载以获得更高效率；按默认设置，当活动 PSU 的负载超过其额定功率的 50% 时，休眠的那颗被唤醒，负载降到 20% 以下时它再次休眠（阈值可在 iDRAC 中配置） [[9]](https://www.dell.com/support/manuals/en-us/poweredge-r740xd/per740xd_ism_pub/hot-spare-feature?guid=guid-2a62986e-cda9-448b-b972-390e1f408be2&lang=en-us)。按第 1 章的 80 PLUS Titanium 认证门槛（只规定 10%、20%、50%、100% 四个负载点的最低效率，不是实测曲线），一台 400 W 的服务器配两颗 800 W PSU（示意），均流时每颗只在 25% 负载，介于 20% 点（94%）和 50% 点（96%）之间；hot spare 让活动 PSU 工作在 50%，正好落在效率峰值附近 [[18]](https://www.clearesult.com/80plus/80plus-psu-ratings-explained)。这是一个合理的节能设计，对配电监控的影响在于：机柜 PDU 的 A、B 两侧读数会长期一高一低，单看任何一侧都在额定以内，第 4 章会算出这种不均流怎样掩盖了单路失电后的超载。
 
-检测手段在 BMC 上。DMTF Redfish 的 PowerSupply 模型里有 `LineInputStatus` 属性，取值为 `Normal`、`LossOfInput`（线路输入无电）和 `OutOfRange`（输入电压或电流超出正常范围），资源位于 `/redfish/v1/Chassis/{ChassisId}/PowerSubsystem/PowerSupplies/{PowerSupplyId}`，对应的 Metrics 资源提供 `InputPowerWatts` 和 `OutputPowerWatts` [[19]](https://github.com/DMTF/Redfish-Publications/blob/main/json-schema/PowerSupply.v1_8_0.json)。巡检时要找的是三类服务器：任一 PSU 的 `Status.Health` 不为 OK；任一 PSU 的 `LineInputStatus` 为 `LossOfInput`；两颗 PSU 的输入功率长期严重不对称且未启用 hot spare。
+检测手段在 BMC 上。DMTF Redfish 的 PowerSupply 模型提供 `LineInputStatus` 属性，取值为 `Normal`、`LossOfInput`（线路输入无电）和 `OutOfRange`（输入电压或电流越界）。该资源位于 `/redfish/v1/Chassis/{ChassisId}/PowerSubsystem/PowerSupplies/{PowerSupplyId}`，配套的 Metrics 资源提供 `InputPowerWatts` 与 `OutputPowerWatts` [[19]](https://github.com/DMTF/Redfish-Publications/blob/main/json-schema/PowerSupply.v1_8_0.json)。巡检时重点筛查三类服务器：任一 PSU 的 `Status.Health` 不为 OK；任一 PSU 的 `LineInputStatus` 为 `LossOfInput`；两颗 PSU 输入功率长期不对称且未启用 hot spare。
 
 一次巡检的请求形态如下，BMC 地址与账号由环境变量提供：
 
@@ -262,7 +260,7 @@ $$\eta_{\text{chain}} = \prod_i \eta_i, \qquad P_{\text{in}} = \frac{P_{\text{ou
     eco-mode swap saves 24 kW of input per 1,000 kW delivered
 ```
 
-脚本按原始各级数值重算，结果与两份文献的取整值一致（60.8% 对 61%，79.4% 对 79%，84.6% 对 85%，84.9% 对 85%，89.4% 对 89%）。带 eco-mode 字样的几行是示意：把 Barroso 交流链里的 UPS 从 97% 换成 WP 157 给出的旁路效率上限 99%，链路效率从 84.9% 到 86.7%，送 1,000 kW 到芯片时输入从 1178 kW 降到 1154 kW，少取 24 kW。
+脚本按原始各级数值重算，结果与两份文献的取整值一致：60.8% 对 61%，79.4% 对 79%，84.6% 对 85%，84.9% 对 85%，89.4% 对 89%。带 eco-mode 字样的几行是示意：把 Barroso 交流链里的 UPS 从 97% 换成 WP 157 给出的旁路效率上限 99%，链路效率从 84.9% 到 86.7%，送 1,000 kW 到芯片时输入从 1178 kW 降到 1154 kW，少取 24 kW。
 
 两个口径要注意。第一，LBNL 的三级不含 VR，Barroso 的四级含 VR，两者的 61% 与 85% 不是同一口径，若把 VR 也算进 LBNL 的链路，差距还会更大。第二，每级效率随负载率变化。第 2 章的冗余拓扑让 UPS 常态只带 25%–80%，第 3.1 节示意例子里的 PSU 在双路均流下只在 25% 负载，实际链路效率取决于这些设备在各自效率曲线上的位置。WP 75 也提醒，轻载 UPS 的效率通常低于接近满载的 UPS，具体数值因厂商而异 [[7]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。冗余和效率在这里正面冲突，PUE 的口径与测量见 FAC-05 和 FAC-20。
 
@@ -351,16 +349,16 @@ Cloudflare 自己的教训落在软件侧：它测试过另外两个设施整体
 
 ## 延伸阅读
 
-- 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：本篇三起事故里电池时长与发电机切换的细节，以及 UPS 后备时间如何覆盖柴发启动、同步与转换。
-- 📎 [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：第 3.4 节与第 4.1 节机柜两侧读数之和的检查，加上持续负载降额和跳闸曲线以后怎样算。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：Tier 等级的完整定义、Tier 与可用性百分比的关系、共因失效对并联可用性的折扣。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：第 3.3 节列出的共用变压器、开关柜和控制器，怎样落进故障域清单。
-- 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：第 2.5 节维护期间冗余退化的作业流程控制。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：第 1.5 节 48 V 电源架和更高电压直流母线在高密机柜里的演进。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：第 4.3 节串并联公式在软件系统中的用法，以及相关故障怎样让冗余失效。
-- 📎 [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从使用方角度看第 5 章这类设施事故，多可用区与多区域怎样分担风险。
-- 📎 [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：当第 4.1 节的单路负载接近额定时，用功率封顶控制环兜底。
-- 📎 [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：第 1.5 节 VRM 之后，处理器侧电源异常在单机上的表现与检测。
+- [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：本篇三起事故里电池时长与发电机切换的细节，以及 UPS 后备时间如何覆盖柴发启动、同步与转换。
+- [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：第 3.4 节与第 4.1 节机柜两侧读数之和的检查，加上持续负载降额和跳闸曲线以后怎样算。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：Tier 等级的完整定义、Tier 与可用性百分比的关系、共因失效对并联可用性的折扣。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：第 3.3 节列出的共用变压器、开关柜和控制器，怎样落进故障域清单。
+- [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：第 2.5 节维护期间冗余退化的作业流程控制。
+- [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：第 1.5 节 48 V 电源架和更高电压直流母线在高密机柜里的演进。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：第 4.3 节串并联公式在软件系统中的用法，以及相关故障怎样让冗余失效。
+- [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从使用方角度看第 5 章这类设施事故，多可用区与多区域怎样分担风险。
+- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：当第 4.1 节的单路负载接近额定时，用功率封顶控制环兜底。
+- [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：第 1.5 节 VRM 之后，处理器侧电源异常在单机上的表现与检测。
 
 ## 参考文献
 

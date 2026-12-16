@@ -1,12 +1,10 @@
 # FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径
 
-> **一句话**：风冷机房的制冷瓶颈往往不在总冷量不够，而在冷风没进服务器就走旁通回了空调、热排风又从空 U 位和通道尾端回流到机柜顶部；这两条短路叠加服务器风扇的三次方功耗曲线，既让局部进风越过 ASHRAE 允许上限触发降频或关机，又让盲目调高送风温度反过来推高整座机房的总电耗。
+> 风冷机房的制冷瓶颈往往不在总冷量不足，而在冷风未进服务器便经旁通返回空调、热排风又从空 U 位和通道尾端回流至机柜顶部。这两条气流短路叠加服务器风扇的三次方功耗曲线，既会让局部进风越过 ASHRAE 允许上限触发降频，也会让盲目提温反过来推高整座机房的总电耗。
 >
-> 🎯 **这篇文档解决什么问题**：线上与设施交界处有四类反直觉现象：机房总冷量充裕、空调回风只有 24 ℃，机柜顶部服务器却报进风 33 ℃ 过热降频；做了冷通道封闭，却因迁就通道外 24 ℃ 巡检室温压低送风，全年 PUE 从 1.84 恶化到 1.98；把冷通道从 25 ℃ 提到 32 ℃，PUE 数字往下降，电费账单上的总输入功率却多出上百千瓦；两座硬件相近的机房分别报 PUE 1.10 与 1.40，拆开电表才发现前者只圈了机房白空间。
->
-> 使用方式：第 1 章拆解 CRAC/CRAH 风路、冷热通道封闭与气流指标；第 2 章核对 ASHRAE TC 9.9 第 5 版（2021）温湿度包络、海拔降额与 BMC 遥测；第 3 章给出显热风量、旁通放大、回流温升与风扇三次方定律算术；第 4 章拆解 PUE 的 Category 0–3 口径、pPUE 边界与轻载失真；第 5 章复盘 Prineville、AWS 东京、Azure East US 2 三起公开事故与高密混插示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 本篇拆解 CRAC/CRAH 风路、冷热通道封闭、ASHRAE 第 5 版温湿度包络、显热风量与三次方算术及 PUE 测量口径，并用三起公开事故核对失效边界。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **冷量够不够看冷机，热点出不出看气流短路**：未封闭架空地板常漏掉 25%–50% 冷风（旁通），封闭系统可压到 3%–10% [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。空 U 位不装盲板会让热排风翻回进风侧（回流）：APC 实测装上盲板后，最热服务器进风从 35 ℃ 降到 23 ℃（降幅 12 ℃），混布机房降幅也在 2.8–8.3 ℃ [[5]](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)。
 - **冷通道封闭与热通道封闭的差距出在未封闭工作区**：不限室温时两者能效相同；一旦把人员常驻的未封闭区限在 24 ℃，Schneider WP 135 的 700 kW 算例显示冷通道封闭被迫把送风压到 10 ℃、自然冷却归 0 小时、PUE 升至 1.98，而热通道封闭维持 24 ℃ 送风、拿到 5,319 小时自然冷却、PUE 降至 1.69，省下 43% 年度制冷电费 [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。
@@ -56,7 +54,7 @@
 
 - **场景 1（不限大厅温度，IT 进风设为 27 ℃）**：CACS 与 HACS 均获 6,218 小时自然冷却，PUE 同为 1.65；但 CACS 大厅升至 41 ℃（WBGT 28 ℃，逼近 OSHA 连续作业上限 30 ℃），大厅内独立存储与人员难以承受。
 - **场景 2（未封闭区限温 27 ℃）**：HACS 维持 27 ℃ 送风、PUE 1.65；CACS 为把排入大厅的热风压回 27 ℃，被迫把送风降到 13 ℃，自然冷却缩至 2,075 小时，PUE 升至 1.86。
-- **场景 3（未封闭区维持 24 ℃ 标准舒适室温）**：CACS 被迫把送风压到 10 ℃、冷冻水压到 2.4 ℃，自然冷却跌至 0 小时，PUE 恶化到 1.98（比未封闭基线多耗 8% 电）；HACS 维持 24 ℃ 送风与大厅温度（热通道内 38 ℃ 偶入检修符合 OSHA 轮休限值），获 5,319 小时自然冷却，PUE 降至 1.69，比 CACS 省下 43% 年度制冷电费、降低 15% 年化 PUE。
+- **场景 3（未封闭区维持 24 ℃ 标准舒适室温）**：CACS 被迫把送风压到 10 ℃、冷冻水压到 2.4 ℃，自然冷却跌至 0 小时，PUE 恶化到 1.98（比未封闭基线多耗 8% 电）。HACS 维持 24 ℃ 送风与大厅温度（热通道 38 ℃ 偶入检修合乎 OSHA 轮休限值），获 5,319 小时自然冷却，PUE 降至 1.69，比 CACS 省下 43% 年度制冷电费、降低 15% 年化 PUE。
 
 ![工作区限温 24 ℃ 时，热通道封闭省制冷电费 43%](assets/05-air-cooling-airflow/fig-02.svg)
 
@@ -113,7 +111,7 @@ ASHRAE TC 9.9 第 5 版（2021）将风冷环境拆成两层包络 [[1]](https:/
 
 ### 2.3 海拔降额：稀薄空气削弱质量流量
 
-带走热量靠的是空气质量流量，而定速风扇推动的是体积流量。海拔超过 900 m（上限 3,050 m）后，ASHRAE 对最大允许干球温度做线性降额：A1/A2 每升高 300 m 下调 1 ℃，A3 每 175 m 下调 1 ℃，A4 每 125 m 下调 1 ℃，H1 每 500 m 下调 1 ℃ [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。按 `calc/05.py` 复算，10 kW 机柜（温升 12 ℃）在海平面需 2,488 m³/h（1,464 CFM）；到海拔 1,500 m 空气密度降至 1.036 kg/m³，需风量 2,880 m³/h，A1、A3、H1 允许上限分别降为 30.0 ℃、36.6 ℃、23.8 ℃；到 2,400 m 需 3,152 m³/h，A1 允许上限正好降到 27.0 ℃，H1 降到 22.0 ℃。
+带走热量靠的是空气质量流量，而定速风扇推动的是体积流量。海拔超过 900 m（上限 3,050 m）后，ASHRAE 对最大允许干球温度做线性降额：A1/A2 每升高 300 m 下调 1 ℃，A3 每 175 m 下调 1 ℃，A4 每 125 m 下调 1 ℃，H1 每 500 m 下调 1 ℃ [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。按 `calc/05.py` 复算，10 kW 机柜（温升 12 ℃）海平面需 2,488 m³/h（1,464 CFM）。到海拔 1,500 m 空气密度降至 1.036 kg/m³，需风量 2,880 m³/h，A1、A3、H1 允许上限分别降为 30.0 ℃、36.6 ℃、23.8 ℃；到 2,400 m 需 3,152 m³/h，A1 允许上限降到 27.0 ℃，H1 降到 22.0 ℃。
 
 ### 2.4 从服务器侧直接读进风与转速：Redfish 与 IPMI
 
@@ -157,7 +155,7 @@ ipmitool -I lanplus -H "$BMC" -U "$BMC_USER" -P "$BMC_PASS" sdr type Fan
 
 $$Q = \frac{P}{\rho \cdot c_p \cdot \Delta T}$$
 
-海平面干空气取 $`\rho = 1.20\ \text{kg/m}^3`$、$`c_p = 1.005\ \text{kJ/(kg}\cdot\text{K)}`$，则 $`\rho c_p = 1.206\ \text{kJ/(m}^3\cdot\text{K)}`$。$`P`$ 取 kW、$`\Delta T`$ 取 ℃ 时，$`Q`$ 为 $`\text{m}^3/\text{s}`$（乘 3,600 得 $`\text{m}^3/\text{h}`$，乘 2,118.88 得 CFM）。例如 $`\Delta T = 14\ \text{℃}`$ 时约需 125.5 CFM/kW，与 Schneider WP 156 采用的 125 CFM/kW 一致 [[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)（注：WP 156 脚注 3 误把摄氏换算印成 `0.176 * ΔT(C) * CFM`，量纲复算应为 `0.569 * ΔT(C) * CFM`）。
+海平面干空气取 $`\rho = 1.20\ \text{kg/m}^3`$、$`c_p = 1.005\ \text{kJ/(kg}\cdot\text{K)}`$，则 $`\rho c_p = 1.206\ \text{kJ/(m}^3\cdot\text{K)}`$。$`P`$ 取 kW、$`\Delta T`$ 取 ℃ 时，$`Q`$ 为 $`\text{m}^3/\text{s}`$，乘 3,600 得 $`\text{m}^3/\text{h}`$、乘 2,118.88 得 CFM。例如 $`\Delta T = 14\ \text{℃}`$ 时约需 125.5 CFM/kW，与 Schneider WP 156 采用的 125 CFM/kW 一致 [[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)。WP 156 脚注 3 误把摄氏换算印成 `0.176 * ΔT(C) * CFM`，量纲复算应为 `0.569 * ΔT(C) * CFM`。
 
 ```text
 == 1. Sensible heat airflow equation Q = P / (rho * cp * delta_T)
@@ -178,7 +176,7 @@ $$Q = \frac{P}{\rho \cdot c_p \cdot \Delta T}$$
 
 $$Q_{\text{supply}} = \frac{Q_{\text{IT}}}{1 - \beta}, \qquad T_{\text{ret}} = T_{\text{sup}} + (1 - \beta)\,\Delta T_{\text{IT}}, \qquad \frac{P_{\text{CRAH\_fan}}}{P_{\text{CRAH\_fan},0}} = \frac{1}{(1 - \beta)^3}$$
 
-以 10 kW 机柜（$`\Delta T_{\text{IT}} = 12\ \text{℃}`$、$`Q_{\text{IT}} = 2{,}488\ \text{m}^3/\text{h}`$、$`T_{\text{sup}} = 20\ \text{℃}`$，示意）复算：
+以 10 kW 示意机柜为例，取 $`\Delta T_{\text{IT}} = 12\ \text{℃}`$、$`Q_{\text{IT}} = 2{,}488\ \text{m}^3/\text{h}`$、$`T_{\text{sup}} = 20\ \text{℃}`$，复算如下：
 
 ```text
 == 3. Bypass fraction beta amplification (illustrative: 10 kW rack @ dT=12 C, T_sup=20 C)
@@ -192,7 +190,7 @@ $$Q_{\text{supply}} = \frac{Q_{\text{IT}}}{1 - \beta}, \qquad T_{\text{ret}} = T
 
 ![旁通占一半时送风翻倍，空调风机功耗升至 8 倍](assets/05-air-cooling-airflow/fig-04.svg)
 
-严密封闭（$`\beta = 5\%`$）只需 1.05× 风量（2,618 m³/h）、风机功 1.17×；未封闭 40% 旁通（WP 135 基线）需 1.67× 风量（4,146 m³/h）、风机功 4.63×；漏掉一半风（50%）需 2.00× 风量（4,975 m³/h）、风机功达 8.00×；PG&E 改造前均值 2.72×（$`\beta \approx 63.2\%`$，约 6,766 m³/h）理论风机倍率约 20.1×，压回 1.20× 后风量削减 55.9%，按三次方定律风机功可降约 91%（1.20 是 PG&E 算法估计的可达值；PG&E 2007 报告实测的 75% 风机节电对应约 37% 的风量削减，两者不是同一组数据） [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
+严密封闭（$`\beta = 5\%`$）只需 1.05× 风量（2,618 m³/h）、风机功 1.17×；未封闭 40% 旁通（WP 135 基线）需 1.67× 风量（4,146 m³/h）、风机功 4.63×；漏掉一半风（50%）需 2.00× 风量（4,975 m³/h）、风机功达 8.00×。PG&E 改造前均值 2.72×（$`\beta \approx 63.2\%`$，约 6,766 m³/h），理论风机倍率约 20.1×；压回 1.20× 后风量削减 55.9%，按三次方定律风机功可降约 91%。这里 1.20 是 PG&E 算法估计的可达值，而 PG&E 2007 报告实测的 75% 风机节电对应约 37% 的风量削减，两者分属不同数据组 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
 
 ### 3.3 回流温升算术：为什么提温 4 ℃ 就让机柜顶部越过 32 ℃
 
@@ -226,7 +224,7 @@ $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \lef
 
 进风从 25 ℃ 升至约 32.8 ℃ 使风扇提速 30%（$`1.30\times`$）时，风扇功耗增至 $`1.30^3 = 2.197`$ 倍（+119.7%）[[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)。Moss 与 Bean 在 WP 138 中实测主流重负载机型从 17 ℃ 升至 35 ℃ 整机功耗增加超 80 W，而锁死风扇转速时测得的整机功耗温漂不到 0.9 W/℃（原文推测来自半导体漏电）；联测表明 IT 加制冷的总电耗最低点落在 24–27 ℃，超过 29 ℃ 后未封闭列间系统的制冷电耗本身也因大风量而反转上升 [[10]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。Dell 白皮书同样确认服务器风扇在约 24 ℃ 触及最低转速平台 [[11]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。
 
-`calc/05.py` 第 6 节对 1,000 台 2U 服务器（20 ℃ 非风扇负载 480.0 W、漏电 0.9 W/℃；≤25 ℃ 风扇 40% 占空比耗电 20.0 W，>25 ℃ 每度 +5% 占空比按三次方计功；制冷 $`\text{COP} = 3.2 + 0.12\,(T_{\text{in}} - 18)`$；配电损耗 10%，示意）复算如下：
+`calc/05.py` 第 6 节对 1,000 台 2U 示意服务器做复算：20 ℃ 非风扇负载 480.0 W、漏电 0.9 W/℃；≤25 ℃ 风扇 40% 占空比耗电 20.0 W，>25 ℃ 每度 +5% 占空比按三次方计功；制冷 $`\text{COP} = 3.2 + 0.12\,(T_{\text{in}} - 18)`$，配电损耗 10%。结果如下：
 
 ```text
 == 6. Fan affinity laws and 1,000-server facility trade-off (illustrative)
@@ -243,7 +241,7 @@ $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \lef
 
 ![进风超 25 ℃ 后机房总功耗反弹，PUE 却还在降](assets/05-air-cooling-airflow/fig-06.svg)
 
-18–25 ℃ 区间内园区总输入功率从 703.7 kW 降到最低点 679.8 kW；越过 25 ℃ 升到 32 ℃ 时，单机风扇涨到 131.8 W，IT 电表涨到 622.6 kW，连制冷功率也反弹到 127.6 kW，园区总输入升至 812.5 kW（比 25 ℃ 多耗 132.7 kW）；35 ℃ 更升至 931.1 kW。然而 PUE 却从 25 ℃ 的 1.348 一路「改善」到 32 ℃ 的 1.305、35 ℃ 的 1.291——因为服务器风扇算在 PUE 分母 $`E_{\text{IT}}`$ 里。检验提温是否真省电，只能看同业务吞吐下的园区总输入功率。
+18–25 ℃ 区间内园区总输入功率从 703.7 kW 降到最低点 679.8 kW；越过 25 ℃ 升到 32 ℃ 时，单机风扇涨到 131.8 W，IT 电表涨到 622.6 kW，连制冷功率也反弹到 127.6 kW，园区总输入升至 812.5 kW（比 25 ℃ 多耗 132.7 kW）；35 ℃ 更升至 931.1 kW。然而 PUE 却从 25 ℃ 的 1.348 一路「改善」到 32 ℃ 的 1.305、35 ℃ 的 1.291，原因是服务器风扇算在 PUE 分母 $`E_{\text{IT}}`$ 里。检验提温是否真省电，只能看同业务吞吐下的园区总输入功率。
 
 ## 第 4 章 · PUE 的定义、测量口径（Category 0–3）与常见失真
 
@@ -255,10 +253,10 @@ PUE 定义为数据中心总设施能耗与 IT 设备能耗之比 [[12]](https:/
 
 $$\text{PUE} = \frac{E_{\text{total}}}{E_{\text{IT}}} = 1 + \frac{E_{\text{cooling}} + E_{\text{power\_loss}} + E_{\text{misc}}}{E_{\text{IT}}}$$
 
-分子包含 IT 用电之外的全部冷站、末端风机、变压器与 UPS/PDU 损耗、照明安防与 BMS。由于配电与制冷损耗恒正，PUE 理论下限为 1.0（向 The Green Grid 正式报告时小于 1.0 的申报会被自动驳回）[[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；余热回收外供另走 ERE 指标 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，厂区自发可再生能源与市电同取源权重 1.0，均不得扣减分子；混用天然气或区域冷源时按源能源权重折算（美国口径：电力 1.0、天然气 0.31、燃油 0.30、区域冷冻水 0.31、蒸汽 0.43；跨地区比较用全球协调口径，天然气与燃油 0.35、区域冷冻水与蒸汽 0.4）[[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf) [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。
+分子包含 IT 用电之外的全部冷站、末端风机、变压器与 UPS/PDU 损耗、照明安防与 BMS。由于配电与制冷损耗恒正，PUE 理论下限为 1.0（向 The Green Grid 正式报告时小于 1.0 的申报会被自动驳回）[[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。余热回收外供另走 ERE 指标 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，厂区自发可再生能源与市电同取源权重 1.0，均不得扣减分子。混用天然气或区域冷源时按源能源权重折算：美国口径为电力 1.0、天然气 0.31、燃油 0.30、区域冷冻水 0.31、蒸汽 0.43；跨地区比较采用全球协调口径，天然气与燃油 0.35、区域冷冻水与蒸汽 0.4 [[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf) [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。
 
 行业水位可对照两条公开基线：
-- **全球广泛样本**：Uptime Institute 2026 年调查（$`n = 644`$）行业平均年化 PUE 为 1.52（2007 年 2.50 → 2014 年 1.65 → 2020 年后停滞在 1.52–1.59，27% 受访者仍在运维超 15 年老机房；大型旗舰中心均值 1.45）[[15]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)。
+- **全球广泛样本**：Uptime Institute 2026 年调查（$`n = 644`$）行业平均年化 PUE 为 1.52，2007 年 2.50 降至 2014 年 1.65 后停滞在 1.52–1.59，27% 受访者仍在运维超 15 年老机房，大型旗舰中心均值 1.45 [[15]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)。
 - **超大规模自建机群**：Google 2025 年全球大型数据中心滚动 12 个月综合 PUE 为 1.09，非 IT 额外开销（0.09 对 Uptime 2025 年均值 1.54 的 0.54）低约 83% [[16]](https://datacenters.google/efficiency/)。
 
 ### 4.2 四个测量等级（Category 0–3）：电表装在哪一级
@@ -276,7 +274,7 @@ $$\text{PUE} = \frac{E_{\text{total}}}{E_{\text{IT}}} = 1 + \frac{E_{\text{cooli
 
 ### 4.3 局部 pPUE 边界与轻载固定损耗
 
-另一类常见失真是把只圈住模块化箱体或机房白空间的局部 PUE（`pPUE`）当全站 PUE 报出，漏掉室外冷站与中压配电损耗 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；ISO/IEC 30134-2:2026 对此及混用建筑 `mPUE` 做了严格界定 [[14]](https://www.iso.org/standard/30134-2)。用 `calc/05.py` 第 7 节对同一座示意机房（IT 入口年均 1,000.0 kW；支路损耗 20.0 kW 使 PDU 输出为 1,020.0 kW；PDU 损耗 31.5 kW 使 UPS 输出为 1,051.5 kW；UPS 与中压损耗 69.3 kW；末端风机 45.0 kW + 集中冷站 215.0 kW = 260.0 kW；照明 BMS 19.2 kW；年均总表 1,400.0 kW，夏季峰值总表 1,540.0 kW）对账：
+另一类常见失真是把只圈住模块化箱体或机房白空间的局部 PUE（`pPUE`）当全站 PUE 报出，漏掉室外冷站与中压配电损耗 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；ISO/IEC 30134-2:2026 对此及混用建筑 `mPUE` 做了严格界定 [[14]](https://www.iso.org/standard/30134-2)。用 `calc/05.py` 第 7 节对同一座示意机房对账：IT 入口年均 1,000.0 kW，支路损耗 20.0 kW 使 PDU 输出 1,020.0 kW，PDU 损耗 31.5 kW 使 UPS 输出 1,051.5 kW，UPS 与中压损耗 69.3 kW。制冷侧末端风机 45.0 kW 加集中冷站 215.0 kW 合计 260.0 kW，照明与 BMS 19.2 kW；年均总表 1,400.0 kW，夏季峰值总表 1,540.0 kW。结果如下：
 
 ```text
 == 7. PUE measurement categories & part-load curve (illustrative 1,000 kW IT facility)
@@ -343,17 +341,17 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 
 ## 延伸阅读
 
-- 📎 [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：本篇 CRAH 盘管上游的冷冻水系统、湿球温度边界，以及 2022 年伦敦热浪与冷机掉电重启事故。
-- 📎 [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：当单柜功率越过第 3.1 节 20–30 kW 风冷经济边界后，冷板与浸没液冷怎样接管芯片散热。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：第 5.2、5.3 节 AHU 全部停机后，机房升温有多快、蓄冷罐能撑几分钟、该按什么顺序关机。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：第 5.2 节共用 AHU PLC 与第 5.3 节供电振荡传导到制冷，在可用区故障域建模里怎样刻画。
-- 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：第 2.4 节 Redfish 温度与风扇遥测在大规模机群中的采集架构、BMC 固件调速曲线缺陷与升级管控。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：AI 训练与推理机柜怎样重塑风液混合散热比例与机房改造边界。
-- 📎 [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：第 4 章 PUE 之外的水耗指标 WUE（蒸发冷却的节电与耗水权衡）、范围二碳核算与电网需求响应。
-- 📎 [CTL-01｜控制论底座｜反馈回路解剖：传感、控制器与执行器，时延、增益、死区与迟滞](https://zyaochen.github.io/sre-control/01-feedback-loop-anatomy/)：第 5.1 节相邻 AHU 风阀打架与第 5.3 节 UPS 高增益振荡背后的反馈控制原理。
-- 📎 [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：第 5.4 节局部热点触发单机热降频后，在同步分布式训练中怎样拖慢整个作业。
-- 📎 [OBS-18｜AI 遥测与成本｜万卡硬件与通信遥测：DCGM SM 有效利用率、毫秒级功率/PFC 微突发高频采样与训练慢节点（Straggler）定位](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：如何把机柜进风温度、风扇占空比与 GPU 降频原因码关联起来定位慢节点。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：电源瞬态打停制冷、PLC 卡死阻断人工排风这类跨系统共因失效的分析方法。
+- [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：本篇 CRAH 盘管上游的冷冻水系统、湿球温度边界，以及 2022 年伦敦热浪与冷机掉电重启事故。
+- [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：当单柜功率越过第 3.1 节 20–30 kW 风冷经济边界后，冷板与浸没液冷怎样接管芯片散热。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：第 5.2、5.3 节 AHU 全部停机后，机房升温有多快、蓄冷罐能撑几分钟、该按什么顺序关机。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：第 5.2 节共用 AHU PLC 与第 5.3 节供电振荡传导到制冷，在可用区故障域建模里怎样刻画。
+- [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：第 2.4 节 Redfish 温度与风扇遥测在大规模机群中的采集架构、BMC 固件调速曲线缺陷与升级管控。
+- [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：AI 训练与推理机柜怎样重塑风液混合散热比例与机房改造边界。
+- [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：第 4 章 PUE 之外的水耗指标 WUE（蒸发冷却的节电与耗水权衡）、范围二碳核算与电网需求响应。
+- [CTL-01｜控制论底座｜反馈回路解剖：传感、控制器与执行器，时延、增益、死区与迟滞](https://zyaochen.github.io/sre-control/01-feedback-loop-anatomy/)：第 5.1 节相邻 AHU 风阀打架与第 5.3 节 UPS 高增益振荡背后的反馈控制原理。
+- [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：第 5.4 节局部热点触发单机热降频后，在同步分布式训练中怎样拖慢整个作业。
+- [OBS-18｜AI 遥测与成本｜万卡硬件与通信遥测：DCGM SM 有效利用率、毫秒级功率/PFC 微突发高频采样与训练慢节点（Straggler）定位](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：如何把机柜进风温度、风扇占空比与 GPU 降频原因码关联起来定位慢节点。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：电源瞬态打停制冷、PLC 卡死阻断人工排风这类跨系统共因失效的分析方法。
 
 ## 参考文献
 

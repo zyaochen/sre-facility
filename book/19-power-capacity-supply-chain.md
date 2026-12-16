@@ -1,16 +1,14 @@
 # FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量
 
-> **一句话**：机房里的供电链可以用 2N 堆出冗余，供电链上游的交付周期却只能靠提前量来吸收。发电项目从申请接入到投运的中位数在 2025 年是 61 个月，变电站主变与发电机升压变压器 2024 年的交期是 80–210 周，大型输电项目常要 5–7 年，而一栋数据中心楼 12–18 个月就能建完。按示意算例，年负载增长 30%、交付周期 5 年时，现有容量用到 26.9% 就要启动下一期。
+> 机房里的供电链可以用 2N 堆出冗余，供电链上游的交付周期却只能靠提前量吸收。发电接入中位数在 2025 年已拉长到 61 个月，主变交期 80–210 周，输电线路常需 5–7 年，而单栋数据中心楼 12–18 个月即可建完；按年增长 30%、交付 5 年算，现有容量用到 26.9% 就必须启动下一期。
 >
-> 🎯 **这篇文档解决什么问题**：电力容量有四个反直觉现象。一是楼先建好、电后到：单栋楼的施工周期比一台大型变压器的交期还短；二是排队里的申请量远大于将来真正的负载，ERCOT 跟踪的大负载申请约 410 GW，是它小时峰值纪录 91.1 GW 的 4.5 倍，发电侧 2000–2020 年申请的容量只有 13% 建成；三是增长越快，立项越要提前，在高增长下按「利用率到 80% 再扩」触发扩容来不及；四是接入以后，大负载自己会成为电网的扰动源，2024 年 7 月一次 230 kV 线路故障让约 1,500 MW 数据中心负载同时离开电网，NERC 随后发出二级警示，建议输电方把穿越能力、建模和爬坡限值写进大负载的接入要求。
->
-> 使用方式：第 1 章讲发电侧与负载侧两条接入队列，第 2 章讲变压器、开关柜和柴发的交期以及变压器容量换算，第 3 章讲电网容量、电价、水和本地电源要求怎样约束选址，第 4 章给出容量规划提前量的算法与关键路径；第 5 章是 NERC 事件评审、ERCOT 加密矿场事件、弗吉尼亚 Dominion 暂停接入三起公开事件和一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 本篇拆解发电与大负载双轨接入队列、长交期设备与容量换算、电价与电网选址约束，以及容量规划提前量与关键路径算法，并复盘 NERC 事件评审、ERCOT 加密矿场与弗吉尼亚 Dominion 暂停接入三起公开事件。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **电网接入以年计**：LBNL 的《Queued Up》2026 版统计，2025 年投运的发电项目从提交接入申请到商业运行的中位数是 61 个月，2015 年是 36 个月，2008 年是 22 个月；2000–2020 年提交申请的容量，到 2025 年底只有 13% 建成，75% 已撤回[[1]](https://emp.lbl.gov/sites/default/files/2026-06/Queued%20Up%202026%20Edition.pdf)。
 - **负载侧也在排队**：ERCOT 在 2026 年 3 月跟踪着约 410 GW 申请接入的大负载，约 87% 是数据中心[[2]](https://web.archive.org/web/20261022045251/https://www.ercot.com/files/docs/2026/04/09/ERCOTLargeLoadUpdate-April9HouseStateAffairsHearing.pdf)；ERCOT 的小时峰值负荷纪录是 2026 年 7 月 22 日的 91.1 GW[[3]](https://www.eia.gov/todayinenergy/detail.php?id=67906)。弗吉尼亚的 Dominion 在 2024 年 7 月通知客户，今后的大负载接入预计比以往多花 12–36 个月[[4]](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)。
-- **变压器交期从不到一年拉长到两年多**：NIAC 2024 年的报告引用 Wood Mackenzie 的数据，变压器平均交期从 2021 年约 50 周拉长到 2024 年的 120 周，变电站主变与发电机升压变压器为 80–210 周[[5]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)；NREL 记录的配电变压器交期最长约 2 年，是 2022 年以前的 4 倍[[6]](https://web.archive.org/web/20250314010120/https://www.nrel.gov/docs/fy24osti/87653.pdf)；DOE 2014 年的报告里，2010 年大型电力变压器的平均交期，国内厂还是 5–12 个月、国外厂 6–16 个月[[7]](https://www.energy.gov/sites/prod/files/2014/04/f15/LPTStudyUpdate-040914.pdf)。开关柜和柴发本篇没有找到政府或行业报告给出的交期数字，只有运营方调查的受影响比例。
+- **变压器交期从不到一年拉长到两年多**：NIAC 2024 年的报告引用 Wood Mackenzie 的数据，变压器平均交期从 2021 年约 50 周拉长到 2024 年的 120 周，变电站主变与发电机升压变压器为 80–210 周[[5]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)。NREL 记录的配电变压器交期最长约 2 年，是 2022 年以前的 4 倍[[6]](https://web.archive.org/web/20250314010120/https://www.nrel.gov/docs/fy24osti/87653.pdf)；DOE 2014 年报告显示，2010 年大型电力变压器平均交期国内厂为 5–12 个月、国外厂为 6–16 个月[[7]](https://www.energy.gov/sites/prod/files/2014/04/f15/LPTStudyUpdate-040914.pdf)。开关柜和柴发本篇没有找到政府或行业报告给出的交期数字，只有运营方调查的受影响比例。
 - **提前量由增长率和交付周期共同决定**：现有容量用到 $`u^* = 1/(1+g)^L`$ 时启动下一期，下一期恰好在用满时通电。按本篇示意算例，年增长 10%、交付 5 年时 $`u^*`$ 是 62.1%，年增长 30% 时降到 26.9%；研究结论出来再订变压器的方案交付要 55 个月，而建楼链只要 33 个月。
 - **接入以后，负载本身成了电网的扰动源**：NERC 的事件评审记录，2024 年 7 月 10 日东部互联电网一次 230 kV 线路故障，约 1,500 MW 数据中心负载因用户侧保护同时转入备用电源，其中约 1,260 MW 几个小时没有回到电网[[8]](https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)；NERC 在 2025 年 9 月发出二级警示，建议输电方把穿越性能、高速录波、爬坡限值和单一事故最大失负荷写进大负载接入要求[[9]](https://web.archive.org/web/20261123201403/https://www.nerc.com/globalassets/programs/bpsa/alerts/2025/nerc-alert-level-2--large-loads.pdf)。
 
@@ -62,7 +60,7 @@ JLARC 的报告补上了另一面：电力公司在输电改进完成之前不�
 
 ### 1.3 申请量不等于负载
 
-LBNL 2024 年的《United States Data Center Energy Usage Report》估计，美国数据中心用电在 2014–2016 年稳定在约 60 TWh，2023 年达到 176 TWh，占全国用电的 4.4%；2028 年的情景区间是约 325–580 TWh，占全国用电的 6.7%–12.0%，按平均容量利用率 50% 折算，对应 74–132 GW 的电力需求[[12]](https://web.archive.org/web/20241231170842/https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf)。2023 年的 176 TWh 摊到全年，平均功率约 20.1 GW。
+LBNL 2024 年的《United States Data Center Energy Usage Report》估计，美国数据中心用电在 2014–2016 年稳定在约 60 TWh，2023 年达到 176 TWh，占全国用电的 4.4%。2028 年的情景区间为约 325–580 TWh，占全国用电的 6.7%–12.0%，按平均容量利用率 50% 折算对应 74–132 GW 的电力需求[[12]](https://web.archive.org/web/20241231170842/https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf)。2023 年的 176 TWh 摊到全年，平均功率约 20.1 GW。
 
 申请量要比这些数字大得多。ERCOT 2026 年 3 月 26 日跟踪的大负载申请约 410 GW，同一份材料里发电接入申请是 453,562 MW（约 453.6 GW）[[2]](https://web.archive.org/web/20261022045251/https://www.ercot.com/files/docs/2026/04/09/ERCOTLargeLoadUpdate-April9HouseStateAffairsHearing.pdf)；EIA 记录 ERCOT 的小时峰值负荷在 2026 年 7 月 22 日创下 91.1 GW 的纪录，比 2023 年 8 月 10 日的上一纪录 85.5 GW 高 6%[[3]](https://www.eia.gov/todayinenergy/detail.php?id=67906)。410 GW 是峰值纪录的 4.5 倍，87% 的数据中心份额折合约 357 GW。
 
@@ -190,7 +188,7 @@ headroom: 100 MW at 35 MW, g=30%: 4.00 years
 
 ### 4.2 关键路径：并行的几条链取最长
 
-交付周期 $`L`$ 是几条并行链里最长的那一条。下面用公开资料范围内的示意值拼三种方案（单位：月）：选址与土地 6，负载接入研究 18（示意值；Dominion 2024 年通知的 12–36 个月是在以往基础上额外多花的时间，不是研究本身的时长），变压器 28（约 120 周），新输电线路 60（JLARC 5–7 年的下限），设计 6，施工 18（JLARC 12–18 个月的上限），安装调试与通电 3。
+交付周期 $`L`$ 是几条并行链里最长的那一条。下面用公开资料范围内的示意值拼三种方案（单位：月）：选址与土地 6，负载接入研究 18（示意值；Dominion 2024 年通知的 12–36 个月指在以往基础上额外增加的时间），变压器 28（约 120 周），新输电线路 60（JLARC 5–7 年的下限），设计 6，施工 18（JLARC 12–18 个月的上限），安装调试与通电 3。
 
 ```text
 building chain alone: 33 months
@@ -221,7 +219,7 @@ to absorb a 12-month slip, plan for 67 months and start at 23.1%
 
 ### 4.4 通电以后：接入条件变成运行约束
 
-接入协议里的条件，通电后会变成值班要面对的约束。PJM 董事会的决定写明，对「先接入、再管理」的新增负载，电网进入紧急程序时，可以要求包括数据中心在内的某些大负载在一年中有限的小时数里转到备用发电机或削减负荷，以免更大范围停电，削减排在紧急前需求响应之前；具体削减哪些负载由输电方和州决定[[11]](https://web.archive.org/web/20261201191401/https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf)。对 SRE 来说，柴发从极少运行的后备变成了电网可调度的资源，至少有三处要重新核对：燃料储备是否够计划内的运行小时（燃料算术见 [FAC-02](./02-ups-generator.md) 第 4.3 节），排放许可是否允许这类非紧急运行（JLARC 指出 Tier 2 柴油机不能也不宜用于需求响应，天然气机组和 Tier 4 柴油机可以[[4]](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)），以及转备用期间站点处于单一电源的风险暴露。按计划削减负载与需求响应的算术见 [FAC-20](./20-efficiency-sustainability.md) 第 3 章。
+接入协议里的条件，通电后会变成值班要面对的约束。PJM 董事会的决定写明，对「先接入、再管理」的新增负载，电网进入紧急程序时，可以要求包括数据中心在内的某些大负载在一年中有限的小时数里转到备用发电机或削减负荷，以免更大范围停电，削减排在紧急前需求响应之前；具体削减哪些负载由输电方和州决定[[11]](https://web.archive.org/web/20261201191401/https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf)。对 SRE 来说，柴发从极少运行的后备变成了电网可调度的资源，至少有三处要重新核对：燃料储备是否够计划内的运行小时（燃料算术见 [FAC-02](./02-ups-generator.md) 第 4.3 节），排放许可是否允许非紧急运行（JLARC 指出 Tier 2 柴油机不可用于需求响应，天然气与 Tier 4 柴油机可以[[4]](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)），以及转备用期间站点处于单一电源的风险暴露。按计划削减负载与需求响应的算术见 [FAC-20](./20-efficiency-sustainability.md) 第 3 章。
 
 NERC 的二级警示从电网一侧提出了配套要求：输电方与平衡机构商定正常和紧急状态下的负载爬坡限值，规定扰动后的电压与频率恢复要求，并建立与大负载之间的实时通信、运行负荷预报和设备状态通知流程[[9]](https://web.archive.org/web/20261123201403/https://www.nerc.com/globalassets/programs/bpsa/alerts/2025/nerc-alert-level-2--large-loads.pdf)。
 
@@ -287,16 +285,16 @@ JLARC 2024 年 12 月的报告记录了这件事[[4]](https://jlarc.virginia.gov
 
 ## 延伸阅读
 
-- 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：进线以下的供电链，以及 2N、N+1 的负载上限。
-- 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：转入备用电源以后，柴发和燃料能撑多久。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：DRUPS 在电网长时间电压暂降下的失效。
-- 📎 [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：选址的灾害与气候一面。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：共享变电站与共享输电约束怎样进入故障域清单。
-- 📎 [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：NERC 2024-07-10 事件的完整经过，以及需求响应的算术。
-- 📎 [CTL-10｜伸缩与编排｜预测式扩缩与容量缓冲：预测误差、提前量、缓冲量算术与预测失效时的回退](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)：提前量越长、预测误差越大时，缓冲量怎样算。
-- 📎 [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：容量不够时，站内怎样用功率封顶守住上限。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：多站点共因动作的方法论。
-- 📎 [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：服务层的容量规划与利用率。
+- [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：进线以下的供电链，以及 2N、N+1 的负载上限。
+- [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：转入备用电源以后，柴发和燃料能撑多久。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：DRUPS 在电网长时间电压暂降下的失效。
+- [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：选址的灾害与气候一面。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：共享变电站与共享输电约束怎样进入故障域清单。
+- [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：NERC 2024-07-10 事件的完整经过，以及需求响应的算术。
+- [CTL-10｜伸缩与编排｜预测式扩缩与容量缓冲：预测误差、提前量、缓冲量算术与预测失效时的回退](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)：提前量越长、预测误差越大时，缓冲量怎样算。
+- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：容量不够时，站内怎样用功率封顶守住上限。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：多站点共因动作的方法论。
+- [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：服务层的容量规划与利用率。
 
 ## 参考文献
 
