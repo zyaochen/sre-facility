@@ -95,6 +95,7 @@
 | GPU 算力池化、万卡训练容错与检查点、在线推理显存、模型网关与 AI 单位经济学 | FAC-17–20 只讲高密液冷供电、物理失效率与机房电力供应链，上层 AI 平台外链 | [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) |
 | 应用进程内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | 本书聚焦物理机房与硬件机群，应用进程运行时外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
 | IaC 状态管理、CI/CD 交付流水线、多集群治理、混沌工程与区域级冷启动 | FAC-01、FAC-19、FAC-20 只讲物理故障域与电力基建，软件平台交付与冷启动自举外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
+| 全球边缘 POP 摘除、多 CDN 调度、缓存护源、移动端弱网与 95 计费 FinOps | FAC-01..20 聚焦中心数据中心供电制冷与物理故障域，机房墙外全球边缘与端侧韧性外链 | [SRE-Edge](https://zyaochen.github.io/sre-edge/) |
 
 ## 限制
 
