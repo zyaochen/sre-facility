@@ -1,12 +1,10 @@
 # FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应
 
-> **一句话**：PUE、WUE、CUE 和碳强度是同一个分母（IT 能耗）上的不同比值，彼此可以此消彼长；能效上的每一次改善，几乎都挪用了一块原本留作缓冲的余量：提温用掉热余量，ECO 模式用掉 UPS 对电网的隔离，零蒸发风冷用掉一部分能效，需求响应用掉柔性算力和切流余量。读指标先问口径，做改进先算用掉了多少分钟、毫秒和兆瓦。
+> PUE、WUE、CUE 与碳强度共用 IT 能耗同一分母，彼此此消彼长。能效上的每一次改善几乎都在挪用一块原本留作缓冲的余量：提温吃掉热余量，ECO 模式吃掉 UPS 对电网的隔离，零蒸发风冷牺牲一部分能效，需求响应消耗柔性算力与切流余量。
 >
-> 🎯 **这篇文档解决什么问题**：设施与线上交界处有四个反直觉现象。第一，把蒸发冷却换成零蒸发风冷，现场 WUE 从 0.30 L/kWh 降到 0，把发电厂的耗水算进来以后，按本篇示意参数两种设计都在 2.4 L/kWh 上下，风冷反而略高。第二，同一家公司同一年的范围二排放可以报出两个合规的数：Google 2024 年按位置法是 1,128.3 万吨，按市场法是 305.9 万吨，前者是后者的 3.69 倍；亚太地区两者几乎一样。第三，进风设定点从 22 ℃ 提到 27 ℃，按全书 10 kW 机柜的升温斜率，失冷后到 40 ℃ 的时间从 8.2 分钟缩到 5.9 分钟，为 22 ℃ 设计的第一级降载阈值从 2.7 分钟后触发变成 0.5 分钟后触发。第四，2024 年 7 月 10 日美国东部一条 230 kV 线路 82 秒内 6 次故障，约 1,500 MW 数据中心负荷同时转到自己的备用电源，其中约 1,260 MW 几个小时没有回到电网，报告把主因归于线路自动重合闸序列与各数据中心扰动计数保护之间的相互作用。
->
-> 使用方式：第 1 章讲 PUE、WUE、CUE 的定义、公开数据怎么读和节水与节电的取舍；第 2 章讲碳强度的位置法、市场法和逐小时无碳能源匹配；第 3 章讲碳感知调度和需求响应怎样把算力变成可调负荷；第 4 章讲能效与可靠性的三处冲突：进风温度、ECO 模式和冷却方式；第 5 章用 NERC 的事件审查和三个示意场景说明这些冲突在什么时候变成故障。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月，算例由 `calc/20.py` 复算。
+> 读指标先问口径，做改进先算用掉了多少分钟、毫秒和兆瓦。本篇依次拆解 PUE/WUE/CUE 与全链路耗水、位置法与市场法碳口径、碳感知调度与需求响应功率模型，以及提温、ECO 与冷却方式对可靠性的真实代价，并结合 NERC 2024 年 1,500 MW 负荷转移审查对照。文中公开资料核对于 2026 年 12 月，算例由 `calc/20.py` 复算。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **三个比值共用一个分母，各看一种资源**：PUE 是总设施能耗除以 IT 能耗，理想值 1.0 [[1]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；WUE 是现场年耗水除以 IT 能耗，单位 L/kWh，理想值 0 [[2]](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)；CUE 等于电网碳排放因子乘以 PUE，单位 kgCO2e/kWh [[3]](https://web.archive.org/web/20160509043109/http://www.thegreengrid.org:80/~/media/WhitePapers/Carbon%20Usage%20Effectiveness%20White%20Paper_v3.pdf)。三者都不说明 IT 设备本身做了多少有用功，也互相不约束：Microsoft 在宣布新一代零蒸发冷却设计时写明，用机械制冷替代蒸发冷却会抬高 PUE [[4]](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/)。
 - **公开 PUE 要连边界一起读**：Google 2025 年全机群年均 PUE 为 1.09，口径是滚动 12 个月、所有稳定运行的大型数据中心，开销里含变电站、变压器、水处理厂和办公楼（Google 2013 年写明，当时不计这些可以做到 1.06 或更低）[[5]](https://datacenters.google/efficiency/)。同一机群在 2026 年第 2 季度的园区滚动 PUE 从 1.04 到 1.15 不等，Uptime 2026 年调查的行业均值是 1.52 [[6]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)。
@@ -153,7 +151,7 @@ CUE 把碳强度和 PUE 乘在一起，两个因素哪个影响大可以直接�
 
 数据中心用电的增长，把「能不能少用一点电」从环保话题变成了电网可靠性问题。
 
-美国能源部发布的 LBNL 报告估计，美国数据中心用电从 2014 年的 58 TWh 增长到 2023 年的 176 TWh，占全国用电约 4.4%，2028 年将达到 325–580 TWh，占 6.7%–12% [[18]](https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers)。IEA 估计 2024 年全球数据中心用电约 415 TWh，约占全球用电 1.5%，到 2030 年翻倍以上，达到约 945 TWh。IEA 同时指出，面向 AI 的数据中心资本密集度是电解铝厂的 10 倍，削减负荷代价很高，但很多数据中心留有备用服务器容量，可以考虑激励运营方用这部分容量或备用发电与储能参与电网调节 [[19]](https://www.iea.org/reports/energy-and-ai/executive-summary)。
+美国能源部发布的 LBNL 报告估计，美国数据中心用电从 2014 年的 58 TWh 增长到 2023 年的 176 TWh，占全国用电约 4.4%，2028 年将达到 325–580 TWh，占 6.7%–12% [[18]](https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers)。IEA 估计 2024 年全球数据中心用电约 415 TWh，约占全球用电 1.5%，到 2030 年翻倍以上，达到约 945 TWh。IEA 同时指出，面向 AI 的数据中心资本密集度是电解铝厂的 10 倍，削减负荷代价很高，但不少数据中心留有备用服务器容量，可以考虑激励运营方用这部分容量或备用发电与储能参与电网调节 [[19]](https://www.iea.org/reports/energy-and-ai/executive-summary)。
 
 ### 3.1 Google 的碳智能计算平台
 
@@ -269,11 +267,11 @@ Microsoft 的零蒸发方案把冷却水温度提高，以减少冷机耗电 [[4
 
 北美电力可靠性公司（NERC）在 2025 年 1 月 8 日发布了这次事件的审查报告 [[14]](https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。报告没有点名涉及的数据中心运营方，只写明事件发生在东部互联电网中数据中心负荷高度集中的区域。以下经过与数字均来自该报告。
 
-2024 年 7 月 10 日美国东部时间约 19:00，一条 230 kV 输电线路上的避雷器损坏，形成永久性故障。这条线路的自动重合闸配置为两端各尝试 3 次、错开进行，于是在 82 秒内出现 6 次系统故障；保护系统每次都正确切除了故障，最短一次 42 ms，最长 66 ms，故障期间负荷区电压跌到 0.25–0.40 标幺值。与这 6 次故障同时，同一区域减少了约 1,500 MW 负荷。这些负荷不是被电力公司的设备切掉的，而是用户侧的保护与控制把它们断开，经核实全部是数据中心类负荷 [[14]](https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。
+2024 年 7 月 10 日美国东部时间约 19:00，一条 230 kV 输电线路上的避雷器损坏，形成永久性故障。这条线路的自动重合闸配置为两端各尝试 3 次、错开进行，于是在 82 秒内出现 6 次系统故障；保护系统每次都正确切除了故障，最短一次 42 ms，最长 66 ms，故障期间负荷区电压跌到 0.25–0.40 标幺值。与这 6 次故障同时，同一区域减少了约 1,500 MW 负荷。经核实，这些负荷全部属于数据中心类负荷，系由用户侧保护与控制主动断开，并非被电力公司设备切除 [[14]](https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。
 
 ![82 秒里 6 次故障，第 3 次跌落时约 1,260 MW 离网](assets/20-efficiency-sustainability/fig-09.svg)
 
-报告与数据中心业主沟通后确认，这些数据中心在扰动中把负荷转到了自己的备用电源系统。报告描述了三种行为：集中式 UPS（通常 2–5 MW）和机柜级 UPS（通常 3–4 kW）由电池接管，电网电压恢复后再把负荷转回电网，电网看到的是一次很快恢复的短时负荷损失；柴油旋转式 UPS（DRUPS）检测到扰动后由飞轮带载并起动柴油机，扰动清除后不会很快转回电网，通常要人工转回；第三种是电压扰动计数方案，在一定时间内检测到一定次数的扰动后，把负荷转到备用系统并保持，直到人工重新并网，典型整定是 1 分钟内 3 次。持续性的负荷减少大多与第 3 次电压跌落同时发生，也就是第 2 轮重合闸，那时约 1,260 MW 负荷离开电网，几个小时没有回来。报告的判断是：这次负荷损失的主要原因，是故障线路的自动重合闸序列与数据中心扰动计数保护之间的相互作用 [[14]](https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。
+报告与数据中心业主沟通后确认，这些数据中心在扰动中把负荷转到了自己的备用电源系统。报告描述了三种行为。一是集中式 UPS（通常 2–5 MW）和机柜级 UPS（通常 3–4 kW）由电池接管，电网电压恢复后再把负荷转回电网，电网看到的是一次很快恢复的短时负荷损失。二是柴油旋转式 UPS（DRUPS）检测到扰动后由飞轮带载并起动柴油机，扰动清除后不会很快转回电网，通常要人工转回。三是电压扰动计数方案，在一定时间内检测到一定次数的扰动后，把负荷转到备用系统并保持，直到人工重新并网，典型整定是 1 分钟内 3 次。持续性的负荷减少大多与第 3 次电压跌落同时发生，也就是第 2 轮重合闸，那时约 1,260 MW 负荷离开电网，几个小时没有回来。报告的判断是：这次负荷损失的主要原因，是故障线路的自动重合闸序列与数据中心扰动计数保护之间的相互作用 [[14]](https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。
 
 用 `calc/20.py` 把报告表 1 的时刻换成相对秒数：第 3 次跌落发生在首次故障后 15.9 秒，落在 1 分钟窗口内；1,260 MW 占 1,500 MW 的 84%。
 
@@ -355,16 +353,16 @@ NERC 给输电运营方和规划方的建议是：要求大负荷提供动态响
 
 ## 延伸阅读
 
-- 📎 [FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径](./05-air-cooling-airflow.md)：PUE 的 Category 0–3 测量类别、pPUE 边界，以及风扇三次方定律带来的「PUE 下降、总电耗上升」。
-- 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：ECO 模式的效率收益与切换波形，供电链各级效率。
-- 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：IEC 62040-3 分类、`upsOutputSource` 的读法和转柴发后的燃料储备。
-- 📎 [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：蒸发冷却的补水与结垢、风冷冷机的高温降额。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：本篇失冷时间算例用到的升温斜率与五级降载阈值。
-- 📎 [FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量](./19-power-capacity-supply-chain.md)：电网接入与容量规划。
-- 📎 [FAC-21｜索引｜设施排障 Runbook 总表与公开设施事故案例库](./21-facility-runbook-index.md)：全书 Runbook 与公开事故汇总。
-- 📎 [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：需求响应在机柜和集群层的执行手段。
-- 📎 [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：削减机器学习负载功率时，降频对同步训练的影响。
-- 📎 [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)：切流余量的规划，对应第 5.3 节的冲突。
+- [FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径](./05-air-cooling-airflow.md)：PUE 的 Category 0–3 测量类别、pPUE 边界，以及风扇三次方定律带来的「PUE 下降、总电耗上升」。
+- [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：ECO 模式的效率收益与切换波形，供电链各级效率。
+- [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：IEC 62040-3 分类、`upsOutputSource` 的读法和转柴发后的燃料储备。
+- [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：蒸发冷却的补水与结垢、风冷冷机的高温降额。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：本篇失冷时间算例用到的升温斜率与五级降载阈值。
+- [FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量](./19-power-capacity-supply-chain.md)：电网接入与容量规划。
+- [FAC-21｜索引｜设施排障 Runbook 总表与公开设施事故案例库](./21-facility-runbook-index.md)：全书 Runbook 与公开事故汇总。
+- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：需求响应在机柜和集群层的执行手段。
+- [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：削减机器学习负载功率时，降频对同步训练的影响。
+- [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)：切流余量的规划，对应第 5.3 节的冲突。
 
 ## 参考文献
 

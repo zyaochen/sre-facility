@@ -1,12 +1,10 @@
 # FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障
 
-> **一句话**：可用区是云厂商对物理隔离的设计承诺。AWS 写明可用区彼此在 100 km 以内，Azure 写的是通常在 100 km 以内，但三家云都没有给出最小距离；可用区之下的楼、园区、变电站和光缆管道，用户通常看不到。按本篇的示意算例，两个故障域只要有 1% 的不可用来自同一个共因，两区同时停机的期望时间就变成独立假设下的 11 倍；三副本里有两个放进同一栋楼，丢失多数派的期望时间变成 334 倍。
+> 可用区是云厂商对物理隔离的设计承诺。AWS 与 Azure 都只公开了约 100 km 的距离上限，三家云均未给出最小距离；可用区之下的楼、园区、变电站与光缆管道，用户通常看不到。
 >
-> 🎯 **这篇文档解决什么问题**：物理故障域有四个反直觉现象。一是一栋楼出事，标着不同 zone 的资源一起停，Google Cloud europe-west9 一栋楼进水、起火后整楼停电，报告称之为多个可用区停机，79% 的区域 Persistent Disk（regional PD）卷在那栋楼里有一个副本；二是两条专线同时断，蒙特利尔两个边缘可用域共用一条管道，而备用路径此前的断纤一直没修；三是同名可用区不在同一个地方，`us-east-1a` 在两个 AWS 账号里可能指向不同的物理位置；四是副本数对了仍然丢多数派，三副本中有两个在同一栋楼。本篇先拆每一层共享什么，再逐字对照云厂商怎么写距离，然后用两组算术说明距离的上下限和共因的代价，最后用三起公开事故对照。
->
-> 使用方式：第 1 章讲机柜、机房模块、楼、园区、可用区、区域各自共享什么；第 2 章对照 AWS、Azure、Google Cloud 对可用区的公开表述；第 3 章讲距离的两头，光速给上限，灾害足迹给下限；第 4 章是独立与共因的联合失效算术；第 5 章是 europe-west9、蒙特利尔、Cloudflare 三起公开事故与一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 按本篇示意算例，两个故障域只要有 1% 的不可用来自同一个共因，两区同时停机的期望时间就升至独立假设的 11 倍；三副本中有两个放进同一栋楼，丢失多数派的期望时间增至 334 倍。本篇按层级拆解共享基础设施、对照云厂商口径、计算距离上下限与共因代价，并用三起公开事故验证。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **故障沿着物理共享件成批出现**：Google 对自家存储集群的统计里，37% 的节点故障属于至少两个节点一起坏的突发；10 个节点以上的突发中，只有 3% 的突发所涉节点全部分散在不同机柜上[[6]](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ford.pdf)。Kubernetes 对拓扑标签的说明也承认这一点：同一个 zone 的节点可能共用一台交换机，同一个 region 的节点可能共用 UPS 或发电机[[10]](https://kubernetes.io/docs/reference/labels-annotations-taints/)。
 - **可用区距离只有上限**：AWS 写的是可用区之间相距许多公里，彼此都在 100 km（60 英里）以内[[1]](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)；Azure 写的是通常相距数公里、通常在 100 km 以内，区间往返时延目标约 2 ms 以内[[3]](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)；Google Cloud 不给距离，只写区域有三个以上可用区、放在三个以上物理数据中心，斯德哥尔摩、大阪、蒙特利尔三个区域除外[[4]](https://docs.cloud.google.com/docs/geography-and-regions)。
@@ -171,7 +169,7 @@ $`d \ge 2R`$ 时 $`q = 0`$。三种半径的结果（`python3 calc/11.py` 第 2 
 
 ## 第 4 章 · 相关故障的算术：独立与共因
 
-独立假设下的联合失效概率是单点概率的平方，所以小得惊人；只要拿出一小部分概率给共因，平方项就不再重要，结果由共因那一项决定。
+独立假设下的联合失效概率是单点概率的平方，数值极小；只要拿出一小部分概率给共因，平方项就不再重要，结果由共因那一项决定。
 
 ### 4.1 两区主备：β 因子拆分
 
@@ -224,7 +222,7 @@ $$P_{\text{lose}} = 3u^2 - 2u^3 = 2.998 \times 10^{-6}$$
 
 ## 第 5 章 · 典型故障与公开事故：共因让多个故障域一起坏
 
-三起公开事故分别停在楼、管道和配线架上，对应第 1 章的三个层级。本书其他篇已有完整复盘的事故只在这里点一句：AWS 悉尼 2016 年一座变电站失电波及多座设施（[FAC-04](./04-tier-availability-math.md) 第 5.1 节），Google Cloud europe-west3-c 2024 年一台 PDU 电弧同时伤及供电与制冷（[FAC-04](./04-tier-availability-math.md) 第 5.2 节），OVH 斯特拉斯堡 2021 年的火从 SBG2 蔓延到同园区相邻建筑、板桥数据中心 2022 年的火让同楼的运维工具一起停摆（[FAC-09](./09-fire-suppression.md) 第 5.1、5.2 节）。另有一起共享件直接让两套 UPS 同时离线的事故：Cologix MIN1 2026 年业主控制的共享电气间里，一条遗留的远程 EPO 回路同时接到两套 UPS（[FAC-12](./12-facility-ops-human-error.md) 第 5.3 节）。
+三起公开事故分别停在楼、管道和配线架上，对应第 1 章的三个层级。本书其他篇已有完整复盘的事故只在这里简列：AWS 悉尼 2016 年一座变电站失电波及多座设施（[FAC-04](./04-tier-availability-math.md) 第 5.1 节），Google Cloud europe-west3-c 2024 年一台 PDU 电弧同时伤及供电与制冷（[FAC-04](./04-tier-availability-math.md) 第 5.2 节）。OVH 斯特拉斯堡 2021 年的火从 SBG2 蔓延到同园区相邻建筑，板桥数据中心 2022 年的火让同楼的运维工具一起停摆（[FAC-09](./09-fire-suppression.md) 第 5.1、5.2 节）。另有一起共享件直接让两套 UPS 同时离线的事故：Cologix MIN1 2026 年业主控制的共享电气间里，一条遗留的远程 EPO 回路同时接到两套 UPS（[FAC-12](./12-facility-ops-human-error.md) 第 5.3 节）。
 
 ### 5.1 【公开事故】Google Cloud europe-west9（2023-04-25）：一栋楼进水起火，整楼停电让多个 zone 停机
 
@@ -243,7 +241,7 @@ $$P_{\text{lose}} = 3u^2 - 2u^3 = 2.998 \times 10^{-6}$$
 
 机制。这栋楼对上层系统是三个不同的东西：对 Compute Engine 是 europe-west9-a 的集群，对区域 Spanner 是三副本中的两个，对区域 PD 是 79% 卷的一个副本所在地[[5]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。漏水本身只直接影响一个集群，工程师也只关了这一个集群；把范围扩大到整栋楼的是火和消防命令，这一步不在运维方控制之内。从整楼停电到 Spanner 恢复多数派用了 13 小时 43 分。报告还写明扑灭电池室的火用了近 16 小时，拖慢了受影响建筑的恢复；时间线里 04:11 是电池室火灾报告扑灭，同一报告又写明火场直到 4 月 26 日 11:00 仍有复燃风险，从 19:14 发现烟雾算到 11:00 约 15 小时 46 分，与「近 16 小时」相符[[5]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
 
-物理层的整改有三条：对所有承载 Google Cloud 的数据中心做进水风险分析；评估在多层建筑中所有 Google 空间加装接水盘；把这次的经验写进火灾与水浸恢复手册[[5]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。软件层的整改（逐区域审计 Spanner 副本摆放、IAM 在 15 分钟内同步过期策略、PD 启动并行化）以及这次事故的恢复时间拆分，在 SRE-RunBook 的 [SRE-11](https://zyaochen.github.io/sre-runbook/11-dr-objectives/) 与 [SRE-14](https://zyaochen.github.io/sre-runbook/14-data-plane-ha/) 有完整讨论。对物理故障域来说，这起事故给出的口径是：楼是比集群和可用区标签更硬的边界，消防断电按楼执行。
+物理层的整改有三条：对所有承载 Google Cloud 的数据中心做进水风险分析；评估在多层建筑中所有 Google 空间加装接水盘；把这次的经验写进火灾与水浸恢复手册[[5]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。软件层的整改涵盖逐区域审计 Spanner 副本摆放、IAM 在 15 分钟内同步过期策略与 PD 启动并行化，连同恢复时间拆分，已在 [SRE-11](https://zyaochen.github.io/sre-runbook/11-dr-objectives/) 与 [SRE-14](https://zyaochen.github.io/sre-runbook/14-data-plane-ha/) 完整讨论。对物理故障域来说，这起事故给出的口径是：楼是比集群和可用区标签更硬的边界，消防断电按楼执行。
 
 ### 5.2 【公开事故】Google Cloud Interconnect 蒙特利尔（2023-08-14）：两个边缘可用域只剩一条共用光缆
 
@@ -285,10 +283,10 @@ $$P_{\text{lose}} = 3u^2 - 2u^3 = 2.998 \times 10^{-6}$$
 
 ## 第 6 章 · Runbook：证明两个故障域真的独立
 
-- [ ] **物理可用区标识**：AWS 各账号执行 `aws ec2 describe-availability-zones --query "AvailabilityZones[].{Name:ZoneName,ID:ZoneId}"`，Azure 各订阅执行 `az account list-locations` 导出 `availabilityZoneMappings`；容灾文档里出现逻辑名而没有 AZ ID 或 physicalZone 的条目，逐条补齐[[14]](https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html)[[3]](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)。
+- [ ] **物理可用区标识**：AWS 各账号执行 `aws ec2 describe-availability-zones --query "AvailabilityZones[].{Name:ZoneName,ID:ZoneId}"`，Azure 各订阅执行 `az account list-locations` 导出 `availabilityZoneMappings`。容灾文档里出现逻辑名而没有 AZ ID 或 physicalZone 的条目，逐条补齐[[14]](https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html)[[3]](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)。
 - [ ] **跨账号主备对齐**：两个账号或订阅互为主备时，按物理标识比对；主与备落在同一物理可用区的，按容灾失效处理，当周迁移。
 - [ ] **数据中心数量例外**：业务在 Google Cloud 斯德哥尔摩、大阪、蒙特利尔区域时，按「至少两个可用区同处一个数据中心」做容灾设计，跨区域保留一份可用副本[[4]](https://docs.cloud.google.com/docs/geography-and-regions)。
-- [ ] **K8s 拓扑标签与分散约束**：`kubectl get nodes -L topology.kubernetes.io/region,topology.kubernetes.io/zone` 核对每个节点都有 zone 标签；有状态工作负载用 `topologySpreadConstraints`，`whenUnsatisfiable: DoNotSchedule`，并把 `minDomains` 设为期望的故障域数，避免 zone 不足时副本挤到一处[[20]](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)。
+- [ ] **K8s 拓扑标签与分散约束**：执行 `kubectl get nodes -L topology.kubernetes.io/region,topology.kubernetes.io/zone` 核对每个节点都有 zone 标签。有状态工作负载配置 `topologySpreadConstraints` 并设 `whenUnsatisfiable: DoNotSchedule`，把 `minDomains` 设为期望故障域数，避免 zone 不足时副本挤到一处[[20]](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)。
 - [ ] **自建机房的 zone 定义**：自建环境逐个 zone 写明对应的楼、机房模块、UPS 系统、冷源和上级变电站；两个 zone 在其中任一项上相同的，在标签说明里注明共享件，并把这一项计入 β[[10]](https://kubernetes.io/docs/reference/labels-annotations-taints/)。
 - [ ] **多数派副本摆放审计**：对 etcd、Raft、Paxos 类集群导出每个副本所在的楼或物理可用区，任何一栋楼持有半数及以上副本的，列为 P1；扩缩容、迁移之后重跑一次[[5]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
 - [ ] **故障域内的物理拓扑**：GPU 与 HPC 实例用 `gcloud compute instances describe INSTANCE --zone=ZONE --flatten=resourceStatus.physicalHostTopology` 读 cluster、block、subBlock；Azure 可用性集核对故障域列，主备两台在同一故障域的重建一台[[8]](https://docs.cloud.google.com/compute/docs/instances/view-instance-topology)[[7]](https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview)。
@@ -300,15 +298,15 @@ $$P_{\text{lose}} = 3u^2 - 2u^3 = 2.998 \times 10^{-6}$$
 
 ## 延伸阅读
 
-- 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：A/B 两路在单线图上的交汇点，是机房模块层共享件的来源。
-- 📎 [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：AWS 悉尼与 europe-west3-c 两起单可用区事故的完整复盘。
-- 📎 [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：消防断电为什么按楼执行，整栋楼怎样一起消失。
-- 📎 [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：第 3.2 节灾害半径 R 的现实取值与重现期。
-- 📎 [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：人与流程这类不随距离减弱的共享件。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：故障域与共因的通用方法。
-- 📎 [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](https://zyaochen.github.io/sre-runbook/14-data-plane-ha/) 与 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：europe-west9 的副本摆放与恢复时间拆分。
-- 📎 [NET-06｜数据中心｜数据中心拓扑演进：从三层树到 Clos Spine-Leaf、收敛比与故障域](https://zyaochen.github.io/sre-network/06-clos-topology/)：网络设备层面的故障域。
-- 📎 [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：第 3.1 节时延上限对同步复制和调用链的影响。
+- [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：A/B 两路在单线图上的交汇点，是机房模块层共享件的来源。
+- [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：AWS 悉尼与 europe-west3-c 两起单可用区事故的完整复盘。
+- [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：消防断电为什么按楼执行，整栋楼怎样一起消失。
+- [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：第 3.2 节灾害半径 R 的现实取值与重现期。
+- [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：人与流程这类不随距离减弱的共享件。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：故障域与共因的通用方法。
+- [SRE-14｜韧性｜数据面高可用：数据库、缓存、KV 的副本、一致性与故障域](https://zyaochen.github.io/sre-runbook/14-data-plane-ha/) 与 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：europe-west9 的副本摆放与恢复时间拆分。
+- [NET-06｜数据中心｜数据中心拓扑演进：从三层树到 Clos Spine-Leaf、收敛比与故障域](https://zyaochen.github.io/sre-network/06-clos-topology/)：网络设备层面的故障域。
+- [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：第 3.1 节时延上限对同步复制和调用链的影响。
 
 ## 参考文献
 

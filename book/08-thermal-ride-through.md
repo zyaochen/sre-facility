@@ -1,12 +1,10 @@
 # FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序
 
-> **一句话**：市电切换柴发或毫秒级晃电时，挂在双变换 UPS 后的 IT 设备零中断满载发热，而接在柴发母线上的冷机重启带载需 4–15 分钟；单柜功率从 5 kW 升至 40 kW 时，机房从 22 ℃ 升到 32 ℃ 的缓冲时间从 9.1 分钟缩至 1.1 分钟，若无蓄冷罐与分阶段主动卸载，硬件会在冷源恢复前无序断电，把业务恢复拖长到十几个小时。
+> 市电切换柴发或毫秒级晃电时，挂在双变换 UPS 后的 IT 设备零中断满载发热，而接在柴发母线上的冷机重启带载需 4–15 分钟。单柜功率从 5 kW 升至 40 kW 时，机房从 22 ℃ 升到 32 ℃ 的缓冲时间从 9.1 分钟缩至 1.1 分钟；若无蓄冷罐与分阶段主动卸载，硬件会在冷源恢复前无序断电，把业务恢复拖长到十几个小时。
 >
-> 🎯 **这篇文档解决什么问题**：制冷中断现场常出现四类误判：以为柴发 60 秒合闸就等于恢复制冷，忽略了冷机控制器断电超过 4–5 ms 就会触发 10–15 分钟的重启周期；只按空气体积算温升，或反过来高估机架钢铁在最初几十秒的吸热能力；依赖 BMC 出厂告警阈值（如 Dell 手册示例中的 42 ℃ 告警、47 ℃ 严重告警）兜底，导致交换机与存储先于计算掉电、带外控制台失联；冷源恢复后猛开冷机，4 分钟降温 13 ℃，远超 ASHRAE 任意 15 分钟 5 ℃ 的温变上限。本篇拆解冷热时间常数错配、气固耦合热容、连续制冷与分层蓄冷罐算术、五层温度阈值与有序卸载次序，并用公开复盘逐项验证。
->
-> 使用方式：第 1 章建立瞬态热模型，拆解空气与服务器固体热容；第 2 章讲 Uptime 连续制冷分级、水泵风机进 UPS 与分层蓄冷罐；第 3 章对齐五层热阈值、分批卸载与逆序复电；第 4 章给出可复算算例；第 5 章复盘 Google Cloud 荷兰 2026、AWS 东京 2019 与 Azure 美东 2022 三起事故并附推演；值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 本篇拆解冷热时间常数错配、气固耦合热容、连续制冷分级与分层蓄冷罐算术、五层温度阈值与有序卸载次序，并用 Google Cloud 荷兰 2026、AWS 东京 2019 与 Azure 美东 2022 等公开复盘逐项验证。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **UPS 保住了满载发热，冷源却留下 4–15 分钟产冷空窗**：Schneider Electric WP 179（Rev 1）指出，市电中断时 IT 负载由 UPS 持续供电排热，而冷机控制器只能耐受不到 1/4 工频周期（50 Hz 为 5 ms，60 Hz 为 4 ms）的断电；哪怕柴发 60 秒合闸，标准冷机自检建压并恢复产冷仍需 10–15 分钟，快启冷机也需 4–5 分钟 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)。IT 设备靠备用电源继续运行、冷却设备要等柴发供电后才能重启，这段少冷或无冷的时段是机房升温的起点 [[9]](https://doi.org/10.1109/ITHERM.2018.8419583)。
 - **撑住分钟级窗口的是气流耦合的服务器金属热容，但高密机柜把窗口压进读秒级**：按第 4 章 100 柜机房算例，单柜净空气热容仅 38.2 kJ/℃，而 545 kg 钢架与服务器的名义固体热容达 314.5 kJ/℃（空气的 8.2 倍）。Pardey 与 VanGilder 实测 2U 服务器瞬态换热有效度在 0.85–1 之间 [[8]](https://doi.org/10.1109/ITHERM.2014.6892433)。按单柜有效耦合热容 274.3 kJ/℃ 从 22 ℃ 起算，5 kW/柜升至 32 ℃（A1）和 40 ℃（关机线）分别有 9.1 分钟和 16.5 分钟；40 kW/柜则缩至 1.1 分钟（69 秒）和 2.1 分钟（123 秒）。
@@ -21,13 +19,13 @@
 | 章节 | 回答的线上问题 | 核心机制 | 首选工具 |
 |---|---|---|---|
 | 第 1 章 · 绝热升温机制 | 柴发 1 分钟合闸，为何机房仍在第 5–10 分钟超温 | 冷机 4–5 ms 复位、气固热容耦合、高密与封闭通道效应 | WP 179 模型、ITherm 换热有效度 |
-| 第 2 章 · 设施侧续命 | 蓄冷罐建多大，水泵风机怎样进 UPS 不跳闸 | Uptime Class A/B/C、斜温层 FOM、复产旁路、防回冷冲击 | Tier IV 标准、分层蓄冷算术 |
+| 第 2 章 · 连续制冷与蓄冷 | 蓄冷罐建多大，水泵风机怎样进 UPS 不跳闸 | Uptime Class A/B/C、斜温层 FOM、复产旁路、防回冷冲击 | Tier IV 标准、分层蓄冷算术 |
 | 第 3 章 · 阈值与有序关机 | 进风几度开始卸载，先停谁、后停谁、复电先起谁 | ASHRAE 5/20 限值、五层热阈值对齐、保控制面卸载 | Redfish、K8s 优雅关机、Slurm、Ceph |
 | 第 4 章 · 可复算算例 | 怎样算出升温分钟数、水罐体积和降载积分收益 | 有效热容公式、零温漂蓄冷公式、含延迟分段积分 | `calc/08.py` |
 | 第 5 章 · 公开事故与推演 | 真实云机房失冷谁先死、为何恢复要十几个小时 | 3 ms 暂降停泵、PLC 失去响应、UPS 振荡停空调、存储超时 | 官方事故复盘 |
 | 第 6 章 · Runbook | 日常核查哪些配置，失冷告警后每分钟做什么 | 12 项量化检查与分级处置 | `ipmitool`、Redfish、`nvidia-smi`、`ceph` |
 
-## 第 1 章 · 绝热升温机制：UPS 保住了发热，冷源却掉了链子
+## 第 1 章 · 绝热升温机制：UPS 保住了发热，冷源却先中断
 
 根据能量守恒，服务器从 PDU 取用的电功率最终几乎 100% 转化为排向空气或冷却液的热功率 $`P_{\text{IT}}`$。稳态下 $`P_{\text{IT}}`$ 与制冷功率 $`P_{\text{cool}}`$ 平衡；一旦供电扰动或控制故障打破平衡，机房即转入非稳态升温。
 
@@ -49,25 +47,25 @@ $$C_{\text{eff}} \frac{dT}{dt} = P_{\text{IT}} - P_{\text{cool}}(t)$$
 
 $$c_{\text{air,rack}} = 31.8 \times 1.196 \times 1.005 \approx 38.2\text{ kJ/℃}$$
 
-而 WP 179 算例中单柜连同设备总重 $`545\text{ kg}`$，本篇按示意比例拆分为 $`125\text{ kg}`$ 钢架与地板（比热容 $`0.50\text{ kJ/(kg·℃)}`$，热容 $`62.5\text{ kJ/℃}`$）及 $`420\text{ kg}`$ 2U 服务器群（综合比热容 $`0.60\text{ kJ/(kg·℃)}`$，热容 $`252.0\text{ kJ/℃}`$），单柜名义固体热容达 $`314.5\text{ kJ/℃}`$，是空气的 8.2 倍。
+而 WP 179 算例中单柜连同设备总重 $`545\text{ kg}`$，本篇按示意比例拆为两项。其一是 $`125\text{ kg}`$ 钢架与地板，比热容 $`0.50\text{ kJ/(kg·℃)}`$，热容 $`62.5\text{ kJ/℃}`$。其二是 $`420\text{ kg}`$ 2U 服务器群，综合比热容 $`0.60\text{ kJ/(kg·℃)}`$，热容 $`252.0\text{ kJ/℃}`$；单柜名义固体热容合计 $`314.5\text{ kJ/℃}`$，是空气的 8.2 倍。
 
-固体热容能否及时吸热取决于气固换热。VanGilder 等人在 ASME InterPACK 2013 回顾了紧凑瞬态服务器热模型，其中无量纲「服务器换热有效度」$`\varepsilon \in [0, 1]`$ 表征服务器与过流空气的换热能力，并建立了测量 ε 的实验方法 [[7]](https://doi.org/10.1115/IPACK2013-73155)；Pardey 与 VanGilder 随后用改进的实验装置实测三种 2U 服务器配置，测得 $`\varepsilon`$ 为 0.85–1，内部板卡、电源与硬盘装填越密越接近 1 [[8]](https://doi.org/10.1109/ITHERM.2014.6892433)。这解释了失冷后的两段斜率：
+固体热容能否及时吸热取决于气固换热。VanGilder 等人在 ASME InterPACK 2013 回顾了紧凑瞬态服务器热模型，其中无量纲「服务器换热有效度」$`\varepsilon \in [0, 1]`$ 表征服务器与过流空气的换热能力，并建立了测量 ε 的实验方法 [[7]](https://doi.org/10.1115/IPACK2013-73155)。Pardey 与 VanGilder 随后用改进的实验装置实测三种 2U 服务器配置，测得 $`\varepsilon`$ 为 0.85–1，内部板卡、电源与硬盘装填越密越接近 1 [[8]](https://doi.org/10.1109/ITHERM.2014.6892433)。这解释了失冷后的两段斜率：
 
 1. **最初 30–60 秒快变斜率**：刚停风或热风短路回流时，机架和厚外壳尚未来得及建立温差，本篇假设仅空气与约 20% 的服务器热容（散热片表层）参与吸热（单柜快变热容约 $`88.6\text{ kJ/℃}`$），10 kW/柜下初始斜率达 $`6.8\text{ ℃/min}`$，符合 WP 179「无制冷时最大升温速率易达 5 ℃/min 以上」的观察。
-2. **分钟级循环耦合斜率**：气流持续冲刷服务器腔体后，本篇把服务器热容按 $`\varepsilon_{\text{srv}} = 0.85`$ 折算参与、被动钢架短时按 $`0.35`$ 参与（简化假设：在 VanGilder 与 Pardey 的紧凑模型里，热容与换热有效度是两个独立参数，有效度描述气流与服务器之间的换热能力，不是热容的参与比例），单柜有效耦合热容升至 $`c_{\text{eff}} = 38.2 + 0.85 \times 252.0 + 0.35 \times 62.5 = 274.3\text{ kJ/℃}`$（百柜全厅 $`27.43\text{ MJ/℃}`$），10 kW/柜斜率回落至 $`2.19\text{ ℃/min}`$。
+2. **分钟级循环耦合斜率**：气流持续冲刷服务器腔体后，本篇作简化假设，把服务器热容按 $`\varepsilon_{\text{srv}} = 0.85`$ 折算参与、被动钢架短时按 $`0.35`$ 参与。需要说明的是，在 VanGilder 与 Pardey 的紧凑模型里，热容与换热有效度是两个独立参数，有效度描述气流与服务器之间的换热能力，而非热容的参与比例。按此折算，单柜有效耦合热容升至 $`c_{\text{eff}} = 38.2 + 0.85 \times 252.0 + 0.35 \times 62.5 = 274.3\text{ kJ/℃}`$（百柜全厅 $`27.43\text{ MJ/℃}`$），10 kW/柜斜率回落至 $`2.19\text{ ℃/min}`$。
 
 ### 1.3 压缩热时间常数的四个现代工程趋势
 
 从初温 $`T_0`$ 升至上限 $`T_{\lim}`$ 的可用窗口为 $`\tau_{\text{th}} = C_{\text{eff}} (T_{\lim} - T_0) / P_{\text{IT}}`$。现代机房的四项演进都在单向压缩它：
 
-- **功率密度十倍跃升而金属质量饱和**：单柜功率从 5 kW 推至 40–80 kW，柜体承重却限制质量仅增约 1.5–2 倍。按 $`c_{\text{eff}} = 274.3\text{ kJ/℃}`$ 从 22 ℃ 起算，5 kW/柜到 32 ℃（A1）和 40 ℃ 有 9.1 分钟和 16.5 分钟；40 kW/柜缩至 1.1 分钟（69 秒）和 2.1 分钟（123 秒）；80 kW/柜仅 0.6 分钟（34 秒）和 1.0 分钟（62 秒），即便按 1,000 kg 重柜（$`481.2\text{ kJ/℃}`$）校验也只有 1.0 分钟（60 秒）和 1.8 分钟（108 秒）。液冷冷板断流后的热时间常数更短：FAC-07 引用的实测中 160 W CPU 在 45 ℃ 供液下双泵全停 23 s 即升至 87 ℃ 降频，按其算例 700–1,000 W 芯片从 65 ℃ 冲到 85 ℃ 降频线只需 3–4 s（见 [FAC-07](./07-liquid-cooling.md)）。
+- **功率密度十倍跃升而金属质量饱和**：单柜功率从 5 kW 推至 40–80 kW，柜体承重却限制质量仅增约 1.5–2 倍。按 $`c_{\text{eff}} = 274.3\text{ kJ/℃}`$ 从 22 ℃ 起算，5 kW/柜到 32 ℃（A1）和 40 ℃ 有 9.1 分钟和 16.5 分钟。40 kW/柜缩至 1.1 分钟（69 秒）和 2.1 分钟（123 秒）；80 kW/柜仅 0.6 分钟（34 秒）和 1.0 分钟（62 秒），即便按 1,000 kg 重柜（$`481.2\text{ kJ/℃}`$）校验也只有 1.0 分钟（60 秒）和 1.8 分钟（108 秒）。液冷冷板断流后的热时间常数更短：FAC-07 引用的实测中 160 W CPU 在 45 ℃ 供液下双泵全停 23 s 即升至 87 ℃ 降频，按其算例 700–1,000 W 芯片从 65 ℃ 冲到 85 ℃ 降频线只需 3–4 s（见 [FAC-07](./07-liquid-cooling.md)）。
 - **冷热通道封闭在停风时变成集热笼**：稳态下封闭通道隔绝掺混（见 [FAC-05](./05-air-cooling-airflow.md)），但若采用行级空调且末端风机不进 UPS，断电时狭窄通道空气量极小，高温排风无法向大厅顶部扩散，从门缝与盲板缺口高浓度倒灌，局部温升比开放机房更快；WP 179 同时指出，周边空调配吊顶回风或开孔地板送风的封闭通道，失冷初期反而因冷侧热容隔离而延缓升温 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)。
 - **抬高送风与水温设定点削薄温差余量**：冷冻水每提温 1 ℃ 约省 3.5% 冷机功耗，但把常态进风从 20 ℃ 提到 25 ℃ 后，距 32 ℃ A1 线的余量从 12 ℃ 减为 7 ℃，缓冲时间原地缩水 41.7%。
 - **按需紧配冷量（right-sizing）丧失拉回裕度**：若可用冷量刚好等于 $`P_{\text{IT}}`$，冷机重启后 $`P_{\text{cool}} \approx P_{\text{IT}}`$ 使 $`dT/dt \approx 0`$，只能止住升温却无力把超温机房拉回 22 ℃，除非主动削减 IT 负载。
 
 ![单柜功率从 5 kW 升到 40 kW，升温缓冲缩至八分之一](assets/08-thermal-ride-through/fig-02.svg)
 
-## 第 2 章 · 设施侧续命：连续制冷分级、风机水泵进 UPS 与蓄冷罐
+## 第 2 章 · 连续制冷与蓄冷：分层分级、风机水泵进 UPS 与蓄冷罐
 
 要在硬件拓扑上填平 4–15 分钟的产冷鸿沟，核心做法是把冷量输配动力挂上 UPS，并用预存冷冻水顶替冷机重启期的冷量缺口。
 
@@ -85,11 +83,11 @@ Uptime《Tier Standard: Topology》中，Tier I–III 均不强制要求连续�
 
 ### 2.2 水泵、风机与控制器进 UPS 的电气边界
 
-落地 Class A 有三条电气硬边界：第一，二次泵与风机要常态挂在（机械专用）UPS 后，搭配变频器（VFD）或 EC 电机运行，切忌平时接市电、断电再用 ATS 切入 UPS——TUI809 指出这种断电后才把机械负载切到 UPS 的设计风险很高，需防止级联故障，进 UPS 的风机水泵平时就应由该电源供电 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。按示意配比（本篇假设），二次水泵约占 IT 功率 2.5%，CRAH 的 EC 风机约占 5.5%，合计增配约 8.0% UPS 容量（2,000 kW IT 增配 160 kW）。第二，冷机、水泵与电动阀的 PLC 控制电源同样要进 UPS，避免毫秒级闪断导致控制板掉线停泵。第三，UPS 配电室与电池间空调也要纳入连续制冷，防止逆变器满载放电损耗（4%–6%）先让配电室过温保护。
+落地 Class A 有三条电气硬边界。第一，二次泵与风机要常态挂在（机械专用）UPS 后，搭配变频器（VFD）或 EC 电机运行，切忌平时接市电、断电再用 ATS 切入 UPS。TUI809 指出这种断电后才把机械负载切到 UPS 的设计风险很高，需防止级联故障，进 UPS 的风机水泵平时就应由该电源供电 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。按示意配比（本篇假设），二次水泵约占 IT 功率 2.5%，CRAH 的 EC 风机约占 5.5%，合计增配约 8.0% UPS 容量（2,000 kW IT 增配 160 kW）。第二，冷机、水泵与电动阀的 PLC 控制电源同样要进 UPS，避免毫秒级闪断导致控制板掉线停泵。第三，UPS 配电室与电池间空调也要纳入连续制冷，防止逆变器满载放电损耗（4%–6%）先让配电室过温保护。
 
 ### 2.3 分层冷冻水蓄冷罐：斜温层、分层系数 FOM 与容积公式
 
-相比储冷密度更高但充放冷设备更复杂的冰蓄冷，冷冻水蓄冷设备最简单；冷冻水蓄冷中自然分层已成为首选做法 [[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf) [[11]](https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf)。它利用水密度差将冷水沉底、温回水浮顶（两份资料给出的常规值为蓄冷 39–42 °F 即约 4–6 ℃、回水 58–60 °F 即约 14–16 ℃ 或更高），靠上下低速多孔布水器抑制湍流掺混，在交界面维持一层厚约 0.23–0.38 m（9–15 英寸）的斜温层（thermocline）。放冷时冷水从罐底抽出、温回水从罐顶注入，斜温层像活塞一样下移。
+相比储冷密度更高但充放冷设备更复杂的冰蓄冷，冷冻水蓄冷设备最简单；冷冻水蓄冷中自然分层已成为首选做法 [[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf) [[11]](https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf)。它利用水密度差将冷水沉底、温回水浮顶，两份资料给出的常规值为蓄冷 39–42 °F（约 4–6 ℃）、回水 58–60 °F（约 14–16 ℃）或更高。上下低速多孔布水器可抑制湍流掺混，在交界面维持一层厚约 0.23–0.38 m（9–15 英寸）的斜温层（thermocline）。放冷时冷水从罐底抽出、温回水从罐顶注入，斜温层像活塞一样下移。
 
 扣除斜温层混合带与死水区后的有效容积占比称为分层效率因子（FOM），设计良好的立式分层罐 FOM 在 85%–95% 之间（保守取 0.85–0.90）[[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)。给定冷负荷 $`P_{\text{cool}}`$（kW）、支撑时长 $`t_{\text{ride}}`$（min）、供回水温差 $`\Delta T_w`$（℃）与 $`\text{FOM}`$，零温漂储水体积为：
 
@@ -99,19 +97,19 @@ $$V_{\text{TES}} = \frac{60 \cdot P_{\text{cool}} \cdot t_{\text{ride}}}{\rho_w 
 
 ### 2.4 复产旁路阀与回冷阶段的热冲击约束
 
-管路与恢复操作有两个易错点：一是蓄冷罐需并联电动复产旁路阀——若断电超期已把储罐灌满温水，冷机恢复后先切旁路将新产冷水 100% 直供机房，待机房稳态后再微开支路回充储罐，平时则靠罐壁每隔约 0.6 m（2 ft）的温度计阵列监测斜温层展宽。
+管路与恢复操作有两个易错点。一是蓄冷罐需并联电动复产旁路阀：若断电超期已把储罐灌满温水，冷机恢复后先切旁路将新产冷水 100% 直供机房，待机房稳态后再微开支路回充储罐；平时则靠罐壁每隔约 0.6 m（2 ft）的温度计阵列监测斜温层展宽。
 
 ![蓄冷罐靠斜温层隔离冷热水，冷机复产后旁路直供](assets/08-thermal-ride-through/fig-04.svg)
 
 二是防范回冷热冲击。ASHRAE TC 9.9 第五版附注 f 限定：磁带设备温变 ≤5 ℃/h；其余 IT 设备 ≤20 ℃/h，且任意 15 分钟滑动窗口内最大进风温差不超过 5 ℃（指窗口内最高减最低值）[[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。TUI809 实测恢复制冷后 4 分钟内冷热通道平均室温急降 13 ℃（3.25 ℃/min），达 15 分钟 5 ℃ 上限的 2.6 倍；热胀冷缩与局部结露会造成焊点与磁盘隐性损伤，某财富 100 强站点局部超 35 ℃ 硬撑后，随后 6 周硬件故障率升至常态基线的 4 倍以上 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。因此复冷时需梯度调节混水阀与风速，把降温速率压在 5 ℃ / 15 分钟以内。
 
-## 第 3 章 · 温度阈值与有序关机：在硬件无序自保前夺回控制权
+## 第 3 章 · 温度阈值与有序关机：在硬件无序自保前主动卸载
 
 无蓄冷罐或蓄冷已耗尽时，软件编排层唯一的筹码是实时削减发热项 $`P_{\text{IT}}`$，抢在硬件硬断电前完成有状态刷盘与控制面撤离。
 
 ### 3.1 从机柜进风到芯片硅片的五层异步热阈值
 
-ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基准点 [[6]](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)。2021 年第五版参考卡中，A1–A4 推荐运行带均为 18–27 ℃，允许运行上限依次为 A1 32 ℃（15–32 ℃）、A2 35 ℃（10–35 ℃）、A3 40 ℃（5–40 ℃）、A4 45 ℃（5–45 ℃）；高密服务器 H1 类推荐带收紧为 18–22 ℃、允许上限 25 ℃ [[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。海拔超过 900 m 后还需按空气密度折减最高允许温度（A1/A2 每 300 m 降 1 ℃，A3 每 175 m 降 1 ℃，A4 每 125 m 降 1 ℃）。
+ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基准点 [[6]](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)。2021 年第五版参考卡中，A1–A4 推荐运行带均为 18–27 ℃，允许运行上限依次为 A1 32 ℃（15–32 ℃）、A2 35 ℃（10–35 ℃）、A3 40 ℃（5–40 ℃）、A4 45 ℃（5–45 ℃）；高密服务器 H1 类推荐带收紧为 18–22 ℃、允许上限 25 ℃ [[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。海拔超过 900 m 后还需按空气密度折减最高允许温度：A1/A2 每 300 m 降 1 ℃，A3 每 175 m 降 1 ℃，A4 每 125 m 降 1 ℃。
 
 但服务器 BMC、内核与芯片并不会在 32 ℃ 通知集群迁移，而是各守一套偏高的本地自保阈值：
 
@@ -127,7 +125,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 第一，交换机与带外控制台先死，机房变盲区。机柜顶置（ToR）交换机多装在排风热通道侧，比冷通道高 15–25 ℃，光模块和芯片最先突破 60–70 ℃ 关机；一旦管理网或串口控制台（console server）掉电，远端连 `ssh` 与 `ipmitool` 关机指令都发不进去。
 
-第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 `0`（未激活）[[16]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)；且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
+第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 `0`（未激活）[[16]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
 
 第三，分布式存储先掉局部节点引爆全网重平衡风暴。热死角存储柜比其他机柜早 1–3 分钟热关机，若未提前冻结集群，存活节点会拉起高带宽副本回填（backfill），推高磁盘功耗加速升温，并在数据搬运半途集体掉电。
 
@@ -138,14 +136,14 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 - **T1 = 28 ℃（越过 27 ℃ 推荐带）：切走无状态流量并限频封顶**。通过 GSLB/网关将无状态服务切往异地可用区（见 [SRE-13](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)、[CTL-06](https://zyaochen.github.io/sre-control/06-load-shedding/)），并下发 CPU/GPU 功率封顶（见 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)），约 15 秒削减 25% 发热。跨区切流的前提是对端留够冗余：据 CNN 获得的 Twitter 工程副总裁内部备忘录，2022 年 9 月 5 日 Twitter 因极端天气失去萨克拉门托（`SMF`）数据中心区域，`SMF` 物理设备全部关停；亚特兰大与波特兰数据中心仍在运行，但整体处于「非冗余状态」，再失去其中一个就可能无法为全部用户提供服务 [[24]](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)。这是媒体转述的内部备忘录，不是 Twitter 的公开复盘；Twitter 发言人对 CNN 表示当时用户访问未受影响。
 - **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[17]](https://slurm.schedmd.com/scancel.html)（见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。PyTorch 报告指出，传统 `torch.save()` 存单个 11B 模型最长可达 30 分钟（PyTorch 1.13），分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)（见 [SYS-19](https://zyaochen.github.io/sre-system/19-ai-storage-checkpoint/)）。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
 - **T3 = 34 ℃（逼近 A2 上限 35 ℃）：排空缓存与只读副本**。旁路缓存集群，停止缓存与数据库非仲裁只读节点，K8s 节点按优先级驱逐普通 Pod，总功率降至满载约五分之一。
-- **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后，逐条设置冻结标志（`ceph osd set noout`，再依次设 `norecover`、`norebalance`、`nobackfill`、`nodown`、`pause`；已发布版本的 `osd set` 每次只接受一个标志，单条命令设多个标志的写法 2026-11 才合入 Ceph main 分支） [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)，执行 `sync` 后逐台 `systemctl stop ceph-osd.target` 并下电 [[20]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
+- **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后逐条设置冻结标志：`ceph osd set noout`，再依次设 `norecover`、`norebalance`、`nobackfill`、`nodown`、`pause`。已发布版本的 `osd set` 每次仅接受一个标志，单条命令设多个标志的写法 2026-11 才合入 Ceph main 分支 [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)。随后执行 `sync` 并逐台 `systemctl stop ceph-osd.target` 下电 [[20]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
 - **T5 = 40 ℃（A3 上限，抢在 BMC 42/47 ℃ 前）：停共识控制面**。最后依次关停 `ceph-mon.target`、`etcd` 仲裁节点（见 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)）与业务交换机，仅留低功耗带外与串口探针监测回冷。
 
 ![分批卸载先砍发热大户，把控制面与带外留到最后](assets/08-thermal-ride-through/fig-07.svg)
 
 ### 3.4 制冷恢复后的逆序拉起纪律
 
-回冷至 27 ℃ 以下（降温斜率 ≤5 ℃ / 15 分钟）后，严格按关机镜像逆序复产：先恢复带外控制台与核心叶脊网络；再拉起 `etcd` 与 `ceph-mon` 恢复仲裁；接着分批拉起 `ceph-osd` 或 SAN 阵列，校验全部归置组 `active+clean` 后再 `unset` 冻结标志（避免计算节点先起导致根盘挂载超时锁死）；最后恢复数据库与缓存，按每批不超过 PDU 容量 20% 的步长唤醒计算与 GPU 节点（防冷启动冲击打跳断路器，见 [FAC-03](./03-rack-power-budget.md)）并切回流量。
+回冷至 27 ℃ 以下（降温斜率 ≤5 ℃ / 15 分钟）后，严格按关机镜像逆序复产。先恢复带外控制台与核心叶脊网络，再拉起 `etcd` 与 `ceph-mon` 恢复仲裁。接着分批拉起 `ceph-osd` 或 SAN 阵列，校验全部归置组 `active+clean` 后再 `unset` 冻结标志（避免计算节点先起导致根盘挂载超时锁死）。最后恢复数据库与缓存，按每批不超过 PDU 容量 20% 的步长唤醒计算与 GPU 节点（防冷启动冲击打跳断路器，见 [FAC-03](./03-rack-power-budget.md)）并切回流量。
 
 ## 第 4 章 · 可复算算例：升温速率、可用分钟数、蓄冷容积与降载积分
 
@@ -153,7 +151,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 ### 4.1 算例一：100 柜机房的气固热容拆解与功率密度缩放
 
-取第 1.2 节锚定 WP 179 的 100 柜大厅（净空气 $`3,180\text{ m}^3`$，单柜 $`545\text{ kg}`$，$`c_{\text{air}} = 38.2\text{ kJ/℃}`$、快变热容 $`88.6\text{ kJ/℃}`$、有效耦合热容 $`c_{\text{eff}} = 274.3\text{ kJ/℃}`$，全厅 $`27,430\text{ kJ/℃} = 27.43\text{ MJ/℃}`$）。从初温 $`T_0 = 22\text{ ℃}`$ 完全失冷起算：
+取第 1.2 节锚定 WP 179 的 100 柜大厅：净空气 $`3,180\text{ m}^3`$，单柜 $`545\text{ kg}`$，$`c_{\text{air}} = 38.2\text{ kJ/℃}`$，快变热容 $`88.6\text{ kJ/℃}`$，有效耦合热容 $`c_{\text{eff}} = 274.3\text{ kJ/℃}`$，全厅合计 $`27,430\text{ kJ/℃} = 27.43\text{ MJ/℃}`$。从初温 $`T_0 = 22\text{ ℃}`$ 完全失冷起算：
 
 | 单柜功率 | 纯空气极限斜率 | 初始快变斜率 | 气固耦合斜率 | 升至 32 ℃（A1） | 升至 35 ℃（A2） | 升至 40 ℃（关机线） |
 |---|---|---|---|---|---|---|
@@ -164,11 +162,11 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 | 80 kW/柜（同热容） | 125.6 ℃/min | 54.2 ℃/min | 17.50 ℃/min | 0.6 min（34 s） | 0.7 min | 1.0 min（62 s） |
 | 80 kW/柜（1 吨重柜校验） | 125.6 ℃/min | 35.8 ℃/min | 9.97 ℃/min | 1.0 min（60 s） | 1.3 min | 1.8 min（108 s） |
 
-末行校验了总重 1,000 kg（200 kg 机架 + 800 kg 服务器，$`c_{\text{eff}} = 481.2\text{ kJ/℃}`$）的重型 80 kW AI 机柜，耦合斜率仍达 $`10.0\text{ ℃/min}`$，到 32 ℃ 仅 60 秒、到 40 ℃ 仅 108 秒（1.8 分钟）。跨过 20 kW/柜后，人工电话审批已来不及介入，热卸载只能走自动闭环。
+末行校验了总重 1,000 kg（200 kg 机架 + 800 kg 服务器）的重型 80 kW AI 机柜，其 $`c_{\text{eff}} = 481.2\text{ kJ/℃}`$，耦合斜率仍达 $`10.0\text{ ℃/min}`$，到 32 ℃ 仅 60 秒、到 40 ℃ 仅 108 秒（1.8 分钟）。跨过 20 kW/柜后，人工电话审批已来不及介入，热卸载只能走自动闭环。
 
 ### 4.2 算例二：分层蓄冷罐储水体积与两种设计口径对比
 
-按零温漂公式复算：1,000 kW 冷负荷在 6.0 ℃ 温差、$`\text{FOM} = 0.85`$、15 分钟支撑下需 $`42.2\text{ m}^3`$；2,000 kW 同条件下需 $`84.4\text{ m}^3`$，将温差拉大到 8.3 ℃ 且 $`\text{FOM} = 0.90`$ 降至 $`57.6\text{ m}^3`$（10.0 ℃ 温差降至 $`47.8\text{ m}^3`$），再配 5 分钟快启冷机则压至 $`19.2\text{ m}^3`$（缩减 77%）。5,000 kW 机房从 6.0 ℃、15 分钟的 $`211.0\text{ m}^3`$ 改用 10.0 ℃ 温差（$`\text{FOM} = 0.90`$）降至 $`119.6\text{ m}^3`$，叠加 5 分钟快启冷机后仅需 $`39.9\text{ m}^3`$。
+按零温漂公式复算：1,000 kW 冷负荷在 6.0 ℃ 温差、$`\text{FOM} = 0.85`$、15 分钟支撑下需 $`42.2\text{ m}^3`$。2,000 kW 同条件下需 $`84.4\text{ m}^3`$；将温差拉大到 8.3 ℃ 且 $`\text{FOM} = 0.90`$ 降至 $`57.6\text{ m}^3`$（10.0 ℃ 温差降至 $`47.8\text{ m}^3`$），再配 5 分钟快启冷机则压至 $`19.2\text{ m}^3`$（缩减 77%）。5,000 kW 机房从 6.0 ℃、15 分钟的 $`211.0\text{ m}^3`$ 改用 10.0 ℃ 温差（$`\text{FOM} = 0.90`$）降至 $`119.6\text{ m}^3`$，叠加 5 分钟快启冷机后仅需 $`39.9\text{ m}^3`$。
 
 ![拉大供回水温差配快启冷机，蓄冷容积可压缩七成](assets/08-thermal-ride-through/fig-05.svg)
 
@@ -176,7 +174,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 ### 4.3 算例三：含刷盘延迟的四级有序降载分段积分
 
-对 100 柜 × 10 kW = 1,000 kW 混合机房（$`C_{\text{eff}} = 27,430\text{ kJ/℃}`$，初温 22.0 ℃），不降载恒满载将在 2.74 分钟到 28 ℃、4.57 分钟破 32 ℃、8.23 分钟（493.7 秒）破 40 ℃、11.43 分钟越过 BMC 47 ℃ 严重告警线，等不到标准冷机重启。计入真实执行延迟的四级降载轨迹如下：
+对 100 柜 × 10 kW = 1,000 kW 混合机房（$`C_{\text{eff}} = 27,430\text{ kJ/℃}`$、初温 22.0 ℃），不降载恒满载将在 2.74 分钟到 28 ℃、4.57 分钟破 32 ℃、8.23 分钟（493.7 秒）破 40 ℃、11.43 分钟越过 BMC 47 ℃ 严重告警线，等不到标准冷机重启。计入真实执行延迟的四级降载轨迹如下：
 
 - 28.0 ℃ 触发 T1（2.74 min）：15 s 切流限频，微升至 28.55 ℃ 后功率落至 750 kW；
 - 31.0 ℃ 触发 T2（4.49 min）：45 s 异步检查点拷出并落盘，升至 32.23 ℃ 后停训练节点，功率落至 400 kW；
@@ -226,7 +224,7 @@ $ python3 calc/08.py
 
 ## 第 5 章 · 典型故障与公开事故：失冷升温、热闭锁与控制面失联
 
-极端高温直接击穿一次侧散热上限导致冷机高压跳闸的案例（如 2022 年 7 月伦敦热浪下 Google Cloud `europe-west2-a` 与 Oracle Cloud 失冷停机），以及 2023 年 8 月 Azure 澳洲东部电压暂降致冷机跳机、高温回水闭锁重启的案例，已在 [FAC-06](./06-chillers-heatwave.md) 完整拆解。本章聚焦常态气温下的瞬态失冷：UPS 保住了 IT 满载排热，而毫秒级闪断、PLC 死锁或配电振荡停掉了水泵或空调，引发跨层无序关机。
+极端高温直接击穿一次侧散热上限导致冷机高压跳闸的案例，以及 2023 年 8 月 Azure 澳洲东部电压暂降致冷机跳机、高温回水闭锁重启的案例，已在 [FAC-06](./06-chillers-heatwave.md) 完整拆解，前者如 2022 年 7 月伦敦热浪下 Google Cloud `europe-west2-a` 与 Oracle Cloud 失冷停机。本章聚焦常态气温下的瞬态失冷：UPS 保住了 IT 满载排热，而毫秒级闪断、PLC 死锁或配电振荡停掉了水泵或空调，引发跨层无序关机。
 
 ### 5.1 【公开事故】Google Cloud 荷兰 `europe-west4-a`（2026-07-15）：3 ms 电压暂降停掉水泵，机房升至 44 ℃，客户影响近 15 小时
 
@@ -274,7 +272,7 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
   # 或使用 ipmitool 核查温度传感器读数及 Upper Non-Critical / Critical 阈值
   ipmitool -I lanplus -H "$BMC_IP" -U "$BMC_USER" -P "$BMC_PASS" sdr type Temperature
   ```
-- [ ] **检查 Linux 内核热触发点与 GPU 硬件降频余量**：在宿主机巡检 `/sys/class/thermal/` 下的 `passive` 与 `critical` 触发温度，并在 GPU 节点采集 `T.Limit Temp` 余量；常态满载下 `T.Limit Temp` 低于 8 ℃ 的机柜说明局部气流已存在回流热点，失冷时将在几十秒内率先掉卡，需先回查冷热通道盲板与风量（见 [FAC-05](./05-air-cooling-airflow.md)）：
+- [ ] **检查 Linux 内核热触发点与 GPU 硬件降频余量**：在宿主机巡检 `/sys/class/thermal/` 下的 `passive` 与 `critical` 触发温度，并在 GPU 节点采集 `T.Limit Temp` 余量。常态满载下 `T.Limit Temp` 低于 8 ℃ 的机柜说明局部气流已存在回流热点，失冷时将在几十秒内率先掉卡，需先回查冷热通道盲板与风量（见 [FAC-05](./05-air-cooling-airflow.md)）：
   ```bash
   # 检查 Linux 内核各热区触发点（单位为毫摄氏度，如 100000 表示 100 ℃）
   for t in /sys/class/thermal/thermal_zone*/trip_point_*_type; do
@@ -283,8 +281,8 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
   # 采集 NVIDIA GPU 当前结温、显存温度、Slowdown/Shutdown 线与 T.Limit 余量
   nvidia-smi -q -d TEMPERATURE | grep -E "GPU Current|GPU Shutdown|GPU Slowdown|GPU Max Operating|Memory Current|T\.Limit"
   ```
-- [ ] **显式启用 Kubernetes 节点优雅关机并配置优先级时间窗**：核查所有工作节点 `/var/lib/kubelet/config.yaml`，确认 `shutdownGracePeriod`（例如 `90s`）与 `shutdownGracePeriodCriticalPods`（例如 `30s`）不为默认的 `0`，且 `systemd-logind` 的 `InhibitDelayMaxSec` 大于等于 `shutdownGracePeriod`，保证收到 ACPI 关机信号时先驱逐业务 Pod 再停守护进程。
-- [ ] **验证训练作业信号捕获与异步检查点落盘耗时**：在上线大规模训练任务前，实测 `scancel -b -s SIGUSR1 <job_id>` 能否被批处理脚本 trap 并转发给训练主进程（`-b` 不通知批处理脚本的子进程，也可改用 `-f`）并触发分布式异步检查点，记录从发信号到第二阶段持久化存储 `fsync` 完成的真实 p99 秒数（目标控制在 45 秒以内），据此反推 T2 触发温度是否留足余量。
+- [ ] **显式启用 Kubernetes 节点优雅关机并配置优先级时间窗**：核查所有工作节点 `/var/lib/kubelet/config.yaml`，确认 `shutdownGracePeriod`（例如 `90s`）与 `shutdownGracePeriodCriticalPods`（例如 `30s`）不为默认的 `0`。同时确认 `systemd-logind` 的 `InhibitDelayMaxSec` 大于等于 `shutdownGracePeriod`，保证收到 ACPI 关机信号时先驱逐业务 Pod 再停守护进程。
+- [ ] **验证训练作业信号捕获与异步检查点落盘耗时**：在上线大规模训练任务前，实测 `scancel -b -s SIGUSR1 <job_id>` 能否被批处理脚本 trap 并转发给训练主进程（`-b` 不通知子进程，也可改用 `-f`）以触发分布式异步检查点。记录从发信号到第二阶段持久化存储 `fsync` 完成的真实 p99 秒数（目标控制在 45 秒以内），据此反推 T2 触发温度是否留足余量。
 - [ ] **T1（进风中位数 ≥ 28 ℃ 持续 15 s）：切流与硬件功率封顶**：一旦同一冷通道 3 台以上机柜 BMC 进风温度中位数跨过 28 ℃ 且确认冷冻水供水温度异常或流量跌落，立即通过 GSLB/Ingress 切走本可用区无状态流量，同时向计算节点下发 CPU/GPU 功率封顶（例如 `nvidia-smi -pl 250`），确认对端区域容量水位处于安全区间。
 - [ ] **T2（≥ 31 ℃）：抢存训练检查点并关停批处理与 GPU 机群**：向全部离线批处理与 AI 训练队列下发保存退出信号，等待最多 45 秒检查点落盘窗口后，通过带外或系统指令批量关停 GPU 计算宿主机电源，释放机房最大一块热源：
   ```bash
@@ -300,19 +298,19 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
   sync && systemctl stop ceph-osd.target && systemctl poweroff
   ```
 - [ ] **T5（≥ 40 ℃）：关停共识控制面，保留带外串口监测回冷**：若进风达到 40 ℃ 仍未恢复制冷，按序停止 `ceph-mon.target`、`etcd` 节点及业务叶脊交换机，抢在设备越过 BMC 42/47 ℃ 告警线、各自触发热保护之前完成全部设备受控下电；仅保留低功耗带外管理网与串口控制台持续回传机房温度曲线。
-- [ ] **复冷梯度限速与严格逆序拉起**：冷源修复投运后，调节混水阀与风机转速使冷通道降温幅度不超过每 15 分钟 5 ℃（防热冲击与局部结露）；待进风稳定回到 27 ℃ 以下，严格按「带外与核心交换机 → 共识控制面与存储 Monitor → 存储 OSD 上电并校验 `active+clean` 后 `unset` 冻结标志 → 数据库与缓存 → 按每批 ≤20% PDU 容量分批拉起计算与 GPU 节点 → 恢复外部流量」的次序复产；对曾发生硬断电的 K8s 节点，先确认物理断电再清理残留卷挂载。
+- [ ] **复冷梯度限速与严格逆序拉起**：冷源修复投运后，调节混水阀与风机转速使冷通道降温幅度不超过每 15 分钟 5 ℃（防热冲击与局部结露）。待进风稳定回到 27 ℃ 以下，严格按「带外与核心交换机 → 共识控制面与存储 Monitor → 存储 OSD 上电并校验 `active+clean` 后 `unset` 冻结标志 → 数据库与缓存 → 按每批 ≤20% PDU 容量分批拉起计算与 GPU 节点 → 恢复外部流量」复产。对曾发生硬断电的 K8s 节点，先确认物理断电再清理残留卷挂载。
 
 ## 延伸阅读
 
-- 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：解释为什么 IT 侧能做到 0 ms 不断电持续排热，以及柴发自动启动分步加载与手动切柴发的机电约束。
-- 📎 [FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径](./05-air-cooling-airflow.md)：稳态下 ASHRAE 温湿度包络、冷热通道封闭结构与局部热风回流的形成机理。
-- 📎 [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：一次侧冷机工作原理、热浪高压跳机机制，以及 2022 伦敦热浪和 2023 澳洲东部冷源事故的完整复盘。
-- 📎 [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：液冷机柜断流后秒级热时间常数的来源，以及 CDU 双泵切换与风液混合热管理。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：单可用区失冷关机时，如何避免区域级控制面因与受损可用区共享物理设施而一起失效。
-- 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：批量读写 Redfish 温度传感器、下发软关机指令与带外独立管理网的高可用设计。
-- 📎 [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：单柜功率迈向百千瓦级后，供电、蓄冷与液冷架构的系统性重构。
-- 📎 [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-19｜训练作业控制与检查点间隔](https://zyaochen.github.io/sre-control/19-training-job-control/)：T1 硬件功率封顶的闭环稳定性，以及 T2 训练检查点最优频率与抢存算术。
-- 📎 [SYS-15｜Kubelet QoS 与节点驱逐](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/) 与 [DATA-08｜etcd 与 ZooKeeper 控制面仲裁](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)：节点优雅关机锁、僵尸卷解挂以及共识控制面最后关停与最先拉起的仲裁条件。
+- [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：解释为什么 IT 侧能做到 0 ms 不断电持续排热，以及柴发自动启动分步加载与手动切柴发的机电约束。
+- [FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径](./05-air-cooling-airflow.md)：稳态下 ASHRAE 温湿度包络、冷热通道封闭结构与局部热风回流的形成机理。
+- [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：一次侧冷机工作原理、热浪高压跳机机制，以及 2022 伦敦热浪和 2023 澳洲东部冷源事故的完整复盘。
+- [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：液冷机柜断流后秒级热时间常数的来源，以及 CDU 双泵切换与风液混合热管理。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：单可用区失冷关机时，如何避免区域级控制面因与受损可用区共享物理设施而一起失效。
+- [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：批量读写 Redfish 温度传感器、下发软关机指令与带外独立管理网的高可用设计。
+- [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：单柜功率迈向百千瓦级后，供电、蓄冷与液冷架构的系统性重构。
+- [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-19｜训练作业控制与检查点间隔](https://zyaochen.github.io/sre-control/19-training-job-control/)：T1 硬件功率封顶的闭环稳定性，以及 T2 训练检查点最优频率与抢存算术。
+- [SYS-15｜Kubelet QoS 与节点驱逐](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/) 与 [DATA-08｜etcd 与 ZooKeeper 控制面仲裁](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)：节点优雅关机锁、僵尸卷解挂以及共识控制面最后关停与最先拉起的仲裁条件。
 
 ## 参考文献
 

@@ -1,12 +1,10 @@
 # FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截
 
-> **一句话**：上架前的老化和验收只拦得住时间常数比测试时长短的问题：开箱即坏、运输损伤、装配错误、满载几小时内就暴露的弱件。要一年以上才走完的 SSD 早期失效期、按通电小时数到点发作的固件缺陷、只在特定数据和温度下算错的 CPU 核，分别要靠批次放量、固件基线核对和贯穿整个寿命的机群筛查来拦。
+> 上架前的老化和验收只拦得住时间常数短于测试时长的问题：开箱即坏、运输损伤、装配错误，以及满载几小时内暴露的弱件。持续一年以上的 SSD 早期失效期、按通电小时到点发作的固件缺陷，以及只在特定数据和温度下算错的 CPU 核，须分别靠批次放量、固件基线核对和贯穿全寿命的机群筛查拦截。
 >
-> 🎯 **这篇文档解决什么问题**：线上常见四个反直觉现象。第一，一批服务器 72 小时老化全部通过，上线后头几个月的故障率依然偏高：NetApp 的企业级 SSD 数据里，失效率要先上升 12–15 个月。第二，抽检 100 台没发现问题的批次，若缺陷率是 0.1%，有 90.5% 的概率根本抽不到坏件。第三，按厂商公告，同一型号、同一时间上架的 SSD 会在通电满 32,768 或 40,000 小时时几乎同时失效，老化测试对这类缺陷没有任何作用。第四，CPU 可以在不留任何日志的情况下把 `Int(1.1^53)` 算成 0，这类缺陷有一部分要上线几个月后才出现。
->
-> 使用方式：第 1 章讲早期失效与老化测试能筛掉什么、筛不掉什么，以及升温加速和老化代价的算术；第 2 章给出 CPU、内存、磁盘、网卡、加速卡的压力测试矩阵和判定信号；第 3 章讲批次问题：抽检样本量、金丝雀机柜能看出什么、通电小时类固件缺陷怎样在验收时拦下；第 4 章讲静默数据损坏（SDC）从入场到退役的机群筛查流程；第 5 章复盘 Meta 的 SDC 案例与 Hacker News 2022 年的停机，另有一个 GPU 节点验收的示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月，算例由 `calc/14.py` 复算。
+> 本篇给出早期失效与老化加速算术、五类硬件压力测试矩阵与判定信号、批次抽检与金丝雀方法，以及静默数据损坏（SDC）全生命周期筛查流程，并结合 Meta SDC 与 Hacker News 2022 停机复盘验证。文中公开资料核对于 2026 年 12 月，算例由 `calc/14.py` 复算。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **老化只覆盖早期失效期的开头**：NIST 对浴缸曲线的描述是，早期失效期的失效率高而下降快，通常持续几周到几个月 [[1]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm)；NetApp 约 140 万块企业级 SSD 的现场数据里，3D-TLC 与 eMLC 盘的失效率先上升 12–15 个月，再缓慢下降 6–12 个月才稳定 [[2]](https://www.usenix.org/conference/fast20/presentation/maneas)。72 小时老化只占 12 个月的 0.82%。按本篇的两总体示意模型，72 小时能筛掉平均寿命 12 小时那类弱件的 99.8%，平均寿命 720 小时那类只筛掉 9.5%。
 - **每颗芯片上线前只测几小时到几天**：Meta 2022 年写道，一台服务器或一颗 CPU 在厂商处测几个小时，在集成商处最好的情况下测几天，另有抽样测试 [[3]](https://engineering.fb.com/2022/03/17/production-engineering/silent-errors/)；入场老化测试（infrastructure burn-in）通常跑几个小时到两天 [[4]](https://arxiv.org/abs/2203.08989)。
@@ -35,7 +33,7 @@
 
 NIST/SEMATECH 统计手册这样描述浴缸曲线：从用户开始使用产品起，失效率先高后快速下降，这一段叫早期失效期，也叫婴儿死亡期（infant mortality），通常持续几周到几个月；随后进入失效率大致恒定的本征失效期，最后是磨损期 [[1]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm)。老化测试（burn-in）的理由就建立在第一段上：让产品在交给用户之前先把这段高失效率的时间过掉。
 
-[FAC-13](./13-hardware-failure-rates.md) 第 3 章用现场数据检验过这条曲线，结论有两点与本篇有关。磁盘的早期失效在两组 FAST 2007 数据里一组不显著、一组可见；SSD 的早期失效期比教科书长得多。NetApp 的 Maneas 等人分析了约 140 万块企业级 SSD，3D-TLC 和 eMLC 盘的失效率先持续上升 12–15 个月，再缓慢下降 6–12 个月才稳定；按 5 年寿命计，盘有 20%–40% 的时间处在早期失效期，峰值失效率是后期的 2–3 倍 [[2]](https://www.usenix.org/conference/fast20/presentation/maneas)。
+[FAC-13](./13-hardware-failure-rates.md) 第 3 章用现场数据检验过这条曲线，结论有两点与本篇有关。磁盘的早期失效在两组 FAST 2007 数据里一组不明显、一组可见；SSD 的早期失效期比教科书长得多。NetApp 的 Maneas 等人分析了约 140 万块企业级 SSD，3D-TLC 和 eMLC 盘的失效率先持续上升 12–15 个月，再缓慢下降 6–12 个月才稳定；按 5 年寿命计，盘有 20%–40% 的时间处在早期失效期，峰值失效率是后期的 2–3 倍 [[2]](https://www.usenix.org/conference/fast20/presentation/maneas)。
 
 CPU 也有类似的情形。Meta 2021 年的论文把芯片缺陷分成四类，其中早期失效一类的描述是：一部分器件足够健康，能通过制造测试，却在现场承担负载之后才表现出故障；视晶体管电气弱点的类型，故障可能在头几周、头几个月，或者寿命结束前的任何时间出现 [[11]](https://arxiv.org/abs/2102.11245)。
 
@@ -158,7 +156,7 @@ NVIDIA DCGM 诊断（前身为 NVVS）的设计目标之一，是在生产环境
 
 ![8 卡机上 DCGM r3 少于 35 分钟，r4 少于 2.25 小时](assets/14-burn-in-acceptance/fig-05.svg)
 
-几个插件与验收直接相关 [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)：diagnostic 插件做大矩阵乘并遍历显存读写，期间监控 Xid、温度越限、不可纠正显存错误；targeted_power 把 GPU 推向 TDP 并维持，检验它能否在功率负载下工作；PCIe 插件在每卡 PCIe 重放次数超过 `max_pcie_replays`（默认 80）时判失败，targeted_stress 测试里同名参数默认 160；memtest 从 DCGM 2.4.0 起作为 Level 4 测试加入。DCGM 文档也写明了自己的边界：它不打算提供全面的硬件诊断，不替代现场诊断工具，也不负责 RMA 流程。
+几个插件与验收直接相关 [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)。`diagnostic` 插件做大矩阵乘并遍历显存读写，期间监控 Xid、温度越限与不可纠正显存错误；`targeted_power` 把 GPU 推向 TDP 并维持，检验它能否在功率负载下工作。PCIe 插件在每卡 PCIe 重放次数超过 `max_pcie_replays`（默认 80）时判失败，targeted_stress 测试里同名参数默认 160；memtest 从 DCGM 2.4.0 起作为 Level 4 测试加入。DCGM 文档也写明了自己的边界：它不打算提供全面的硬件诊断，不替代现场诊断工具，也不负责 RMA 流程。
 
 常规 dcgmi diag 覆盖不到多机互联：NCCL Tests 插件只运行单机测试，不支持多机；DCGM 4.3.0 起另有多节点诊断（dcgmi mndiag），但只支持 GB200 NVL 和 GB300 NVL [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)。多机用 nccl-tests 本身，例如 README 里的示例：8 个节点、每节点 8 卡共 64 个 MPI 进程跑 all-reduce，消息从 8 字节翻倍扫到 8 GiB [[19]](https://github.com/NVIDIA/nccl-tests)：
 
@@ -181,7 +179,7 @@ nccl-tests 报告算法带宽 algbw 与总线带宽 busbw。all-reduce 的 $`\te
 
 ## 第 3 章 · 批次问题：抽检、金丝雀与固件基线
 
-批次问题的共同点是同一个原因同时落在很多台机器上；拦截它，要把批次当作一个单位来检验和放量。
+批次问题的共同点是同一个原因同时落在一整批机器上；拦截它，要把批次当作一个单位来检验和放量。
 
 ### 3.1 抽检的样本量
 
@@ -375,18 +373,18 @@ dang 的说法是：两台服务器各自的 SSD 都失效了，都在 RAID 中�
 
 ## 延伸阅读
 
-- 📎 [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：浴缸曲线在现场是否成立、AFR 的置信区间，以及 Backblaze 3TB 与 HPE 32,768 小时两起事件的完整经过。
-- 📎 [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：老化挡不住的那部分失效进入机群后，怎样判定、返修和备件。
-- 📎 [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件基线与分批升级的纪律。
-- 📎 [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 节点上线后的故障统计。
-- 📎 [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：老化区满载运行时的配电预算。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享设施，与本篇时间上的共享互为补充。
-- 📎 [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：单机上 MCE、EDAC 与 SDC 的检测与核下线。
-- 📎 [SYS-20｜AI 系统｜异构调度与万卡节点 SRE：DRA/MIG、DCGM 遥测、Xid/ECC 自愈、降频与静默损坏](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)：GPU 节点的遥测、Xid 与自愈。
-- 📎 [NET-20｜AI 基础设施｜万卡集群网络演进与运维：包喷洒、UEC、PD 分离 KV 网络、光模块闪断与慢节点定位](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)：光模块闪断与慢节点定位。
-- 📎 [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：存储层用端到端校验和兜住静默损坏。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
-- 📎 [CTL-15｜变更控制｜金丝雀的统计判定：样本量与功效、SPRT 与 mSPRT 序贯检验、多重比较与偷看问题](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)：金丝雀样本量与功效的统计方法，可与第 3.2 节对照。
+- [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：浴缸曲线在现场是否成立、AFR 的置信区间，以及 Backblaze 3TB 与 HPE 32,768 小时两起事件的完整经过。
+- [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：老化挡不住的那部分失效进入机群后，怎样判定、返修和备件。
+- [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件基线与分批升级的纪律。
+- [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 节点上线后的故障统计。
+- [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：老化区满载运行时的配电预算。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享设施，与本篇时间上的共享互为补充。
+- [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：单机上 MCE、EDAC 与 SDC 的检测与核下线。
+- [SYS-20｜AI 系统｜异构调度与万卡节点 SRE：DRA/MIG、DCGM 遥测、Xid/ECC 自愈、降频与静默损坏](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)：GPU 节点的遥测、Xid 与自愈。
+- [NET-20｜AI 基础设施｜万卡集群网络演进与运维：包喷洒、UEC、PD 分离 KV 网络、光模块闪断与慢节点定位](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)：光模块闪断与慢节点定位。
+- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：存储层用端到端校验和兜住静默损坏。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
+- [CTL-15｜变更控制｜金丝雀的统计判定：样本量与功效、SPRT 与 mSPRT 序贯检验、多重比较与偷看问题](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)：金丝雀样本量与功效的统计方法，可与第 3.2 节对照。
 
 ## 参考文献
 

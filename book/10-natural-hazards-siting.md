@@ -1,12 +1,10 @@
 # FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍
 
-> **一句话**：外部灾害很少直接砸穿机房，多半是沿着红线外的电网、油路和管线进来。Google europe-west1 和 Azure South Central US 的雷都打在电网上，Sandy 的海水淹的是曼哈顿下城地下室里的油泵，北海道地震引发全域停电，约 45 小时后才恢复对大部分地区供电。重现期写的是每年的概率，放到机房 20–30 年的寿命里要按 $`1-(1-1/T)^N`$ 换算：百年一遇洪水线上的机房，30 年里遇上一次的概率是 26.0%。选址能压低概率，防护能缩小损伤，剩下的部分只能由另一个故障域里的副本接住。
+> 外部灾害很少直接砸穿机房，多半沿着红线外的电网、油路和管线传导进站内。重现期写的是年超越概率，放到机房 20–30 年寿命里须按 $`1-(1-1/T)^N`$ 换算：百年一遇洪水线上的机房，30 年里遇上一次的概率是 26.0%。
 >
-> 🎯 **这篇文档解决什么问题**：外部灾害有四个反直觉现象。一是「百年一遇」在机房寿命期内并不罕见，10 个各自站在 500 年洪水线上的站点，20 年里至少一个被淹的概率是 33.0%；二是雷击伤机房，多数不靠直击楼顶，按 IEC 62305-2 的频率公式算一个示意机房，电源线附近的雷击在线路上产生浪涌的年次数约是直击楼体的 27 倍；三是柴发摆在高处也会停，只要油罐和油泵在地下室；四是地震过后楼体完好，服务也可能中断，北海道一座数据中心从地震到停下柴发隔了 58 小时 57 分，停电之初那次服务中断的原因是柴发控制回路没有自动启动。本篇把概率、防护等级和选址条件拆开讲，再用三起公开事故逐项对照。
->
-> 使用方式：第 1 章讲重现期与寿命期概率，第 2 章讲洪水与燃油链，第 3 章讲雷击频率、防雷等级与浪涌，第 4 章讲地震力与选址取舍；第 5 章是 Google、Azure、さくらインターネット三起公开事故和一个示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月。
+> 选址能压低概率，防护能缩小损伤，剩下的风险只能由另一故障域里的副本接住。本篇拆解重现期换算、洪水与燃油链、雷击频率与浪涌防护、地震力与选址条件，并对照 Google、Azure 与さくらインターネット三起公开事故。文中公开资料核对于 2026 年 12 月。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **重现期是年概率，不是间隔**：USGS 说明「100 年一遇洪水」指任一年发生概率为 1% 的洪水，连续两年都发生也有可能[[1]](https://www.usgs.gov/water-science-school/science/100-year-flood)；USGS 的洪水频率报告给出换算公式，并算出 1% 年概率的洪水在 30 年内发生的概率是 26%[[2]](https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf)。按同一公式，500 年一遇的洪水 30 年概率是 5.8%，想把 30 年概率压到 5% 以下，重现期要到约 585 年。
 - **选址标准把线画在 500 年**：FM Global 的数据中心防损规范 DS 5-32 要求场地高于 0.2% 年超越概率（500 年一遇）洪水位，再加 1–2 ft（0.3–0.6 m）超高[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)；ASCE 24-14 对第 4 类应急必需设施要求取「基准洪水位加 2 ft」与「500 年洪水位」中较高者[[4]](https://www.fema.gov/sites/default/files/2020-07/asce24-14_highlights_jan2015.pdf)。
@@ -180,7 +178,7 @@ $$0.3\,S_{DS} I_p W_p \le F_p = 0.4\,S_{DS} I_p W_p \left[\frac{H_f}{R_\mu}\righ
 
 ![放到屋顶、按应急设施取 I_p = 1.5，电池柜的设计地震力约是地面普通情况的 4 倍](assets/10-natural-hazards-siting/fig-06.svg)
 
-地面、$`I_p = 1.0`$ 时设计力是 7.85 kN（0.40 $`W_p`$），$`I_p = 1.5`$ 时是 11.77 kN（0.60 $`W_p`$）；放到半高（z/h = 0.5）且 $`I_p = 1.5`$，升到 20.37 kN（1.04 $`W_p`$）；放到屋顶，$`I_p = 1.0`$ 是 21.12 kN（1.08 $`W_p`$），$`I_p = 1.5`$ 是 31.68 kN（1.62 $`W_p`$），为地面普通情况的 4.04 倍，比电池柜自重还大。屋顶上常见的冷却塔、干冷器和柴发，地震力都要按这个量级考虑。
+地面、$`I_p = 1.0`$ 时设计力是 7.85 kN（0.40 $`W_p`$），$`I_p = 1.5`$ 时是 11.77 kN（0.60 $`W_p`$）。放到半高（z/h = 0.5）且 $`I_p = 1.5`$ 时升到 20.37 kN（1.04 $`W_p`$）。放到屋顶，$`I_p = 1.0`$ 是 21.12 kN（1.08 $`W_p`$），$`I_p = 1.5`$ 是 31.68 kN（1.62 $`W_p`$），为地面普通情况的 4.04 倍，比电池柜自重还大。屋顶上常见的冷却塔、干冷器和柴发，地震力都要按这个量级考虑。
 
 FM DS 5-32 的抗震条款落在同一批设备上：消防管道与气瓶组、服务器机柜、大型机与自动磁带库、防静电地板（基座用机械锚固到结构楼板并加斜撑）、空调机组与冷冻水管、跨越机房上方的水管、大于一定尺寸的线槽，以及 UPS 电池架和电池在架上的固定；在做过场地抗震分析的前提下，设备下方的隔震垫可以替代锚固[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。TIA-942-2005 建议所有设施按重要性系数 I = 1.5 设计，位于地震分区 3、4 区的设备机柜底部固定、顶部加撑[[14]](http://wpage.unina.it/rcanonic/didattica/dcn/docs/TIA-942.pdf)。
 
@@ -236,7 +234,7 @@ europe-west1-b 可用区位于比利时圣吉斯兰（St. Ghislain）[[22]](http
 
 ### 5.2 【公开事故】Azure South Central US（2018-09-04）：雷击电压骤升停掉制冷
 
-Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)：9 月 4 日凌晨，强雷暴经过得克萨斯州南部 South Central US 区域附近，区域内多座数据中心的市电出现电压暂降和骤升。UTC 08:42，雷击在市电上造成大幅电压骤升，使一座数据中心的一部分从市电切到柴发；这些电压骤升还让这座数据中心的机械制冷系统停机，尽管现场装有浪涌抑制器。
+Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)：9 月 4 日凌晨，强雷暴经过得克萨斯州南部 South Central US 区域附近，区域内多座数据中心的市电出现电压暂降和骤升。UTC 08:42，雷击在市电上造成高幅值电压骤升，使一座数据中心的一部分从市电切到柴发；这些电压骤升还让这座数据中心的机械制冷系统停机，尽管现场装有浪涌抑制器。
 
 ![雷击引起的电压骤升停掉制冷，47 分钟后存储开始过温关机](assets/10-natural-hazards-siting/fig-09.svg)
 
@@ -288,25 +286,25 @@ Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web
 - [ ] **燃料小时数与补油**：现场燃料不够柴发运行 24 小时的，要有书面补油计划，写明供应商、道路中断时的替代路线和政府协调联系人；每年核对一次实际耗油率[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)[[9]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)。
 - [ ] **排水泵后备电源**：确认地下室集水坑水泵接在柴发后备回路上，告警送到有人值守的位置；逆止阀每年检查一次[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。
 - [ ] **柴发自动启动回路**：每季度做一次断开市电的真实切换测试，记录从失电到柴发带载的秒数；控制回路故障告警接入值班系统。超过 UPS 后备时间的一半仍未带载，则把手动启动流程写进值班手册并演练（季度频率与「一半」阈值为本篇建议值）[[24]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775)。
-- [ ] **UPS 电池与反复失电**：雷暴季节用 `upsc <ups>@<host>` 查看 `ups.status`（OL 为市电、OB 为电池）、`battery.charge` 和 `battery.runtime`；一次放电后电池未必充满（UPS 电池的充电时间以厂商规格为准；RAID 缓存电池按 HP 的说法需要 30 分钟到 2 小时），这段时间再失电的风险在值班交接里写明[[17]](https://community.hpe.com/hpeb/attachments/hpeb/itrc-275/11210/3/HP%20Smart%20Array-c00687518.pdf)。
+- [ ] **UPS 电池与反复失电**：雷暴季节用 `upsc <ups>@<host>` 查看 `ups.status`（OL 为市电、OB 为电池）、`battery.charge` 和 `battery.runtime`。一次放电后电池未必充满，UPS 电池充电时间以厂商规格为准，RAID 缓存电池按 HP 的说法需 30 分钟到 2 小时；这段时间再失电的风险要在值班交接里写明[[17]](https://community.hpe.com/hpeb/attachments/hpeb/itrc-275/11210/3/HP%20Smart%20Array-c00687518.pdf)。
 - [ ] **RAID 写缓存保护**：用 `storcli /c0/bbu show` 或 `storcli /c0/cv show` 查看电池或闪存保护模块状态；Dell 白皮书指出充电期间不宜使用回写缓存，发现充电时仍在回写的，改为直写或换成闪存保护[[18]](https://i.dell.com/sites/csdocuments/shared-content_data-sheets_documents/en/nv-cache-for-host-based-raid-controllers.pdf)。
 - [ ] **浪涌保护器状态**：按 Type 1、Type 2、Type 3 分级列出每台 SPD 的位置[[7]](https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf)，巡检状态窗口或遥信，出现劣化指示即更换；每次雷暴后检查一次。
 - [ ] **接地与等电位**：每年测一次接地电阻，超过 10 Ω 或比上次升高 50% 以上（50% 为本篇建议值）则排查；新增进线、光缆金属护套、管道都要接到总等电位连接排[[7]](https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf)[[16]](https://library.e.abb.com/public/ee4d371685e544e09e8d9712fbd716c9/IEC%20BS%20EN%2062305%201%20-%204.pdf)。
-- [ ] **抗震锚固**：位于地震区的站点，核对 UPS 电池架、屋顶设备、防静电地板基座和跨机房水管的锚固与支撑，屋顶设备按楼层放大后的设计力校核（本篇示意参数下，I_p 相同时屋顶约是地面的 2.7 倍；屋顶取 I_p = 1.5 时约是地面 I_p = 1.0 的 4 倍）[[19]](https://www.wbdg.org/FFC/DOD/UFC/UFC_3-301-01_NONSTRUCTURAL_COMPONENT_DESIGN_RC_I_TO_IV.pdf)[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。
-- [ ] **灾害预警后的动作**：收到强雷暴、洪水或台风预警时，提前把站点切到柴发或确认柴发可用、补满燃料（Sandy 登陆前 Telx 提前转到柴发供电，Equinix 为各机房备足 48 小时燃料[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)），确认跨可用区副本健康和快照时间点[[5]](https://status.cloud.google.com/incident/compute/15056)；预警期间暂停该站点上的变更（本篇建议）。
+- [ ] **抗震锚固**：位于地震区的站点，核对 UPS 电池架、屋顶设备、防静电地板基座和跨机房水管的锚固与支撑，屋顶设备按楼层放大后的设计力校核。按本篇示意参数，I_p 相同时屋顶约是地面的 2.7 倍，屋顶取 I_p = 1.5 时约是地面 I_p = 1.0 的 4 倍[[19]](https://www.wbdg.org/FFC/DOD/UFC/UFC_3-301-01_NONSTRUCTURAL_COMPONENT_DESIGN_RC_I_TO_IV.pdf)[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)。
+- [ ] **灾害预警后的动作**：收到强雷暴、洪水或台风预警时，提前把站点切到柴发或确认柴发可用并补满燃料，参考 Sandy 登陆前 Telx 提前转柴发供电、Equinix 为各机房备足 48 小时燃料的做法[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)。同时确认跨可用区副本健康与快照时间点[[5]](https://status.cloud.google.com/incident/compute/15056)；预警期间暂停该站点上的变更（本篇建议）。
 
 ## 延伸阅读
 
-- 📎 [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：AWS 2012 年北弗吉尼亚雷暴断电与 2011 年都柏林变压器故障的完整经过。
-- 📎 [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：本篇第 5.1、5.3 节里电池后备时长与柴发切换失败的机制。
-- 📎 [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：雷击电压暂降导致冷机跳机，以及气候对选址的另一面。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：第 5.2 节 47 分钟热缓冲背后的升温算术。
-- 📎 [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：另一类会带走整栋楼的灾害。
-- 📎 [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：可用区之间的距离与共享设施。
-- 📎 [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障让冗余打折的方法论。
-- 📎 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Azure 选择原地恢复数据而不切到其他数据中心，背后是 RPO 的取舍；Google 的复盘则提醒客户自己准备切换到另一个可用区。
-- 📎 [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：站点距离与同步复制时延的算术。
-- 📎 [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：已确认写入丢失之后，快照与恢复演练怎样兜底。
+- [FAC-01｜供电｜数据中心供电链解剖：市电、中压、变压器、ATS、UPS、PDU 与 PSU 的冗余拓扑](./01-power-chain.md)：AWS 2012 年北弗吉尼亚雷暴断电与 2011 年都柏林变压器故障的完整经过。
+- [FAC-02｜供电｜UPS 与柴油发电机：电池放电时长、柴发启动带载、燃料储备与切换失败](./02-ups-generator.md)：本篇第 5.1、5.3 节里电池后备时长与柴发切换失败的机制。
+- [FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)：雷击电压暂降导致冷机跳机，以及气候对选址的另一面。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：第 5.2 节 47 分钟热缓冲背后的升温算术。
+- [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：另一类会带走整栋楼的灾害。
+- [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：可用区之间的距离与共享设施。
+- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障让冗余打折的方法论。
+- [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Azure 选择原地恢复数据而不切到其他数据中心，背后是 RPO 的取舍；Google 的复盘则提醒客户自己准备切换到另一个可用区。
+- [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：站点距离与同步复制时延的算术。
+- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：已确认写入丢失之后，快照与恢复演练怎样兜底。
 
 ## 参考文献
 

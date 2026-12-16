@@ -1,12 +1,10 @@
 # FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全
 
-> **一句话**：一台服务器上有多份可更新的固件（BMC、BIOS、CPU 微码、网卡、磁盘），机群里同一型号的机器跑着同一份固件，这让管理变得简单，也让同一个缺陷同时落在成千上万台机器上。固件机群管理回答三件事：每台机器实际在跑哪个版本，新版本怎样分批推进、坏了能不能退回去，以及承载这一切的带外通道自己会不会成为单点和入口。
+> 一台服务器上有多份可更新固件（BMC、BIOS、CPU 微码、网卡、磁盘），同型号机群跑着同一份镜像既简化了管理，也让同一个缺陷同时落在成千上万台机器上。固件机群管理要解决三件事：核清每台机器实际在跑的版本、分批安全推进且预设回退边界，以及守住承载这一切的带外通道安全。
 >
-> 🎯 **这篇文档解决什么问题**：线上常见四个反直觉现象。第一，升级任务报告成功，版本号也变了，机器上实际运行的仍是旧固件：OpenBMC 的新镜像要等 BMC 重启才生效，iLOBleed 植入会伪造整个升级过程和版本号。第二，固件回滚不像软件回滚：NIST SP 800-193 要求认证更新机制能阻止未经授权地回到有已知漏洞的旧版本，Redfish 用 `LowestSupportedVersion` 标出厂商建议的下限。第三，机柜级分散挡不住同一版固件：GitHub 2016 年一次短暂的供电扰动后，超过 25% 的服务器重启，其中同一硬件类别的机器因一个已知固件问题认不到自己的盘，受影响的 Redis 集群成员分布在不同机柜，仍然全部离线。第四，IPMI 2.0 的 RAKP 认证在规范层面就会把口令哈希交给请求方，没有简单的修复办法，主要靠网络隔离和强口令缓解；2019 年仍有 47,339 个 Supermicro BMC 的虚拟介质服务直接暴露在互联网上。
->
-> 使用方式：第 1 章讲 BMC、IPMI 与 Redfish；第 2 章讲版本漂移的读取、成因与机群规模的采集；第 3 章讲分批升级的生效条件、节奏算术、不可降级与带外依赖；第 4 章讲补丁节奏、网络隔离和固件完整性核对；第 5 章复盘 GitHub 2016 年的固件故障与 2018 年微码的叫停与回退，另有一个 BMC 补丁战役的示意场景。值班排障可直接翻到第 6 章。文中公开资料核对于 2026 年 12 月，算例由 `calc/16.py` 复算。
+> 本篇拆解 IPMI 与 Redfish 接口差异、版本漂移与采集并发度、分批升级节奏与防回滚约束、带外隔离与固件完整性核对，并复盘 GitHub 2016 年固件故障与 2018 年微码回退事件。文中公开资料核对于 2026 年 12 月，算例由 `calc/16.py` 复算。
 
-## 导读 · 先给结论
+## 核心结论
 
 - **IPMI 已经停止演进，Redfish 是它的继任者**：IPMI 的四家发起方 2020 年 6 月联合声明不再计划更新 IPMI 规范，并以 DMTF 的 Redfish 为更现代接口的例子 [[1]](https://www.intel.com/content/www/us/en/products/docs/servers/ipmi/ipmi-home.html)；Redfish 规范 1.25.0 版（2026-08-07）把自己定位为可互操作、多厂商、具备带外能力的管理接口，首要面向大型与超大规模环境 [[2]](https://www.dmtf.org/sites/default/files/standards/documents/DSP0266_1.25.0.pdf)。OCP 已把 Redfish 定为其平台的带外管理接口 [[3]](https://github.com/opencomputeproject/HWMgmt-OCP-Profiles)。
 - **版本号有三种，只有一种算数**：Redfish 的软件清单区分 `Staged`（已排队等待激活）与 `Active`（正在运行）[[4]](https://redfish.dmtf.org/schemas/v1/SoftwareInventory.v1_15_0.json)；固件更新白皮书把安装和激活列为两个阶段，中间可能隔着一次复位 [[5]](https://www.dmtf.org/sites/default/files/standards/documents/DSP2062_1.0.0.pdf)。按本篇示意参数，2 万台机群每周进来 150 台新机和 40 个返修件，若全部等 90 天一次的升级战役，战役前离基线的机器达 2,442.9 台（12.2%）；入场时就升级，降到 54.3 台。
@@ -79,7 +77,7 @@ DMTF 的固件更新白皮书开篇就写明，一个计算系统可能包含多
 
 ### 2.1 版本从哪里读
 
-Redfish 的 `FirmwareInventory` 是第一选择。每个成员是一个 `SoftwareInventory` 资源，常用属性有 `Version`、`Updateable`（更新服务能否更新它，为 `false` 时只供报告）、`ReleaseDate`、`LowestSupportedVersion`、`WriteProtected`，以及较新版本里的 `Active`、`Staged`；早期版本里的 `Measurement`（DSP0274 定义的度量块）自 v1.6.0 起已弃用，改由 `ComponentIntegrity` 资源承载[[4]](https://redfish.dmtf.org/schemas/v1/SoftwareInventory.v1_15_0.json)。DMTF 的 Redfish-Tacklebox 提供了现成的读取工具，示例输出逐项列出 BMC、存储与 BIOS 固件的版本、厂商和发布日期 [[19]](https://github.com/DMTF/Redfish-Tacklebox/blob/main/docs/rf_firmware_inventory.md)：
+Redfish 的 `FirmwareInventory` 是第一选择。每个成员是一个 `SoftwareInventory` 资源，常用属性包括 `Version`、`Updateable`（为 `false` 时只供报告）、`ReleaseDate`、`LowestSupportedVersion`、`WriteProtected`，以及较新版本里的 `Active`、`Staged`。早期版本里的 `Measurement`（DSP0274 定义的度量块）自 v1.6.0 起已弃用，改由 `ComponentIntegrity` 资源承载[[4]](https://redfish.dmtf.org/schemas/v1/SoftwareInventory.v1_15_0.json)。DMTF 的 Redfish-Tacklebox 提供了现成的读取工具，示例输出逐项列出 BMC、存储与 BIOS 固件的版本、厂商和发布日期 [[19]](https://github.com/DMTF/Redfish-Tacklebox/blob/main/docs/rf_firmware_inventory.md)：
 
 ```text
 $ rf_firmware_inventory.py -u "$BMC_USER" -p "$BMC_PASS" -r "https://$BMC" -details
@@ -274,7 +272,7 @@ GitHub 在 2016 年 2 月 3 日发布的事故报告里记录了这次 2 小时 
 
 经过：协调世界时 1 月 28 日 00:23，主数据中心向服务器和设备供电的系统出现短暂扰动，略超过 25% 的服务器和若干网络设备重启。负载均衡设备和大量前端应用服务器没受影响，但它们依赖的系统不可用，开始返回 HTTP 503。不少聊天运维（ChatOps）系统恰好在重启的服务器上；状态页到 00:32 才置红，早期告警指向网络，团队一度先启用 DDoS 防护 [[33]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。
 
-定位：几个 Redis 集群的成员全部连不上，团队查看全机房设备的运行时间，发现离线的服务器都属于同一个硬件类别，重启后正常回来的是另一个硬件类别；受影响的服务器分布在很多机柜和机排，几个集群的成员虽然分散在不同机柜，仍然全部重启。应用进程起不来，是因为启动路径里有一个对 Redis 的硬依赖。远程访问控制台的截图显示，故障硬件启动失败是因为物理盘不再被识别；一组工程师和现场设施技术人员一起泄放残余电荷（flea power），让服务器从冷态启动后看到磁盘，另一组在备用硬件上重建 Redis 集群 [[33]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。
+定位：几个 Redis 集群的成员全部连不上，团队查看全机房设备的运行时间，发现离线的服务器都属于同一个硬件类别，重启后正常回来的是另一个硬件类别。受影响的服务器分布在多个机柜和机排，几个集群的成员虽然分散在不同机柜，仍然全部重启。应用进程起不来，是因为启动路径里有一个对 Redis 的硬依赖。远程访问控制台的截图显示，故障硬件启动失败是因为物理盘不再被识别；一组工程师和现场设施技术人员一起泄放残余电荷（flea power），让服务器从冷态启动后看到磁盘，另一组在备用硬件上重建 Redis 集群 [[33]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。
 
 整改里与本篇直接相关的是一句话：断电重启后服务器看不到自己的盘，是一个已知的固件问题，GitHub 正在全机群升级；同时改工具，让新固件发布时自动开工单，迫使团队对照自己的环境审阅变更日志 [[33]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。
 
@@ -286,7 +284,7 @@ GitHub 在 2016 年 2 月 3 日发布的事故报告里记录了这次 2 小时 
 
 本节来源是 Red Hat 与 Microsoft 的官方公告；Intel 当时的新闻稿原链接已失效，这里只写这两份公告里转述和记录的内容。
 
-2018 年 1 月 16 日，Red Hat 发布 RHSA-2018:0093，说明进一步测试发现，随 Spectre 缓解措施一起提供的微码可能导致系统不稳定，因此提供一个微码更新，把微码回退到 2018 年 1 月 3 日之前最后一个已知良好的版本；同时强烈建议客户向硬件厂商获取最新微码，并写明 Spectre 缓解需要 Red Hat 更新的内核和硬件厂商更新的微码两者同时具备，Skylake、Broadwell、Haswell 平台的客户要从硬件厂商处获取并安装更新的微码 [[7]](https://access.redhat.com/errata/RHSA-2018:0093)。
+2018 年 1 月 16 日，Red Hat 发布 RHSA-2018:0093，说明进一步测试发现随 Spectre 缓解措施一起提供的微码可能导致系统不稳定，因此发布更新将微码回退到 2018 年 1 月 3 日之前最后一个已知良好的版本。公告同时建议客户向硬件厂商获取最新微码，并写明 Spectre 缓解需 Red Hat 更新的内核与硬件厂商更新的微码同时具备，Skylake、Broadwell、Haswell 平台客户须从硬件厂商获取并安装更新的微码 [[7]](https://access.redhat.com/errata/RHSA-2018:0093)。
 
 Microsoft 随后发布 KB4078130，写明 Intel 报告这批微码会导致高于预期的重启和其他不可预测的系统行为，这类情形可能造成数据丢失或损坏；1 月 22 日，Intel 建议客户在受影响的处理器上停止部署当前版本的微码，等待对更新方案的进一步测试。Microsoft 为此提供一个带外更新，只关闭针对 CVE-2017-5715（分支目标注入）的缓解；截至 1 月 25 日，没有已知报告表明这一漏洞被用来攻击客户 [[8]](https://support.microsoft.com/help/4078130)。
 
@@ -331,17 +329,17 @@ Microsoft 随后发布 KB4078130，写明 Intel 报告这批微码会导致高�
 
 ## 延伸阅读
 
-- 📎 [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：HPE SAS SSD 通电满 32,768 小时失效的厂商公告内容，以及它对 AFR 统计的影响。
-- 📎 [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：验收时按厂商版本号核对固件基线、剩余天数公式与抽样检出概率。
-- 📎 [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：返修件与备件是固件漂移的主要来源之一。
-- 📎 [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：经 BMC 批量读温度与有序关机，对应第 2.4 节的并发度算术。
-- 📎 [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：Wikimedia 机柜失相时先掉线的带外交换机。
-- 📎 [CTL-13｜变更控制｜配置秒级推送与毒丸防护：分阶段推送、配置校验、最后已知良好版本与全局开关](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/)：分阶段推送与最后已知良好版本。
-- 📎 [CTL-14｜变更控制｜渐进发布控制器：Argo Rollouts 与 Flagger 分析阶段、自动回滚判据与回滚本身的风险](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)：分批推进与自动回滚判据。
-- 📎 [CTL-15｜变更控制｜金丝雀的统计判定：样本量与功效、SPRT 与 mSPRT 序贯检验、多重比较与偷看问题](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)：金丝雀样本量与判定方法。
-- 📎 [SEC-13｜主机与内核｜生产运维访问与不可篡改审计：SSH CA 短期证书、JIT 临时提权、会话录屏与 WORM 审计防擦除](https://zyaochen.github.io/sre-security/13-bastion-ssh-audit/)：带外访问的审计与短期凭证。
-- 📎 [SYS-09｜硬件与虚拟化｜启动链路与内核韧性：UEFI、systemd、kpatch 热补丁、kdump 与 Watchdog](https://zyaochen.github.io/sre-system/09-boot-kpatch-kdump/)：单机启动链与 UEFI。
-- 📎 [OBS-05｜信号与采集｜观测系统自身的独立故障域：Dead Man's Switch 心跳、带外控制面解耦、断网逃生通道与公开监控失明复盘](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)：带外逃生通道的设计。
+- [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：HPE SAS SSD 通电满 32,768 小时失效的厂商公告内容，以及它对 AFR 统计的影响。
+- [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：验收时按厂商版本号核对固件基线、剩余天数公式与抽样检出概率。
+- [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：返修件与备件是固件漂移的主要来源之一。
+- [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：经 BMC 批量读温度与有序关机，对应第 2.4 节的并发度算术。
+- [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：Wikimedia 机柜失相时先掉线的带外交换机。
+- [CTL-13｜变更控制｜配置秒级推送与毒丸防护：分阶段推送、配置校验、最后已知良好版本与全局开关](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/)：分阶段推送与最后已知良好版本。
+- [CTL-14｜变更控制｜渐进发布控制器：Argo Rollouts 与 Flagger 分析阶段、自动回滚判据与回滚本身的风险](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)：分批推进与自动回滚判据。
+- [CTL-15｜变更控制｜金丝雀的统计判定：样本量与功效、SPRT 与 mSPRT 序贯检验、多重比较与偷看问题](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)：金丝雀样本量与判定方法。
+- [SEC-13｜主机与内核｜生产运维访问与不可篡改审计：SSH CA 短期证书、JIT 临时提权、会话录屏与 WORM 审计防擦除](https://zyaochen.github.io/sre-security/13-bastion-ssh-audit/)：带外访问的审计与短期凭证。
+- [SYS-09｜硬件与虚拟化｜启动链路与内核韧性：UEFI、systemd、kpatch 热补丁、kdump 与 Watchdog](https://zyaochen.github.io/sre-system/09-boot-kpatch-kdump/)：单机启动链与 UEFI。
+- [OBS-05｜信号与采集｜观测系统自身的独立故障域：Dead Man's Switch 心跳、带外控制面解耦、断网逃生通道与公开监控失明复盘](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)：带外逃生通道的设计。
 
 ## 参考文献
 
