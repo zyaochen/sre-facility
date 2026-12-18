@@ -2,6 +2,8 @@
   "title": "SRE-Facility",
   "github_user": "zyaochen",
   "repo": "sre-facility",
+  "author": "陈子瑶",
+  "description": "SRE 的数据中心设施与硬件机群工程：供电链与 UPS/柴发、机柜配电、Tier 等级与可用性算术，风冷、冷机与液冷的热余量，火灾、自然灾害与物理故障域，硬件故障率、老化测试、维修与固件管理，以及 GPU 机柜的功率密度、故障统计与电力供应链。22 篇，附排障清单与复算脚本。",
   "prefix": "FAC",
   "stages": [
     "供电",
