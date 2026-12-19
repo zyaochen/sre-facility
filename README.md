@@ -8,6 +8,8 @@
 
 在线阅读：<https://zyaochen.github.io/sre-facility/>，带侧边目录、全文搜索、深浅色切换和公式渲染。站点由 `mkdocs.yml` 从 `book/` 生成，推送到 `main` 后由 CI 发布；本地预览：`pip install -r docs-site/requirements.txt && mkdocs serve`。
 
+交互游乐场：<https://zyaochen.github.io/sre-facility/playground/>，纯浏览器绘制的手绘风格交互演示，把供电链 N+1 冗余上限、Tier 可用性预算、旁路气流立方放大、液冷换热数量级、机柜三相不均、GPU 机柜密度跃迁、失冷热惯性窗口七个设施工程问题做成可拖参数、可回放的实验，另有时间剧场当全书结构总览；附通关徽章与单副图存图。餐饮与电子书一致：免装依赖、深浅色初始化、分享链接直达具体实验。
+
 ## SRE 系列
 
 这本书讲物理层，和下面几本错开写、互相链接：
