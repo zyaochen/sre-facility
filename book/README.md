@@ -41,7 +41,7 @@
 | 12 | 灾害与故障域 | [设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md) | 9 | 3.6 万 |
 | 13 | 硬件机群 | [硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md) | 9 | 3.5 万 |
 | 14 | 硬件机群 | [上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md) | 9 | 3.6 万 |
-| 15 | 硬件机群 | [维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md) | 9 | 3.7 万 |
+| 15 | 硬件机群 | [维修完整链路：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md) | 9 | 3.7 万 |
 | 16 | 硬件机群 | [固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md) | 9 | 3.8 万 |
 | 17 | AI 设施 | [GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md) | 9 | 3.4 万 |
 | 18 | AI 设施 | [GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md) | 9 | 3.6 万 |
@@ -87,11 +87,11 @@
 |---|---|---|
 | 故障域与相关故障的通用方法、RTO/RPO、多活、副本摆放、切流与混沌演练 | FAC-04、FAC-09、FAC-11 只讲物理层故障域的事实与共因算术，引用 SRE-03、SRE-11、SRE-12、SRE-14 的结论；FAC-08、FAC-20 的切流引到 SRE-13；FAC-01、FAC-02、FAC-21 的演练方法引到 SRE-16 | [SRE-RunBook](https://zyaochen.github.io/sre-runbook/) |
 | 网络设备层的故障域、光层与专线、跨地域同步复制的时延、光模块闪断 | FAC-11 只讲共享光缆管道和距离的上下限；FAC-10、FAC-11、FAC-22 的时延算例引到 NET-12；FAC-14 的光模块排查引到 NET-20 | [SRE-Network](https://zyaochen.github.io/sre-network/) NET-06、NET-10、NET-12、NET-20 |
-| 单机 MCE/EDAC 与 SDC 检测、启动链与 Secure Boot、kubelet 驱逐与节点关机、AI 节点拓扑、检查点落盘、GPU 节点的 Xid 与自愈 | FAC-13、FAC-14 只讲机群层的故障率统计与筛查流程；FAC-08 只给失冷时的分级降载与关机次序；FAC-15 只讲维修闭环与备件池 | [SRE-System](https://zyaochen.github.io/sre-system/) SYS-01、SYS-09、SYS-15、SYS-18、SYS-19、SYS-20 |
+| 单机 MCE/EDAC 与 SDC 检测、启动链与 Secure Boot、kubelet 驱逐与节点关机、AI 节点拓扑、检查点落盘、GPU 节点的 Xid 与自愈 | FAC-13、FAC-14 只讲机群层的故障率统计与筛查流程；FAC-08 只给失冷时的分级降载与关机次序；FAC-15 只讲维修完整链路与备件池 | [SRE-System](https://zyaochen.github.io/sre-system/) SYS-01、SYS-09、SYS-15、SYS-18、SYS-19、SYS-20 |
 | 静默损坏与备份、纠删码与重建算术、etcd 控制面 | FAC-13 只给磁盘与 SSD 故障率的物理统计，重建时间与丢失概率引到 DATA-05、DATA-18；FAC-08 只决定 etcd 仲裁节点何时停 | [SRE-Data](https://zyaochen.github.io/sre-data/) DATA-05、DATA-08、DATA-18 |
 | 跳板与访问审计、软件供应链 | FAC-16 只讲 BMC 的暴露面、补丁节奏和带外网隔离 | [SRE-Security](https://zyaochen.github.io/sre-security/) SEC-13、SEC-16 |
 | 带外逃生通道的监控、硬件遥测采集 | FAC-05 只讲读哪些进风温度，FAC-16 只讲带外网的设计要点 | [SRE-Observability](https://zyaochen.github.io/sre-observability/) OBS-05、OBS-18 |
-| 功率封顶控制器、弃载、配置推送与渐进发布的控制回路、预测缓冲、自动化修复的速率护栏、训练作业调度 | FAC-03、FAC-17、FAC-20 只讲配电与功率的物理面，封顶与降频回路引到 CTL-17、CTL-18；FAC-08 失冷时的弃载与封顶引到 CTL-06、CTL-17；FAC-16 的分批升级引到 CTL-13、CTL-14；FAC-15 的维修速率护栏引到 CTL-12；FAC-18 的作业弹性与检查点引到 CTL-19；FAC-19 的增长率误差引到 CTL-10 | 姊妹书 [SRE-Control](https://zyaochen.github.io/sre-control/) CTL-06、CTL-10、CTL-12、CTL-13、CTL-14、CTL-17、CTL-18、CTL-19 |
+| 功率封顶控制器、弃载、配置推送与渐进发布的控制回路、预测缓冲、自动化修复的速率限制、训练作业调度 | FAC-03、FAC-17、FAC-20 只讲配电与功率的物理面，封顶与降频回路引到 CTL-17、CTL-18；FAC-08 失冷时的弃载与封顶引到 CTL-06、CTL-17；FAC-16 的分批升级引到 CTL-13、CTL-14；FAC-15 的维修速率限制引到 CTL-12；FAC-18 的作业弹性与检查点引到 CTL-19；FAC-19 的增长率误差引到 CTL-10 | 姊妹书 [SRE-Control](https://zyaochen.github.io/sre-control/) CTL-06、CTL-10、CTL-12、CTL-13、CTL-14、CTL-17、CTL-18、CTL-19 |
 | GPU 算力池化、万卡训练容错与检查点、在线推理显存、模型网关与 AI 单位经济学 | FAC-17–20 只讲高密液冷供电、物理失效率与机房电力供应链，上层 AI 平台外链 | [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) |
 | 应用进程内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | 本书聚焦物理机房与硬件机群，应用进程运行时外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
 | IaC 状态管理、CI/CD 交付流水线、多集群治理、混沌工程与区域级冷启动 | FAC-01、FAC-19、FAC-20 只讲物理故障域与电力基建，软件平台交付与冷启动自举外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |

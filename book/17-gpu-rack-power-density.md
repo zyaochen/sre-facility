@@ -126,11 +126,11 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 
 ### 4.1 0.2–3 Hz 批量同步摆动：从单柜 60–150 kW 瞬态到站级数十兆瓦冲击
 
-训练前反向矩阵计算时 GPU 贴近 TDP 甚至在 `<50 ms` 内冲至 110%–150% 电设计功率（EDP），进入跨机 AllReduce 或写检查点时集体回落至约 40% 标称水平[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)[[17]](https://arxiv.org/abs/2508.14318)。三组生产实测印证了同一冲击量级：
+训练前反向矩阵计算时 GPU 贴近 TDP 甚至在 <50 ms 内冲至 110%–150% 电设计功率（EDP），进入跨机 AllReduce 或写检查点时集体回落至约 40% 标称水平[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)[[17]](https://arxiv.org/abs/2508.14318)。三组生产实测印证了同一冲击量级：
 
 - **Meta Llama 3（16,384 张 H100）**：万卡同步等待集合通信、检查点及整作业启停，在站级制造数十兆瓦瞬时波动挑战电网极限；午间高温触发 DVFS 还造成 1%–2% 吞吐日内摆动[[15]](https://arxiv.org/abs/2407.21783)。
 - **Google TPU 训练集群**：批量同步作业的功率波动达数十兆瓦，爬升几乎瞬时，可能每几秒重复一次并持续数周乃至数月，除冲击变压器、母线、UPS 与柴发外，每次跳变还在裸片制造约 20 ℃ 热循环加速界面材料退化[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
-- **GB200 单柜冲顶与 0.2–3 Hz 主频带**：Uptime 披露 GB200 机柜在低温液冷攒出热余量后，最坏瞬态可从 60–70 kW 跃升至 150 kW 以上（相对 132 kW 最大功率规格瞬时过载达 20%）[[19]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)。Choukse 等对生产 DGX H100 训练做频谱分析发现，功率能量集中在 0.2–3 Hz，正中电网区域间（`<1 Hz`）与近区机组机电振荡模态（`1–2.5 Hz`）敏感带[[17]](https://arxiv.org/abs/2508.14318)。
+- **GB200 单柜冲顶与 0.2–3 Hz 主频带**：Uptime 披露 GB200 机柜在低温液冷攒出热余量后，最坏瞬态可从 60–70 kW 跃升至 150 kW 以上（相对 132 kW 最大功率规格瞬时过载达 20%）[[19]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)。Choukse 等对生产 DGX H100 训练做频谱分析发现，功率能量集中在 0.2–3 Hz，正中电网区域间（`<1 Hz`）与近区机组机电振荡模态（1–2.5 Hz）敏感带[[17]](https://arxiv.org/abs/2508.14318)。
 
 对比 200 台机柜在 0.5 Hz（周期 2.00 s，占空比 50%）下于 40.0% 与 100.0% 间切换的叠加曲线，横轴按 0.25 s 步长从 0.00 s 采样至 3.00 s：
 
@@ -152,8 +152,8 @@ $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad
 
 ![单靠机柜电容或功耗地板挡不住秒级功率摆动](assets/17-gpu-rack-power-density/fig-07.svg)
 
-1. **编译器指令重排**：Google 在 TPU 编译器中识别同步标志，将重计算算子摊平至通信窗口前后，削减近 50% 功率摆幅、把芯片热波动从 20 ℃ 压至 10 ℃，性能损耗 `<1%`，但挡不住长检查点或整作业停机[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
-2. **伴生虚负载与 GPU 硬件功耗地板（MPF）**：软件方案 Firefly 每 1 ms 监测并在通信间隙唤醒备用 GEMM 填谷（性能损耗 `<5%`）。GB200 硬件固件支持斜率限制、停机延时与最高 90% TDP 的 MPF，但论文用 StratoSim 对其生产训练波形仿真显示，地板设为 90% TDP 时总能耗增加 10.5%。且 90% TDP 地板与 50 ms 窗口最低 110% TDP 的 EDP 之间仍留出 `≥20%` 动态死区：若电网要求 100 MW 作业的动态范围不超过 10 MW（10%），仅靠当前 GPU 功率平滑无法满足[[17]](https://arxiv.org/abs/2508.14318)。
+1. **编译器指令重排**：Google 在 TPU 编译器中识别同步标志，将重计算算子摊平至通信窗口前后，削减近 50% 功率摆幅、把芯片热波动从 20 ℃ 压至 10 ℃，性能损耗 <1%，但挡不住长检查点或整作业停机[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
+2. **伴生虚负载与 GPU 硬件功耗地板（MPF）**：软件方案 Firefly 每 1 ms 监测并在通信间隙唤醒备用 GEMM 填谷（性能损耗 <5%）。GB200 硬件固件支持斜率限制、停机延时与最高 90% TDP 的 MPF，但论文用 StratoSim 对其生产训练波形仿真显示，地板设为 90% TDP 时总能耗增加 10.5%。且 90% TDP 地板与 50 ms 窗口最低 110% TDP 的 EDP 之间仍留出 ≥20% 动态死区：若电网要求 100 MW 作业的动态范围不超过 10 MW（10%），仅靠当前 GPU 功率平滑无法满足[[17]](https://arxiv.org/abs/2508.14318)。
 3. **GB300 电源架内置 65 J/GPU 电容储能**：PSU 腾出一半体积塞入电解电容，72 卡整柜总储量 $`E_{\mathrm{rack}} = 65 \times 72 = 4,680\text{ J}`$[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)。对单柜 48↔120 kW（峰峰值 72 kW，半幅充放 36 kW）方波，4,680 J 最多支撑 $`4,680 / 36,000 = 130\text{ ms}`$，可完全削平的最低频率为 $`f_{\min} = 1/(2\times 0.130) = 3.85\text{ Hz}`$。而在 3 Hz、1 Hz、0.2 Hz 迭代主频下，单次半周期分别需 6.0 kJ、18.0 kJ 与 90.0 kJ（整柜电容的 19.2 倍）。
 4. **三段硬件协同与柜/站双层储能**：GB300 联合慢斜率启动、65 J/卡电容削稳态期间的快速短时波动（实测 Megatron 训练峰值电网需求降 30%）及停机 Power Burner 缓降[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)；超算园区亦可采用柜内超级电容配站级高倍率锂电储能（BESS）覆盖秒至分钟级波动[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
 
@@ -167,7 +167,7 @@ $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad
 
 Dominion Energy 团队在 2025 年测量论文[[20]](https://doi.org/10.1016/j.segan.2025.101735)、2026 年 NERC 技术会议[[21]](https://www.nerc.com/globalassets/our-work/workshops/msa-technical-conference-presentations.pdf)及 ESIG 大负荷扰动报告[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)中披露了两宗典型事件。
 
-第一宗发生在多座数据中心集中接入的 115 kV 片区。变电站 B、C、D2 值班员此前曾在某夏日白天发现照明异常闪烁；在重点复盘的典型夜间事件中，邻近一条输电线检修，凌晨 02:05 K 站 4 台共 267 MW 水电机组降出力停机，片区随即出现高幅值持续振荡[[20]](https://doi.org/10.1016/j.segan.2025.101735)[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。4,800 Hz 采样数字故障录波器（DFR）捕获到中心频率约 14.7 Hz（在 14.8–14.6 Hz 漂移）的无阻尼电压与无功振荡。振荡持续近 2 小时，直至 03:58 调度员将上游 ±125 MVAR 静止同步补偿器（STATCOM）从 `0` 改设为 -71 MVAR 吸收无功压低母线电压，振荡才平息[[20]](https://doi.org/10.1016/j.segan.2025.101735)。
+第一宗发生在多座数据中心集中接入的 115 kV 片区。变电站 B、C、D2 值班员此前曾在某夏日白天发现照明异常闪烁；在重点复盘的典型夜间事件中，邻近一条输电线检修，凌晨 02:05 K 站 4 台共 267 MW 水电机组降出力停机，片区随即出现高幅值持续振荡[[20]](https://doi.org/10.1016/j.segan.2025.101735)[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。4,800 Hz 采样数字故障录波器（DFR）捕获到中心频率约 14.7 Hz（在 14.8–14.6 Hz 漂移）的无阻尼电压与无功振荡。振荡持续近 2 小时，直至 03:58 调度员将上游 ±125 MVAR 静止同步补偿器（STATCOM）从 0 改设为 -71 MVAR 吸收无功压低母线电压，振荡才平息[[20]](https://doi.org/10.1016/j.segan.2025.101735)。
 
 ![弱阻尼与每秒暂降把数据中心推入 14.7 Hz 振荡](assets/17-gpu-rack-power-density/fig-08.svg)
 
@@ -211,13 +211,13 @@ nvidia-smi --query-gpu=index,power.draw.instant,power.draw.average,enforced.powe
 - [ ] **电源线耐温与交换机风向核查**：排风超过 60–65 ℃ 时，将 65 ℃ 上限的 C19/C20 电源线换为耐温 155 ℃ 的 C21/C22 线缆，确认架顶交换机选配 C2P 前置冷风进风道。
 - [ ] **多 PSU 节点同源 UPS 排查**：对要求 6 颗 PSU 至少 4 颗带电（存活 PSU ≤4 临界）的 DGX H100 机柜，确认接入 ≥3 条 rPDU 构成 N+1；双 UPS 机房单套 UPS 检修前先排空同源双回路机柜作业。
 - [ ] **液冷柜双 rPDU 容量与短路电流复核**：仅容 2 条竖装 rPDU 的百千瓦机柜禁用标准 60 A（双条 69.0 kW）或 63 A（双条 87.2 kW），改配 125 A（双条 143.8 kW）或电源架，扣减插接箱温升降额并核验入口短路电流 `<10 kA`。
-- [ ] **电源架母排电压与均流巡检**：每日巡检 `powershelfoverview`，ORv3 51 V 母排跌破 46 V（54 V 跌破 52 V）立即告警；同架 PSU 电流偏差 `>15%` 或盲插差分压降抬升时重插更换。
+- [ ] **电源架母排电压与均流巡检**：每日巡检 `powershelfoverview`，ORv3 51 V 母排跌破 46 V（54 V 跌破 52 V）立即告警；同架 PSU 电流偏差 >15% 或盲插差分压降抬升时重插更换。
 - [ ] **N+N 电源架单侧降级 132 kW 封顶**：8×33 kW 电源架跌为单侧 4 架（上限 132 kW）时，对峰值 142 kW 的 GB300 或瞬态 `>150 kW` 的 GB200 下调功耗墙，使整柜峰值不超过单侧 132 kW。
-- [ ] **行级母线真有效值（RMS）与三相平衡监控**：列头同时采真有效值与 1 s 峰值电流，不单看 15 min 均值；任一相 RMS 超额定 80%–90% 或相间偏差 `>10%` 时限制新增训练并下发封顶。
+- [ ] **行级母线真有效值（RMS）与三相平衡监控**：列头同时采真有效值与 1 s 峰值电流，不单看 15 min 均值；任一相 RMS 超额定 80%–90% 或相间偏差 >10% 时限制新增训练并下发封顶。
 - [ ] **二次侧单柜流量底线核对**：120 kW 冷板柜满载（85% 液冷即 102 kW）按 15 ℃ 最大温差核查纯水流量 `≥98.4 L/min`（PG25 `≥102.3 L/min`；10 ℃ 温差纯水 `≥147.6 L/min`）；跌破底线 10% 时查 CDU 滤网压差与快插开度。
 - [ ] **液冷排 15% 残余风量与光模块壳温巡检**：960 kW 排持续保障 144 kW 空气尾热所需 `≥17,079 CFM` 风量；400G/800G 光模块超 65 ℃ 或电源架进风超 35 ℃ 时排查空 U 盲板与背门风量。
-- [ ] **转柴发（On-Generator）斜率闭锁**：BMS 柴发带载信号实时联动调度器，柴发供电期锁定作业启动与检查点恢复斜率，确保 1 s 内有功阶跃 `<15%` 在线柴发容量。
-- [ ] **0.2–3 Hz 摆动平滑与能耗核查**：百兆瓦园区开启编译器通信均衡与硬件启动斜率、Power Burner；若启用 90% TDP 最低功耗地板，核算额外电耗（论文对其生产波形的仿真为 10.5%）及残留 `≥20%` 动态范围。
+- [ ] **转柴发（On-Generator）斜率闭锁**：BMS 柴发带载信号实时联动调度器，柴发供电期锁定作业启动与检查点恢复斜率，确保 1 s 内有功阶跃 <15% 在线柴发容量。
+- [ ] **0.2–3 Hz 摆动平滑与能耗核查**：百兆瓦园区开启编译器通信均衡与硬件启动斜率、Power Burner；若启用 90% TDP 最低功耗地板，核算额外电耗（论文对其生产波形的仿真为 10.5%）及残留 ≥20% 动态范围。
 - [ ] **并网点 ≥20 点/周波录波与 0.2–23 Hz 振荡止血**：并网点按 NERC 第 3 级警示部署动态故障录波装置，并参照 ERCOT 排障实践配置 `≥20 点/周波`（`≥1,200 Hz`）高速采样防混叠；检出 0.2–23 Hz 持续振荡时梯度压降集群功率上限，核查 UPS 调压参数与整流固件一致性。
 
 ---
@@ -229,9 +229,9 @@ nvidia-smi --query-gpu=index,power.draw.instant,power.draw.average,enforced.powe
 - [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：冷板液冷二次侧水质、快插水锤与失流秒级温升。
 - [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：高密紧耦合机群的硬件中断构成与备机算术。
 - [FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量](./19-power-capacity-supply-chain.md)：百兆瓦园区并网排队、主变交期与电压暂降穿越。
-- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：从机柜到列头的多级功率封顶时延设计。
-- [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：单卡功耗墙与热降频如何放大为同步训练慢节点。
-- [CTL-19｜算力与流量护栏｜训练作业控制：慢节点检测、Checkpoint 间隔的 Young/Daly 公式与自动重启预算](https://zyaochen.github.io/sre-control/19-training-job-control/)：检查点间隔优化与自动重启控制环。
+- [CTL-17｜算力与流量保护｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：从机柜到列头的多级功率封顶时延设计。
+- [CTL-18｜算力与流量保护｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：单卡功耗墙与热降频如何放大为同步训练慢节点。
+- [CTL-19｜算力与流量保护｜训练作业控制：慢节点检测、Checkpoint 间隔的 Young/Daly 公式与自动重启预算](https://zyaochen.github.io/sre-control/19-training-job-control/)：检查点间隔优化与自动重启控制环。
 - [SYS-18｜AI 系统｜AI 节点系统解剖：HGX/NVL72 机内拓扑、内核驱动、锁页内存风暴与统一内存](https://zyaochen.github.io/sre-system/18-ai-node-architecture/)：HGX 与 NVL72 节点机内 NVLink 与 C2C 拓扑。
 - [OBS-18｜AI 遥测与成本｜万卡硬件与通信遥测：DCGM SM 有效利用率、毫秒级功率/PFC 微突发高频采样与训练慢节点（Straggler）定位](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：毫秒级功率微突发与光模块高频遥测。
 

@@ -22,7 +22,7 @@
 | 第 2 章 | 告警响后首敲哪条命令 | 各清单首条可执行命令 | ipmitool、Redfish、BACnet、smartctl |
 | 第 3 章 | 供电冗余在哪失守 | 控制回路、末端、保护与并网振荡 | FAC-01–04、12、17、19、20 清单 |
 | 第 4 章 | 失冷与灾害如何穿破冗余 | 热缓冲、整楼断电、共享路径 | FAC-05–11 清单 |
-| 第 5 章 | 批次、固件与维修卡在哪 | 潜伏缺陷、闭环卡点 | FAC-13–16、18 清单 |
+| 第 5 章 | 批次、固件与维修卡在哪 | 潜伏缺陷、完整链路卡点 | FAC-13–16、18 清单 |
 | 第 6 章 | 共性放大器与演练改造 | 五种放大器 | 演练五步 |
 | 第 7 章 | 值班、开窗与年审如何使用 | 按时机调用 | 12 项检查 |
 
@@ -140,7 +140,7 @@ FAC-01 第 2 项的 `load_after_loss` 对应 `python3 tools/arith.py afterloss <
 | 篇目 | 项 | 首条命令或动作 | 判据与动作 |
 |---|---|---|---|
 | [FAC-05](./05-air-cooling-airflow.md) | 3 | 定时拉取 Redfish `ThermalMetrics` 的 `Intake` 温度 | $`\text{RCI}_{\text{HI}}`$ < 96% 列整改，超允许上限当日排查 |
-| [FAC-06](./06-chillers-heatwave.md) | 1 | `facility:cooling_load_kw:sum / ((count(bacnet_chiller_available == 1) - 1) * facility:chiller_derated_cap_kw:min)` | 按近 5 年屋顶最高进风折算后 `> 0.95`，入夏前洗翅片、校高温套件或冻结上架 |
+| [FAC-06](./06-chillers-heatwave.md) | 1 | `facility:cooling_load_kw:sum / ((count(bacnet_chiller_available == 1) - 1) * facility:chiller_derated_cap_kw:min)` | 按近 5 年屋顶最高进风折算后 > 0.95，入夏前洗翅片、校高温套件或冻结上架 |
 | [FAC-07](./07-liquid-cooling.md) | 7 | `curl -sk -u "$BMC_USER:$BMC_PASS" https://<cdu-bmc>/redfish/v1/ThermalEquipment/CDUs/1/Filters/1` | 端差恶化超 +2 ℃ 或主滤芯 `Flow / ΔP` 下滑超 15%，在线切备用滤芯 |
 | [FAC-08](./08-thermal-ride-through.md) | 3 | `ipmitool -I lanplus -H "$BMC_IP" -U "$BMC_USER" -P "$BMC_PASS" sdr type Temperature` | 出厂 42 ℃/47 ℃ 为盲区；`UpperCaution` 下调至 33–35 ℃，编排层按 28/31/34/37/40 ℃ 分级接管 |
 
@@ -168,7 +168,7 @@ FAC-06 第 9 项故障码分流：`bacrp <id> 3 6 85`（电压暂降）、`3 92 
 
 | 篇目 | 项 | 首条命令或动作 | 判据与动作 |
 |---|---|---|---|
-| [FAC-17](./17-gpu-rack-power-density.md) | 5 | `cmsh -c "device; powershelfoverview"` | ORv3 51 V 跌破 46 V（54 V 跌破 52 V）或同架 PSU 电流差 `> 15%` 即告警重插更换 |
+| [FAC-17](./17-gpu-rack-power-density.md) | 5 | `cmsh -c "device; powershelfoverview"` | ORv3 51 V 跌破 46 V（54 V 跌破 52 V）或同架 PSU 电流差 > 15% 即告警重插更换 |
 | [FAC-18](./18-gpu-fleet-hardware-failures.md) | 3 | `nvidia-smi -q -d ROW_REMAPPER` | `Pending == 1` 自动重置生效，`Failure == 1` 或单 Bank 8 行耗尽立即下线 RMA |
 | [FAC-19](./19-power-capacity-supply-chain.md) | 1 | `python3 tools/arith.py trigger <g> <L>`（FAC-22 第 13 项） | 利用率超 $`u^*`$ 而下期未立项的园区列入风险清单上报 |
 | [FAC-20](./20-efficiency-sustainability.md) | 6 | `ipmitool -I lanplus -H $BMC -U $USER -P $PASS sdr type Temperature \| grep -i inlet` | 超 27 ℃ 服务器占比 > 1% 时暂停提温 |
@@ -332,7 +332,7 @@ B3 电池室起火，气体难压制锂电；电池与部分 UPS 未全隔开致
 
 旧设备退役时技术员误拔承载全站外部连接的配线架线缆；控制台与 API 断 261 分钟，边缘网无恙[[37]](https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/)。失守防线：多运营商汇于单配线架且工单缺禁碰清单。见 [FAC-11](./11-physical-fault-domains.md) 5.3。
 
-## 第 5 章 · 公开事故库（三）：硬件批次、固件与维修闭环
+## 第 5 章 · 公开事故库（三）：硬件批次、固件与维修完整链路
 
 硬件缺陷常潜伏于常态统计之外，在检修、到点或重启时集中暴露（下图跨度从 2 天至 4 年余）。末节单列全书 24 个【示意】场景，不与公开案例混排。
 

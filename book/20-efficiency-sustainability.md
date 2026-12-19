@@ -208,7 +208,7 @@ X 因子要按时间加权使用。白皮书算的芝加哥风侧节能器案例
 
 ![进风从 20 ℃ 提到 27.5 ℃，硬件事件多三分之一](assets/20-efficiency-sustainability/fig-07.svg)
 
-连续运行在 27.5 ℃，每年多 102 次硬件事件（上下界 336–462 次）；这些事件要进维修闭环，所需的备件和人工见 [FAC-15](./15-repair-rma-spares.md)。
+连续运行在 27.5 ℃，每年多 102 次硬件事件（上下界 336–462 次）；这些事件要进维修完整链路，所需的备件和人工见 [FAC-15](./15-repair-rma-spares.md)。
 
 提温还会吃掉另一块余量。The Green Grid 2012 年的 WP#50 总结运营方不愿扩大运行温度范围的原因，其中一条是更高的温度减少了处理制冷故障的余地和响应时间 [[21]](https://web.archive.org/web/20160222024549/http://www.thegreengrid.org:80/~/media/WhitePapers/WP50-Data%20Center%20Efficiency%20and%20IT%20Equipment%20Reliability%20at%20Wider%20Operating%20Temperature%20and%20Humidity%20Ranges.pdf)。用 [FAC-08](./08-thermal-ride-through.md) 第 4.1 节 10 kW 机柜的气固耦合升温斜率 2.19 ℃/min 线性外推：
 
@@ -360,8 +360,8 @@ NERC 给输电运营方和规划方的建议是：要求大负荷提供动态响
 - [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：本篇失冷时间算例用到的升温斜率与五级降载阈值。
 - [FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量](./19-power-capacity-supply-chain.md)：电网接入与容量规划。
 - [FAC-21｜索引｜设施排障 Runbook 总表与公开设施事故案例库](./21-facility-runbook-index.md)：全书 Runbook 与公开事故汇总。
-- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：需求响应在机柜和集群层的执行手段。
-- [CTL-18｜算力与流量护栏｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：削减机器学习负载功率时，降频对同步训练的影响。
+- [CTL-17｜算力与流量保护｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：需求响应在机柜和集群层的执行手段。
+- [CTL-18｜算力与流量保护｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：削减机器学习负载功率时，降频对同步训练的影响。
 - [SRE-13｜韧性｜流量调度与故障切换：DNS、Anycast、全局负载均衡与切流](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)：切流余量的规划，对应第 5.3 节的冲突。
 
 ## 参考文献

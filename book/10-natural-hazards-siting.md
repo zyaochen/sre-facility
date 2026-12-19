@@ -10,7 +10,7 @@
 - **选址标准把线画在 500 年**：FM Global 的数据中心防损规范 DS 5-32 要求场地高于 0.2% 年超越概率（500 年一遇）洪水位，再加 1–2 ft（0.3–0.6 m）超高[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)；ASCE 24-14 对第 4 类应急必需设施要求取「基准洪水位加 2 ft」与「500 年洪水位」中较高者[[4]](https://www.fema.gov/sites/default/files/2020-07/asce24-14_highlights_jan2015.pdf)。
 - **雷多半从电网进来**：Google 2015 年的事件起于当地电网上四次连续雷击[[5]](https://status.cloud.google.com/incident/compute/15056)；Azure 2018 年 South Central US 的雷击在市电上造成电压骤升，在装有浪涌抑制器的情况下仍让机械制冷停机，47 分钟后存储服务器开始过温关机[[6]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)。按 IEC 62305-2 的频率公式[[7]](https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf)，本篇示意机房电源线附近的雷击约是直击楼体的 27 倍。
 - **地震先打断的是电网和燃料**：北海道 2018 年 9 月 6 日 3:07 地震，3:25 全道停电，到恢复对大部分地区供电用了约 45 小时[[8]](https://www.occto.or.jp/assets/iinkai/hokkaido_kensho/files/181219_hokkaido_saishu_gaiyou.pdf)；石狩的一座数据中心备有可供柴发连续运行 48 小时的重油，从地震到停下柴发共 58 小时 57 分，其间第二天就恢复了约一半所需电量的市电，燃料在国家和经济产业省等支持下补充[[9]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)。
-- **防护只能缩小损伤，跨故障域才能兜底**：Google 在复盘里提醒，一个可用区的实例和持久盘位于同一个数据中心，无法避开数据中心级的灾害[[5]](https://status.cloud.google.com/incident/compute/15056)；AWS 的说法是同一区域内的可用区彼此相距最远约 100 km，用来避开市电、洪水、地震这类共同命运[[10]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)。
+- **防护只能缩小损伤，跨故障域才能备用保障**：Google 在复盘里提醒，一个可用区的实例和持久盘位于同一个数据中心，无法避开数据中心级的灾害[[5]](https://status.cloud.google.com/incident/compute/15056)；AWS 的说法是同一区域内的可用区彼此相距最远约 100 km，用来避开市电、洪水、地震这类共同命运[[10]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)。
 
 本篇是全书物理故障域维度的第二篇。[FAC-09](./09-fire-suppression.md) 讲的火灾从机房内部起，本篇讲的灾害从外部来，作用的却多是同一批设施：市电进线、柴发燃油、电池和冷机。它们的冗余算术在 [FAC-01](./01-power-chain.md) 和 [FAC-02](./02-ups-generator.md) 里讲过，外部灾害打破的是那些算术的独立性假设：同一场雷暴可以同时扰动两路市电，同一场风暴潮可以同时淹掉主油罐和油泵，同一次地震可以让全区域电网停摆，并让补油卡车进不了城。楼、园区与可用区之间到底隔多远、共享什么，留给 [FAC-11](./11-physical-fault-domains.md)。
 
@@ -63,7 +63,7 @@ $$P_{\text{fleet}} = 1 - \left(1 - \frac{1}{500}\right)^{10 \times 20} = 33.0\%$
 
 如果它们都站在 100 年一遇的线上，这个数是 86.6%。所以在机群尺度上，外部灾害导致的整站中断更适合按「一定会发生、只是不知道在哪」来规划。独立性假设在这里偏乐观：同一场风暴会同时影响多个站点，Availability Digest 汇编的报道统计，Sandy 路径上有约 150 个数据中心[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)。
 
-### 1.3 纪录会被刷新，超高不负责兜底
+### 1.3 纪录会被刷新，超高不负责备用保障
 
 重现期来自历史序列的统计外推，序列本身会被新的极端事件改写。美国国家飓风中心（NHC）的 Sandy 热带气旋报告记录：曼哈顿南端 Battery 潮位站（记录始于 1920 年）的风暴潮位达到平均低低潮面（MLLW）以上 14.06 ft，比 1992 年 12 月创下的前纪录高 4.36 ft[[13]](https://www.nhc.noaa.gov/data/tcr/AL182012_Sandy.pdf)。换成公制，峰值约 4.29 m，比前纪录（2.96 m）高 1.33 m，是 FM 超高上限 0.6 m（2 ft）的 2.2 倍。
 
@@ -230,7 +230,7 @@ europe-west1-b 可用区位于比利时圣吉斯兰（St. Ghislain）[[22]](http
 
 复盘列出的整改有三项：继续升级硬件，提高瞬时断电期间缓存数据的保持能力（多数持久盘已经运行在不易受这种失电模式影响的硬件上）；实施多种相互独立的机制提高持久盘的数据持久性；改进工程师在类似事件中的响应流程。复盘同时写明，这次中断完全由 Google 负责，并提醒客户：一个可用区的实例和持久盘位于同一个 Google 数据中心，无法避开数据中心级的灾害，需要最高可用性的客户要准备好切换到另一个可用区，需要最高持久性的数据可以用快照和地理复制的 Cloud Storage 保存[[5]](https://status.cloud.google.com/incident/compute/15056)。
 
-对本篇的意义有三点。第一，雷没有打在机房上，而是打在电网上，四次连续雷击让存储系统短暂失电，复盘把风险落在长时间或反复的电池放电上，第 3.2 节的频率算例说明这是更常见的路径。第二，供电「很快恢复」并不等于没有损失，损失发生在存储系统的缓存保持这一环，它的时间常数（电池能撑多久、多久充满）比柴发接力的秒级更长，第 3.4 节讲过机制。第三，持久性的兜底来自另一个故障域：快照在这起事件里没有受影响，任何时候都能用来重建持久盘。
+对本篇的意义有三点。第一，雷没有打在机房上，而是打在电网上，四次连续雷击让存储系统短暂失电，复盘把风险落在长时间或反复的电池放电上，第 3.2 节的频率算例说明这是更常见的路径。第二，供电「很快恢复」并不等于没有损失，损失发生在存储系统的缓存保持这一环，它的时间常数（电池能撑多久、多久充满）比柴发接力的秒级更长，第 3.4 节讲过机制。第三，持久性的备用保障来自另一个故障域：快照在这起事件里没有受影响，任何时候都能用来重建持久盘。
 
 ### 5.2 【公开事故】Azure South Central US（2018-09-04）：雷击电压骤升停掉制冷
 
@@ -304,7 +304,7 @@ Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web
 - [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障让冗余打折的方法论。
 - [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Azure 选择原地恢复数据而不切到其他数据中心，背后是 RPO 的取舍；Google 的复盘则提醒客户自己准备切换到另一个可用区。
 - [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：站点距离与同步复制时延的算术。
-- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：已确认写入丢失之后，快照与恢复演练怎样兜底。
+- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：已确认写入丢失之后，快照与恢复演练怎样备用保障。
 
 ## 参考文献
 

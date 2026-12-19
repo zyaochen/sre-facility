@@ -380,10 +380,10 @@ Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事�
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享基础设施，与本篇时间上的共享互为补充。
 - [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：固件变更的分批与回退纪律。
 - [SRE-09｜地基｜变更是头号故障源：发布、灰度、回滚与冻结](https://zyaochen.github.io/sre-runbook/09-change-management/)：软件变更的评审、灰度与冻结，可与设施 MOP 对照。
-- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故](https://zyaochen.github.io/sre-runbook/08-postmortem/)：读公开复盘时怎样区分写明的事实和推断。
+- [SRE-08｜地基｜复盘与组织学习：无责复盘、行动项完整链路、怎么读公开事故](https://zyaochen.github.io/sre-runbook/08-postmortem/)：读公开复盘时怎样区分写明的事实和推断。
 - [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
-- [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环](https://zyaochen.github.io/sre-runbook/25-executable-runbooks/)：把规程做成可执行、带签字与证据的形式。
-- [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率护栏](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：软件自动化里的「过快或过广」护栏，对应设施侧的顺序联锁。
+- [SRE-25｜AI 时代｜Runbook 变成可执行知识：知识库、上下文工程、人签字与证据完整链路](https://zyaochen.github.io/sre-runbook/25-executable-runbooks/)：把规程做成可执行、带签字与证据的形式。
+- [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率限制](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：软件自动化里的「过快或过广」保护机制，对应设施侧的顺序联锁。
 - [OBS-05｜信号与采集｜观测系统自身的独立故障域：Dead Man's Switch 心跳、带外控制面解耦、断网逃生通道与公开监控失明复盘](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)：告警被静音或监控失明时怎样被发现，对应本篇的隐患项。
 
 ## 参考文献
