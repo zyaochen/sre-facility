@@ -96,7 +96,7 @@
 | 应用进程内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | 本书聚焦物理机房与硬件机群，应用进程运行时外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
 | IaC 状态管理、CI/CD 交付流水线、多集群治理、混沌工程与区域级冷启动 | FAC-01、FAC-19、FAC-20 只讲物理故障域与电力基建，软件平台交付与冷启动自举外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
 | 全球边缘 POP 摘除、多 CDN 调度、缓存护源、移动端弱网与 95 计费 FinOps | FAC-01..20 聚焦中心数据中心供电制冷与物理故障域，机房墙外全球边缘与端侧韧性外链 | [SRE-Edge](https://zyaochen.github.io/sre-edge/) |
-| 分布式算法演进史、22 起跨层大停机逐分钟解剖、50 道开放架构推演题与 TLA+/DES 形式化仿真 | 本书聚焦一线值班排障、定量算术与 Runbook，协议理论、跨层全栈事故、评审推演与形式化仿真外链四卷编外体系 | [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)、[世界级生产事故解剖录](https://zyaochen.github.io/outage-anatomy/)、[SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)、[可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/) |
+| 分布式算法演进史、22 起跨层大停机逐分钟解剖、50 道开放架构推演题与 TLA+/DES 形式化仿真 | 本书聚焦一线值班排障、定量算术与 Runbook，协议理论、跨层全栈事故、评审推演与形式化仿真外链五卷编外体系 | [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)、[世界级生产事故解剖录](https://zyaochen.github.io/outage-anatomy/)、[SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)、[可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/)、[生产故障现场取证与排障实录](https://zyaochen.github.io/sre-debugging-labs/) |
 
 ## 限制
 
