@@ -183,7 +183,7 @@ Cummins Power Topic #5590 对控制结构的意见很明确：依赖一台主控
 
 这张图里标红的三处，在公开复盘里都出过问题。AWS 2011 年 EU West 的一台 PLC 没有把一部分发电机并网，复盘的初步判断是它检测到的一次大接地故障让它没能完成任务，当时仍在与供应商确认 [[22]](https://aws.amazon.com/message/2329B7/)（完整经过见 FAC-01 第 5.2 节）。Google Cloud 2026 年 europe-west2-b 的主备 PLC 运行同一套逻辑、共用同一组上游电压传感，两台都判断市电正常 [[11]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。Azure 2026 年 West US 的柴发按设计启动，但控制系统里的级联故障阻止了负载自动转到柴发 [[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)。后两起见第 5 章。
 
-Cummins 也给出了兜底：关键场合要有预先写好的手动操作序列，让值守人员能手动启动机组、发起同步、合上并机断路器；手动模式下保护功能仍然有效，机组与母线相位不一致时控制器不会让断路器合闸 [[7]](https://mart.cummins.com/imagelibrary/data/assetfiles/0056567.pdf)。手动序列能否在 UPS 电池放完之前做完，是第 4.2 节要算的事。
+Cummins 也给出了备用保障：关键场合要有预先写好的手动操作序列，让值守人员能手动启动机组、发起同步、合上并机断路器；手动模式下保护功能仍然有效，机组与母线相位不一致时控制器不会让断路器合闸 [[7]](https://mart.cummins.com/imagelibrary/data/assetfiles/0056567.pdf)。手动序列能否在 UPS 电池放完之前做完，是第 4.2 节要算的事。
 
 ### 3.4 额定：备用、基本与持续
 

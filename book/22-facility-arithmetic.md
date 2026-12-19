@@ -845,7 +845,7 @@ error: unknown command nosuch
 ## 延伸阅读
 
 - [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：第 4 章 β 因子与整站串联完整推导。
-- [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：备件池满足率曲线与合池取舍。
+- [FAC-15｜硬件机群｜维修完整链路：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：备件池满足率曲线与合池取舍。
 - [SRE-28｜索引｜可靠性算术速查：七组公式、适用条件与复算脚本](https://zyaochen.github.io/sre-runbook/28-reliability-arithmetic/)：错误预算、串并联与尾延迟算术。
 - [CTL-22｜索引｜控制工程算术速查：七组公式、适用条件与复算脚本](https://zyaochen.github.io/sre-control/22-control-arithmetic/)：排队、回路增益与功率封顶算术。
 

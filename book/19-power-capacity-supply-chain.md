@@ -292,7 +292,7 @@ JLARC 2024 年 12 月的报告记录了这件事[[4]](https://jlarc.virginia.gov
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：共享变电站与共享输电约束怎样进入故障域清单。
 - [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：NERC 2024-07-10 事件的完整经过，以及需求响应的算术。
 - [CTL-10｜伸缩与编排｜预测式扩缩与容量缓冲：预测误差、提前量、缓冲量算术与预测失效时的回退](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)：提前量越长、预测误差越大时，缓冲量怎样算。
-- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：容量不够时，站内怎样用功率封顶守住上限。
+- [CTL-17｜算力与流量保护｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：容量不够时，站内怎样用功率封顶守住上限。
 - [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：多站点共因动作的方法论。
 - [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：服务层的容量规划与利用率。
 

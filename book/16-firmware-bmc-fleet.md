@@ -12,7 +12,7 @@
 - **回滚要提前设计**：NIST SP 800-193 要求认证更新机制能阻止未经授权地回到有已知弱点的旧版本，并允许回滚流程要求操作者物理在场 [[6]](https://doi.org/10.6028/NIST.SP.800-193)。2018 年 1 月，Red Hat 把 Spectre 变种 2 的微码更新回退到 1 月 3 日之前最后一个已知良好的版本 [[7]](https://access.redhat.com/errata/RHSA-2018:0093)，6 天后 Intel 建议停止部署当时的微码 [[8]](https://support.microsoft.com/help/4078130)。
 - **BMC 漏洞已进入在野利用名录**：AMI MegaRAC 的 CVE-2024-54085 是 Redfish 主机接口上的认证绕过，2025 年 6 月 25 日被 CISA 列入已知被利用漏洞（KEV）目录，联邦机构的修复期限是 21 天后 [[9]](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-54085)；从 AMI 发布公告到列入 KEV 用了 106 天，补丁要从 AMI 经服务器厂商再到用户，打补丁要停机 [[10]](https://eclypsium.com/blog/ami-megarac-vulnerabilities-bmc-part-3/)。
 
-本篇是硬件可靠性维度的第四篇。[FAC-13](./13-hardware-failure-rates.md) 讲部件按什么速率坏，[FAC-14](./14-burn-in-acceptance.md) 讲上线前按厂商版本号核对固件基线，[FAC-15](./15-repair-rma-spares.md) 讲维修闭环。本篇回答成千上万份固件怎样保持在已知版本、怎样安全地换成新版本。在物理故障域维度上，同一版固件和同一批次、同一天上电一样，是一种跨机柜、跨机房的共享；在电力连续性和热余量维度上，BMC 是读取 PSU 输入状态（[FAC-01](./01-power-chain.md)）、进风温度（[FAC-05](./05-air-cooling-airflow.md)）和执行有序关机（[FAC-08](./08-thermal-ride-through.md)）的那条通道。
+本篇是硬件可靠性维度的第四篇。[FAC-13](./13-hardware-failure-rates.md) 讲部件按什么速率坏，[FAC-14](./14-burn-in-acceptance.md) 讲上线前按厂商版本号核对固件基线，[FAC-15](./15-repair-rma-spares.md) 讲维修完整链路。本篇回答成千上万份固件怎样保持在已知版本、怎样安全地换成新版本。在物理故障域维度上，同一版固件和同一批次、同一天上电一样，是一种跨机柜、跨机房的共享；在电力连续性和热余量维度上，BMC 是读取 PSU 输入状态（[FAC-01](./01-power-chain.md)）、进风温度（[FAC-05](./05-air-cooling-airflow.md)）和执行有序关机（[FAC-08](./08-thermal-ride-through.md)）的那条通道。
 
 ![BMC 在主机之下，固件升级与遥测都走它](assets/16-firmware-bmc-fleet/fig-01.svg)
 
@@ -190,7 +190,7 @@ Redfish 在数据模型里留了对应的位置。白皮书对 `LowestSupportedV
 
 对分批升级的含义有三条：
 
-- 每次升级前查目标固件的 `LowestSupportedVersion` 和厂商说明，确认这一步是不是单向的；单向的升级不能靠回退兜底，主要靠金丝雀、浸泡期和小批次控制影响面，回滚预案改成向前修复。
+- 每次升级前查目标固件的 `LowestSupportedVersion` 和厂商说明，确认这一步是不是单向的；单向的升级不能靠回退备用保障，主要靠金丝雀、浸泡期和小批次控制影响面，回滚预案改成向前修复。
 - 有双镜像或多槽位的设备（BMC 备用闪存、NVMe 多槽位），把上一个已知良好版本留在备用位置，回退就变成一次激活。
 - 微码这类既可以随 BIOS 也可以随操作系统加载的固件，回退可以在另一层做：2018 年 Red Hat 的做法就是发布一个把微码包回退到已知良好版本的更新（第 5.2 节）[[7]](https://access.redhat.com/errata/RHSA-2018:0093)。
 
@@ -198,7 +198,7 @@ Redfish 在数据模型里留了对应的位置。白皮书对 `LowestSupportedV
 
 固件升级的命令、镜像和状态都走带外通道，这让升级有两个特有的失败方式。一是升级 BMC 本身：新 BMC 镜像有问题，坏掉的恰好是用来修它的那条通道，恢复要靠 BMC 的备用镜像、厂商的恢复流程或现场人员。NIST SP 800-193 描述的自动恢复正是为此：一些系统能检测到固件镜像损坏，并从存放在别处的备份镜像（例如第二颗闪存芯片）恢复 [[6]](https://doi.org/10.6028/NIST.SP.800-193)。二是升级其他部件：BMC 不可达的机器既升不了，也读不到版本，在统计里是一个灰色地带，第 5.3 节的示意场景里这类机器占到 2%。
 
-推论：带外网络和 BMC 先稳定，再拿它升级别的部件；BMC 自己的升级用更小的批次和更长的浸泡；每批开始前确认机器都能经 BMC 拿到远程控制台，现场有人兜底。
+推论：带外网络和 BMC 先稳定，再拿它升级别的部件；BMC 自己的升级用更小的批次和更长的浸泡；每批开始前确认机器都能经 BMC 拿到远程控制台，现场有人备用保障。
 
 ## 第 4 章 · 带外管理安全：补丁节奏、网络隔离与资产盘点
 
@@ -331,10 +331,10 @@ Microsoft 随后发布 KB4078130，写明 Intel 报告这批微码会导致高�
 
 - [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：HPE SAS SSD 通电满 32,768 小时失效的厂商公告内容，以及它对 AFR 统计的影响。
 - [FAC-14｜硬件机群｜上线前老化与验收测试：早期失效、压力测试矩阵与批次问题拦截](./14-burn-in-acceptance.md)：验收时按厂商版本号核对固件基线、剩余天数公式与抽样检出概率。
-- [FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：返修件与备件是固件漂移的主要来源之一。
+- [FAC-15｜硬件机群｜维修完整链路：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：返修件与备件是固件漂移的主要来源之一。
 - [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：经 BMC 批量读温度与有序关机，对应第 2.4 节的并发度算术。
 - [FAC-03｜供电｜机柜配电与功率预算：三相平衡、断路器跳闸曲线、铭牌功率与超额订阅](./03-rack-power-budget.md)：Wikimedia 机柜失相时先掉线的带外交换机。
-- [CTL-13｜变更控制｜配置秒级推送与毒丸防护：分阶段推送、配置校验、最后已知良好版本与全局开关](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/)：分阶段推送与最后已知良好版本。
+- [CTL-13｜变更控制｜配置秒级推送与异常载荷防护：分阶段推送、配置校验、最后已知良好版本与全局开关](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/)：分阶段推送与最后已知良好版本。
 - [CTL-14｜变更控制｜渐进发布控制器：Argo Rollouts 与 Flagger 分析阶段、自动回滚判据与回滚本身的风险](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)：分批推进与自动回滚判据。
 - [CTL-15｜变更控制｜金丝雀的统计判定：样本量与功效、SPRT 与 mSPRT 序贯检验、多重比较与偷看问题](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)：金丝雀样本量与判定方法。
 - [SEC-13｜主机与内核｜生产运维访问与不可篡改审计：SSH CA 短期证书、JIT 临时提权、会话录屏与 WORM 审计防擦除](https://zyaochen.github.io/sre-security/13-bastion-ssh-audit/)：带外访问的审计与短期凭证。
@@ -411,4 +411,4 @@ Microsoft 随后发布 KB4078130，写明 Intel 报告这批微码会导致高�
 
 ---
 
-上一篇：[FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md) · [目录](./README.md) · 下一篇：[FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)
+上一篇：[FAC-15｜硬件机群｜维修完整链路：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md) · [目录](./README.md) · 下一篇：[FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)

@@ -41,8 +41,8 @@
 <text x="441.3" y="361" font-size="14" fill="#646A73">前提</text>
 <text x="758.7" y="361" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">开机即自动部署</text>
 <rect x="802.7" y="128" width="357.3" height="263" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
-<rect x="1029" y="148" width="111" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
-<text x="1084.5" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">只适合封闭环境</text>
+<rect x="1003.5" y="148" width="136.5" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="1071.8" y="164.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">只适合封完整链路境</text>
 <circle cx="833.7" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
 <text x="833.7" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">③</text>
 <text x="852.7" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">✗ 弃用不修</text>

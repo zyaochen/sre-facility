@@ -1,4 +1,4 @@
-# FAC-15｜硬件机群｜维修闭环：故障判定、RMA、备件池容量与修复时间
+# FAC-15｜硬件机群｜维修完整链路：故障判定、RMA、备件池容量与修复时间
 
 > 一台机器因硬件故障离开资源池多久，取决于检测、判定、隔离、工单、更换或 RMA、验证与回池七段时间之和。换件本身往往只需一小时，拉长周期的是排队和等件：有现场备件时返修在途不占机器，缺件时补货周期直接叠进离池时间。
 >
@@ -12,7 +12,7 @@
 - **备件数取泊松分位数**：补货周期内的期望需求 $`\lambda = N \times \text{AFR} \times L / 365`$，在途件数服从泊松分布，与返修时长的分布形状无关 [[6]](https://en.wikipedia.org/wiki/M/M/%E2%88%9E_queue)。10 万块盘、AFR 1.5%、补货 14 天，$`\lambda = 57.53`$，99% 不缺货要 76 块；补货周期拉到 60 天要 284 块。
 - **集中备件省一半以上**：50 个各有 2,000 块盘的站点各备 4 块，合计 200 块；集中成一个池，补货周期即使因运输多出 3 天（17 天），也只要 90 块。省下的库存换来的是站点等件的运输时间，这段时间加在机器的离池时间上。
 
-本篇是全书硬件可靠性维度的第三篇。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，本篇直接引用它的每日期望失效数和 AFR 1.5% 的示意值；[FAC-14](./14-burn-in-acceptance.md) 回答上线前能挡住哪些问题；本篇回答挡不住的那部分在机群里坏了以后，机器离开多久、要备多少件；固件缺陷与分批升级放在 [FAC-16](./16-firmware-bmc-fleet.md)，GPU 机群的故障统计与备机比例放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，备件池本身是一个被所有机器共享的资源，第 3.5 节会看到同批次失效怎样让它与机群同时失效。单机上 GPU 节点的 Xid 判定与自愈软件见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)，自动化修复的速率护栏见 [CTL-12](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)。
+本篇是全书硬件可靠性维度的第三篇。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，本篇直接引用它的每日期望失效数和 AFR 1.5% 的示意值；[FAC-14](./14-burn-in-acceptance.md) 回答上线前能挡住哪些问题；本篇回答挡不住的那部分在机群里坏了以后，机器离开多久、要备多少件；固件缺陷与分批升级放在 [FAC-16](./16-firmware-bmc-fleet.md)，GPU 机群的故障统计与备机比例放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，备件池本身是一个被所有机器共享的资源，第 3.5 节会看到同批次失效怎样让它与机群同时失效。单机上 GPU 节点的 Xid 判定与自愈软件见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)，自动化修复的速率限制见 [CTL-12](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)。
 
 ![离池时间是七段之和，备件决定最长的那段](assets/15-repair-rma-spares/fig-01.svg)
 
@@ -22,12 +22,12 @@
 | 第 2 章 · 每一段的时间 | 一台坏机器离池多久，卡在哪一段 | 排空与限速、巡检节奏、等件、观察期、Little 定律 | `kubectl drain`、`ipmi-sel`、维修工单 |
 | 第 3 章 · 备件池容量 | 备多少件才够，集中还是分散 | 补货周期内的泊松需求、99% 分位、合池效应 | `calc/15.py` |
 | 第 4 章 · 修还是换 | 原地修、整机换、弃用不修怎么选 | 人工、备件与冗余三种成本 | 维修成本与机龄统计 |
-| 第 5 章 · 公开事故 | 闭环在真实事件里卡在哪 | 工单无人处理、备件覆盖缺口、检查全绿的退化、共因失效 | Wikimedia 事件报告、Cloudflare 复盘 |
-| 第 6 章 · Runbook | 维修闭环与备件池怎么盯 | 12 项可量化检查 | `fio`、`smartctl`、`calc/15.py` |
+| 第 5 章 · 公开事故 | 完整链路在真实事件里卡在哪 | 工单无人处理、备件覆盖缺口、检查全绿的退化、共因失效 | Wikimedia 事件报告、Cloudflare 复盘 |
+| 第 6 章 · Runbook | 维修完整链路与备件池怎么盯 | 12 项可量化检查 | `fio`、`smartctl`、`calc/15.py` |
 
 ## 第 1 章 · 故障判定：告警、误报与没找到问题
 
-维修闭环的入口宽、出口窄：大多数硬件告警在没有人碰机器之前就被关掉了，而关掉的方式里有一部分是判错。
+维修完整链路的入口宽、出口窄：大多数硬件告警在没有人碰机器之前就被关掉了，而关掉的方式里有一部分是判错。
 
 ### 1.1 一条告警的去向
 
@@ -127,7 +127,7 @@ Narya 论文的表 1 记录了 Azure 一个生产节点的事件时间 [[8]](htt
 - **退役通知**：EC2 在检测到承载实例的底层硬件出现无法修复的故障时，安排实例退役，并在事件之前发邮件通知；根卷为 EBS 的实例被停止，重新启动即迁到新硬件；根卷为实例存储的实例被终止，不能再用 [[11]](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-retirement.html)。
 - **排空节点**：Kubernetes 文档建议在内核升级、硬件维护等操作之前用 `kubectl drain` 驱逐节点上的 Pod，驱逐会遵守用户设置的 PodDisruptionBudget [[12]](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)。
 
-只靠单机排空还不够。Meta 2016 年的博客写道，FBAR 能逐台禁用和启用主机，但串行执行太慢、可能一台一台地把服务的容量耗尽，并行执行又容易出现竞态，把容量耗尽得更快；他们在 FBAR 之上加了聚合维护处理器，第一步是预检：检查不受影响的服务器上是否还有足够的容量，不够就停止自动维护 [[13]](https://engineering.fb.com/2016/07/11/production-engineering/making-facebook-self-healing-automating-proactive-rack-maintenance/)。第 1.1 节里 FBAR 被服务方限速挡住的修复，Autopilot 对同时维修机器数的限制，都是同一条护栏。速率护栏的控制机制见 [CTL-12](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)。
+只靠单机排空还不够。Meta 2016 年的博客写道，FBAR 能逐台禁用和启用主机，但串行执行太慢、可能一台一台地把服务的容量耗尽，并行执行又容易出现竞态，把容量耗尽得更快；他们在 FBAR 之上加了聚合维护处理器，第一步是预检：检查不受影响的服务器上是否还有足够的容量，不够就停止自动维护 [[13]](https://engineering.fb.com/2016/07/11/production-engineering/making-facebook-self-healing-automating-proactive-rack-maintenance/)。第 1.1 节里 FBAR 被服务方限速挡住的修复，Autopilot 对同时维修机器数的限制，都是同一条保护机制。速率限制的控制机制见 [CTL-12](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)。
 
 排空本身的人工成本也会决定隔离的快慢。第 5.1 节的 Wikimedia 事件里，团队估算手工排空两台虚拟化宿主机要 3 名工程师干一整天，于是推迟了排空的决定 [[14]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。
 
@@ -332,7 +332,7 @@ Vishwanath 与 Nagappan 沿用这组参数估算 [[9]](https://doi.org/10.1145/1
 - 机器的机龄与维修次数。Wikimedia 对超过 5 年的机器直接安排替换 [[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)；修 6 次接近一台新机器的价格 [[9]](https://doi.org/10.1145/1807128.1807161)；出过故障的机器两周内再坏的比例高 [[9]](https://doi.org/10.1145/1807128.1807161)。
 - 机器上的状态。Barroso 等提醒，要先加载大量状态才能服务的机器，备机余量要更大 [[3]](https://doi.org/10.2200/S00874ED3V01Y201809CAC046)。这类机器换整机的代价不只是硬件，还有数据重建的时间与带宽，重建算术见 [DATA-18](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)。
 
-## 第 5 章 · 典型故障与公开事故：闭环卡在哪一段
+## 第 5 章 · 典型故障与公开事故：完整链路卡在哪一段
 
 下面三起 Wikimedia 事件的报告和工单都公开在 Wikitech 与 Phabricator 上，Cloudflare 的一起见其官方复盘。它们分别卡在工单、更换与备件、判定三个环节。
 
@@ -349,7 +349,7 @@ Vishwanath 与 Nagappan 沿用这组参数估算 [[9]](https://doi.org/10.1145/1
 
 Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)（时间为 UTC）。2 月 10 日 09:47，监控报告虚拟化宿主机 cloudvirt1024 的硬件 RAID 有问题，负责云平台的团队没有处理。2 月 13 日 12:10，另一台宿主机 cloudvirt1018 也报出 RAID 问题；12:20 确认存储有故障，尝试排空、迁移上面的虚拟机，没有成功；12:30 决定重启，12:37 机器因 RAID 问题无法启动，上面 64 台虚拟机全部不可达，存在严重丢数据的风险。13:00，团队经别人提醒才知道 cloudvirt1024 也有硬件问题，此前团队里没有人知道。13:37 cloudvirt1018 恢复，团队怀疑 RAID 控制器过于保守；14:05 估算排空这两台宿主机要 3 名工程师干一整天；14:10，cloudvirt1024 的替换硬盘正在路上，机器仍在带着坏盘运行，团队决定暂不排空。此后 cloudvirt1018 上的部分虚拟机本地存储出现损坏，团队手工修复，18:47 决定排空 cloudvirt1018，19:52 决定排空 cloudvirt1024，到 2 月 14 日 05:49 两台全部排空。
 
-报告的结论有四条与维修闭环直接相关。第一，cloudvirt1024 的问题被忽略了 3 天，尽管监控已经自动创建了工单，硬件问题叠在一起时工作量突然增大。第二，虚拟机存储除了宿主机自身的 RAID 没有其他冗余或备份。第三，排空要大量手工操作，所以排空的决定被拖了很久。第四，与厂商的 24 小时更换协议可能不够，应考虑在现场放备用盘。行动项包括提高 RAID 错误自动工单的可见度、订购备用 SSD、升级 RAID 控制器固件、测试用 Ceph 做虚拟机存储。
+报告的结论有四条与维修完整链路直接相关。第一，cloudvirt1024 的问题被忽略了 3 天，尽管监控已经自动创建了工单，硬件问题叠在一起时工作量突然增大。第二，虚拟机存储除了宿主机自身的 RAID 没有其他冗余或备份。第三，排空要大量手工操作，所以排空的决定被拖了很久。第四，与厂商的 24 小时更换协议可能不够，应考虑在现场放备用盘。行动项包括提高 RAID 错误自动工单的可见度、订购备用 SSD、升级 RAID 控制器固件、测试用 Ceph 做虚拟机存储。
 
 按第 2 章的分段，从 cloudvirt1024 第一次告警到团队知情是 3 天 3 小时 13 分，这段时间全部花在工单环节；从 cloudvirt1018 第一次告警到两台全部排空是 17 小时 39 分，花在隔离环节。两段都比换盘本身长得多。
 
@@ -381,7 +381,7 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 
 在这个场景里起作用的做法有三条：按型号和采购批次分别计算拉下率，单一型号的 7 天拉下率超过基线 3 倍就按新的 λ 重算池子；为高集中度的型号准备紧急采购渠道，而不是只靠 RMA 补货；同一冗余组避免全部使用同一批次的部件，批次问题的上线前拦截见 [FAC-14](./14-burn-in-acceptance.md)。
 
-## 第 6 章 · Runbook：维修闭环与备件池的检查项
+## 第 6 章 · Runbook：维修完整链路与备件池的检查项
 
 以下 12 项按判定、隔离、工单、更换与验证、备件池的顺序排列，备件数可用 `python3 calc/15.py` 按本机群参数复算。
 
@@ -408,8 +408,8 @@ Wikimedia 的事件报告记录如下 [[14]](https://wikitech.wikimedia.org/wiki
 - [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
 - [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：维护窗口与现场操作的风险。
 - [SYS-20｜AI 系统｜异构调度与万卡节点 SRE：DRA/MIG、DCGM 遥测、Xid/ECC 自愈、降频与静默损坏](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)：GPU 节点的故障判定与自愈软件。
-- [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率护栏](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：自动修复的速率护栏与爆炸半径。
-- [DATA-18｜AI 数据底座｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：换盘之后的重建带宽与重建窗口。
+- [CTL-12｜伸缩与编排｜协调循环与自动化爆炸半径：选主、reconcile 风暴、级联驱逐与速率限制](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)：自动修复的速率限制与爆炸半径。
+- [DATA-18｜AI 数据基础设施｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：换盘之后的重建带宽与重建窗口。
 - [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
 - [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：Little 定律与排队论的通用讨论。
 

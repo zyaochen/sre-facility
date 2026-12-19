@@ -357,7 +357,7 @@ Cloudflare 自己的教训落在软件侧：它测试过另外两个设施整体
 - [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：第 1.5 节 48 V 电源架和更高电压直流母线在高密机柜里的演进。
 - [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：第 4.3 节串并联公式在软件系统中的用法，以及相关故障怎样让冗余失效。
 - [SRE-22｜云原生｜云也会坏：公有云事故、多区域与多云的取舍、FinOps](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从使用方角度看第 5 章这类设施事故，多可用区与多区域怎样分担风险。
-- [CTL-17｜算力与流量护栏｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：当第 4.1 节的单路负载接近额定时，用功率封顶控制环兜底。
+- [CTL-17｜算力与流量保护｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：当第 4.1 节的单路负载接近额定时，用功率封顶控制环备用保障。
 - [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：第 1.5 节 VRM 之后，处理器侧电源异常在单机上的表现与检测。
 
 ## 参考文献

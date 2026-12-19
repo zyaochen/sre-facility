@@ -125,7 +125,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 第一，交换机与带外控制台先死，机房变盲区。机柜顶置（ToR）交换机多装在排风热通道侧，比冷通道高 15–25 ℃，光模块和芯片最先突破 60–70 ℃ 关机；一旦管理网或串口控制台（console server）掉电，远端连 `ssh` 与 `ipmitool` 关机指令都发不进去。
 
-第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 `0`（未激活）[[16]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
+第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 0（未激活）[[16]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
 
 第三，分布式存储先掉局部节点引爆全网重平衡风暴。热死角存储柜比其他机柜早 1–3 分钟热关机，若未提前冻结集群，存活节点会拉起高带宽副本回填（backfill），推高磁盘功耗加速升温，并在数据搬运半途集体掉电。
 
@@ -147,7 +147,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 ## 第 4 章 · 可复算算例：升温速率、可用分钟数、蓄冷容积与降载积分
 
-本章所有算式均在纯标准库脚本 `spec/calc/08.py` 中实现，可替换机房参数直接复算。
+本章所有算式均在纯标准库脚本 `calc/08.py` 中实现，可替换机房参数直接复算。
 
 ### 4.1 算例一：100 柜机房的气固热容拆解与功率密度缩放
 
@@ -184,7 +184,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 ![四级主动降载把触及 40 ℃ 的抢救时间拉长到 3.7 倍](assets/08-thermal-ride-through/fig-08.svg)
 
-分段降载不仅把到 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍），更让第 11–13 分钟（标准冷机复产时刻）的温度停在 35.9–36.9 ℃，使有状态存储与控制面免于停机冷启。`python3 spec/calc/08.py` 关键输出如下：
+分段降载不仅把到 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍），更让第 11–13 分钟（标准冷机复产时刻）的温度停在 35.9–36.9 ℃，使有状态存储与控制面免于停机冷启。`python3 calc/08.py` 关键输出如下：
 
 ```text
 $ python3 calc/08.py
@@ -281,7 +281,7 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
   # 采集 NVIDIA GPU 当前结温、显存温度、Slowdown/Shutdown 线与 T.Limit 余量
   nvidia-smi -q -d TEMPERATURE | grep -E "GPU Current|GPU Shutdown|GPU Slowdown|GPU Max Operating|Memory Current|T\.Limit"
   ```
-- [ ] **显式启用 Kubernetes 节点优雅关机并配置优先级时间窗**：核查所有工作节点 `/var/lib/kubelet/config.yaml`，确认 `shutdownGracePeriod`（例如 `90s`）与 `shutdownGracePeriodCriticalPods`（例如 `30s`）不为默认的 `0`。同时确认 `systemd-logind` 的 `InhibitDelayMaxSec` 大于等于 `shutdownGracePeriod`，保证收到 ACPI 关机信号时先驱逐业务 Pod 再停守护进程。
+- [ ] **显式启用 Kubernetes 节点优雅关机并配置优先级时间窗**：核查所有工作节点 `/var/lib/kubelet/config.yaml`，确认 `shutdownGracePeriod`（例如 90s）与 `shutdownGracePeriodCriticalPods`（例如 30s）不为默认的 0。同时确认 `systemd-logind` 的 `InhibitDelayMaxSec` 大于等于 `shutdownGracePeriod`，保证收到 ACPI 关机信号时先驱逐业务 Pod 再停守护进程。
 - [ ] **验证训练作业信号捕获与异步检查点落盘耗时**：在上线大规模训练任务前，实测 `scancel -b -s SIGUSR1 <job_id>` 能否被批处理脚本 trap 并转发给训练主进程（`-b` 不通知子进程，也可改用 `-f`）以触发分布式异步检查点。记录从发信号到第二阶段持久化存储 `fsync` 完成的真实 p99 秒数（目标控制在 45 秒以内），据此反推 T2 触发温度是否留足余量。
 - [ ] **T1（进风中位数 ≥ 28 ℃ 持续 15 s）：切流与硬件功率封顶**：一旦同一冷通道 3 台以上机柜 BMC 进风温度中位数跨过 28 ℃ 且确认冷冻水供水温度异常或流量跌落，立即通过 GSLB/Ingress 切走本可用区无状态流量，同时向计算节点下发 CPU/GPU 功率封顶（例如 `nvidia-smi -pl 250`），确认对端区域容量水位处于安全区间。
 - [ ] **T2（≥ 31 ℃）：抢存训练检查点并关停批处理与 GPU 机群**：向全部离线批处理与 AI 训练队列下发保存退出信号，等待最多 45 秒检查点落盘窗口后，通过带外或系统指令批量关停 GPU 计算宿主机电源，释放机房最大一块热源：
