@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 628" width="1200" height="628">
+<rect x="0" y="0" width="1200" height="628" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">400G/800G 光链路失效沿光器件到集合通信逐层放大</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从前端可插拔模块物理老化到 CMIS 遥测、KP4 纠错悬崖与万卡同步屏障，四层串联决定集群有效算力</text>
+<rect x="40" y="128" width="826.1" height="88" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#D46B08" font-weight="bold">光电封装与介质层</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">OSFP / QSFP-DD</text>
+<rect x="280" y="144" width="279.1" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="419.5" y="167" font-size="14" fill="#1F2329" text-anchor="middle">高密热源与激光器退化</text>
+<text x="419.5" y="187" font-size="12" fill="#646A73" text-anchor="middle">800G DSP 约 15 W，64 口达 960 W</text>
+<rect x="571.1" y="144" width="279.1" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="710.6" y="167" font-size="14" fill="#1F2329" text-anchor="middle">端面污染与宏弯损耗</text>
+<text x="710.6" y="187" font-size="12" fill="#646A73" text-anchor="middle">单次脏污增耗 1.2 dB 逼近 3.0 dB 上限</text>
+<polyline points="453.1,219 453.1,231" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="447.1,231 453.1,241 459.1,231" fill="#8F959E"/>
+<rect x="40" y="244" width="826.1" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="284.8" font-size="18" fill="#245BDB" font-weight="bold">DOM 与 CMIS 遥测层</text>
+<text x="60" y="306.2" font-size="12" fill="#646A73">CMIS 5.x / SFF-8636</text>
+<rect x="280" y="260" width="279.1" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="419.5" y="283" font-size="14" fill="#1F2329" text-anchor="middle">四维物理量连续读数</text>
+<text x="419.5" y="303" font-size="12" fill="#646A73" text-anchor="middle">壳温、Tx Bias、Tx Power、Rx Power</text>
+<rect x="571.1" y="260" width="279.1" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="710.6" y="283" font-size="14" fill="#1F2329" text-anchor="middle">斜率趋势先于硬告警</text>
+<text x="710.6" y="303" font-size="12" fill="#646A73" text-anchor="middle">偏置电流 +30% 或 Rx 缓降预警</text>
+<polyline points="453.1,335 453.1,347" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="447.1,347 453.1,357 459.1,347" fill="#8F959E"/>
+<rect x="40" y="360" width="826.1" height="88" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="400.8" font-size="18" fill="#D83931" font-weight="bold">前向纠错与传输协议层</text>
+<text x="60" y="422.2" font-size="12" fill="#646A73">KP4 RS(544,514)</text>
+<rect x="280" y="376" width="279.1" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="419.5" y="399" font-size="14" fill="#1F2329" text-anchor="middle">Pre-FEC BER 纠错悬崖</text>
+<text x="419.5" y="419" font-size="12" fill="#646A73" text-anchor="middle">越过 2.4e-4 后未纠错率暴涨 8 个量级</text>
+<rect x="571.1" y="376" width="279.1" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="710.6" y="399" font-size="14" fill="#1F2329" text-anchor="middle">静默灰故障与硬闪断</text>
+<text x="710.6" y="419" font-size="12" fill="#646A73" text-anchor="middle">RoCEv2 Go-Back-N 重传拖垮整条轨</text>
+<polyline points="453.1,451 453.1,463" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="447.1,463 453.1,473 459.1,463" fill="#8F959E"/>
+<rect x="40" y="476" width="826.1" height="88" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="516.8" font-size="18" fill="#2EA121" font-weight="bold">同步训练与设施运维层</text>
+<text x="60" y="538.2" font-size="12" fill="#646A73">16,384 GPU 集群</text>
+<rect x="280" y="492" width="287.1" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="423.6" y="515" font-size="14" fill="#1F2329" text-anchor="middle">AllReduce 木桶放大</text>
+<text x="423.6" y="535" font-size="12" fill="#646A73" text-anchor="middle">单条慢链路拖慢步时 80%（折损 7,282 卡）</text>
+<rect x="579.1" y="492" width="271" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="714.6" y="515" font-size="14" fill="#1F2329" text-anchor="middle">自动排空与备件池水位</text>
+<text x="714.6" y="535" font-size="12" fill="#646A73" text-anchor="middle">精准预测性换件可压降年化总成本 69.3%</text>
+<rect x="878.1" y="128" width="281.9" height="436" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="side"/>
+<text x="1019.1" y="162" font-size="18" fill="#245BDB" font-weight="bold" text-anchor="middle">设施工程四维手段</text>
+<rect x="894.1" y="184" width="249.9" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1019.1" y="211" font-size="14" fill="#1F2329" text-anchor="middle">热余量：封盲板控壳温 ＜60 ℃</text>
+<rect x="894.1" y="238" width="249.9" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1019.1" y="265" font-size="14" fill="#1F2329" text-anchor="middle">硬件可靠：CMIS 斜率 + BER 联判</text>
+<rect x="894.1" y="292" width="249.9" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1019.1" y="319" font-size="14" fill="#1F2329" text-anchor="middle">物理故障域：轨隔离与 Drain 绕行</text>
+<rect x="894.1" y="346" width="249.9" height="44" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1019.1" y="373" font-size="14" fill="#1F2329" text-anchor="middle">备件连续：按 SKU 分池与批次缓冲</text>
+<text x="40" y="604" font-size="12" fill="#646A73" data-role="source">来源：IEEE 802.3bs/df、OIF CMIS 5.x 与 calc/23.py 四组模型汇总</text>
+</svg>

@@ -36,13 +36,18 @@
   python3 tools/arith.py segspares 128 16 2.34 7      # nodes/seg, K segs, r, lead days -> spares
   python3 tools/arith.py trigger 0.3 3                # growth 30%/yr, lead 3 yr -> start-at load
   python3 tools/arith.py wue 0.5 1.3 1.8              # site WUE, PUE, EWIF -> source WUE
+  python3 tools/arith.py run 23                       # run chapter calc/23.py (or `run all`)
 
 Standard library only.
 """
 
 import cmath
 import math
+import subprocess
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 HOURS_PER_YEAR = 8760
 DAYS_PER_YEAR = 365
@@ -394,10 +399,41 @@ def run(cmd, a):
     raise ValueError(f"unknown command {cmd}")
 
 
+def run_chapter_script(target="all"):
+    """Run one or all chapter calc/NN.py scripts under <repo>/calc/."""
+    calc_dir = ROOT / "calc"
+    scripts = (
+        sorted(calc_dir.glob("[0-9][0-9].py"))
+        if target == "all"
+        else [calc_dir / f"{int(target):02d}.py"]
+    )
+    if not scripts:
+        raise ValueError("no chapter calc scripts found")
+    for p in scripts:
+        if not p.is_file():
+            raise ValueError(f"not found: {p}")
+        cmd = [sys.executable, str(p)]
+        if "--selftest" in p.read_text(encoding="utf-8"):
+            cmd.append("--selftest")
+        subprocess.run(cmd, check=True)
+    return f"ran {len(scripts)} chapter calc script(s) OK"
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] in ("-h", "--help"):
+    if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv and argv[0] in ("-h", "--help") else 2
+    if argv[0] == "run":
+        target = argv[1] if len(argv) > 1 else "all"
+        try:
+            print(run_chapter_script(target))
+        except (ValueError, subprocess.CalledProcessError) as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
+        return 0
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
     try:
         print(run(argv[0], argv[1:]))
     except (ValueError, IndexError, ZeroDivisionError, KeyError) as e:

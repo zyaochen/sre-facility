@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 444" width="1200" height="444">
+<rect x="0" y="0" width="1200" height="444" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">一次端面脏污加弯折就足以击穿 3.0 dB 链路预算</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">500 m 单模 400GBASE-DR4 / 800GBASE-DR8 信道总损耗与功率惩罚对照 IEEE 802.3 3.0 dB 上限（示意）</text>
+<rect x="40" y="128" width="1120" height="46" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="callout"/>
+<rect x="40" y="128" width="4" height="46" rx="2" fill="#F54A45"/>
+<text x="60" y="155.9" font-size="14" fill="#D83931" font-weight="bold">现场规律：</text>
+<text x="148" y="155.9" font-size="14" fill="#1F2329">洁净链路余量仅 1.30 dB，单处未清洁端面就会吞噬 92% 余量并把链路推到 FEC 悬崖边缘</text>
+<text x="322.2" y="216.9" font-size="14" fill="#1F2329" text-anchor="end">洁净基线（500 m 光纤 + 4 对连接器）</text>
+<rect x="336.2" y="198" width="823.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="336.2" y="198" width="281.7" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="625.9" y="216.5" font-size="13" fill="#2EA121" font-weight="bold">1.7 dB</text>
+<text x="682.4" y="216.5" font-size="13" fill="#646A73">· 余量 +1.30 dB</text>
+<text x="322.2" y="258.9" font-size="14" fill="#1F2329" text-anchor="end">基线 + 单端面污染（+1.20 dB）</text>
+<rect x="336.2" y="240" width="823.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="336.2" y="240" width="480.6" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="824.8" y="258.5" font-size="13" fill="#D46B08" font-weight="bold">2.9 dB</text>
+<text x="881.3" y="258.5" font-size="13" fill="#646A73">· 仅余 +0.10 dB</text>
+<text x="322.2" y="300.9" font-size="14" fill="#1F2329" text-anchor="end">基线 + 端面污染 + 理线宏弯（+0.80 dB）</text>
+<rect x="336.2" y="282" width="823.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="336.2" y="282" width="613.2" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="957.4" y="300.5" font-size="13" fill="#D83931" font-weight="bold">3.7 dB</text>
+<text x="1013.9" y="300.5" font-size="13" fill="#646A73">· 超限 -0.70 dB</text>
+<text x="322.2" y="342.9" font-size="14" fill="#1F2329" text-anchor="end">基线 + 端面污染 + Tx 老化（+1.00 dB）</text>
+<rect x="336.2" y="324" width="823.8" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="336.2" y="324" width="646.4" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="990.5" y="342.5" font-size="13" fill="#D83931" font-weight="bold">3.9 dB</text>
+<text x="1047" y="342.5" font-size="13" fill="#646A73">· 超限 -0.90 dB</text>
+<line x1="833.4" y1="192" x2="833.4" y2="238" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="833.4" y1="270" x2="833.4" y2="358" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="833.4" y="376" font-size="12" fill="#646A73" text-anchor="middle">IEEE 802.3bs/df 500 m 最大信道插损 3.0 dB</text>
+<text x="40" y="420" font-size="12" fill="#646A73" data-role="source">来源：calc/23.py Model 2 与 IEEE Std 802.3bs / 802.3df 400GBASE-DR4 / 800GBASE-DR8 规范</text>
+</svg>

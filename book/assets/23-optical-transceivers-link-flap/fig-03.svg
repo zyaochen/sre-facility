@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">光模块壳温每升 10 ℃ 会令激光器老化提速逾一倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 45 ℃ 壳温为 1.0× 基准，按 Arrhenius 模型计算不同活化能下的失效率加速倍数（45–80 ℃）</text>
+<text x="40" y="140" font-size="12" fill="#646A73">失效率加速因子 AF（×）</text>
+<line x1="72.4" y1="452" x2="886.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="62.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="72.4" y1="352" x2="886.9" y2="352" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="356" font-size="12" fill="#646A73" text-anchor="end">5</text>
+<line x1="72.4" y1="252" x2="886.9" y2="252" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="256" font-size="12" fill="#646A73" text-anchor="end">10</text>
+<line x1="72.4" y1="152" x2="886.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="156" font-size="12" fill="#646A73" text-anchor="end">15</text>
+<text x="72.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">45 ℃</text>
+<text x="235.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">55 ℃</text>
+<text x="398.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">65 ℃</text>
+<text x="561.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">70 ℃</text>
+<text x="724" y="474" font-size="12" fill="#646A73" text-anchor="middle">75 ℃</text>
+<text x="886.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">80 ℃</text>
+<text x="479.6" y="498" font-size="12" fill="#646A73" text-anchor="middle">光模块外壳温度 T_case（商用上限 70 ℃）</text>
+<polyline points="72.4,432 235.3,408.4 398.2,361.4 561.1,323.6 724,271.4 886.9,200.8" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="72.4" cy="432" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="235.3" cy="408.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="227.3" y="398.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">2.18×</text>
+<circle cx="398.2" cy="361.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="398.2" y="349.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">4.53×</text>
+<circle cx="561.1" cy="323.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="561.1" y="345.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">6.42×</text>
+<circle cx="724" cy="271.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="724" y="293.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">9.03×</text>
+<circle cx="886.9" cy="200.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="72.4,432 235.3,417.2 398.2,393.2 561.1,376.4 724,355.8 886.9,330.2" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="72.4" cy="432" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="235.3" cy="417.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="235.3" y="439.2" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">1.74×</text>
+<circle cx="398.2" cy="393.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="398.2" y="415.2" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">2.94×</text>
+<circle cx="561.1" cy="376.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="561.1" y="364.4" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">3.78×</text>
+<circle cx="724" cy="355.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="724" y="343.8" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">4.81×</text>
+<circle cx="886.9" cy="330.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="898.9" y="201.8" font-size="13" fill="#D83931" font-weight="bold">InP 激光器老化（Ea = 0.7 eV）</text>
+<text x="898.9" y="217.8" font-size="12" fill="#D83931">12.56×</text>
+<text x="898.9" y="331.2" font-size="13" fill="#245BDB" font-weight="bold">硅光与焊点保守估（Ea = 0.5 eV）</text>
+<text x="898.9" y="347.2" font-size="12" fill="#245BDB">6.09×</text>
+<text x="553.1" y="313.6" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">70 ℃ 商用红线：6.42× 加速（寿命余 15.6%）</text>
+<text x="878.9" y="190.8" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">80 ℃ 热回流区：12.56× 加速（寿命余 8.0%）</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：calc/23.py Model 2（NIST 8.1.5.1 Arrhenius 公式，激光器实证 0.7 eV / 保守 0.5 eV）</text>
+</svg>

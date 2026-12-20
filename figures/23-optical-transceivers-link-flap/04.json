@@ -1,0 +1,42 @@
+{
+  "type": "bars",
+  "title": "一次端面脏污加弯折就足以击穿 3.0 dB 链路预算",
+  "subtitle": "500 m 单模 400GBASE-DR4 / 800GBASE-DR8 信道总损耗与功率惩罚对照 IEEE 802.3 3.0 dB 上限（示意）",
+  "unit": " dB",
+  "rows": [
+    {
+      "label": "洁净基线（500 m 光纤 + 4 对连接器）",
+      "value": 1.7,
+      "tone": "good",
+      "note": "余量 +1.30 dB"
+    },
+    {
+      "label": "基线 + 单端面污染（+1.20 dB）",
+      "value": 2.9,
+      "tone": "contrast",
+      "note": "仅余 +0.10 dB"
+    },
+    {
+      "label": "基线 + 端面污染 + 理线宏弯（+0.80 dB）",
+      "value": 3.7,
+      "tone": "risk",
+      "note": "超限 -0.70 dB"
+    },
+    {
+      "label": "基线 + 端面污染 + Tx 老化（+1.00 dB）",
+      "value": 3.9,
+      "tone": "risk",
+      "note": "超限 -0.90 dB"
+    }
+  ],
+  "ref": {
+    "value": 3.0,
+    "label": "IEEE 802.3bs/df 500 m 最大信道插损 3.0 dB"
+  },
+  "callout": {
+    "label": "现场规律",
+    "text": "洁净链路余量仅 1.30 dB，单处未清洁端面就会吞噬 92% 余量并把链路推到 FEC 悬崖边缘",
+    "tone": "risk"
+  },
+  "source": "来源：calc/23.py Model 2 与 IEEE Std 802.3bs / 802.3df 400GBASE-DR4 / 800GBASE-DR8 规范"
+}

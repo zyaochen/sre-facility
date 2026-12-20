@@ -1,0 +1,41 @@
+{
+  "type": "cycle",
+  "title": "光模块六步治理闭环把闪断拦截在入池与换件之前",
+  "subtitle": "贯穿上线验收、机柜热控、CMIS 持续采数、斜率预警、自动排空与清洁复检的全生命周期运维回路",
+  "center": "零静默灰故障",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "入池验收烤机",
+      "sub": ">97% 双向线速 24 h 零 UCW",
+      "tone": "main"
+    },
+    {
+      "title": "机柜热控与盲板",
+      "sub": "堵死热回流，壳温稳在 <60 ℃",
+      "tone": "contrast"
+    },
+    {
+      "title": "分层 DOM 与 FEC 采数",
+      "sub": "DOM 15–60 s 轮询，ASIC 秒级采 FEC",
+      "tone": "main"
+    },
+    {
+      "title": "多信号斜率预警",
+      "sub": "Tx Bias +30% 或 BER >1e-4 触发",
+      "tone": "risk",
+      "emph": true
+    },
+    {
+      "title": "自动排空与热备接管",
+      "sub": "Drain 撤流切热备，免中断作业",
+      "tone": "good"
+    },
+    {
+      "title": "先清洁再换件与补库",
+      "sub": "端面检+A/B 定位，按 SKU 补备件",
+      "tone": "good"
+    }
+  ],
+  "source": "来源：本文第 4 章自动化治理框架与第 6 章 12 项现场 Runbook 清单"
+}

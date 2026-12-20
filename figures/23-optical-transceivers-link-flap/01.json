@@ -1,0 +1,79 @@
+{
+  "type": "layers",
+  "title": "400G/800G 光链路失效沿光器件到集合通信逐层放大",
+  "subtitle": "从前端可插拔模块物理老化到 CMIS 遥测、KP4 纠错悬崖与万卡同步屏障，四层串联决定集群有效算力",
+  "arrows": true,
+  "layers": [
+    {
+      "name": "光电封装与介质层",
+      "note": "OSFP / QSFP-DD",
+      "tone": "contrast",
+      "items": [
+        {
+          "label": "高密热源与激光器退化",
+          "sub": "800G DSP 约 15 W，64 口达 960 W"
+        },
+        {
+          "label": "端面污染与宏弯损耗",
+          "sub": "单次脏污增耗 1.2 dB 逼近 3.0 dB 上限"
+        }
+      ]
+    },
+    {
+      "name": "DOM 与 CMIS 遥测层",
+      "note": "CMIS 5.x / SFF-8636",
+      "tone": "main",
+      "items": [
+        {
+          "label": "四维物理量连续读数",
+          "sub": "壳温、Tx Bias、Tx Power、Rx Power"
+        },
+        {
+          "label": "斜率趋势先于硬告警",
+          "sub": "偏置电流 +30% 或 Rx 缓降预警"
+        }
+      ]
+    },
+    {
+      "name": "前向纠错与传输协议层",
+      "note": "KP4 RS(544,514)",
+      "tone": "risk",
+      "items": [
+        {
+          "label": "Pre-FEC BER 纠错悬崖",
+          "sub": "越过 2.4e-4 后未纠错率暴涨 8 个量级"
+        },
+        {
+          "label": "静默灰故障与硬闪断",
+          "sub": "RoCEv2 Go-Back-N 重传拖垮整条轨"
+        }
+      ]
+    },
+    {
+      "name": "同步训练与设施运维层",
+      "note": "16,384 GPU 集群",
+      "tone": "good",
+      "items": [
+        {
+          "label": "AllReduce 木桶放大",
+          "sub": "单条慢链路拖慢步时 80%（折损 7,282 卡）"
+        },
+        {
+          "label": "自动排空与备件池水位",
+          "sub": "精准预测性换件可压降年化总成本 69.3%"
+        }
+      ]
+    }
+  ],
+  "side": {
+    "title": "设施工程四维手段",
+    "items": [
+      "热余量：封盲板控壳温 <60 ℃",
+      "硬件可靠：CMIS 斜率 + BER 联判",
+      "物理故障域：轨隔离与 Drain 绕行",
+      "备件连续：按 SKU 分池与批次缓冲"
+    ],
+    "tone": "main"
+  },
+  "source": "来源：IEEE 802.3bs/df、OIF CMIS 5.x 与 calc/23.py 四组模型汇总"
+}
