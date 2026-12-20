@@ -722,6 +722,179 @@
 
   /* -- Badges & boot ----------------------------------------------------------- */
 
+
+  /* =========================================================================
+     TAB 09: 前沿新章交互实验台（数字口径 100% 取自对应章节 calc/NN.py 实跑）
+     ========================================================================= */
+  const FRONTIER_SCENARIOS = [
+  {
+    "id": "fac23",
+    "chapter": "FAC-23",
+    "href": "../23-optical-transceivers-link-flap/",
+    "name": "16,384 卡集群光模块年化故障率 vs MTBI（calc/23.py）",
+    "xLabel": "光模块年化失效率 AFR (%)",
+    "yLabel": "机群平均故障间隔 MTBI (小时)",
+    "xMin": 0.5,
+    "xMax": 3.0,
+    "xStep": 0.5,
+    "xDefault": 1.5,
+    "critX": 1.5,
+    "critNote": "800G 名义 1.5%→7.13h",
+    "riskName": "全 800G (81,920 只) MTBI (h)",
+    "safeName": "Breakout (49,152 只) MTBI (h)",
+    "xs": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "riskYs": [
+      21.39,
+      10.69,
+      7.13,
+      5.35,
+      4.28,
+      3.56
+    ],
+    "safeYs": [
+      35.64,
+      17.82,
+      11.88,
+      8.91,
+      7.13,
+      5.94
+    ],
+    "unit": "h",
+    "blurb": "16,384 卡配 81,920 只 800G 模块：AFR 达 1.5% 时每 7.13 小时即坏 1 只（年坏 1,229 只），3.0% 批次退化下缩至 3.56 小时。"
+  }
+];
+
+  function interpSeries(xs, ys, x) {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    for (let i = 0; i < xs.length - 1; i++) {
+      if (x >= xs[i] && x <= xs[i + 1]) {
+        const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
+        return ys[i] + t * (ys[i + 1] - ys[i]);
+      }
+    }
+    return ys[ys.length - 1];
+  }
+
+  const tabFrontier = {
+    scenIdx: 0,
+    x: FRONTIER_SCENARIOS[0].xDefault,
+    render() {
+      const s = FRONTIER_SCENARIOS[this.scenIdx % FRONTIER_SCENARIOS.length];
+      if (this.x < s.xMin || this.x > s.xMax) this.x = s.xDefault;
+      const W = 780, H = 430;
+      const x0 = 74, x1 = W - 46, y0 = 64, y1 = 286;
+      const allYs = [...s.riskYs, ...s.safeYs];
+      const minY = Math.min(0, ...allYs);
+      const maxY = Math.max(...allYs) * 1.12 || 1;
+      const px = (xv) => x0 + ((xv - s.xMin) / (s.xMax - s.xMin)) * (x1 - x0);
+      const py = (yv) => y1 - ((yv - minY) / (maxY - minY)) * (y1 - y0);
+
+      let svg = "";
+      svg += svgText(W / 2, 24, `${s.chapter} · ${s.name}`, { size: 13.5, weight: 800, fill: "var(--ink)" });
+      svg += sketchLine(x0, y1, x1, y1, { seed: `fr-ax-${s.id}`, stroke: "var(--ink)", width: 2, single: true });
+      svg += sketchLine(x0, y1, x0, y0, { seed: `fr-ay-${s.id}`, stroke: "var(--ink)", width: 2, single: true });
+      svg += svgText(x0 - 10, y0 - 6, s.yLabel, { size: 10, mono: true, fill: "var(--ink-muted)", anchor: "end" });
+      svg += svgText((x0 + x1) / 2, y1 + 24, s.xLabel, { size: 10.5, mono: true, fill: "var(--ink-muted)" });
+
+      // 临界参考虚线（不用 sketchZigzag，用标准虚线 + 圆点）
+      const cx = px(s.critX);
+      svg += sketchLine(cx, y1, cx, y0, { seed: `fr-cr-${s.id}`, stroke: "var(--amber-stroke)", width: 1.8, dashed: "6 4", single: true });
+      svg += svgText(Math.min(x1 - 54, Math.max(x0 + 54, cx)), y0 + 10, s.critNote, { size: 10, mono: true, weight: 700, fill: "var(--amber-text)" });
+
+      // 风险曲线（红）与稳态/治理曲线（绿）
+      for (let i = 0; i < s.xs.length - 1; i++) {
+        svg += sketchLine(px(s.xs[i]), py(s.riskYs[i]), px(s.xs[i + 1]), py(s.riskYs[i + 1]), { seed: `fr-r-${s.id}-${i}`, stroke: "var(--red-stroke)", width: 2.8 });
+        svg += sketchLine(px(s.xs[i]), py(s.safeYs[i]), px(s.xs[i + 1]), py(s.safeYs[i + 1]), { seed: `fr-g-${s.id}-${i}`, stroke: "var(--green-stroke)", width: 2.4, dashed: "6 4" });
+      }
+      const curRisk = interpSeries(s.xs, s.riskYs, this.x);
+      const curSafe = interpSeries(s.xs, s.safeYs, this.x);
+      const curPx = px(this.x);
+      svg += sketchLine(curPx, y1, curPx, y0, { seed: `fr-cur-${s.id}`, stroke: "var(--blue-stroke)", width: 2, dashed: "4 4", single: true });
+      svg += sketchCircle(curPx, py(curRisk), 7, { seed: `fr-pr-${s.id}`, fill: "var(--red-fill)", stroke: "var(--red-stroke)", width: 2.4, shadow: true });
+      svg += sketchCircle(curPx, py(curSafe), 6, { seed: `fr-pg-${s.id}`, fill: "var(--green-fill)", stroke: "var(--green-stroke)", width: 2.2 });
+
+      // 图例 + 底栏判词
+      svg += sketchLine(x0 + 10, y1 + 48, x0 + 38, y1 + 48, { seed: `fr-lr-${s.id}`, stroke: "var(--red-stroke)", width: 2.8, single: true });
+      svg += svgText(x0 + 46, y1 + 52, `${s.riskName}: ${curRisk.toFixed(2)}${s.unit}`, { size: 10.5, mono: true, fill: "var(--red-text)", anchor: "start" });
+      svg += sketchLine(W / 2 + 10, y1 + 48, W / 2 + 38, y1 + 48, { seed: `fr-lg-${s.id}`, stroke: "var(--green-stroke)", width: 2.4, dashed: "5 3", single: true });
+      svg += svgText(W / 2 + 46, y1 + 52, `${s.safeName}: ${curSafe.toFixed(2)}${s.unit}`, { size: 10.5, mono: true, fill: "var(--green-text)", anchor: "start" });
+
+      const crossed = this.x >= s.critX;
+      svg += sketchRect(x0, y1 + 72, x1 - x0, 44, {
+        seed: `fr-box-${s.id}`,
+        fill: crossed ? "var(--red-fill)" : "var(--green-fill)",
+        stroke: crossed ? "var(--red-stroke)" : "var(--green-stroke)",
+        width: 1.8, shadow: true, rx: 8,
+      });
+      svg += svgText((x0 + x1) / 2, y1 + 98, crossed ? `⚠ 参数 ${this.x} 已跨过临界区（${s.critNote}）· 对比红/绿曲线落差` : `✓ 参数 ${this.x} 尚处安全区 · 继续向右拖动可触发临界拐点`, {
+        size: 11.5, weight: 800, fill: crossed ? "var(--red-text)" : "var(--green-text)",
+      });
+
+      $("stage-host").innerHTML = wrapSvg(W, H, svg);
+      setCaption(s.blurb, crossed);
+      setPlaybackUI(0, 0, false);
+      $("stage-title").textContent = `${s.chapter} · ${s.name}`;
+      $("stage-subtitle").textContent = "前沿补篇可拖参数实验室 · 红线无治理 vs 绿线护栏口径（全部源自 calc/ 实算）";
+      $("stage-header-extra").innerHTML = `<span class="stamp-badge" style="color:${crossed ? "var(--red-stroke)" : "var(--green-stroke)"}">${s.chapter}</span>`;
+
+      $("invariant-panel").innerHTML = renderStatusCard(
+        crossed ? "violated" : "ok",
+        crossed ? "已跨临界拐点" : "处于稳态安全区",
+        `${s.chapter} · x=${this.x}`,
+        [
+          { label: s.riskName, val: `${curRisk.toFixed(2)}${s.unit}`, cls: "red" },
+          { label: s.safeName, val: `${curSafe.toFixed(2)}${s.unit}`, cls: "green" },
+          { label: "临界阈值", val: s.critNote, cls: "blue" },
+        ]
+      );
+      if (crossed) awardBadge("frontier_lab");
+
+      const scenButtons = FRONTIER_SCENARIOS.length > 1
+        ? `<div class="ctrl-group"><div class="ctrl-label"><span>切换前沿新章场景</span></div><div class="seg-control">${FRONTIER_SCENARIOS.map((sc, i) => `<button class="seg-btn ${i === this.scenIdx ? "active" : ""}" data-fr-sc="${i}" type="button">${esc(sc.chapter)}</button>`).join("")}</div></div>`
+        : "";
+      $("controls-panel").innerHTML = `
+        <div class="panel-heading"><span>前沿新章参数调节</span></div>
+        ${scenButtons}
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>${esc(s.xLabel)} = <strong>${this.x}</strong></span></div>
+          <input type="range" id="fr-slider" min="${s.xMin}" max="${s.xMax}" step="${s.xStep}" value="${this.x}" style="width:100%" />
+        </div>
+      `;
+      $("controls-panel").querySelectorAll("[data-fr-sc]").forEach((b) => {
+        b.onclick = () => {
+          this.scenIdx = Number(b.dataset.frSc);
+          this.x = FRONTIER_SCENARIOS[this.scenIdx].xDefault;
+          this.render();
+        };
+      });
+      const sl = $("fr-slider");
+      if (sl) sl.oninput = () => { this.x = Number(sl.value); this.render(); };
+
+      $("explainer-panel").innerHTML = renderExplainer(
+        `${s.chapter} 为什么必须用定量曲线卡红线？`,
+        `<p>${esc(s.blurb)}</p>`,
+        s.href,
+        `阅读 ${s.chapter} 完整正文章节`
+      );
+    },
+    next() { stopPlayback(); },
+    prev() { stopPlayback(); },
+    seek() {},
+    reset() {
+      const s = FRONTIER_SCENARIOS[this.scenIdx % FRONTIER_SCENARIOS.length];
+      this.x = s.xDefault;
+      this.render();
+    },
+  };
+
   const BADGES = {
     power_4n: { icon: "🔌", name: "四路分布式冗余", desc: "把分布式冗余拉到 4N 看每路只许欠载到 75%" },
     tier_debt: { icon: "🏛", name: "还 40 年", desc: "让一次停机要花 40+ 年完美运行才能拉平" },
@@ -731,9 +904,10 @@
     gpu_140kw: { icon: "🚀", name: "GB300 机柜", desc: "当上 142 kW/rack 级 GPU 机柜" },
     thermal_race: { icon: "🔥", name: "分钟级窗口", desc: "失冷窗口小于 1 分钟看分级降载脚本能抢多久" },
     facility_map: { icon: "🗺", name: "设施地图", desc: "打开设施时间剧场看全书结构" },
+    frontier_lab: { icon: "💡", name: "光链路排障通关", desc: "在 FAC-23 实验台看穿万卡 800G 光模块 MTBI 跌破 7 小时" },
   };
 
-  const TABS = [tabPower, tabTier, tabBypass, tabLiquid, tabPhase, tabGpu, tabThermal, tabTheater];
+  const TABS = [tabPower, tabTier, tabBypass, tabLiquid, tabPhase, tabGpu, tabThermal, tabTheater, tabFrontier];
 
   const TAB_STATE_FIELDS = {
     0: ["nMod", "sys"],
@@ -744,6 +918,7 @@
     5: ["sel"],
     6: ["cEff", "kw", "startC", "limitC"],
     7: ["sel"],
+    8: ["scenIdx", "x"],
   };
 
   PG.boot({
