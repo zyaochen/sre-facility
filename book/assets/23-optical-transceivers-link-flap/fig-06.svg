@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 422" width="1200" height="422">
+<rect x="0" y="0" width="1200" height="422" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单次光链路硬闪断在万卡集群造成 17.5 分钟停算损失</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 15 分钟检查点周期计，单条 200 ms 光链路闪断触发作业中断、定界隔离与全群恢复的时间拆解（示意）</text>
+<rect x="40" y="129" width="14" height="14" rx="3" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="62" y="141" font-size="13" fill="#646A73">不可逆算力损失</text>
+<rect x="190.5" y="129" width="14" height="14" rx="3" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="212.5" y="141" font-size="13" fill="#646A73">定界隔离耗时</text>
+<rect x="327.1" y="129" width="14" height="14" rx="3" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="349.1" y="141" font-size="13" fill="#646A73">恢复重排阶段</text>
+<rect x="463.8" y="129" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="485.8" y="141" font-size="13" fill="#646A73">后台并行处置</text>
+<line x1="503.9" y1="186" x2="503.9" y2="322" stroke="#BBBFC4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="503.9" y="180" font-size="12" fill="#646A73" font-weight="bold" text-anchor="middle">回滚损耗边界</text>
+<line x1="966.3" y1="186" x2="966.3" y2="322" stroke="#34C724" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="966.3" y="180" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">全群恢复训练</text>
+<text x="143" y="214" font-size="14" fill="#1F2329" text-anchor="end">训练算力损耗</text>
+<rect x="158" y="192" width="344.8" height="34" rx="6" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="span"/>
+<text x="330.5" y="213.5" font-size="13" fill="#D83931" text-anchor="middle">检查点回滚作废（均 7.5 min）</text>
+<rect x="504.9" y="192" width="229.2" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="619.5" y="213.5" font-size="13" fill="#D46B08" text-anchor="middle">等待定界与摘除（5 min）</text>
+<rect x="736.1" y="192" width="229.2" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="850.7" y="213.5" font-size="13" fill="#245BDB" text-anchor="middle">重排 Rank 与载入（5 min）</text>
+<rect x="967.3" y="192" width="113.6" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="1024.2" y="213.5" font-size="13" fill="#2EA121" text-anchor="middle">恢复步进</text>
+<text x="143" y="258" font-size="14" fill="#1F2329" text-anchor="end">光层与控制面</text>
+<rect x="158" y="236" width="44.2" height="34" rx="6" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="span"/>
+<text x="180.2" y="257.5" font-size="13" fill="#D83931" text-anchor="middle">闪断</text>
+<rect x="204.3" y="236" width="183" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="295.8" y="257.5" font-size="13" fill="#646A73" text-anchor="middle">NCCL/RDMA 超时报警</text>
+<rect x="389.3" y="236" width="344.8" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="561.7" y="257.5" font-size="13" fill="#646A73" text-anchor="middle">端口 shutdown + BGP 撤路由</text>
+<text x="143" y="302" font-size="14" fill="#1F2329" text-anchor="end">备件与现场</text>
+<rect x="389.3" y="280" width="229.2" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="503.9" y="301.5" font-size="13" fill="#646A73" text-anchor="middle">DOM/FEC 确认故障端</text>
+<rect x="620.5" y="280" width="344.8" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="792.9" y="301.5" font-size="13" fill="#646A73" text-anchor="middle">热备顶替（后台派单换件）</text>
+<polyline points="157,332 1100,332" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1100,326 1110,332 1100,338" fill="#8F959E"/>
+<line x1="157" y1="328" x2="157" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="157" y="352" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="388.3" y1="328" x2="388.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="388.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">5</text>
+<line x1="503.9" y1="328" x2="503.9" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="503.9" y="352" font-size="12" fill="#646A73" text-anchor="middle">7.5</text>
+<line x1="735.1" y1="328" x2="735.1" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="735.1" y="352" font-size="12" fill="#646A73" text-anchor="middle">12.5</text>
+<line x1="966.3" y1="328" x2="966.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="966.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">17.5</text>
+<line x1="1082" y1="328" x2="1082" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1082" y="352" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<text x="1118" y="336.5" font-size="12" fill="#646A73"> min</text>
+<text x="40" y="398" font-size="12" fill="#646A73" data-role="source">来源：calc/23.py Model 3（日均 3.37 次闪断烧掉 4.09% 算力；单条柠檬链路日闪 6 次即烧掉 7.29%）</text>
+</svg>

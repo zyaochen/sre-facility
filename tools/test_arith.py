@@ -96,6 +96,12 @@ class ArithTest(unittest.TestCase):
             self.assertEqual(arith.main(["nosuch", "1"]), 2)
             self.assertEqual(arith.main(["bypass", "100", "1.0"]), 2)
 
+    def test_run_chapter_calc(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(arith.main(["run", "23"]), 0)
+        self.assertIn("1 chapter calc script", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

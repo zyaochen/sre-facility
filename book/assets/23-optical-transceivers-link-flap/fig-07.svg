@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 576" width="1200" height="576">
+<rect x="0" y="0" width="1200" height="576" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">DOM 与 FEC 换件策略必须按业务耦合度区分精确率红线</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">万卡同步训练单次非计划中断成本达预防换件的 12.5 倍，与无状态 ECMP 业务的经济边界截然相反（示意）</text>
+<rect x="156.5" y="152" width="495.8" height="150" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="quadrant"/>
+<text x="176.5" y="192.3" font-size="18" fill="#245BDB" font-weight="bold">窗口期批次巡检更换</text>
+<circle cx="180.5" cy="221" r="3" fill="#3370FF"/>
+<text x="192.5" y="225.9" font-size="14" fill="#1F2329">盈亏平衡精确率高达 82.35%</text>
+<circle cx="180.5" cy="243" r="3" fill="#3370FF"/>
+<text x="192.5" y="247.9" font-size="14" fill="#1F2329">ECMP 旁路掩蔽单链路中断</text>
+<circle cx="180.5" cy="265" r="3" fill="#3370FF"/>
+<text x="192.5" y="269.9" font-size="14" fill="#1F2329">汇总至月度维护窗口统一清换</text>
+<rect x="664.2" y="152" width="495.8" height="150" rx="12" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="quadrant"/>
+<text x="684.2" y="192.3" font-size="18" fill="#2EA121" font-weight="bold">预测性排空快换（最优区）</text>
+<circle cx="688.2" cy="221" r="3" fill="#34C724"/>
+<text x="700.2" y="225.9" font-size="14" fill="#1F2329">盈亏平衡精确率低至 8.02%</text>
+<circle cx="688.2" cy="243" r="3" fill="#34C724"/>
+<text x="700.2" y="247.9" font-size="14" fill="#1F2329">召回 80%/精确 60% 年省 69.3%</text>
+<circle cx="688.2" cy="265" r="3" fill="#34C724"/>
+<text x="700.2" y="269.9" font-size="14" fill="#1F2329">年成本由 1,288 万降至 395 万美元</text>
+<rect x="156.5" y="314" width="495.8" height="150" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="quadrant"/>
+<text x="176.5" y="354.3" font-size="18" fill="#646A73" font-weight="bold">被动告警为主、禁止盲换</text>
+<circle cx="180.5" cy="383" r="3" fill="#BBBFC4"/>
+<text x="192.5" y="387.9" font-size="14" fill="#1F2329">单点误报拆插反易引入端面脏污</text>
+<circle cx="180.5" cy="405" r="3" fill="#BBBFC4"/>
+<text x="192.5" y="409.9" font-size="14" fill="#1F2329">仅对持续硬丢帧端口派单</text>
+<rect x="664.2" y="314" width="495.8" height="150" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="quadrant"/>
+<text x="684.2" y="354.3" font-size="18" fill="#D83931" font-weight="bold">过度替换陷阱（人力击穿）</text>
+<circle cx="688.2" cy="383" r="3" fill="#F54A45"/>
+<text x="700.2" y="387.9" font-size="14" fill="#1F2329">年误换 6,267 只健康模块</text>
+<circle cx="688.2" cy="405" r="3" fill="#F54A45"/>
+<text x="700.2" y="409.9" font-size="14" fill="#1F2329">总成本反弹至 748 万美元</text>
+<circle cx="688.2" cy="427" r="3" fill="#F54A45"/>
+<text x="700.2" y="431.9" font-size="14" fill="#1F2329">日均 20.5 次换件挤爆驻场班次</text>
+<polyline points="134.5,464 134.5,162" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="128.5,162 134.5,152 140.5,162" fill="#8F959E"/>
+<text x="134.5" y="142" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">预警信号确定性</text>
+<text x="124.5" y="176" font-size="13" fill="#646A73" text-anchor="end">DOM+BER 联合</text>
+<text x="124.5" y="456" font-size="13" fill="#646A73" text-anchor="end">单静态阈值</text>
+<polyline points="156.5,484 1150,484" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1150,478 1160,484 1150,490" fill="#8F959E"/>
+<text x="156.5" y="506" font-size="13" fill="#646A73">无状态 ECMP</text>
+<text x="1160" y="506" font-size="13" fill="#646A73" text-anchor="end">16k 卡同步训练</text>
+<text x="658.2" y="506" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">业务故障耦合度（单链路中断代价）</text>
+<text x="40" y="552" font-size="12" fill="#646A73" data-role="source">来源：calc/23.py Model 4（81,920 只 800G 模块、1.5% AFR、16,384 卡集群 TCO 示意模型）</text>
+</svg>

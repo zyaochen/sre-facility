@@ -2,7 +2,7 @@
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
 site_name: SRE-Facility
 site_url: https://zyaochen.github.io/sre-facility/
-site_description: SRE 的数据中心设施与硬件机群工程：供电链与 UPS/柴发、机柜配电、Tier 等级与可用性算术，风冷、冷机与液冷的热余量，火灾、自然灾害与物理故障域，硬件故障率、老化测试、维修与固件管理，以及 GPU 机柜的功率密度、故障统计与电力供应链。22 篇，附排障清单与复算脚本。
+site_description: SRE 的数据中心设施与硬件机群工程：供电链与 UPS/柴发、机柜配电、Tier 等级与可用性算术，风冷、冷机与液冷的热余量，火灾、自然灾害与物理故障域，硬件故障率、老化测试、维修与固件管理，以及 GPU 机柜的功率密度、故障统计、大规模 400G/800G 光模块治理与电力供应链。23 篇，附排障清单与复算脚本。
 repo_url: https://github.com/zyaochen/sre-facility
 repo_name: zyaochen/sre-facility
 edit_uri: blob/main/book/
@@ -80,7 +80,7 @@ extra:
     制冷: 制冷 · 风冷气流、冷机与热浪、液冷与制冷中断后的热时间常数
     灾害与故障域: 灾害与故障域 · 火灾、自然灾害与选址、物理故障域与设施运维
     硬件机群: 硬件机群 · 故障率统计、老化验收、维修备件与固件 BMC
-    AI 设施: AI 设施 · GPU 机柜功率密度、GPU 故障统计、电力供应链与能效
+    AI 设施: AI 设施 · GPU 机柜功率密度、GPU 故障统计、电力供应链、能效与 400G/800G 光模块治理
     索引: 索引 · 设施排障清单总表、公开设施事故案例库与设施工程算术速查
   social:
     - icon: fontawesome/brands/github

@@ -2,7 +2,7 @@
 
 我写的一本面向 SRE 的数据中心设施与硬件机群电子书。软件层的多副本、多可用区和跨区切流，都默认底下的物理故障域彼此独立；这本书讲的是这个假设在哪里成立、在哪里被悄悄打破。服务器以外有四条物理链：电、冷、建筑与场地、硬件本身。每条链有自己的冗余算术，比如 N+1、2N、Tier 等级和备件比例，也有自己的时间常数，比如 UPS 撑几分钟、失冷后几分钟到告警温度、RMA 几天回来。每篇拆一段链路，讲冗余怎么算、独立性怎么失效、从故障开始到服务受影响之间有几分钟，并配公开事故复盘和一份能照做的 Runbook 清单。全书贯穿四个维度：电力连续性、热余量、物理故障域、硬件可靠性。
 
-全书 22 篇，分供电、制冷、灾害与故障域、硬件机群、AI 设施五个阶段，最后两篇是索引卷：FAC-21 汇总全书 266 项检查和 47 起公开案例，FAC-22 汇总七组 33 条设施工程公式和复算脚本。
+全书 23 篇，分供电、制冷、灾害与故障域、硬件机群、AI 设施五个阶段，最后两篇是索引卷：FAC-21 汇总设施排障检查与 47 起公开案例（含 FAC-23 全书共 278 项检查），FAC-22 汇总七组 33 条设施工程公式和复算脚本。
 
 正文在 [`book/`](book/README.md)，从总览 FAC-00 读起，里面有篇目表和按线上症状跳读的路径；各篇末尾有上一篇、目录、下一篇的链接。
 
@@ -38,15 +38,15 @@
 
 | 路径 | 内容 |
 |---|---|
-| `book/README.md` | FAC-00 总览：四维地图、22 篇篇目、按症状跳读的路径和与其他书的分工 |
+| `book/README.md` | FAC-00 总览：四维地图、23 篇篇目、按症状跳读的路径和与其他书的分工 |
 | `book/NN-slug.md` | 第 NN 篇，文件名编号与标题里的 `FAC-NN` 一致 |
-| `book/assets/NN-slug/fig-KK.svg` | 配图，共 200 张，已提交在仓库里，克隆即可离线看 |
+| `book/assets/NN-slug/fig-KK.svg` | 配图，共 208 张，已提交在仓库里，克隆即可离线看 |
 | `figures/NN-slug/KK.json` | 配图 spec：只写一句判断标题、要素、数字和来源，版式由排版引擎生成 |
 | `book.json` | 篇号前缀、阶段名与校验机制阈值，由 `tools/check_book.py` 读取；检查脚本、配图构建、站点钩子和 CI 与我的其他书稿仓库共用同一份 |
 | `tools/check_book.py` | 全书校验机制：标题格式、开篇与导读、内联引用与参考文献一一对应、配图标题与 spec 对齐、Runbook 清单、篇幅和禁用词 |
 | `tools/build_figures.py` | 从 spec 生成 SVG；`--check` 校验已提交的 SVG 与 spec 是否一致 |
 | `tools/arith.py` | 复算书里的七组 33 条设施工程算术，只依赖 Python 标准库 |
-| `calc/NN.py` | 每篇一个复算脚本（FAC-01～FAC-21），正文里注明「按 `calc/NN.py` 复算」的数字和代码块输出由它打印，只依赖 Python 标准库，在仓库根目录用 `python3 calc/NN.py` 运行 |
+| `calc/NN.py` | 每篇一个复算脚本（FAC-01～FAC-21、FAC-23），正文里注明「按 `calc/NN.py` 复算」的数字和代码块输出由它打印，只依赖 Python 标准库，在仓库根目录用 `python3 calc/NN.py` 运行 |
 | `tools/test_check_book.py`、`tools/test_arith.py` | 上面两个脚本的单测 |
 | `mkdocs.yml`、`docs-site/` | 在线阅读站的配置、构建钩子及其单测、样式和锁定依赖 |
 | `.github/workflows/` | `check.yml` 跑 ruff、单测和校验机制；`pages.yml` 构建在线版并在推送 `main` 后发布 |
@@ -56,7 +56,7 @@
 ```bash
 python3 -m unittest discover -s tools      # check_book 与 arith 的单测
 python3 -m unittest discover -s docs-site  # MkDocs 构建钩子的单测
-python3 tools/check_book.py --all          # 22 篇加总览，共 23 份 Markdown 的门禁
+python3 tools/check_book.py --all          # 23 篇加总览，共 24 份 Markdown 的门禁
 python3 calc/19.py                         # 复算某一篇正文里的全部算例
 python3 tools/arith.py afterloss 0.6 2     # 复算示例：两路各带 60%，失去一路后的负载率
 ```

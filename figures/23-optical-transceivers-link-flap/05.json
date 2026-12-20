@@ -1,0 +1,119 @@
+{
+  "type": "graph",
+  "title": "单条灰故障链路经 FEC 悬崖把万卡步时拖慢 80%",
+  "subtitle": "对比放任静默退化越过 KP4 RS(544,514) 纠错边界（上路）与按 BER > 1e-4 提前排空隔离（下路，示意）",
+  "stages": [
+    {
+      "name": "物理层光衰",
+      "nodes": [
+        {
+          "id": "phy",
+          "title": "端面脏污或热漂移",
+          "sub": "光功率余量跌破 0 dB",
+          "tone": "contrast"
+        }
+      ]
+    },
+    {
+      "name": "KP4 FEC 边界",
+      "nodes": [
+        {
+          "id": "fec",
+          "title": "Pre-FEC BER 抬升",
+          "sub": "2.4e-4 → 1.0e-3（4.17×）",
+          "tone": "main",
+          "emph": true
+        }
+      ]
+    },
+    {
+      "name": "分岔：放任 vs 预警",
+      "nodes": [
+        {
+          "id": "cliff",
+          "title": "未纠错码字暴涨",
+          "sub": "400G 达 11,960 UCW/s",
+          "tone": "risk"
+        },
+        {
+          "id": "drain",
+          "title": "BER > 1e-4 提前排空",
+          "sub": "切出轨道并调热备接管",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "name": "传输与集群后果",
+      "nodes": [
+        {
+          "id": "slow",
+          "title": "RoCEv2 重传降速 5×",
+          "sub": "16,384 卡步时 500→900 ms",
+          "tone": "risk"
+        },
+        {
+          "id": "safe",
+          "title": "窗口期清洁或换件",
+          "sub": "训练步时维持 500 ms",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "name": "算力损失核算",
+      "nodes": [
+        {
+          "id": "loss",
+          "title": "有效算力跌 44.4%",
+          "sub": "等价白费 7,282 张 GPU",
+          "tone": "risk"
+        },
+        {
+          "id": "zero",
+          "title": "零非计划回滚",
+          "sub": "单次换件成本仅 840 美元",
+          "tone": "good"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "phy",
+      "to": "fec",
+      "label": "信噪比降"
+    },
+    {
+      "from": "fec",
+      "to": "cliff",
+      "label": "越界失守"
+    },
+    {
+      "from": "fec",
+      "to": "drain",
+      "label": "斜率拦截"
+    },
+    {
+      "from": "cliff",
+      "to": "slow",
+      "label": "丢帧重传"
+    },
+    {
+      "from": "drain",
+      "to": "safe",
+      "label": "无感切换"
+    },
+    {
+      "from": "slow",
+      "to": "loss",
+      "label": "屏障等待"
+    },
+    {
+      "from": "safe",
+      "to": "zero",
+      "label": "低成本止损"
+    }
+  ],
+  "source": "来源：calc/23.py Model 3（KP4 RS(544,514) 精确二项尾概率与 16,384 卡 AllReduce 示意模型）"
+}
