@@ -31,7 +31,7 @@
 
 ### 1.1 AFR = 失效数 ÷ 盘年
 
-Backblaze 自 2013 年起每天给机群里每一块在役盘拍一张快照，每块盘每天一行，包含盘的基本信息（型号、序列号、容量、当天是否失效）和 SMART 统计，按季度公开 [[22]](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)。年化失效率的公式在 2016 年第三季度的报告里写得很直接：AFR =（失效数 ÷（盘日 ÷ 365））× 100 [[1]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)。
+Backblaze 自 2013 年起每天给机群里每一块在役盘拍一张快照，每块盘每天一行，包含盘的基本信息（型号、序列号、容量、当天是否失效）和 SMART 统计，按季度公开 [[11]](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)。年化失效率的公式在 2016 年第三季度的报告里写得很直接：AFR =（失效数 ÷（盘日 ÷ 365））× 100 [[1]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)。
 
 $$\text{AFR} = \frac{F}{D / 365}$$
 
@@ -51,12 +51,12 @@ $ python3 calc/13.py
 
 ### 1.2 分子：谁来判定一块盘坏了
 
-分母定下来以后，分子的口径差别更大。Backblaze 2016 年的报告列出了三条判定一块盘失效的条件：盘不能上电或不能被操作系统识别；盘不能同步进 RAID 阵列或纠删码组，或同步后掉出；所用的 SMART 统计值超过阈值 [[11]](https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/)。第三条意味着有些盘还能读写，就按预测性策略被判了失效。
+分母定下来以后，分子的口径差别更大。Backblaze 2016 年的报告列出了三条判定一块盘失效的条件：盘不能上电或不能被操作系统识别；盘不能同步进 RAID 阵列或纠删码组，或同步后掉出；所用的 SMART 统计值超过阈值 [[12]](https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/)。第三条意味着有些盘还能读写，就按预测性策略被判了失效。
 
 其他研究的分子各不相同：
 
 - **更换率（ARR）**：FAST 2007 的 Schroeder 与 Gibson 用的是现场更换记录，一块盘被换下就算一次，不论厂商事后检测是否合格 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；NetApp 的 SSD 研究把 ARR 定义为失效设备数除以设备年 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)。
-- **出错率**：Meta 的 SSD 研究把至少报告过一次不可纠正错误的盘算作失效，各平台的比例在 4.2% 到 34.1% 之间 [[12]](https://doi.org/10.1145/2745844.2745848)；这个分子数的是报过错的盘，不等于被换下的盘。
+- **出错率**：Meta 的 SSD 研究把至少报告过一次不可纠正错误的盘算作失效，各平台的比例在 4.2% 到 34.1% 之间 [[13]](https://doi.org/10.1145/2745844.2745848)；这个分子数的是报过错的盘，不等于被换下的盘。
 - **发生率与 FIT**：DRAM 研究常用一年里至少出现一次 CE 的机器比例，或者每十亿器件小时、每 Mbit 的错误次数（FIT/Mbit）[[7]](https://doi.org/10.1145/1555349.1555372)。前者数的是机器，后者数的是错误事件，一台机器一年可以贡献几万次。
 
 ![AFR 的分母是盘日，不是盘数](assets/13-hardware-failure-rates/fig-03.svg)
@@ -67,7 +67,7 @@ Backblaze 的 3TB 硬盘分析里还有一个中间状态：一个存储节点�
 
 Backblaze 的季度表只收录在役超过 100 块且累计超过 10,000 盘日的型号，年表要求超过 250 块、50,000 盘日，终身表要求超过 500 块、100,000 盘日 [[2]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)。门槛之下的型号仍在原始数据里，只是不进表。门槛能挡住极端噪声，挡不住小样本的宽区间。
 
-失效率恒定时，失效数服从泊松分布，NIST/SEMATECH 的工程统计手册给出了定时截尾数据的卡方区间：MTBF 落在 $`2T/\chi^2_{1-\alpha/2,\,2(r+1)}`$ 到 $`2T/\chi^2_{\alpha/2,\,2r}`$ 之间，$`T`$ 是总运行时间，$`r`$ 是失效数；零失效时只有单侧下界 $`T/(-\ln\alpha)`$ [[13]](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)。取倒数就是失效率的区间。
+失效率恒定时，失效数服从泊松分布，NIST/SEMATECH 的工程统计手册给出了定时截尾数据的卡方区间：MTBF 落在 $`2T/\chi^2_{1-\alpha/2,\,2(r+1)}`$ 到 $`2T/\chi^2_{\alpha/2,\,2r}`$ 之间，$`T`$ 是总运行时间，$`r`$ 是失效数；零失效时只有单侧下界 $`T/(-\ln\alpha)`$ [[14]](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)。取倒数就是失效率的区间。
 
 ```text
 == 2. 95% confidence intervals (chi-square, NIST e-Handbook 8.4.5.1)
@@ -153,7 +153,7 @@ Backblaze 的终身 AFR 是 1.41% [[2]](https://www.backblaze.com/blog/backblaze
 
 FAST 2007 讨论了几种来源 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。第一是失效定义：用户按自己的健康检查换盘，厂商按自己的测试判定退回的盘是否故障，两者不一致；论文估算，即使把现场更换率按退回厂商后确认故障的比例折到 57%，大多数情况下仍比手册值高 2 倍以上。第二是试验工况：手册值来自加速应力试验，假设温度一直低于阈值、负载与通电模式符合约定、机房搬运流程合规，现场未必满足。HC550 脚注里的 220 TB/年与 40℃ 就是这种假设的具体写法 [[4]](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)。
 
-第三是时间。MTBF 是寿命内的平均，现场统计往往落在寿命的某一段。Google 的 Pinheiro 等人在同年的 FAST 论文里，分析了 10 万块以上的串行与并行 ATA 消费级盘，第一年的 AFR 为 1.7%，3 年龄组超过 8.6%，约为前者的 5.1 倍；作者特别说明，3 年和 4 年龄组的高失效率主要反映那一批型号本身的可靠性，而不是盘龄 [[14]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。这提醒了另一件事：按盘龄分组的曲线里混着型号和批次，读成老化曲线之前要先按型号拆开。
+第三是时间。MTBF 是寿命内的平均，现场统计往往落在寿命的某一段。Google 的 Pinheiro 等人在同年的 FAST 论文里，分析了 10 万块以上的串行与并行 ATA 消费级盘，第一年的 AFR 为 1.7%，3 年龄组超过 8.6%，约为前者的 5.1 倍；作者特别说明，3 年和 4 年龄组的高失效率主要反映那一批型号本身的可靠性，而不是盘龄 [[15]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。这提醒了另一件事：按盘龄分组的曲线里混着型号和批次，读成老化曲线之前要先按型号拆开。
 
 ## 第 3 章 · 浴缸曲线在现场是否成立
 
@@ -161,7 +161,7 @@ FAST 2007 讨论了几种来源 [[3]](https://www.usenix.org/conference/fast-07/
 
 ### 3.1 教科书里的三段
 
-NIST/SEMATECH 手册对浴缸曲线的描述是：早期失效期（也称婴儿死亡期）失效率高但下降很快，通常持续几周到几个月；随后进入本征失效期，失效率大致恒定，多数系统一生的大部分时间处在这段平底上；最后是磨损期，材料老化，退化性失效以越来越快的速率出现 [[15]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm)。
+NIST/SEMATECH 手册对浴缸曲线的描述是：早期失效期（也称婴儿死亡期）失效率高但下降很快，通常持续几周到几个月；随后进入本征失效期，失效率大致恒定，多数系统一生的大部分时间处在这段平底上；最后是磨损期，材料老化，退化性失效以越来越快的速率出现 [[16]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm)。
 
 平底的那一段对应恒定失效率，也就是指数分布，这是第 1 章卡方区间和第 2 章 MTBF 换算共同的前提。如果现场没有平底，这两种算法给出的就只是平均数。
 
@@ -169,9 +169,9 @@ NIST/SEMATECH 手册对浴缸曲线的描述是：早期失效期（也称婴儿
 
 FAST 2007 的两篇论文给出了不同侧面。Schroeder 与 Gibson 的数据里没有明显的早期失效：一个高性能计算站点的文件系统节点前 12 个月一块盘都没换，计算节点的早期失效只出现在第一个月，而且不高于手册的稳态值；更换率从第一年起持续上升，在一个数据集里从第 1 年到第 2 年、第 2 年到第 3 年几乎各翻一番 [[3]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)。作者据此建议在新的可靠性标准里加入磨损，因为提前出现的磨损对寿命内更换率的影响大于早期失效。
 
-Pinheiro 等人的数据则看得到早期失效：3 个月、6 个月和 1 年三个点显示，1 年 AFR 低于前 3 个月 [[14]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。两组数据的差别从何而来，两篇论文都没有给出解释。
+Pinheiro 等人的数据则看得到早期失效：3 个月、6 个月和 1 年三个点显示，1 年 AFR 低于前 3 个月 [[15]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。两组数据的差别从何而来，两篇论文都没有给出解释。
 
-Backblaze 三次按盘龄重算了自己的数据。2013 年的数据最接近教科书：0–18 个月 AFR 5.1%，18 个月到 3 年降到 1.4%，3–4 年升到 11.8%；按 2013 年的数据推算，盘活到六年的预期概率是 50%，2021 年重算时是 88% [[16]](https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/)。2025 年的重算覆盖约 317,230 块盘，13 年连续数据，按季度分桶的盘龄计算 AFR：0–1 年约 1.30%，此后大部分寿命里失效率相当平稳，接近寿命末端才陡升 [[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。
+Backblaze 三次按盘龄重算了自己的数据。2013 年的数据最接近教科书：0–18 个月 AFR 5.1%，18 个月到 3 年降到 1.4%，3–4 年升到 11.8%；按 2013 年的数据推算，盘活到六年的预期概率是 50%，2021 年重算时是 88% [[17]](https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/)。2025 年的重算覆盖约 317,230 块盘，13 年连续数据，按季度分桶的盘龄计算 AFR：0–1 年约 1.30%，此后大部分寿命里失效率相当平稳，接近寿命末端才陡升 [[5]](https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/)。
 
 ```text
 == 6. Bathtub figures from Backblaze (2013 / 2021 / 2025 runs)
@@ -188,11 +188,11 @@ Backblaze 三次按盘龄重算了自己的数据。2013 年的数据最接近�
 
 SSD 没有机械部件，失效曲线的形状和磁盘不同，三项研究的结论也不完全一致。
 
-Meta 的 Meza 等人按写入闪存的数据量画失效率，看到的是先升、后降、再升：写入量很少时失效率低，随后上升（作者称为早期检测期），再下降（早期失效期），最后在可用期和磨损期里缓慢上升 [[12]](https://doi.org/10.1145/2745844.2745848)。作者的解释是两池模型：一部分弱单元很快产生不可纠正错误并被控制器淘汰，弱单元耗尽后错误率下降，直到强单元开始磨损。720 GB 与 1.2 TB 的盘，早期检测期在写入约 3 TB 后结束；3.2 TB 的盘约在 10 TB 后结束。
+Meta 的 Meza 等人按写入闪存的数据量画失效率，看到的是先升、后降、再升：写入量很少时失效率低，随后上升（作者称为早期检测期），再下降（早期失效期），最后在可用期和磨损期里缓慢上升 [[13]](https://doi.org/10.1145/2745844.2745848)。作者的解释是两池模型：一部分弱单元很快产生不可纠正错误并被控制器淘汰，弱单元耗尽后错误率下降，直到强单元开始磨损。720 GB 与 1.2 TB 的盘，早期检测期在写入约 3 TB 后结束；3.2 TB 的盘约在 10 TB 后结束。
 
 NetApp 的 Maneas 等人分析了约 140 万块企业级 SSD、30 个月的遥测：全体平均 ARR 为 0.22%，各型号从 0.07% 到接近 1.2%，相差约 17 倍；3D-TLC 和 eMLC 盘的失效率先持续上升 12–15 个月，再缓慢下降 6–12 个月才稳定，按 5 年寿命计，20%–40% 的时间处在早期失效期，峰值是后期的 2–3 倍，寿命末端没有看到上升 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)。作者提醒，同一 RAID 组里同时上线的盘，早期失效带来的相关失效比磨损更值得担心。
 
-Google 的 Schroeder、Lagisetty 与 Merchant 在 FAST 2016 发表了 6 年、数百万盘日的 SSD 数据：最常见的非透明错误是重试后仍无法完成的读错误，按型号有 20%–63% 的盘至少出过一次，每 1,000 个盘日中有 2–6 个盘日受影响；多数型号 4 年内约 5% 的盘被永久换下，最差的型号约 10% [[17]](https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder)。读错误的次数与读操作的数量没有相关性，常用的 UBER 指标因此意义不大。论文的比较是：SSD 的更换率低于磁盘，不可纠正错误的比例高于磁盘，4 年内超过 20% 的盘出现不可纠正错误，30%–80% 出现坏块。
+Google 的 Schroeder、Lagisetty 与 Merchant 在 FAST 2016 发表了 6 年、数百万盘日的 SSD 数据：最常见的非透明错误是重试后仍无法完成的读错误，按型号有 20%–63% 的盘至少出过一次，每 1,000 个盘日中有 2–6 个盘日受影响；多数型号 4 年内约 5% 的盘被永久换下，最差的型号约 10% [[18]](https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder)。读错误的次数与读操作的数量没有相关性，常用的 UBER 指标因此意义不大。论文的比较是：SSD 的更换率低于磁盘，不可纠正错误的比例高于磁盘，4 年内超过 20% 的盘出现不可纠正错误，30%–80% 出现坏块。
 
 ```text
 == 7. SSD field statistics
@@ -228,7 +228,7 @@ FAST 2007 还检验了两次换盘之间的间隔。它不服从指数分布，�
 
 ### 4.1 CE 与 UE 的定义
 
-Linux 内核文档把错误分成几类（另有一类是 UE 落在未使用部件上的非致命错误），与本章相关的是三类：可纠正错误（CE），错误检测机制发现并纠正了它，通常不致命；不可纠正错误（UE），错误数超过纠错能力，系统无法自动纠正；致命错误，UE 落在系统关键部件上，例如内核的一部分被破坏，避免数据损坏唯一可靠的办法是挂起或重启机器 [[18]](https://docs.kernel.org/admin-guide/RAS/main.html)。EDAC 子系统按内存控制器和内存条暴露计数器，路径是 `/sys/devices/system/edac/mc/mc*/ce_count` 与 `mc*/dimm*/dimm_ce_count`、`dimm_ue_count`；文档同时写明，CE 可以、但不一定是未来 UE 的预兆 [[18]](https://docs.kernel.org/admin-guide/RAS/main.html)。单机上 MCE 与 EDAC 的检测机制见 [SYS-01](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)，本章只讲机群层面的统计。
+Linux 内核文档把错误分成几类（另有一类是 UE 落在未使用部件上的非致命错误），与本章相关的是三类：可纠正错误（CE），错误检测机制发现并纠正了它，通常不致命；不可纠正错误（UE），错误数超过纠错能力，系统无法自动纠正；致命错误，UE 落在系统关键部件上，例如内核的一部分被破坏，避免数据损坏唯一可靠的办法是挂起或重启机器 [[19]](https://docs.kernel.org/admin-guide/RAS/main.html)。EDAC 子系统按内存控制器和内存条暴露计数器，路径是 `/sys/devices/system/edac/mc/mc*/ce_count` 与 `mc*/dimm*/dimm_ce_count`、`dimm_ue_count`；文档同时写明，CE 可以、但不一定是未来 UE 的预兆 [[19]](https://docs.kernel.org/admin-guide/RAS/main.html)。单机上 MCE 与 EDAC 的检测机制见 [SYS-01](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)，本章只讲机群层面的统计。
 
 Google 的 Schroeder、Pinheiro、Weber 在 SIGMETRICS 2009 分析了 2.5 年、数百万 DIMM 日的数据 [[7]](https://doi.org/10.1145/1555349.1555372)：
 
@@ -250,7 +250,7 @@ FIT/Mbit 是一个平均值。如果错误均匀分布，一条 2 GB（16,384 Mb
   replace 100 DIMMs on first CE: 0.1-2.3 would see a UE next month; >= 97.7 replaced without one
 ```
 
-均值是中位数的 58.6 倍（内存条）和 81.9 倍（机器）。论文写明，所有平台上，有错误的机器里错误最多的 20% 贡献了 90% 以上的错误 [[7]](https://doi.org/10.1145/1555349.1555372)。Meta 的数据更极端：CE 最多的 1% 服务器占全部 CE 的 97.8% 以上，每台服务器的错误数服从 Pareto 分布，均值约为中位数的 55 倍 [[8]](https://doi.org/10.1109/DSN.2015.57)。Meta 的 SSD 也一样，各平台不可纠正错误最多的 10% 盘占该平台全部此类错误的 80% 以上 [[12]](https://doi.org/10.1145/2745844.2745848)。
+均值是中位数的 58.6 倍（内存条）和 81.9 倍（机器）。论文写明，所有平台上，有错误的机器里错误最多的 20% 贡献了 90% 以上的错误 [[7]](https://doi.org/10.1145/1555349.1555372)。Meta 的数据更极端：CE 最多的 1% 服务器占全部 CE 的 97.8% 以上，每台服务器的错误数服从 Pareto 分布，均值约为中位数的 55 倍 [[8]](https://doi.org/10.1109/DSN.2015.57)。Meta 的 SSD 也一样，各平台不可纠正错误最多的 10% 盘占该平台全部此类错误的 80% 以上 [[13]](https://doi.org/10.1145/2745844.2745848)。
 
 ![1% 的服务器占了 97.8% 的可纠正错误](assets/13-hardware-failure-rates/fig-08.svg)
 
@@ -260,7 +260,7 @@ FIT/Mbit 是一个平均值。如果错误均匀分布，一条 2 GB（16,384 Mb
 
 2009 年论文的第二条结论是错误强相关：一条内存某月出现 CE，同月再出现 CE 的概率是无错内存条的 13–228 倍，相关性持续到 7 个月；70%–80% 的 UE 之前一个月或同月出现过 CE，CE 让 UE 的概率升高 9–400 倍 [[7]](https://doi.org/10.1145/1555349.1555372)。同一条结论接着写：CE 之后出现 UE 的绝对概率仍然只有每月 0.1%–2.3%，只凭 CE 换内存条，只有在停机代价足以抵消大量误换时才划算。
 
-上面输出的最后一行是这个结论的算术：按第一次 CE 就换掉 100 条内存，下个月本会出 UE 的只有 0.1–2.3 条，至少 97.7 条是在没有 UE 风险兑现的情况下换下的。Meta 的数据给出了另一条路：页面下线，即操作系统把出过错的物理页从可分配集合里拿掉，在 12,276 台服务器上部署后，内存错误率降低了 67% [[8]](https://doi.org/10.1109/DSN.2015.57)。Hwang 等人在 ASPLOS 2012 的研究覆盖近 300 TB·年的内存，发现现场的 DRAM 错误中很大一部分是硬错误，简单的页面淘汰策略可能只牺牲极小一部分内存，就能屏蔽大量错误 [[19]](https://doi.org/10.1145/2150976.2150989)。
+上面输出的最后一行是这个结论的算术：按第一次 CE 就换掉 100 条内存，下个月本会出 UE 的只有 0.1–2.3 条，至少 97.7 条是在没有 UE 风险兑现的情况下换下的。Meta 的数据给出了另一条路：页面下线，即操作系统把出过错的物理页从可分配集合里拿掉，在 12,276 台服务器上部署后，内存错误率降低了 67% [[8]](https://doi.org/10.1109/DSN.2015.57)。Hwang 等人在 ASPLOS 2012 的研究覆盖近 300 TB·年的内存，发现现场的 DRAM 错误中很大一部分是硬错误，简单的页面淘汰策略可能只牺牲极小一部分内存，就能屏蔽大量错误 [[20]](https://doi.org/10.1145/2150976.2150989)。
 
 把两条放在一起，现场的处置次序可以是：CE 出现后先做页面下线，只对 CE 持续增长、或已经出过 UE 的内存条安排更换。
 
@@ -302,7 +302,7 @@ Backblaze 在 2015 年发布的分析里记录 [[10]](https://www.backblaze.com/
 
 HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 [[9]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)：一家 SSD 制造商通知 HPE，部分 HPE SAS SSD 型号的固件存在缺陷，固件版本早于 HPD8 的盘会在通电满 32,768 小时（即 3 年 270 天 8 小时）时失效；失效后盘和数据都无法恢复；同时投入使用的盘很可能几乎同时失效。公告列出受影响的产品线包括 ProLiant、Synergy、Apollo 服务器和若干存储产品，强烈建议立即升级到 HPD8 固件，并提供查询通电小时数和检测固件的脚本。公告还写明，在没有容错的 RAID 0 里会丢数据，在有容错的 RAID 里，同时失效的盘数超过容错能力时同样需要从备份恢复。
 
-2020 年 3 月 20 日，HPE 发布了另一份公告 a00097382：另一批 SAS SSD 型号在固件 HPD7 之前的版本上，会在通电满 40,000 小时（4 年 206 天 16 小时）时失效且不可恢复，同样提示同时投入使用的盘会几乎同时失效。公告说明，按出货时间推算，这批盘最早在 2020 年 10 月进入风险期，SimpliVity OmniCube 除外（公告称其当时已有风险）[[20]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。
+2020 年 3 月 20 日，HPE 发布了另一份公告 a00097382：另一批 SAS SSD 型号在固件 HPD7 之前的版本上，会在通电满 40,000 小时（4 年 206 天 16 小时）时失效且不可恢复，同样提示同时投入使用的盘会几乎同时失效。公告说明，按出货时间推算，这批盘最早在 2020 年 10 月进入风险期，SimpliVity OmniCube 除外（公告称其当时已有风险）[[21]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。
 
 32,768 是 2 的 15 次方；公告没有披露缺陷的技术细节，本篇不推测其机制。对机群统计的意义在于：这类失效在到点之前完全不出现在 AFR 里。一个季度一个季度地看，受影响型号的 AFR 可能一直很低；到点那一天，同一批上架的盘一起失效，第 3.4 节的 Weibull 聚集还只是倍数关系，这里是同一时刻。
 
@@ -325,9 +325,9 @@ HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 
 - [ ] **每个型号附 95% 区间**：用卡方法计算区间，区间上界与下界之比超过 3 的型号不参与排序，只看下界是否高于机群均值；零失效型号报告单侧上界，例如 1 万盘日零失效的上界是 10.93%。
 - [ ] **按日估计换盘量**：每日期望失效数 = 在役数 × AFR ÷ 365；用泊松分位数定备件与人力，例如 10 万块盘、AFR 1.5% 时日均 4.11 块，99% 分位为每天 9 块、每周 42 块。单日超过 99% 分位时，按型号、批次、机柜拆分当天的失效，查是否集中。
 - [ ] **按型号与上架批次拆 AFR**：同型号不同采购批次的 AFR 相差 2 倍以上、且 95% 区间不重叠时，按批次单独跟踪，暂停该批次的新上架。
-- [ ] **SMART 五项计数**：`smartctl -A /dev/sdX` 读 5（Reallocated_Sector_Ct）、187、188、197、198 与 9（Power_On_Hours）；Backblaze 的统计里，76.7% 的失效盘至少有一项大于 0，在役盘只有 4.2% [[21]](https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/)。任一项从 0 变为非 0 时，列入观察；扫描错误出现后，Google 的数据里 60 天内失效概率是无此错误盘的 39 倍 [[14]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。
-- [ ] **不只靠 SMART**：Google 的失效盘里超过 56% 在四项强信号上全为 0，加入其他 SMART 参数后仍有超过 36% 没有任何信号 [[14]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)；SMART 告警只用于提前换盘，不用来证明没告警的盘是健康的，冗余度按不预警的失效来设计。
-- [ ] **SSD 看两类指标**：`nvme smart-log /dev/nvmeX` 读 `percentage_used`、`media_errors` 与 `power_on_hours`；机群看板同时放更换率和每千盘日中出现最终读错误（重试后仍失败的读）的盘日数，后者在 Google 的数据里是 2–6 [[17]](https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder)，自己的值超过这一区间时先查型号与固件。
+- [ ] **SMART 五项计数**：`smartctl -A /dev/sdX` 读 5（Reallocated_Sector_Ct）、187、188、197、198 与 9（Power_On_Hours）；Backblaze 的统计里，76.7% 的失效盘至少有一项大于 0，在役盘只有 4.2% [[22]](https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/)。任一项从 0 变为非 0 时，列入观察；扫描错误出现后，Google 的数据里 60 天内失效概率是无此错误盘的 39 倍 [[15]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)。
+- [ ] **不只靠 SMART**：Google 的失效盘里超过 56% 在四项强信号上全为 0，加入其他 SMART 参数后仍有超过 36% 没有任何信号 [[15]](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)；SMART 告警只用于提前换盘，不用来证明没告警的盘是健康的，冗余度按不预警的失效来设计。
+- [ ] **SSD 看两类指标**：`nvme smart-log /dev/nvmeX` 读 `percentage_used`、`media_errors` 与 `power_on_hours`；机群看板同时放更换率和每千盘日中出现最终读错误（重试后仍失败的读）的盘日数，后者在 Google 的数据里是 2–6 [[18]](https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder)，自己的值超过这一区间时先查型号与固件。
 - [ ] **新 SSD 的早期失效期按一年以上计**：上线后 12–15 个月内失效率可能持续上升 [[6]](https://www.usenix.org/conference/fast20/presentation/maneas)；同一 RAID 组或副本组里避免全部使用同一天上架的同型号新盘，上架日期至少错开到不同周。
 - [ ] **EDAC 计数按单机历史告警**：`grep -H . /sys/devices/system/edac/mc/mc*/dimm*/dimm_ce_count` 采集每条内存的 CE；告警阈值用单条内存自身的日增量或机群分位数，不用机群均值；单条内存当月 CE 比上月增长 10 倍以上时，先做页面下线，再排期更换。
 - [ ] **UE 之后换条，CE 之后先下线页面**：出现 UE 的内存条安排更换；只有 CE 时先做页面下线，Meta 的部署数据里页面下线使内存错误率降低 67% [[8]](https://doi.org/10.1109/DSN.2015.57)。按 CE 直接换条的策略，按每月 0.1%–2.3% 的 UE 条件概率估算误换比例，超过 95% 时只在停机代价高的机器上执行。
@@ -370,29 +370,29 @@ HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 
 
 [10] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure (Backblaze Blog, 2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
-[11] Andy Klein. What We've Learned from Running 61,590 Hard Drives in Our Data Center, Q1 2016 Drive Stats (Backblaze Blog, 2016) [https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/](https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/)
+[11] Backblaze. Hard Drive Reliability & Test Data [https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)
 
-[12] Justin Meza, Qiang Wu, Sanjeev Kumar, Onur Mutlu. A Large-Scale Study of Flash Memory Failures in the Field (ACM SIGMETRICS, 2015) [https://doi.org/10.1145/2745844.2745848](https://doi.org/10.1145/2745844.2745848)
+[12] Andy Klein. What We've Learned from Running 61,590 Hard Drives in Our Data Center, Q1 2016 Drive Stats (Backblaze Blog, 2016) [https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/](https://www.backblaze.com/blog/hard-drive-reliability-stats-q1-2016/)
 
-[13] NIST/SEMATECH. e-Handbook of Statistical Methods, 8.4.5.1 Constant repair rate (HPP/exponential) model [https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)
+[13] Justin Meza, Qiang Wu, Sanjeev Kumar, Onur Mutlu. A Large-Scale Study of Flash Memory Failures in the Field (ACM SIGMETRICS, 2015) [https://doi.org/10.1145/2745844.2745848](https://doi.org/10.1145/2745844.2745848)
 
-[14] Eduardo Pinheiro, Wolf-Dietrich Weber, Luiz André Barroso. Failure Trends in a Large Disk Drive Population (USENIX FAST, 2007) [https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)
+[14] NIST/SEMATECH. e-Handbook of Statistical Methods, 8.4.5.1 Constant repair rate (HPP/exponential) model [https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)
 
-[15] NIST/SEMATECH. e-Handbook of Statistical Methods, 8.1.2.4 "Bathtub" curve [https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm](https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm)
+[15] Eduardo Pinheiro, Wolf-Dietrich Weber, Luiz André Barroso. Failure Trends in a Large Disk Drive Population (USENIX FAST, 2007) [https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population](https://www.usenix.org/conference/fast-07/failure-trends-large-disk-drive-population)
 
-[16] Andy Klein. Drive Failure Over Time: The Bathtub Curve Is Leaking (Backblaze Blog, 2021) [https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/](https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/)
+[16] NIST/SEMATECH. e-Handbook of Statistical Methods, 8.1.2.4 "Bathtub" curve [https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm](https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm)
 
-[17] Bianca Schroeder, Raghav Lagisetty, Arif Merchant. Flash Reliability in Production: The Expected and the Unexpected (USENIX FAST, 2016) [https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder](https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder)
+[17] Andy Klein. Drive Failure Over Time: The Bathtub Curve Is Leaking (Backblaze Blog, 2021) [https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/](https://www.backblaze.com/blog/drive-failure-over-time-the-bathtub-curve-is-leaking/)
 
-[18] The Linux Kernel documentation. Reliability, Availability and Serviceability (RAS) [https://docs.kernel.org/admin-guide/RAS/main.html](https://docs.kernel.org/admin-guide/RAS/main.html)
+[18] Bianca Schroeder, Raghav Lagisetty, Arif Merchant. Flash Reliability in Production: The Expected and the Unexpected (USENIX FAST, 2016) [https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder](https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder)
 
-[19] Andy A. Hwang, Ioan Stefanovici, Bianca Schroeder. Cosmic Rays Don't Strike Twice: Understanding the Nature of DRAM Errors and the Implications for System Design (ACM ASPLOS, 2012) [https://doi.org/10.1145/2150976.2150989](https://doi.org/10.1145/2150976.2150989)
+[19] The Linux Kernel documentation. Reliability, Availability and Serviceability (RAS) [https://docs.kernel.org/admin-guide/RAS/main.html](https://docs.kernel.org/admin-guide/RAS/main.html)
 
-[20] Hewlett Packard Enterprise. Customer Bulletin a00097382en_us: HPE SAS Solid State Drives - Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 40,000 Hours of Operation (2020, rev. 2021) [https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)
+[20] Andy A. Hwang, Ioan Stefanovici, Bianca Schroeder. Cosmic Rays Don't Strike Twice: Understanding the Nature of DRAM Errors and the Implications for System Design (ACM ASPLOS, 2012) [https://doi.org/10.1145/2150976.2150989](https://doi.org/10.1145/2150976.2150989)
 
-[21] Andy Klein. What S.M.A.R.T. Hard Drive Errors Actually Tell Us About Failures (Backblaze Blog, 2016) [https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/](https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/)
+[21] Hewlett Packard Enterprise. Customer Bulletin a00097382en_us: HPE SAS Solid State Drives - Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 40,000 Hours of Operation (2020, rev. 2021) [https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)
 
-[22] Backblaze. Hard Drive Reliability & Test Data [https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)
+[22] Andy Klein. What S.M.A.R.T. Hard Drive Errors Actually Tell Us About Failures (Backblaze Blog, 2016) [https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/](https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/)
 
 ---
 

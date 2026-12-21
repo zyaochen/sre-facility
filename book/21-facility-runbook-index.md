@@ -8,9 +8,9 @@
 
 - **全书 22 份清单、266 项**：正文 FAC-01–20 共 20 份、241 项（供电、制冷、灾害与故障域、硬件机群各 48 项，AI 设施 49 项），加 [FAC-22](./22-facility-arithmetic.md) 的 13 项和本篇第 7 章 12 项，共 266 项，由第 1.1 节脚本在仓库根目录实数得到。
 - **告警中直接可用的仅 44 项**：正文加 FAC-22 共 254 项按主时机归类为：复盘与年度审计 83 项、选址与设计评审 64 项、告警与事故中 44 项、投运与验收 34 项、检修窗口前 29 项。
-- **供电事故多坏在控制与末端**：14 起站内供电事故中，4 起坏在控制回路或 PLC，5 起坏在断路器、熔断器、整定值与电源模块等末端。例如 Google Cloud europe-west2-b（2026）主备 PLC 共用同一组上游欠压传感器而未启柴发[[4]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)；Azure West Europe（2023）两台 PDU 断路器停在测试遗留的 160 A（设计值 380 A）[[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。
-- **失冷到首批设备关机在几十分钟量级**：Azure South Central US（2018）雷击电压骤升停掉机械制冷，47 分钟后存储服务器热关机[[32]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)；Google Cloud europe-west2-a（2022）热浪中多套冗余冷却同时失效，212 分钟后主动关停服务器[[21]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)。
-- **潜伏缺陷在检修、到点或重启时集中暴露**：HPE 2019 年公告指出，固件早于 HPD8 的部分 SAS SSD 通电满 32,768 小时失效，同批盘可能几乎同时故障[[39]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)；GCE us-central1-f（2016）一次 UPS 测试静默禁用了路由设备一侧电源模块，35 天后另一路检修时整机掉电[[13]](https://status.cloud.google.com/incident/compute/16017)。
+- **供电事故多坏在控制与末端**：14 起站内供电事故中，4 起坏在控制回路或 PLC，5 起坏在断路器、熔断器、整定值与电源模块等末端。例如 Google Cloud europe-west2-b（2026）主备 PLC 共用同一组上游欠压传感器而未启柴发[[1]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)；Azure West Europe（2023）两台 PDU 断路器停在测试遗留的 160 A（设计值 380 A）[[2]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。
+- **失冷到首批设备关机在几十分钟量级**：Azure South Central US（2018）雷击电压骤升停掉机械制冷，47 分钟后存储服务器热关机[[3]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)；Google Cloud europe-west2-a（2022）热浪中多套冗余冷却同时失效，212 分钟后主动关停服务器[[4]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)。
+- **潜伏缺陷在检修、到点或重启时集中暴露**：HPE 2019 年公告指出，固件早于 HPD8 的部分 SAS SSD 通电满 32,768 小时失效，同批盘可能几乎同时故障[[5]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)；GCE us-central1-f（2016）一次 UPS 测试静默禁用了路由设备一侧电源模块，35 天后另一路检修时整机掉电[[6]](https://status.cloud.google.com/incident/compute/16017)。
 
 本篇不新增机制，按维度重排清单与案例：电力连续性在第 3 章，热余量在第 4 章前半，物理故障域分散在第 3 章检修案例与第 4 章后半，硬件可靠性在第 5 章；第 6 章归纳横跨四维的五种放大器。
 
@@ -184,79 +184,79 @@ FAC-04、09、12 无终端命令（靠证书、吹烟与现场读整定值），
 
 ### 3.1 【公开事故】AWS us-east-1，2012-06-29：两次失电，发电机都没接上
 
-雷暴中 19:24 首次失电，一个机房的发电机全部启动但均未输出稳定电压；相隔 33 分钟后 19:57 再次失电仍未切上，20:04 服务器开始掉电，20:24 恢复供电，约 7% 的 us-east-1 EC2 实例受影响[[1]](https://aws.amazon.com/message/67457/)。失效防线：柴发投入与切换判据（复盘未给出根因）。详见 [FAC-01](./01-power-chain.md) 第 5.1 节。
+雷暴中 19:24 首次失电，一个机房的发电机全部启动但均未输出稳定电压；相隔 33 分钟后 19:57 再次失电仍未切上，20:04 服务器开始掉电，20:24 恢复供电，约 7% 的 us-east-1 EC2 实例受影响[[7]](https://aws.amazon.com/message/67457/)。失效防线：柴发投入与切换判据（复盘未给出根因）。详见 [FAC-01](./01-power-chain.md) 第 5.1 节。
 
 ### 3.2 【公开事故】AWS EU West，2011-08-07：一台 PLC 没把发电机并上
 
-110 kV 变压器故障后，一台 PLC 未完成部分发电机并网，AWS 判断其检测到大型接地故障；UPS 放完致该区近乎全部 EC2 与 58% 的 EBS 卷失电，从 10:41 起历时 73 分钟人工同步恢复部分发电机[[2]](https://aws.amazon.com/message/2329B7/)。失效防线：并机所依赖的那一台单点 PLC。详见 [FAC-01](./01-power-chain.md) 第 5.2 节。
+110 kV 变压器故障后，一台 PLC 未完成部分发电机并网，AWS 判断其检测到大型接地故障；UPS 放完致该区近乎全部 EC2 与 58% 的 EBS 卷失电，从 10:41 起历时 73 分钟人工同步恢复部分发电机[[8]](https://aws.amazon.com/message/2329B7/)。失效防线：并机所依赖的那一台单点 PLC。详见 [FAC-01](./01-power-chain.md) 第 5.2 节。
 
 ### 3.3 【公开事故】Cloudflare PDX-04，2023-11-02：接地故障保护停掉全部柴发
 
-一路市电因计划外检修停电，运营商启动柴发补缺口但未通知客户；约 11:40 UTC 变压器接地故障触发保护停掉全部柴发，两路市电与 10 台发电机全部离线，标称约 10 分钟的电池约 4 分钟即失效[[3]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。11:40 后站内经过为未获运营商确认的推测；恢复时损坏断路器多于现场备件。失效防线：保护动作范围与非常规运行方式通报。详见 [FAC-01](./01-power-chain.md) 第 5.3 节。
+一路市电因计划外检修停电，运营商启动柴发补缺口但未通知客户；约 11:40 UTC 变压器接地故障触发保护停掉全部柴发，两路市电与 10 台发电机全部离线，标称约 10 分钟的电池约 4 分钟即失效[[9]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。11:40 后站内经过为未获运营商确认的推测；恢复时损坏断路器多于现场备件。失效防线：保护动作范围与非常规运行方式通报。详见 [FAC-01](./01-power-chain.md) 第 5.3 节。
 
 ### 3.4 【公开事故】Google Cloud europe-west2-b，2026-10-20：PLC 认为市电还在
 
-B 路检修处于单路（1N）状态时，A 路因外部电缆故障失电；主备 PLC 采用同一逻辑且共用进线断路器上游欠压传感器、不查断路器位置，均未发出柴发启动命令，约 5 分钟 UPS 后备耗尽，主要影响在 6 小时 8 分钟内解除[[4]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。失效防线：柴发启动判据（主备 PLC 构成同一共因）。详见 [FAC-02](./02-ups-generator.md) 第 5.1 节。
+B 路检修处于单路（1N）状态时，A 路因外部电缆故障失电；主备 PLC 采用同一逻辑且共用进线断路器上游欠压传感器、不查断路器位置，均未发出柴发启动命令，约 5 分钟 UPS 后备耗尽，主要影响在 6 小时 8 分钟内解除[[1]](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)。失效防线：柴发启动判据（主备 PLC 构成同一共因）。详见 [FAC-02](./02-ups-generator.md) 第 5.1 节。
 
 ### 3.5 【公开事故】Azure West US，2026-02-07：柴发启动了，负载没转过去
 
-现场变压器故障切断市电，柴发按设计启动但控制系统级联故障阻断了自动转换；07:54 故障、07:58 用户受影响，215 分钟后才全部转由柴发供电[[5]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)。失效防线：转换控制系统，且状态不一致进一步拖慢送电。详见 [FAC-02](./02-ups-generator.md) 第 5.2 节。
+现场变压器故障切断市电，柴发按设计启动但控制系统级联故障阻断了自动转换；07:54 故障、07:58 用户受影响，215 分钟后才全部转由柴发供电[[10]](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)。失效防线：转换控制系统，且状态不一致进一步拖慢送电。详见 [FAC-02](./02-ups-generator.md) 第 5.2 节。
 
 ### 3.6 【公开事故】Azure South Central US，2024-12-26：转柴发途中电池故障
 
-埋地高压线路接地短路，三个数据大厅中有两个转柴发成功，第三个在转换途中出现 UPS 电池故障（形态未披露）导致负载掉电；完成安全评估后历时 136 分钟全部恢复[[6]](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0)。失效防线：仅需撑几十秒的接力期电池。详见 [FAC-02](./02-ups-generator.md) 第 5.3 节。
+埋地高压线路接地短路，三个数据大厅中有两个转柴发成功，第三个在转换途中出现 UPS 电池故障（形态未披露）导致负载掉电；完成安全评估后历时 136 分钟全部恢复[[11]](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0)。失效防线：仅需撑几十秒的接力期电池。详见 [FAC-02](./02-ups-generator.md) 第 5.3 节。
 
 ### 3.7 【公开事故】Monnit，2026-10-05：备用路上同一位置的断路器也跳了
 
-机柜 PDU 过载跳开一个断路器，负载转至备用路后同位断路器再次跳闸，网络设备失电，报告将原因写为负载不均；68 分钟后服务在备用数据中心恢复[[7]](https://status.monnit.com/issues/6ac4148c2318dc6837e94928)。失效防线：常态负载超出单侧回路承载且跳前无告警。详见 [FAC-03](./03-rack-power-budget.md) 第 5.1 节。
+机柜 PDU 过载跳开一个断路器，负载转至备用路后同位断路器再次跳闸，网络设备失电，报告将原因写为负载不均；68 分钟后服务在备用数据中心恢复[[12]](https://status.monnit.com/issues/6ac4148c2318dc6837e94928)。失效防线：常态负载超出单侧回路承载且跳前无告警。详见 [FAC-03](./03-rack-power-budget.md) 第 5.1 节。
 
 ### 3.8 【公开事故】Wikimedia eqsin，2018-10-14：A 路断路器静默跳开，两天后 B 路检修
 
-A 路计划检修后，一个机柜内断路器仍处于跳开状态，站点在告警未清时放回 DNS；47 h 59 min 后 B 路按计划失电导致全黑 2 h 10 min，现场复位断路器后恢复[[8]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。失效防线：不可管理 PDU 的支路状态盲区与放流前未清告警。详见 [FAC-03](./03-rack-power-budget.md) 第 5.2 节。
+A 路计划检修后，一个机柜内断路器仍处于跳开状态，站点在告警未清时放回 DNS；47 h 59 min 后 B 路按计划失电导致全黑 2 h 10 min，现场复位断路器后恢复[[13]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。失效防线：不可管理 PDU 的支路状态盲区与放流前未清告警。详见 [FAC-03](./03-rack-power-budget.md) 第 5.2 节。
 
 ### 3.9 【公开事故】Wikimedia eqiad，2019-01-15：PDU 一侧失去一相
 
-A3 机柜 B 侧 PDU 失去至少一相（报告标题记为熔断器熔断），9 台主机掉线，其中包括两台影响多个内部服务的数据库代理，报告未说明主机为何在一侧失相时掉线[[9]](https://wikitech.wikimedia.org/wiki/Incidents/20190115-PDU-fuses-blown)。失效防线：PDU 功率指标未进监控且代理集中在同一机柜。详见 [FAC-03](./03-rack-power-budget.md) 第 5.3 节。
+A3 机柜 B 侧 PDU 失去至少一相（报告标题记为熔断器熔断），9 台主机掉线，其中包括两台影响多个内部服务的数据库代理，报告未说明主机为何在一侧失相时掉线[[14]](https://wikitech.wikimedia.org/wiki/Incidents/20190115-PDU-fuses-blown)。失效防线：PDU 功率指标未进监控且代理集中在同一机柜。详见 [FAC-03](./03-rack-power-budget.md) 第 5.3 节。
 
 ### 3.10 【公开事故】AWS Sydney，2016-06-04：长电压暂降让 DRUPS 倒灌耗尽
 
-区域变电站故障引发漫长电压暂降，隔离断路器未能及时跳开，DRUPS 飞轮储能倒灌入电网耗尽，两条供电列同时掉电；81 分钟恢复供电，575 分钟近乎全部实例恢复[[10]](https://aws.amazon.com/message/4372T8/)。失效防线：长暂降下隔离断路器迟跳与双列采用同款 DRUPS。详见 [FAC-04](./04-tier-availability-math.md) 第 5.1 节。
+区域变电站故障引发漫长电压暂降，隔离断路器未能及时跳开，DRUPS 飞轮储能倒灌入电网耗尽，两条供电列同时掉电；81 分钟恢复供电，575 分钟近乎全部实例恢复[[15]](https://aws.amazon.com/message/4372T8/)。失效防线：长暂降下隔离断路器迟跳与双列采用同款 DRUPS。详见 [FAC-04](./04-tier-availability-math.md) 第 5.1 节。
 
 ### 3.11 【公开事故】Google Cloud europe-west3-c，2024-10-23：一台 PDU 电弧同时伤到制冷
 
-PDU 电弧闪络致部分失电并波及制冷；141 分钟后主动下电，202 分钟人工复电，459 分钟（7 h 39 min）结案[[11]](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)。失守防线：配电与制冷物理隔离。见 [FAC-04](./04-tier-availability-math.md) 5.2。
+PDU 电弧闪络致部分失电并波及制冷；141 分钟后主动下电，202 分钟人工复电，459 分钟（7 h 39 min）结案[[16]](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)。失守防线：配电与制冷物理隔离。见 [FAC-04](./04-tier-availability-math.md) 5.2。
 
 ### 3.12 【公开事故】Azure West Europe，2023-01-18：单路检修撞上 160 A 遗留整定值
 
-单路维护时另一路两台 PDU 断路器跳闸，整定值停在热测遗留 160 A（应设 380 A）；首存储单元 16 分钟恢复，另一单元因 ToR BGP 手工恢复拖至 206 分钟[[12]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。失守防线：开窗前未核对在役路整定值。见 [FAC-12](./12-facility-ops-human-error.md) 5.1。
+单路维护时另一路两台 PDU 断路器跳闸，整定值停在热测遗留 160 A（应设 380 A）；首存储单元 16 分钟恢复，另一单元因 ToR BGP 手工恢复拖至 206 分钟[[2]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。失守防线：开窗前未核对在役路整定值。见 [FAC-12](./12-facility-ops-human-error.md) 5.1。
 
 ### 3.13 【公开事故】Google Compute Engine us-central1-f，2016-08-22：35 天前的测试留下静默隐患
 
-UPS 维护使路由设备静默禁用一侧电源模块，监控与巡检均未发现；35 天后停二路致关机，区内外交连中断 25 分钟[[13]](https://status.cloud.google.com/incident/compute/16017)。失守防线：窗前巡检未读模块管理状态。见 [FAC-12](./12-facility-ops-human-error.md) 5.2。
+UPS 维护使路由设备静默禁用一侧电源模块，监控与巡检均未发现；35 天后停二路致关机，区内外交连中断 25 分钟[[6]](https://status.cloud.google.com/incident/compute/16017)。失守防线：窗前巡检未读模块管理状态。见 [FAC-12](./12-facility-ops-human-error.md) 5.2。
 
 ### 3.14 【公开事故】Cologix MIN1，2026-08-06：一条遗留 EPO 回路接到两套 UPS
 
-业主共享电气间作业误触面板，接通同时连两套 UPS 的遗留远程 EPO 致全离线；55 分钟复电，22 h 46 min 拆线（来源为邮件列表转发通报）[[14]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。失守防线：双套 UPS 共享第三方区控制输入。见 [FAC-12](./12-facility-ops-human-error.md) 5.3。
+业主共享电气间作业误触面板，接通同时连两套 UPS 的遗留远程 EPO 致全离线；55 分钟复电，22 h 46 min 拆线（来源为邮件列表转发通报）[[17]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。失守防线：双套 UPS 共享第三方区控制输入。见 [FAC-12](./12-facility-ops-human-error.md) 5.3。
 
 ### 3.15 【公开事故】NERC 东部互联，2024-07-10：约 1,500 MW 数据中心负荷同时转备用
 
-230 kV 线永久故障加自动重合闸致 82 秒内 6 次故障，约 1,500 MW 数据中心负荷自行转备用，约 1,260 MW 数小时未回网；主因是重合闸撞上扰动计数保护（典型 1 分钟 3 次，未点名运营方）[[15]](https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。失守防线：多站同整定共因动作与人工回网。见 [FAC-20](./20-efficiency-sustainability.md) 5.1、[FAC-19](./19-power-capacity-supply-chain.md) 5.1。
+230 kV 线永久故障加自动重合闸致 82 秒内 6 次故障，约 1,500 MW 数据中心负荷自行转备用，约 1,260 MW 数小时未回网；主因是重合闸撞上扰动计数保护（典型 1 分钟 3 次，未点名运营方）[[18]](https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。失守防线：多站同整定共因动作与人工回网。见 [FAC-20](./20-efficiency-sustainability.md) 5.1、[FAC-19](./19-power-capacity-supply-chain.md) 5.1。
 
 ### 3.16 【公开事故】ERCOT 加密矿场，2023-01 至 2025-09：26 次大负载穿越事件
 
-26 次均有矿场间接失负荷超 100 MW；无 UPS 的恒功率电源在跌落时即停，报告另指变频冷却 0.96 p.u. 欠压整定过敏感[[16]](https://web.archive.org/web/20261024001538/https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_considering_voltage-sensitive_crypto_load_reductions.pdf)。见 [FAC-19](./19-power-capacity-supply-chain.md) 5.2。
+26 次均有矿场间接失负荷超 100 MW；无 UPS 的恒功率电源在跌落时即停，报告另指变频冷却 0.96 p.u. 欠压整定过敏感[[19]](https://web.archive.org/web/20261024001538/https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_considering_voltage-sensitive_crypto_load_reductions.pdf)。见 [FAC-19](./19-power-capacity-supply-chain.md) 5.2。
 
 ### 3.17 【公开事件·审计报告】Dominion 劳登县，2022 与 2024：通电日期由电网决定
 
-2022 年输电约束暂停新增负载 3 个月，2024 年 7 月告知新增大负载预计延后 12–36 个月（无兆瓦数）；同区多园共享该约束[[17]](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)。见 [FAC-19](./19-power-capacity-supply-chain.md) 5.3。
+2022 年输电约束暂停新增负载 3 个月，2024 年 7 月告知新增大负载预计延后 12–36 个月（无兆瓦数）；同区多园共享该约束[[20]](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)。见 [FAC-19](./19-power-capacity-supply-chain.md) 5.3。
 
 ### 3.18 【公开事故】Dominion 片区电网数据中心，2025 年论文披露：14.7 Hz 极限环振荡
 
-邻线停运叠加 4 台共 267 MW 水电离线后，片区出现约 14.7 Hz（14.6–14.8 Hz）无阻尼振荡近 2 小时，STATCOM 吸收 71 MVAR 压母线电压才平息；根因是站内 UPS 输入级 10–11 Hz 失稳撞限幅形成 14.7 Hz 极限环[[51]](https://doi.org/10.1016/j.segan.2025.101735)[[52]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失守防线：弱电网下 UPS 输入级稳态裕度与围墙内外参数隔离（另一起 AI 站 10 MW、0.4 Hz 强迫振荡见同节）。见 [FAC-17](./17-gpu-rack-power-density.md) 5.1。
+邻线停运叠加 4 台共 267 MW 水电离线后，片区出现约 14.7 Hz（14.6–14.8 Hz）无阻尼振荡近 2 小时，STATCOM 吸收 71 MVAR 压母线电压才平息；根因是站内 UPS 输入级 10–11 Hz 失稳撞限幅形成 14.7 Hz 极限环[[21]](https://doi.org/10.1016/j.segan.2025.101735)[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失守防线：弱电网下 UPS 输入级稳态裕度与围墙内外参数隔离（另一起 AI 站 10 MW、0.4 Hz 强迫振荡见同节）。见 [FAC-17](./17-gpu-rack-power-density.md) 5.1。
 
 ### 3.19 【公开事故】ERCOT 330 MW 计算负载，2024-10：23 Hz 次同步振荡与限负荷至 300 MW
 
-后爬至 330 MW 的计算负载于 2024-10-25 因场外通信故障 24 s 掉载约 300 MW；10-28 再超 300 MW 时，20 点/周波录波器测得约 23 Hz、峰峰值约 50 MW 次同步振荡。限载至 300 MW 后振荡消失但三次谐波仍强；根因是旧固件，升级后谐波明显回落但仍未达 IEEE 519[[52]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失守防线：电力电子固件未入并网核验且低速 PMU 盲区。见 [FAC-17](./17-gpu-rack-power-density.md) 5.2。
+后爬至 330 MW 的计算负载于 2024-10-25 因场外通信故障 24 s 掉载约 300 MW；10-28 再超 300 MW 时，20 点/周波录波器测得约 23 Hz、峰峰值约 50 MW 次同步振荡。限载至 300 MW 后振荡消失但三次谐波仍强；根因是旧固件，升级后谐波明显回落但仍未达 IEEE 519[[22]](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)。失守防线：电力电子固件未入并网核验且低速 PMU 盲区。见 [FAC-17](./17-gpu-rack-power-density.md) 5.2。
 
 ## 第 4 章 · 公开事故库（二）：制冷与热失控，火灾、水浸与外部灾害
 
@@ -266,71 +266,71 @@ UPS 维护使路由设备静默禁用一侧电源模块，监控与巡检均未�
 
 ### 4.1 【公开事故】Facebook Prineville，2011 年夏（2011-11-17 披露）：新风阀全关成内循环
 
-控制逻辑错把新风需求置 0，新风阀全关成闭式回流，蒸发喷淋 100% 满开，冷通道超 26.7 ℃、湿超 95%，多机重启、少量因 PSU 疑似进水滴损坏关机[[18]](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)。失守防线：缺最小新风下限。见 [FAC-05](./05-air-cooling-airflow.md) 5.1。
+控制逻辑错把新风需求置 0，新风阀全关成闭式回流，蒸发喷淋 100% 满开，冷通道超 26.7 ℃、湿超 95%，多机重启、少量因 PSU 疑似进水滴损坏关机[[23]](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)。失守防线：缺最小新风下限。见 [FAC-05](./05-air-cooling-airflow.md) 5.1。
 
 ### 4.2 【公开事故】AWS 东京 ap-northeast-1，2019-08-23：失效安全与人工排风卡在同一批 PLC
 
-环控主备切换触发第三方缺陷，控制主机与 AHU PLC 均失联，局部既未切最大制冷也无法手动 purge 排风；12:36 超温掉电，15:21 现场复位 PLC 复冷（165 分钟），18:30 恢复多数实例与卷[[19]](https://aws.amazon.com/message/56489/)。失守防线：失效安全与人工旁路共用同一批 PLC。见 [FAC-08](./08-thermal-ride-through.md) 5.2、[FAC-05](./05-air-cooling-airflow.md) 5.2。
+环控主备切换触发第三方缺陷，控制主机与 AHU PLC 均失联，局部既未切最大制冷也无法手动 purge 排风；12:36 超温掉电，15:21 现场复位 PLC 复冷（165 分钟），18:30 恢复多数实例与卷[[24]](https://aws.amazon.com/message/56489/)。失守防线：失效安全与人工旁路共用同一批 PLC。见 [FAC-08](./08-thermal-ride-through.md) 5.2、[FAC-05](./05-air-cooling-airflow.md) 5.2。
 
 ### 4.3 【公开事故】Azure East US 2，2022-06-07：UPS 振荡停掉空调
 
-UPS 模块增益偏高引发负载功率振荡，IT 未掉电但 AHU 自保停机待人工复位，市电下复位失败、转柴发才成功；8 个存储扩展单元受损，全程 709 分钟[[20]](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)。失守防线：空调自保与供电侧耦合。见 [FAC-08](./08-thermal-ride-through.md) 5.3。
+UPS 模块增益偏高引发负载功率振荡，IT 未掉电但 AHU 自保停机待人工复位，市电下复位失败、转柴发才成功；8 个存储扩展单元受损，全程 709 分钟[[25]](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)。失守防线：空调自保与供电侧耦合。见 [FAC-08](./08-thermal-ride-through.md) 5.3。
 
 ### 4.4 【公开事故】伦敦热浪，2022-07-19：Google Cloud europe-west2-a 与 Oracle UK South
 
-希思罗达 40.2 ℃。Google 一栋楼多套冗余冷却齐失，212 分钟后主动关机，内部流量初误避全三区，全程 38 h 47 min[[21]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)。Oracle UK South 两台冷机超设计极限失效致部分关机，约 21 h 50 min 结案[[22]](https://ocistatus.oraclecloud.com/api/v2/incidents/ocid1.oraclecloudincident.oc1.phx.amaaaaaavwew44aa7zoskanlspjh4ll6wxhwxrbkbed4d4cnupxexzqzvlyq.json)。失守防线：冷源越过设计气温后冗余同时归零。见 [FAC-06](./06-chillers-heatwave.md) 5.1。
+希思罗达 40.2 ℃。Google 一栋楼多套冗余冷却齐失，212 分钟后主动关机，内部流量初误避全三区，全程 38 h 47 min[[4]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)。Oracle UK South 两台冷机超设计极限失效致部分关机，约 21 h 50 min 结案[[26]](https://ocistatus.oraclecloud.com/api/v2/incidents/ocid1.oraclecloudincident.oc1.phx.amaaaaaavwew44aa7zoskanlspjh4ll6wxhwxrbkbed4d4cnupxexzqzvlyq.json)。失守防线：冷源越过设计气温后冗余同时归零。见 [FAC-06](./06-chillers-heatwave.md) 5.1。
 
 ### 4.5 【公开事故】Azure Australia East，2023-08-30：复位路线排错，冷机进水闭锁
 
-雷击暂降后 13 台冷机因群控时序缺陷未自启；现场按相邻顺序复位，64 分钟到末组 5 台时回水过热闭锁；109 分钟起设备热关机，关停两厅余机降温后才重启，末个 SQL Database 环 107 h 19 min 疏散毕[[23]](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)。复盘指按热负载排序可免客损。见 [FAC-06](./06-chillers-heatwave.md) 5.2。
+雷击暂降后 13 台冷机因群控时序缺陷未自启；现场按相邻顺序复位，64 分钟到末组 5 台时回水过热闭锁；109 分钟起设备热关机，关停两厅余机降温后才重启，末个 SQL Database 环 107 h 19 min 疏散毕[[27]](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)。复盘指按热负载排序可免客损。见 [FAC-06](./06-chillers-heatwave.md) 5.2。
 
 ### 4.6 【公开事故】OVHcloud 巴黎 P19，2017-06-29：水冷软管开裂打到风冷存储
 
-水冷塑料软管裂开喷入邻侧临时混放五年的风冷存储柜短路；语音告警当天升级缺陷致首员 11 分钟才到场；阵列抢救失败转备份恢复，历时约 28 h 52 min[[24]](https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/)。失守防线：异构分房与告警通道。见 [FAC-07](./07-liquid-cooling.md) 5.1。
+水冷塑料软管裂开喷入邻侧临时混放五年的风冷存储柜短路；语音告警当天升级缺陷致首员 11 分钟才到场；阵列抢救失败转备份恢复，历时约 28 h 52 min[[28]](https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/)。失守防线：异构分房与告警通道。见 [FAC-07](./07-liquid-cooling.md) 5.1。
 
 ### 4.7 【公开事故】NCAR Cheyenne，2023-06 与 2023-11：服役末期的水冷系统
 
-6 月冷却故障损两台 InfiniBand 交换机致作业失败率升、更换须全停[[25]](https://arc.ucar.edu/articles/479)；11 月一台 CDU 故障令两柜节点离线[[26]](https://arc.ucar.edu/articles/572)。失守防线：单 CDU 带双柜，退化先现为网络错误。见 [FAC-07](./07-liquid-cooling.md) 5.2。
+6 月冷却故障损两台 InfiniBand 交换机致作业失败率升、更换须全停[[29]](https://arc.ucar.edu/articles/479)；11 月一台 CDU 故障令两柜节点离线[[30]](https://arc.ucar.edu/articles/572)。失守防线：单 CDU 带双柜，退化先现为网络错误。见 [FAC-07](./07-liquid-cooling.md) 5.2。
 
 ### 4.8 【公开事故】Google Cloud europe-west4-a，2026-07-15：3 ms 暂降停掉水泵
 
-3 ms 暂降致冷机控制器掉线未启水泵、冷机停运，冗余冷源恰在施工；68 分钟后存储高温关机，大厅达 44 ℃，281 分钟复冷，客户影响 14 h 55 min[[27]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。失守防线：控制器未接 UPS 且施工期无冗余冷源。见 [FAC-08](./08-thermal-ride-through.md) 5.1。
+3 ms 暂降致冷机控制器掉线未启水泵、冷机停运，冗余冷源恰在施工；68 分钟后存储高温关机，大厅达 44 ℃，281 分钟复冷，客户影响 14 h 55 min[[31]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。失守防线：控制器未接 UPS 且施工期无冗余冷源。见 [FAC-08](./08-thermal-ride-through.md) 5.1。
 
 ### 4.9 【公开事故】OVHcloud 斯特拉斯堡 SBG2，2021-03-10：下令断电到能射水用了 92 分钟
 
-能源室起火，00:58 下全站断电令，先后停备电，01:50 远切两路 20 kV 进线，BEA-RI 估 02:30 才具备射水安全条件时 SBG2 已全燃蔓延；无自动灭火且消防水 < 60 m³/h，9 h 27 min 扑灭[[28]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。失守防线：三路电源快速全断路径。见 [FAC-09](./09-fire-suppression.md) 5.1。
+能源室起火，00:58 下全站断电令，先后停备电，01:50 远切两路 20 kV 进线，BEA-RI 估 02:30 才具备射水安全条件时 SBG2 已全燃蔓延；无自动灭火且消防水 < 60 m³/h，9 h 27 min 扑灭[[32]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。失守防线：三路电源快速全断路径。见 [FAC-09](./09-fire-suppression.md) 5.1。
 
 ### 4.10 【公开事故】SK C&C 板桥数据中心与 Kakao，2022-10-15：锂电池室起火
 
-B3 电池室起火，气体难压制锂电；电池与部分 UPS 未全隔开致 UPS 停机，防喷水漏电全断电；扑灭约 8.4 h、复电约 85.7 h、Kakao 全恢复约 127.7 h，跨站冗余的 Naver 未断[[29]](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)。失守防线：电池/UPS 分隔与跨楼冗余。见 [FAC-09](./09-fire-suppression.md) 5.2。
+B3 电池室起火，气体难压制锂电；电池与部分 UPS 未全隔开致 UPS 停机，防喷水漏电全断电；扑灭约 8.4 h、复电约 85.7 h、Kakao 全恢复约 127.7 h，跨站冗余的 Naver 未断[[33]](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)。失守防线：电池/UPS 分隔与跨楼冗余。见 [FAC-09](./09-fire-suppression.md) 5.2。
 
 ### 4.11 【公开事故·媒体报道】ING 布加勒斯特，2016-09-10：放气测试后停了 10 小时
 
-测试 Inergen 气体灭火喷放意外损坏服务器，13:00–23:00 提款机、网银与网站停服；超 130 dB 噪声为媒体报道、ING 未确认[[30]](https://www.bbc.com/news/technology-37337868)。失守防线：放气测试前未迁硬盘负载。见 [FAC-09](./09-fire-suppression.md) 5.3。
+测试 Inergen 气体灭火喷放意外损坏服务器，13:00–23:00 提款机、网银与网站停服；超 130 dB 噪声为媒体报道、ING 未确认[[34]](https://www.bbc.com/news/technology-37337868)。失守防线：放气测试前未迁硬盘负载。见 [FAC-09](./09-fire-suppression.md) 5.3。
 
 ### 4.12 【公开事故】Google Compute Engine europe-west1-b，2015-08-13：四次雷击与写缓存
 
-四次雷击致存储短暂失电，部分近写数据位于易受反复放电影响的存储上；约 5% 标准持久盘读写失败，永久丢数 < 0.000001%；状态页 72 h 10 min，零星 I/O 错续至 8 月 17 日[[31]](https://status.cloud.google.com/incident/compute/15056)。失守防线：写缓存反复放电保持力。见 [FAC-10](./10-natural-hazards-siting.md) 5.1。
+四次雷击致存储短暂失电，部分近写数据位于易受反复放电影响的存储上；约 5% 标准持久盘读写失败，永久丢数 < 0.000001%；状态页 72 h 10 min，零星 I/O 错续至 8 月 17 日[[35]](https://status.cloud.google.com/incident/compute/15056)。失守防线：写缓存反复放电保持力。见 [FAC-10](./10-natural-hazards-siting.md) 5.1。
 
 ### 4.13 【公开事故】Azure South Central US，2018-09-04：电压骤升停掉制冷
 
-雷击引发市电高幅值电压骤升，装浪涌抑制器仍停掉机械制冷；47 分钟热缓冲耗尽后存储热关机、部分硬件损坏；因异步异地复制选择原地恢复，约 71 h 11 min 缓解[[32]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)。失守防线：制冷电压骤升穿越。见 [FAC-10](./10-natural-hazards-siting.md) 5.2。
+雷击引发市电高幅值电压骤升，装浪涌抑制器仍停掉机械制冷；47 分钟热缓冲耗尽后存储热关机、部分硬件损坏；因异步异地复制选择原地恢复，约 71 h 11 min 缓解[[3]](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)。失守防线：制冷电压骤升穿越。见 [FAC-10](./10-natural-hazards-siting.md) 5.2。
 
 ### 4.14 【公开事故】さくらインターネット石狩，2018-09-06：地震全域停电，柴发控制回路故障
 
-北海道全域停电，柴发启停控制回路故障未自启，3:54 手启时部分 UPS 耗尽，中断 3:08–7:44（4 h 36 min）[[34]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775)。现场 48 h 重油加补油支撑总计 58 h 57 min 至停机[[33]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)。失守防线：柴发自启回路。见 [FAC-10](./10-natural-hazards-siting.md) 5.3。
+北海道全域停电，柴发启停控制回路故障未自启，3:54 手启时部分 UPS 耗尽，中断 3:08–7:44（4 h 36 min）[[36]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775)。现场 48 h 重油加补油支撑总计 58 h 57 min 至停机[[37]](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)。失守防线：柴发自启回路。见 [FAC-10](./10-natural-hazards-siting.md) 5.3。
 
 ### 4.15 【公开事故】Google Cloud europe-west9，2023-04-25：一栋楼进水起火，多个 zone 停机
 
-非 Google 区漏水进 UPS 室起火，消防水尽后紧急全楼断电；该楼同载 europe-west9-a 计算、区域 Spanner 三副本之二及 79% 区域 PD 一副本，Spanner 丢多数派[[35]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。失守防线：单楼持多数派。见 [FAC-11](./11-physical-fault-domains.md) 5.1。
+非 Google 区漏水进 UPS 室起火，消防水尽后紧急全楼断电；该楼同载 europe-west9-a 计算、区域 Spanner 三副本之二及 79% 区域 PD 一副本，Spanner 丢多数派[[38]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。失守防线：单楼持多数派。见 [FAC-11](./11-physical-fault-domains.md) 5.1。
 
 ### 4.16 【公开事故】Google Cloud Interconnect 蒙特利尔，2023-08-14：两个域只剩一条光缆
 
-两边缘可用域因前次断纤未修仅剩单物理路径；第三方电缆井起火烧毁租用光缆，zone1 断 8 h 55 min、zone2 断 19 h 11 min[[36]](https://status.cloud.google.com/incidents/ZQFpiLgvHB7a7Ua7o26T)。失守防线：备路修复时限。见 [FAC-11](./11-physical-fault-domains.md) 5.2。
+两边缘可用域因前次断纤未修仅剩单物理路径；第三方电缆井起火烧毁租用光缆，zone1 断 8 h 55 min、zone2 断 19 h 11 min[[39]](https://status.cloud.google.com/incidents/ZQFpiLgvHB7a7Ua7o26T)。失守防线：备路修复时限。见 [FAC-11](./11-physical-fault-domains.md) 5.2。
 
 ### 4.17 【公开事故】Cloudflare 核心数据中心，2020-04-15：所有外部连接汇于一面配线架
 
-旧设备退役时技术员误拔承载全站外部连接的配线架线缆；控制台与 API 断 261 分钟，边缘网无恙[[37]](https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/)。失守防线：多运营商汇于单配线架且工单缺禁碰清单。见 [FAC-11](./11-physical-fault-domains.md) 5.3。
+旧设备退役时技术员误拔承载全站外部连接的配线架线缆；控制台与 API 断 261 分钟，边缘网无恙[[40]](https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/)。失守防线：多运营商汇于单配线架且工单缺禁碰清单。见 [FAC-11](./11-physical-fault-domains.md) 5.3。
 
 ## 第 5 章 · 公开事故库（三）：硬件批次、固件与维修完整链路
 
@@ -340,39 +340,39 @@ B3 电池室起火，气体难压制锂电；电池与部分 UPS 未全隔开致
 
 ### 5.1 【公开事故】Backblaze Seagate ST3000DM001，2012–2015：同一型号的年失效率到 47.2%
 
-2012-01 起部署 4,829 块 3TB 盘，至 2015-03-31 坏 1,423 块（29.5%）；逐年失效率 2.7%、5.4%、47.2%（原因仅推测）[[38]](https://www.backblaze.com/blog/3tb-hard-drive-failure/)。失守防线：同型号同批独立假设。见 [FAC-13](./13-hardware-failure-rates.md) 5.1。
+2012-01 起部署 4,829 块 3TB 盘，至 2015-03-31 坏 1,423 块（29.5%）；逐年失效率 2.7%、5.4%、47.2%（原因仅推测）[[41]](https://www.backblaze.com/blog/3tb-hard-drive-failure/)。失守防线：同型号同批独立假设。见 [FAC-13](./13-hardware-failure-rates.md) 5.1。
 
 ### 5.2 【厂商公告】HPE SAS SSD，2019-11 与 2020-03：通电满 32,768 / 40,000 小时失效
 
-2019-11 公告：早于 HPD8 固件部分型号满 32,768 h（3 年 270 天 8 h）不可恢复失效[[39]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)；2020-03 公告：早于 HPD7 另批型号满 40,000 h（4 年 206 天 16 h）失效[[40]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。属预防公告，对应固件与通电小时盘点。见 [FAC-13](./13-hardware-failure-rates.md) 5.2。
+2019-11 公告：早于 HPD8 固件部分型号满 32,768 h（3 年 270 天 8 h）不可恢复失效[[5]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)；2020-03 公告：早于 HPD7 另批型号满 40,000 h（4 年 206 天 16 h）失效[[42]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。属预防公告，对应固件与通电小时盘点。见 [FAC-13](./13-hardware-failure-rates.md) 5.2。
 
 ### 5.3 【公开事故】Meta 查询基础设施，2021 年论文披露：一个核把 Int(1.1^53) 算成 0
 
-Spark 流水线文件经幂函数得 0 致数据库随机缺文件，监控无异常，缩至单核在第 59 号核复现 `Int(1.1^53)` 得 0 并筛出机群同类机[[41]](https://arxiv.org/abs/2102.11245)。失守防线：仅入场筛查未贯全寿命。见 [FAC-14](./14-burn-in-acceptance.md) 5.1。
+Spark 流水线文件经幂函数得 0 致数据库随机缺文件，监控无异常，缩至单核在第 59 号核复现 `Int(1.1^53)` 得 0 并筛出机群同类机[[43]](https://arxiv.org/abs/2102.11245)。失守防线：仅入场筛查未贯全寿命。见 [FAC-14](./14-burn-in-acceptance.md) 5.1。
 
 ### 5.4 【公开事故】Hacker News，2022-07-08：主备 SSD 相隔约 7 小时失效
 
-主备机分处不同机柜电路，先后约 23:00、06:00（太平洋时间）相隔约 7 h 宕机[[42]](https://news.ycombinator.com/item?id=32030400)，停服 7 h 45 min[[43]](https://news.ycombinator.com/item?id=32026571)。托管商估通电 39,984–40,032 h，40,000 h 固件缺陷为运营方认同、未经厂商确认假说（出自讨论串）。见 [FAC-14](./14-burn-in-acceptance.md) 5.2。
+主备机分处不同机柜电路，先后约 23:00、06:00（太平洋时间）相隔约 7 h 宕机[[44]](https://news.ycombinator.com/item?id=32030400)，停服 7 h 45 min[[45]](https://news.ycombinator.com/item?id=32026571)。托管商估通电 39,984–40,032 h，40,000 h 固件缺陷为运营方认同、未经厂商确认假说（出自讨论串）。见 [FAC-14](./14-burn-in-acceptance.md) 5.2。
 
 ### 5.5 【公开事故】Wikimedia Cloud VPS，2019-02-10 至 02-14：RAID 告警 3 天无人处理
 
-首台宿主机 RAID 工单 3 天无人认领，次台重启失败致 64 台虚机失联后团队才知情（距首警 3 天 3 h 13 min），排空因需 3 人一天被推迟[[44]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。失守防线：工单认领时限与 24 h 换件协议余量。见 [FAC-15](./15-repair-rma-spares.md) 5.1。
+首台宿主机 RAID 工单 3 天无人认领，次台重启失败致 64 台虚机失联后团队才知情（距首警 3 天 3 h 13 min），排空因需 3 人一天被推迟[[46]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。失守防线：工单认领时限与 24 h 换件协议余量。见 [FAC-15](./15-repair-rma-spares.md) 5.1。
 
 ### 5.6 【公开事故】Wikimedia labstore1001，2014-11-06：磁盘柜没有备件
 
-主存储失见两磁盘柜，逐件排查定位线缆，宕机 3 h 04 min；现场缺磁盘柜备件，事后增购[[45]](https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore)。失守防线：按 FRU 种类的备件覆盖。见 [FAC-15](./15-repair-rma-spares.md) 5.2。
+主存储失见两磁盘柜，逐件排查定位线缆，宕机 3 h 04 min；现场缺磁盘柜备件，事后增购[[47]](https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore)。失守防线：按 FRU 种类的备件覆盖。见 [FAC-15](./15-repair-rma-spares.md) 5.2。
 
 ### 5.7 【公开事故】Wikimedia parsercache pc1008，2020-03-16：检查全绿的性能退化
 
-错数全 0、控制器正常，但 fio 随机读仅同批 58.0%[[46]](https://phabricator.wikimedia.org/T247787)；换预购备机后恢复，降级 18:00–19:24（84 分钟）[[47]](https://wikitech.wikimedia.org/wiki/Incidents/2020-03-19_parsercache)。无日志难走 RMA，重建 RAID 重装恢复。失守防线：仅凭计数器判障，缺同型号横向基准。见 [FAC-15](./15-repair-rma-spares.md) 5.3。
+错数全 0、控制器正常，但 fio 随机读仅同批 58.0%[[48]](https://phabricator.wikimedia.org/T247787)；换预购备机后恢复，降级 18:00–19:24（84 分钟）[[49]](https://wikitech.wikimedia.org/wiki/Incidents/2020-03-19_parsercache)。无日志难走 RMA，重建 RAID 重装恢复。失守防线：仅凭计数器判障，缺同型号横向基准。见 [FAC-15](./15-repair-rma-spares.md) 5.3。
 
 ### 5.8 【公开事故】GitHub，2016-01-28：同一硬件类别的服务器重启后认不到盘
 
-主站短暂供电扰动致逾 25% 服务器重启，同硬件类因已知固件缺陷认不到盘，跨柜分布的多个 Redis 集群齐离线 2 h 06 min[[48]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。失守防线：冗余组内固件与硬件同质化。见 [FAC-16](./16-firmware-bmc-fleet.md) 5.1。
+主站短暂供电扰动致逾 25% 服务器重启，同硬件类因已知固件缺陷认不到盘，跨柜分布的多个 Redis 集群齐离线 2 h 06 min[[50]](https://github.blog/news-insights/the-library/january-28th-incident-report/)。失守防线：冗余组内固件与硬件同质化。见 [FAC-16](./16-firmware-bmc-fleet.md) 5.1。
 
 ### 5.9 【厂商公告】Spectre 变种 2 微码，2018-01：发布、叫停与回退
 
-Red Hat 1 月 16 日因不稳定将微码回退至 1 月 3 日前版本[[49]](https://access.redhat.com/errata/RHSA-2018:0093)；1 月 22 日 Intel 叫停，Microsoft 提供仅关 CVE-2017-5715 缓解的带外更新[[50]](https://support.microsoft.com/help/4078130)。失守防线：发布前浸泡；生效的是预置回退路径。见 [FAC-16](./16-firmware-bmc-fleet.md) 5.2。
+Red Hat 1 月 16 日因不稳定将微码回退至 1 月 3 日前版本[[51]](https://access.redhat.com/errata/RHSA-2018:0093)；1 月 22 日 Intel 叫停，Microsoft 提供仅关 CVE-2017-5715 缓解的带外更新[[52]](https://support.microsoft.com/help/4078130)。失守防线：发布前浸泡；生效的是预置回退路径。见 [FAC-16](./16-firmware-bmc-fleet.md) 5.2。
 
 ### 5.10 【公开事故】橡树岭 Titan 超算，2015–2018：板载电阻硫化银腐蚀更换 58.9% GPU
 
@@ -480,109 +480,109 @@ ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok wit
 
 ## 参考文献
 
-[1] Amazon Web Services. Summary of the AWS Service Event in the US East Region (2012) [https://aws.amazon.com/message/67457/](https://aws.amazon.com/message/67457/)
+[1] Google Cloud. Multiple services were experiencing issues in the europe-west2 region, Incident Report (2026) [https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)
 
-[2] Amazon Web Services. Summary of the Amazon EC2, Amazon EBS, and Amazon RDS Service Event in the EU West Region (2011) [https://aws.amazon.com/message/2329B7/](https://aws.amazon.com/message/2329B7/)
+[2] Microsoft Azure. Post Incident Review: Single zone power event – West Europe, Tracking ID 6S_Q-JT8 (2023) [https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)
 
-[3] Matthew Prince. Post mortem on the Cloudflare Control Plane and Analytics Outage, Cloudflare Blog (2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
+[3] Microsoft Azure. South Central US – Preliminary RCA, Azure Status History, Wayback Machine snapshot of 2018-09-11 (2018) [https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)
 
-[4] Google Cloud. Multiple services were experiencing issues in the europe-west2 region, Incident Report (2026) [https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)
+[4] Google Cloud. Multiple Cloud products experiencing elevated error rates, latencies or service unavailability in europe-west2, Incident Report fmEL9i2fArADKawkZAa2 (2022) [https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)
 
-[5] Microsoft Azure. Post Incident Review – Power event impacting multiple services – West US, Tracking ID _SVS-5_G (2026) [https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)
+[5] Hewlett Packard Enterprise. Customer Bulletin a00092491en_us: Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 32,768 Hours of Operation (2019) [https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)
 
-[6] Microsoft Azure. Post Incident Review – Services impacted after zonal power issue – South Central US, Tracking ID CNF4-N_0 (2024) [https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0)
+[6] Google Cloud. Google Compute Engine Incident #16017 (2016) [https://status.cloud.google.com/incident/compute/16017](https://status.cloud.google.com/incident/compute/16017)
 
-[7] Monnit. Service Outage: October 5, 2026, Monnit Status Page (2026) [https://status.monnit.com/issues/6ac4148c2318dc6837e94928](https://status.monnit.com/issues/6ac4148c2318dc6837e94928)
+[7] Amazon Web Services. Summary of the AWS Service Event in the US East Region (2012) [https://aws.amazon.com/message/67457/](https://aws.amazon.com/message/67457/)
 
-[8] Wikimedia Foundation. Incidents/2018-10-15 eqsin-power, Wikitech (2018) [https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)
+[8] Amazon Web Services. Summary of the Amazon EC2, Amazon EBS, and Amazon RDS Service Event in the EU West Region (2011) [https://aws.amazon.com/message/2329B7/](https://aws.amazon.com/message/2329B7/)
 
-[9] Wikimedia Foundation. Incidents/20190115-PDU-fuses-blown, Wikitech (2019) [https://wikitech.wikimedia.org/wiki/Incidents/20190115-PDU-fuses-blown](https://wikitech.wikimedia.org/wiki/Incidents/20190115-PDU-fuses-blown)
+[9] Matthew Prince. Post mortem on the Cloudflare Control Plane and Analytics Outage, Cloudflare Blog (2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
 
-[10] Amazon Web Services. Summary of the AWS Service Event in the Sydney Region (2016) [https://aws.amazon.com/message/4372T8/](https://aws.amazon.com/message/4372T8/)
+[10] Microsoft Azure. Post Incident Review – Power event impacting multiple services – West US, Tracking ID _SVS-5_G (2026) [https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G](https://azure.status.microsoft/en-us/status/history/?trackingId=_SVS-5_G)
 
-[11] Google Cloud. Multiple GCP services impacted in the europe-west3-c zone, Incident Report e3yQSE1ysCGjCVEn2q1h (2024) [https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)
+[11] Microsoft Azure. Post Incident Review – Services impacted after zonal power issue – South Central US, Tracking ID CNF4-N_0 (2024) [https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0](https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0)
 
-[12] Microsoft Azure. Post Incident Review: Single zone power event – West Europe, Tracking ID 6S_Q-JT8 (2023) [https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)
+[12] Monnit. Service Outage: October 5, 2026, Monnit Status Page (2026) [https://status.monnit.com/issues/6ac4148c2318dc6837e94928](https://status.monnit.com/issues/6ac4148c2318dc6837e94928)
 
-[13] Google Cloud. Google Compute Engine Incident #16017 (2016) [https://status.cloud.google.com/incident/compute/16017](https://status.cloud.google.com/incident/compute/16017)
+[13] Wikimedia Foundation. Incidents/2018-10-15 eqsin-power, Wikitech (2018) [https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)
 
-[14] Cologix. Customer incident notice to MIN customers, Ticket 1879022, customer-forwarded RFO archived on the mice-discuss mailing list (2026) [https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)
+[14] Wikimedia Foundation. Incidents/20190115-PDU-fuses-blown, Wikitech (2019) [https://wikitech.wikimedia.org/wiki/Incidents/20190115-PDU-fuses-blown](https://wikitech.wikimedia.org/wiki/Incidents/20190115-PDU-fuses-blown)
 
-[15] North American Electric Reliability Corporation. Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions, Wayback Machine snapshot (2025) [https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf](https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)
+[15] Amazon Web Services. Summary of the AWS Service Event in the Sydney Region (2016) [https://aws.amazon.com/message/4372T8/](https://aws.amazon.com/message/4372T8/)
 
-[16] North American Electric Reliability Corporation. Incident Review: Voltage-Sensitive Crypto Load Reductions, Wayback Machine snapshot (2026) [https://web.archive.org/web/20261024001538/https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_considering_voltage-sensitive_crypto_load_reductions.pdf](https://web.archive.org/web/20261024001538/https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_considering_voltage-sensitive_crypto_load_reductions.pdf)
+[16] Google Cloud. Multiple GCP services impacted in the europe-west3-c zone, Incident Report e3yQSE1ysCGjCVEn2q1h (2024) [https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)
 
-[17] Joint Legislative Audit and Review Commission. Data Centers in Virginia, JLARC Report 598 (2024) [https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)
+[17] Cologix. Customer incident notice to MIN customers, Ticket 1879022, customer-forwarded RFO archived on the mice-discuss mailing list (2026) [https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)
 
-[18] Veerendra Mulay. Learning Lessons at the Prineville Data Center, Open Compute Project (2011) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
+[18] North American Electric Reliability Corporation. Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions, Wayback Machine snapshot (2025) [https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf](https://web.archive.org/web/20251101075708/https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)
 
-[19] Amazon Web Services. Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region (2019) [https://aws.amazon.com/message/56489/](https://aws.amazon.com/message/56489/)
+[19] North American Electric Reliability Corporation. Incident Review: Voltage-Sensitive Crypto Load Reductions, Wayback Machine snapshot (2026) [https://web.archive.org/web/20261024001538/https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_considering_voltage-sensitive_crypto_load_reductions.pdf](https://web.archive.org/web/20261024001538/https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_considering_voltage-sensitive_crypto_load_reductions.pdf)
 
-[20] Microsoft Azure. Post Incident Review – Datacenter cooling event – East US 2, Tracking ID NMB2-ND0 (2022) [https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)
+[20] Joint Legislative Audit and Review Commission. Data Centers in Virginia, JLARC Report 598 (2024) [https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf](https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf)
 
-[21] Google Cloud. Multiple Cloud products experiencing elevated error rates, latencies or service unavailability in europe-west2, Incident Report fmEL9i2fArADKawkZAa2 (2022) [https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)
+[21] Chetan Mishra, Luigi Vanfretti, Jaime Delaree, T. J. Purcell, Kevin D. Jones. Understanding the inception of 14.7 Hz oscillations emerging from a data center, Sustainable Energy, Grids and Networks 43, 101735 (2025) [https://doi.org/10.1016/j.segan.2025.101735](https://doi.org/10.1016/j.segan.2025.101735)
 
-[22] Oracle Cloud Infrastructure. Multiple Services, UK South (London), CN-764094, OCI Status incident record (2022) [https://ocistatus.oraclecloud.com/api/v2/incidents/ocid1.oraclecloudincident.oc1.phx.amaaaaaavwew44aa7zoskanlspjh4ll6wxhwxrbkbed4d4cnupxexzqzvlyq.json](https://ocistatus.oraclecloud.com/api/v2/incidents/ocid1.oraclecloudincident.oc1.phx.amaaaaaavwew44aa7zoskanlspjh4ll6wxhwxrbkbed4d4cnupxexzqzvlyq.json)
+[22] Energy Systems Integration Group (ESIG) Large Loads Task Force. Large Load Disturbance Events (2026) [https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)
 
-[23] Microsoft Azure. Post Incident Review – Services impacted after power/cooling issue – Australia East, Tracking ID VVTQ-J98 (2023) [https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)
+[23] Veerendra Mulay. Learning Lessons at the Prineville Data Center, Open Compute Project (2011) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
 
-[24] OVHcloud. Hébergements web : retour sur l'incident du 29 juin 2017 (2017) [https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/](https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/)
+[24] Amazon Web Services. Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region (2019) [https://aws.amazon.com/message/56489/](https://aws.amazon.com/message/56489/)
 
-[25] NSF NCAR ARC Daily Bulletin. Degraded Cheyenne network performance requiring near-term maintenance (2023) [https://arc.ucar.edu/articles/479](https://arc.ucar.edu/articles/479)
+[25] Microsoft Azure. Post Incident Review – Datacenter cooling event – East US 2, Tracking ID NMB2-ND0 (2022) [https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)
 
-[26] NSF NCAR ARC Daily Bulletin. As Cheyenne limps to the finish line, move to Derecho now (2023) [https://arc.ucar.edu/articles/572](https://arc.ucar.edu/articles/572)
+[26] Oracle Cloud Infrastructure. Multiple Services, UK South (London), CN-764094, OCI Status incident record (2022) [https://ocistatus.oraclecloud.com/api/v2/incidents/ocid1.oraclecloudincident.oc1.phx.amaaaaaavwew44aa7zoskanlspjh4ll6wxhwxrbkbed4d4cnupxexzqzvlyq.json](https://ocistatus.oraclecloud.com/api/v2/incidents/ocid1.oraclecloudincident.oc1.phx.amaaaaaavwew44aa7zoskanlspjh4ll6wxhwxrbkbed4d4cnupxexzqzvlyq.json)
 
-[27] Google Cloud. Google Cloud VMware Engine, Google Cloud NetApp Volumes, and Bare Metal Solutions Service Outage in europe-west4-a Due to a Cooling Failure, Incident Report (2026) [https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)
+[27] Microsoft Azure. Post Incident Review – Services impacted after power/cooling issue – Australia East, Tracking ID VVTQ-J98 (2023) [https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)
 
-[28] Bureau d'enquêtes et d'analyses sur les risques industriels (BEA-RI). Rapport d'enquête sur l'incendie au sein du centre de stockage de données OVH situé à Strasbourg (67) le 10 mars 2021 (2022) [https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)
+[28] OVHcloud. Hébergements web : retour sur l'incident du 29 juin 2017 (2017) [https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/](https://blog.ovhcloud.com/fr/posts/web-hosting-a-look-back-at-the-june-29-2017-incident/)
 
-[29] 과학기술정보통신부 (Ministry of Science and ICT, Korea). 디지털서비스 장애 원인 조사결과 발표 등 – 부처 브리핑 (2022) [https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)
+[29] NSF NCAR ARC Daily Bulletin. Degraded Cheyenne network performance requiring near-term maintenance (2023) [https://arc.ucar.edu/articles/479](https://arc.ucar.edu/articles/479)
 
-[30] BBC News. Fire Drill Knocks ING Bank's Data Centre Offline (2016) [https://www.bbc.com/news/technology-37337868](https://www.bbc.com/news/technology-37337868)
+[30] NSF NCAR ARC Daily Bulletin. As Cheyenne limps to the finish line, move to Derecho now (2023) [https://arc.ucar.edu/articles/572](https://arc.ucar.edu/articles/572)
 
-[31] Google Cloud. Google Compute Engine Incident #15056 (2015) [https://status.cloud.google.com/incident/compute/15056](https://status.cloud.google.com/incident/compute/15056)
+[31] Google Cloud. Google Cloud VMware Engine, Google Cloud NetApp Volumes, and Bare Metal Solutions Service Outage in europe-west4-a Due to a Cooling Failure, Incident Report (2026) [https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)
 
-[32] Microsoft Azure. South Central US – Preliminary RCA, Azure Status History, Wayback Machine snapshot of 2018-09-11 (2018) [https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/](https://web.archive.org/web/20180911143420/https://azure.microsoft.com/en-us/status/history/)
+[32] Bureau d'enquêtes et d'analyses sur les risques industriels (BEA-RI). Rapport d'enquête sur l'incendie au sein du centre de stockage de données OVH situé à Strasbourg (67) le 10 mars 2021 (2022) [https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)
 
-[33] さくらインターネット. 9月06日03時08分頃に発生した地震による弊社サービスへの影響について (2018) [https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)
+[33] 과학기술정보통신부 (Ministry of Science and ICT, Korea). 디지털서비스 장애 원인 조사결과 발표 등 – 부처 브리핑 (2022) [https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)
 
-[34] さくらインターネット. 障害発生のお知らせ：さくらの専用サーバ 石狩リージョン 第2ゾーンの一部 (2018) [https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775)
+[34] BBC News. Fire Drill Knocks ING Bank's Data Centre Offline (2016) [https://www.bbc.com/news/technology-37337868](https://www.bbc.com/news/technology-37337868)
 
-[35] Google Cloud. Multiple Google Cloud services in the europe-west9-a zone are impacted, Incident Report dS9ps52MUnxQfyDGPfkY (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
+[35] Google Cloud. Google Compute Engine Incident #15056 (2015) [https://status.cloud.google.com/incident/compute/15056](https://status.cloud.google.com/incident/compute/15056)
 
-[36] Google Cloud. Google Cloud Interconnect in Montreal, Canada is experiencing availability issues, Incident Report ZQFpiLgvHB7a7Ua7o26T (2023) [https://status.cloud.google.com/incidents/ZQFpiLgvHB7a7Ua7o26T](https://status.cloud.google.com/incidents/ZQFpiLgvHB7a7Ua7o26T)
+[36] さくらインターネット. 障害発生のお知らせ：さくらの専用サーバ 石狩リージョン 第2ゾーンの一部 (2018) [https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24775)
 
-[37] Cloudflare. Cloudflare Dashboard and API Outage on April 15, 2020, Cloudflare Blog (2020) [https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/](https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/)
+[37] さくらインターネット. 9月06日03時08分頃に発生した地震による弊社サービスへの影響について (2018) [https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776](https://support.sakura.ad.jp/mainte/mainteentry.php?id=24776)
 
-[38] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure, Backblaze Blog (2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
+[38] Google Cloud. Multiple Google Cloud services in the europe-west9-a zone are impacted, Incident Report dS9ps52MUnxQfyDGPfkY (2023) [https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)
 
-[39] Hewlett Packard Enterprise. Customer Bulletin a00092491en_us: Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 32,768 Hours of Operation (2019) [https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)
+[39] Google Cloud. Google Cloud Interconnect in Montreal, Canada is experiencing availability issues, Incident Report ZQFpiLgvHB7a7Ua7o26T (2023) [https://status.cloud.google.com/incidents/ZQFpiLgvHB7a7Ua7o26T](https://status.cloud.google.com/incidents/ZQFpiLgvHB7a7Ua7o26T)
 
-[40] Hewlett Packard Enterprise. Customer Bulletin a00097382en_us: Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 40,000 Hours of Operation (2020) [https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)
+[40] Cloudflare. Cloudflare Dashboard and API Outage on April 15, 2020, Cloudflare Blog (2020) [https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/](https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/)
 
-[41] Harish Dattatraya Dixit et al. Silent Data Corruptions at Scale, arXiv:2102.11245 (2021) [https://arxiv.org/abs/2102.11245](https://arxiv.org/abs/2102.11245)
+[41] Andy Klein. CSI: Backblaze—Dissecting 3TB Drive Failure, Backblaze Blog (2015-04-15) [https://www.backblaze.com/blog/3tb-hard-drive-failure/](https://www.backblaze.com/blog/3tb-hard-drive-failure/)
 
-[42] Hacker News. Tell HN: HN Moved from M5 to AWS, discussion thread with comments by the site moderators (2022) [https://news.ycombinator.com/item?id=32030400](https://news.ycombinator.com/item?id=32030400)
+[42] Hewlett Packard Enterprise. Customer Bulletin a00097382en_us: Critical Firmware Upgrade Required for Certain HPE SAS Solid State Drive Models to Prevent Drive Failure at 40,000 Hours of Operation (2020) [https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)
 
-[43] Hacker News. HN is up again, discussion thread with comments by the site moderators and the hosting provider (2022) [https://news.ycombinator.com/item?id=32026571](https://news.ycombinator.com/item?id=32026571)
+[43] Harish Dattatraya Dixit et al. Silent Data Corruptions at Scale, arXiv:2102.11245 (2021) [https://arxiv.org/abs/2102.11245](https://arxiv.org/abs/2102.11245)
 
-[44] Wikimedia Foundation. Incidents/2019-02-13 cloudvps, Wikitech (2019) [https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)
+[44] Hacker News. Tell HN: HN Moved from M5 to AWS, discussion thread with comments by the site moderators (2022) [https://news.ycombinator.com/item?id=32030400](https://news.ycombinator.com/item?id=32030400)
 
-[45] Wikimedia Foundation. Incidents/20141106-Labstore, Wikitech (2014) [https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore](https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore)
+[45] Hacker News. HN is up again, discussion thread with comments by the site moderators and the hosting provider (2022) [https://news.ycombinator.com/item?id=32026571](https://news.ycombinator.com/item?id=32026571)
 
-[46] Wikimedia Phabricator. T247787: investigate pc1008 for possible hardware issues / performance under high load (2020) [https://phabricator.wikimedia.org/T247787](https://phabricator.wikimedia.org/T247787)
+[46] Wikimedia Foundation. Incidents/2019-02-13 cloudvps, Wikitech (2019) [https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)
 
-[47] Wikimedia Foundation. Incidents/2020-03-19 parsercache, Wikitech (2020) [https://wikitech.wikimedia.org/wiki/Incidents/2020-03-19_parsercache](https://wikitech.wikimedia.org/wiki/Incidents/2020-03-19_parsercache)
+[47] Wikimedia Foundation. Incidents/20141106-Labstore, Wikitech (2014) [https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore](https://wikitech.wikimedia.org/wiki/Incidents/20141106-Labstore)
 
-[48] Scott Sanders. January 28th Incident Report, GitHub Blog (2016) [https://github.blog/news-insights/the-library/january-28th-incident-report/](https://github.blog/news-insights/the-library/january-28th-incident-report/)
+[48] Wikimedia Phabricator. T247787: investigate pc1008 for possible hardware issues / performance under high load (2020) [https://phabricator.wikimedia.org/T247787](https://phabricator.wikimedia.org/T247787)
 
-[49] Red Hat. RHSA-2018:0093 - Security Advisory: microcode_ctl security update (2018) [https://access.redhat.com/errata/RHSA-2018:0093](https://access.redhat.com/errata/RHSA-2018:0093)
+[49] Wikimedia Foundation. Incidents/2020-03-19 parsercache, Wikitech (2020) [https://wikitech.wikimedia.org/wiki/Incidents/2020-03-19_parsercache](https://wikitech.wikimedia.org/wiki/Incidents/2020-03-19_parsercache)
 
-[50] Microsoft. KB4078130: Update to disable mitigation against Spectre, Variant 2 (2018) [https://support.microsoft.com/help/4078130](https://support.microsoft.com/help/4078130)
+[50] Scott Sanders. January 28th Incident Report, GitHub Blog (2016) [https://github.blog/news-insights/the-library/january-28th-incident-report/](https://github.blog/news-insights/the-library/january-28th-incident-report/)
 
-[51] Chetan Mishra, Luigi Vanfretti, Jaime Delaree, T. J. Purcell, Kevin D. Jones. Understanding the inception of 14.7 Hz oscillations emerging from a data center, Sustainable Energy, Grids and Networks 43, 101735 (2025) [https://doi.org/10.1016/j.segan.2025.101735](https://doi.org/10.1016/j.segan.2025.101735)
+[51] Red Hat. RHSA-2018:0093 - Security Advisory: microcode_ctl security update (2018) [https://access.redhat.com/errata/RHSA-2018:0093](https://access.redhat.com/errata/RHSA-2018:0093)
 
-[52] Energy Systems Integration Group (ESIG) Large Loads Task Force. Large Load Disturbance Events (2026) [https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf](https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Disturbance-Events-report-2026.pdf)
+[52] Microsoft. KB4078130: Update to disable mitigation against Spectre, Variant 2 (2018) [https://support.microsoft.com/help/4078130](https://support.microsoft.com/help/4078130)
 
 [53] George Ostrouchov et al. GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability, SC20 / OSTI 1771896 (2020) [https://www.osti.gov/biblio/1771896](https://www.osti.gov/biblio/1771896)
 

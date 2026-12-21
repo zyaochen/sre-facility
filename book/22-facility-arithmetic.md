@@ -290,7 +290,7 @@ neutral 13.5 A
 
 $$P_{\text{mean}} = d\,P_{\text{high}} + (1-d)\,P_{\text{low}}, \qquad P_{\text{rms}} = \sqrt{d\,P_{\text{high}}^{2} + (1-d)\,P_{\text{low}}^{2}}, \qquad \frac{I_{\text{rms}}^{2}R}{\bar{I}^{2}R} = \left(\frac{P_{\text{rms}}}{P_{\text{mean}}}\right)^{2}$$
 
-出处：Schneider WP 126[[36]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)（有效值按电工定义推导）；见 [FAC-17](./17-gpu-rack-power-density.md) 4.1–4.2、5.3。
+出处：Schneider WP 126[[19]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)（有效值按电工定义推导）；见 [FAC-17](./17-gpu-rack-power-density.md) 4.1–4.2、5.3。
 
 前提：电压与 PF 近似恒定，周期短于母排与脱扣器分钟级热时间常数。15 min 均值仅看 $`P_{\text{mean}}`$，铜耗正比于 $`I_{\text{rms}}^2`$；FAC-17 5.3 中 80% 均值按 1.25 倍铜耗触发热记忆脱扣。
 
@@ -313,7 +313,7 @@ mean 90.0, RMS 101.0, I2R heating x1.26
 
 $$Q = \frac{P}{\rho(h) \cdot c_p \cdot \Delta T}, \qquad \rho(h) = 1.20\,(1 - 2.25577\times10^{-5} h)^{4.25588}$$
 
-出处：Schneider WP 156（125 CFM/kW，折合海平面温升约 14 ℃）[[19]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)与标准大气海拔修正；见 [FAC-05](./05-air-cooling-airflow.md) 2.3、3.1。
+出处：Schneider WP 156（125 CFM/kW，折合海平面温升约 14 ℃）[[20]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)与标准大气海拔修正；见 [FAC-05](./05-air-cooling-airflow.md) 2.3、3.1。
 
 前提：全显热、$`Q`$ 为净风量（不含旁通回流）。FAC-05 5.4 漏装 9U 盲板致热回流，进风由 23 ℃ 升至 27.7 ℃。
 
@@ -361,7 +361,7 @@ $`Q_{\text{IT}}=2,487.6`$ m³/h（5% 输出 2,619 vs FAC-05 2,618 仅差取整�
 
 $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \left(\frac{N_2}{N_1}\right)^2, \qquad \frac{P_2}{P_1} = \left(\frac{N_2}{N_1}\right)^3$$
 
-出处：NREL 与 DOE FEMP 指南[[20]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)；见 FAC-05 3.4。
+出处：NREL 与 DOE FEMP 指南[[21]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)；见 FAC-05 3.4。
 
 前提：同风机同阻力且密度不变，低速节电略低于三次方。FAC-05 3.4 进风由 25 ℃ 提至 32 ℃，总功由 679.8 升至 812.5 kW，PUE 反由 1.348 降至 1.305（服务器风扇计入分母）。
 
@@ -382,7 +382,7 @@ flow x0.80, pressure x0.64, power x0.512
 
 $$Q_{\text{liq}} = \frac{60 \cdot P_{\text{liq}}}{\rho c_p \cdot \Delta T}$$
 
-出处：[FAC-07](./07-liquid-cooling.md) 1.3；OCP PG25 规范仅限组分与杂质、不给热物性[[21]](https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/)。
+出处：[FAC-07](./07-liquid-cooling.md) 1.3；OCP PG25 规范仅限组分与杂质、不给热物性[[22]](https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/)。
 
 前提：40 ℃ 体积热容 `water40` 4.146、`pg25` 3.987、`oil` 1.754 kJ/(L·K)，$`P_{\text{liq}}`$ 仅计液冷捕获热。未含黏度压降（40 ℃ PG25 黏度 1.45 mPa·s，逾纯水两倍）；FAC-07 5.4 滤芯脏堵令单盘流量由 5.5 跌至 3.9 L/min。
 
@@ -407,7 +407,7 @@ error: could not convert string to float: 'water'
 
 $$\Delta P = \rho \cdot a \cdot \Delta v$$
 
-出处：儒可夫斯基方程（FAC-07 4.2）；OCP UQD 限值：最大工作压力 6.89 bar、最小爆破压力 20.68 bar[[22]](https://www.opencompute.org/documents/ocp-design-spec-uqd-v2-0-0-pdf/)。
+出处：儒可夫斯基方程（FAC-07 4.2）；OCP UQD 限值：最大工作压力 6.89 bar、最小爆破压力 20.68 bar[[23]](https://www.opencompute.org/documents/ocp-design-spec-uqd-v2-0-0-pdf/)。
 
 前提：瞬时关闭、刚性管，波速 1,200 m/s 为示意值。支路隔离须用秒级电动阀；Frontier（FAC-07 5.3）末端设旁通阀泄压。
 
@@ -455,7 +455,7 @@ $ python3 tools/arith.py rise 1 0.1547
 
 $$V_{\text{TES}} = \frac{60 \cdot P_{\text{cool}} \cdot t_{\text{ride}}}{\rho_w c_{p,w} \cdot \Delta T_w \cdot \text{FOM}}$$
 
-出处：CED 分层罐 FOM 85%–95%[[23]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)，对照 WP 179 Table 2[[3]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)；见 FAC-08 2.3、4.2。
+出处：CED 分层罐 FOM 85%–95%[[24]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)，对照 WP 179 Table 2[[3]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)；见 FAC-08 2.3、4.2。
 
 前提：零温漂、斜温层稳定、水泵风机不断电。WP 179 允许进风漂至 32 ℃，低密度容积近乎减半；水泵断电则罐无效（如 europe-west4-a 3 ms 暂降停水泵）。
 
@@ -482,7 +482,7 @@ $ python3 tools/arith.py tes 800 12 8.3 0.9
 
 $$P = 1 - \left(1 - \frac{1}{T}\right)^{N \cdot S}$$
 
-出处：USGS 2024 洪水报告（30 年 26% 例）[[24]](https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf)；见 [FAC-10](./10-natural-hazards-siting.md) 1.1–1.2。
+出处：USGS 2024 洪水报告（30 年 26% 例）[[25]](https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf)；见 [FAC-10](./10-natural-hazards-siting.md) 1.1–1.2。
 
 前提：各年独立、气候平稳、站点无关。反例：Sandy 路径覆盖约 150 座机房，Battery 站潮位超前纪录 1.33 m（超高上限 0.6 m 的 2.2 倍）。
 
@@ -505,7 +505,7 @@ P(at least one) = 86.6%
 
 $$\text{RTT} = 2\,k\,d\,\frac{n}{c} + 0.2\ \text{ms}$$
 
-出处：Corning SMF-28e 手册（1310 nm 1.4677、1550 nm 1.4682，脚本取 1.468）[[25]](https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf)；见 FAC-11 3.1。
+出处：Corning SMF-28e 手册（1310 nm 1.4677、1550 nm 1.4682，脚本取 1.468）[[26]](https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf)；见 FAC-11 3.1。
 
 前提：$`k`$ 与 0.2 ms 开销为示意值且不含排队，以路由图与实测 RTT 为准。
 
@@ -524,7 +524,7 @@ RTT 2.16 ms
 
 $$d_{\max} = \frac{(\text{RTT} - 0.2\ \text{ms}) \cdot c}{2\,k\,n}$$
 
-出处：同 5.2 节[[25]](https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf)；见 FAC-11 3.1（约 2 ms 预算引自 Azure 说明）。
+出处：同 5.2 节[[26]](https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf)；见 FAC-11 3.1（约 2 ms 预算引自 Azure 说明）。
 
 前提：同 5.2 节，此为光速上限，下限由灾害足迹决定（FAC-11 3.2）。
 
@@ -574,7 +574,7 @@ both down 1.008e-04 (x101 vs independent)
 
 $$\text{AFR} = \frac{F}{D / 365}, \qquad \text{区间：}\ \frac{\chi^2_{\alpha/2,\,2F}}{2D/365}\ \text{到}\ \frac{\chi^2_{1-\alpha/2,\,2(F+1)}}{2D/365}$$
 
-出处：Backblaze Q3 2016 公式[[26]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)与 Q2 2026 数据[[27]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)，NIST 8.4.5.1 卡方区间[[4]](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)；见 [FAC-13](./13-hardware-failure-rates.md) 1.1、1.3。
+出处：Backblaze Q3 2016 公式[[27]](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)与 Q2 2026 数据[[28]](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)，NIST 8.4.5.1 卡方区间[[4]](https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm)；见 [FAC-13](./13-hardware-failure-rates.md) 1.1、1.3。
 
 前提：失效率恒定独立（泊松），分母为盘日。ST3000DM001（FAC-13 5.1）2012/2013 年仅 2.7%/5.4%，2014 年飙至 47.2%（2013-05 月度已抬头）。脚本用双侧 95%（零失效上界相当单侧 97.5%），故 1 万/5 万盘日零失效为 13.46%/2.69%，对应 FAC-13 单侧 95% 的 10.93%/2.19%。
 
@@ -603,7 +603,7 @@ AFR 0.00%, 95% CI [0.00%, 2.69%]
 
 $$\text{AFR} = 1 - e^{-8760/\text{MTBF}} \approx \frac{8760}{\text{MTBF}}$$
 
-出处：WD HC550 手册（250 万 h、AFR 0.35% 预测值）[[28]](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)，FAST 2007 现场对照[[29]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；见 FAC-13 2.1–2.2。
+出处：WD HC550 手册（250 万 h、AFR 0.35% 预测值）[[29]](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)，FAST 2007 现场对照[[30]](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)；见 FAC-13 2.1–2.2。
 
 前提：恒定失效率且工况合手册（220 TB/年、40 ℃）。FAST 2007 约 10 万盘加权更换率 3.01% 为手册 0.88% 的 3.4 倍；32,768 h 固件缺陷到点前不入 AFR。
 
@@ -622,7 +622,7 @@ AFR 1.410% (exponential 1.400%)
 
 $$AF = \exp\left[\Delta H \cdot 11605 \cdot \left(\frac{1}{T_1 + 273.16} - \frac{1}{T_2 + 273.16}\right)\right]$$
 
-出处：NIST 8.1.5.1[[30]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm)；见 [FAC-14](./14-burn-in-acceptance.md) 1.3。
+出处：NIST 8.1.5.1[[31]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm)；见 [FAC-14](./14-burn-in-acceptance.md) 1.3。
 
 前提：仅适用热激活机理（$`\Delta H`$ 0.3–1.5 eV+），通电小时固件缺陷与数据相关 CPU 算错不受加速。
 
@@ -643,7 +643,7 @@ acceleration factor 3.5
 
 $$n = \left\lceil \frac{\ln(1 - c)}{\ln(1 - p)} \right\rceil$$
 
-出处：NIST 6.2.1[[31]](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm)；见 FAC-14 3.1。
+出处：NIST 6.2.1[[32]](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm)；见 FAC-14 3.1。
 
 前提：随机独立、测试能触发、见一坏件即拒收。整批共有缺陷抽一台即可；到点固件缺陷须核版本。
 
@@ -664,7 +664,7 @@ n = 459
 
 $$\lambda = \frac{N \cdot \text{AFR} \cdot L}{365}, \qquad S = \min\Big\{S : \sum_{k=0}^{S} \frac{e^{-\lambda}\lambda^{k}}{k!} \ge \text{目标}\Big\}$$
 
-出处：NIST 泊松分布[[32]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)；见 [FAC-15](./15-repair-rma-spares.md) 3.1–3.5。
+出处：NIST 泊松分布[[33]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)；见 [FAC-15](./15-repair-rma-spares.md) 3.1–3.5。
 
 前提：失效独立恒速，按拉下件数与实测 $`L`$ 计。三类失效：NFF 抬高拉下率、批次失效致需求增至 7.1 倍（2.6 天见底）、PDX-04 坏断路器超备件。
 
@@ -691,7 +691,7 @@ mean demand 100.94, spares 125
 
 $$\lambda_{\text{job}} = \frac{N_{\text{node}}}{1000}\cdot\frac{r}{24}, \qquad \text{MTBF}_{\text{job}} = \frac{1}{\lambda_{\text{job}}}, \qquad S(t) = e^{-\lambda_{\text{job}}\,t}$$
 
-出处：Meta RSC 研究（RSC-2 $`r_f = 2.34`$ 次/千节点天）[[38]](https://arxiv.org/abs/2410.21680)与 Llama 3 报告（16,384 卡 54 天 419 次，合 3.79 次/千节点天）[[37]](https://arxiv.org/abs/2407.21783)；见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 1.2–1.3、3.1。
+出处：Meta RSC 研究（RSC-2 $`r_f = 2.34`$ 次/千节点天）[[34]](https://arxiv.org/abs/2410.21680)与 Llama 3 报告（16,384 卡 54 天 419 次，合 3.79 次/千节点天）[[35]](https://arxiv.org/abs/2407.21783)；见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 1.2–1.3、3.1。
 
 前提：$`N_{\text{node}}`$ 台串联独立恒速；共因与柠檬节点会破坏指数假设（检查点寻优见 CTL-19）。
 
@@ -710,7 +710,7 @@ job MTBF 2.50 h, 24h survival 0.01%
 
 $$\lambda_{\text{seg}} = \frac{N_{\text{seg}}}{1000}\cdot r \cdot L, \qquad S_{\text{seg}} = \min\Big\{S : \sum_{m=0}^{S}\frac{e^{-\lambda_{\text{seg}}}\lambda_{\text{seg}}^{m}}{m!} \ge p_{\text{seg}}\Big\}, \qquad p_{\text{seg}} = p_{\text{all}}^{1/K}$$
 
-出处：泊松分位数同 6.5 节[[32]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)，分域约束见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 4.1–4.2、5.3。
+出处：泊松分位数同 6.5 节[[33]](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)，分域约束见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 4.1–4.2、5.3。
 
 前提：$`K`$ 个不可跨借热备域，每域 $`N_{\text{seg}}`$ 台，周转 $`L`$ 天内全集群不断粮联合概率 $`p_{\text{all}}`$。FAC-18 5.3 合池备 48 台（每域 3 台）时 16 域联合满配率仅 6.1%。
 
@@ -731,7 +731,7 @@ lambda/seg 2.10, 8/seg x 16 = 128 spares (6.25%)
 
 $$u^* = \frac{1}{(1+g)^{L}}$$
 
-出处：[FAC-19](./19-power-capacity-supply-chain.md) 4.1–4.3；PJM 2026 夏峰 10 年年均增长 3.6%[[33]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，NIAC 变压器交期约 120 周（80–210 周）[[34]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)。
+出处：[FAC-19](./19-power-capacity-supply-chain.md) 4.1–4.3；PJM 2026 夏峰 10 年年均增长 3.6%[[36]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，NIAC 变压器交期约 120 周（80–210 周）[[37]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)。
 
 前提：定增长率、一次通电、$`L`$ 取最长关键链。增长误差随提前量放大（缓冲见 [CTL-10](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)），且 $`L`$ 可突变（2022 Dominion 暂停接入）。
 
@@ -758,7 +758,7 @@ start the next block at 14.9% of current capacity
 
 $$\text{WUE}_{\text{source}} = \text{EWIF} \times \text{PUE} + \text{WUE}$$
 
-出处：The Green Grid WP#35（EWIF：风光 0、燃气 0.8、燃煤 2.2、核电 3.3、美国火电 1.8 L/kWh）[[35]](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)；见 FAC-20 1.1–1.3。
+出处：The Green Grid WP#35（EWIF：风光 0、燃气 0.8、燃煤 2.2、核电 3.3、美国火电 1.8 L/kWh）[[38]](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)；见 FAC-20 1.1–1.3。
 
 前提：EWIF 为电网年均，WUE 分子仅现场加湿冷却用水、分母为 IT 能耗（年报总耗水除以总用电的 1.00 L/kWh 非 WUE）。
 
@@ -887,45 +887,45 @@ error: unknown command nosuch
 
 [18] Neil Rasmussen. Hazards of Harmonics and Neutral Overloads, White Paper 26 Rev 1 (Schneider Electric, n.d.) [https://download.schneider-electric.com/files?p_File_Name=SADE-5TNQZ5_R1_EN.pdf&p_Doc_Ref=SPD_SADE-5TNQZ5_EN](https://download.schneider-electric.com/files?p_File_Name=SADE-5TNQZ5_R1_EN.pdf&p_Doc_Ref=SPD_SADE-5TNQZ5_EN)
 
-[19] Kevin Brown, Wendy Torell, Victor Avelar. Choosing the Optimal Data Center Power Density, White Paper 156 Rev 0 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)
+[19] Stuart Sheehan, Allegia (Gia) Wiryawan. Retrofitting Existing Power Systems for AI Clusters, White Paper 126 Version 1 (Schneider Electric, 2025) [https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)
 
-[20] Otto Van Geet, David Sickinger (NREL) & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
+[20] Kevin Brown, Wendy Torell, Victor Avelar. Choosing the Optimal Data Center Power Density, White Paper 156 Rev 0 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)
 
-[21] Open Compute Project. Base Specification for Single-Phase Propylene Glycol-Based Cold Plate Coolants (PG 25), Version 1.0.0 (2026) [https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/](https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/)
+[21] Otto Van Geet, David Sickinger (NREL) & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
 
-[22] Open Compute Project. Cooling Environments: Cold Plate Sub-Project Design Specification — Universal Quick Disconnect (UQD), Version 2.0.0 (2026) [https://www.opencompute.org/documents/ocp-design-spec-uqd-v2-0-0-pdf/](https://www.opencompute.org/documents/ocp-design-spec-uqd-v2-0-0-pdf/)
+[22] Open Compute Project. Base Specification for Single-Phase Propylene Glycol-Based Cold Plate Coolants (PG 25), Version 1.0.0 (2026) [https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/](https://www.opencompute.org/documents/ocp-base-specification-pg25-v1-0-0-final-pdf/)
 
-[23] A. Bhatia. Air Conditioning with Thermal Energy Storage, Course No. M04-028 (CED Engineering, n.d.) [https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)
+[23] Open Compute Project. Cooling Environments: Cold Plate Sub-Project Design Specification — Universal Quick Disconnect (UQD), Version 2.0.0 (2026) [https://www.opencompute.org/documents/ocp-design-spec-uqd-v2-0-0-pdf/](https://www.opencompute.org/documents/ocp-design-spec-uqd-v2-0-0-pdf/)
 
-[24] Paul A. Ensminger, Daniel M. Wagner, Amanda Whaling. Magnitude and Frequency of Floods in the Coastal Plain Region of Louisiana, 2016, USGS Scientific Investigations Report 2024–5031 (2024) [https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf](https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf)
+[24] A. Bhatia. Air Conditioning with Thermal Energy Storage, Course No. M04-028 (CED Engineering, n.d.) [https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)
 
-[25] Corning. Corning SMF-28e Optical Fiber Product Information, PI1344 (2005) [https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf](https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf)
+[25] Paul A. Ensminger, Daniel M. Wagner, Amanda Whaling. Magnitude and Frequency of Floods in the Coastal Plain Region of Louisiana, 2016, USGS Scientific Investigations Report 2024–5031 (2024) [https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf](https://pubs.usgs.gov/sir/2024/5031/sir20245031.pdf)
 
-[26] Andy Klein. Backblaze Drive Stats for Q3 2016: Hard Drive Failure Rates (Backblaze Blog, 2016) [https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)
+[26] Corning. Corning SMF-28e Optical Fiber Product Information, PI1344 (2005) [https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf](https://www.tlc.unipr.it/cucinotta/cfa/datasheet_SMF28e.pdf)
 
-[27] Backblaze. Backblaze Drive Stats for Q2 2026 (Backblaze Blog, 2026) [https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)
+[27] Andy Klein. Backblaze Drive Stats for Q3 2016: Hard Drive Failure Rates (Backblaze Blog, 2016) [https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/](https://www.backblaze.com/blog/hard-drive-failure-rates-q3-2016/)
 
-[28] Western Digital. Ultrastar DC HC550 Data Sheet [https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)
+[28] Backblaze. Backblaze Drive Stats for Q2 2026 (Backblaze Blog, 2026) [https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/)
 
-[29] Bianca Schroeder, Garth A. Gibson. Disk Failures in the Real World: What Does an MTTF of 1,000,000 Hours Mean to You? (USENIX FAST, 2007) [https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)
+[29] Western Digital. Ultrastar DC HC550 Data Sheet [https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf)
 
-[30] NIST/SEMATECH. e-Handbook of Statistical Methods, 8.1.5.1 Arrhenius [https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm](https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm)
+[30] Bianca Schroeder, Garth A. Gibson. Disk Failures in the Real World: What Does an MTTF of 1,000,000 Hours Mean to You? (USENIX FAST, 2007) [https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you](https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you)
 
-[31] NIST/SEMATECH. e-Handbook of Statistical Methods, 6.2.1 What is Acceptance Sampling? [https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm)
+[31] NIST/SEMATECH. e-Handbook of Statistical Methods, 8.1.5.1 Arrhenius [https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm](https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm)
 
-[32] NIST/SEMATECH. e-Handbook of Statistical Methods, 1.3.6.6.19 Poisson Distribution [https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)
+[32] NIST/SEMATECH. e-Handbook of Statistical Methods, 6.2.1 What is Acceptance Sampling? [https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm)
 
-[33] PJM Interconnection. 2026 PJM Load Forecast Report, Wayback Machine snapshot (2026) [https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)
+[33] NIST/SEMATECH. e-Handbook of Statistical Methods, 1.3.6.6.19 Poisson Distribution [https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm)
 
-[34] President's National Infrastructure Advisory Council. Addressing the Critical Shortage of Power Transformers to Ensure Reliability of the U.S. Grid (2024) [https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)
+[34] Apostolos Kokolis, Michael Kuchnik, John Hoffman et al. Revisiting Reliability in Large-Scale Machine Learning Research Clusters (IEEE HPCA 2025 / arXiv:2410.21680) [https://arxiv.org/abs/2410.21680](https://arxiv.org/abs/2410.21680)
 
-[35] The Green Grid. Water Usage Effectiveness (WUE): A Green Grid Data Center Sustainability Metric, White Paper #35 (2011，Internet Archive 存档) [https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)
+[35] Aaron Grattafiori et al. The Llama 3 Herd of Models (arXiv:2407.21783, 2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
 
-[36] Stuart Sheehan, Allegia (Gia) Wiryawan. Retrofitting Existing Power Systems for AI Clusters, White Paper 126 Version 1 (Schneider Electric, 2025) [https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)
+[36] PJM Interconnection. 2026 PJM Load Forecast Report, Wayback Machine snapshot (2026) [https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)
 
-[37] Aaron Grattafiori et al. The Llama 3 Herd of Models (arXiv:2407.21783, 2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
+[37] President's National Infrastructure Advisory Council. Addressing the Critical Shortage of Power Transformers to Ensure Reliability of the U.S. Grid (2024) [https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)
 
-[38] Apostolos Kokolis, Michael Kuchnik, John Hoffman et al. Revisiting Reliability in Large-Scale Machine Learning Research Clusters (IEEE HPCA 2025 / arXiv:2410.21680) [https://arxiv.org/abs/2410.21680](https://arxiv.org/abs/2410.21680)
+[38] The Green Grid. Water Usage Effectiveness (WUE): A Green Grid Data Center Sustainability Metric, White Paper #35 (2011，Internet Archive 存档) [https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE](https://web.archive.org/web/20110618033852/http://www.thegreengrid.org:80/~/media/WhitePapers/WUE)
 
 ---
 
