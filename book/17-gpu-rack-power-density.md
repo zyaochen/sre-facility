@@ -31,28 +31,28 @@ Uptime Institute 在 2020 年全球数据中心调查中统计，剔除 30 kW �
 
 ### 1.1 单卡功耗涨 4.67 倍叠加铜背板半径，迫使计算单元整柜紧耦合
 
-在芯片层，Schneider Electric 第 110 号白皮书汇总了五代训练加速卡 TDP 轨迹：V100 为 300 W，A100 为 400 W，H100 升至 700 W，Blackwell B200 达 1,000 W，B300 达 1,400 W，五代放大 4.67 倍[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。单台 8U 风冷 8 卡服务器 NVIDIA DGX H100 最大系统功耗随之达到 10.2 kW，且训练时预期平均功率与峰值功率同为 10,200 W[[2]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。
+在芯片层，Schneider Electric 第 110 号白皮书汇总了五代训练加速卡 TDP 轨迹：V100 为 300 W，A100 为 400 W，H100 升至 700 W，Blackwell B200 达 1,000 W，B300 达 1,400 W，五代放大 4.67 倍[[2]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。单台 8U 风冷 8 卡服务器 NVIDIA DGX H100 最大系统功耗随之达到 10.2 kW，且训练时预期平均功率与峰值功率同为 10,200 W[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。
 
-若只是单机变热，工程上本可拆柜摊薄密度；堵死这条退路的是高速电互联衰减。H100 代际单机 8 卡构成一个 NVLink 域，DGX SuperPOD 指南将 InfiniBand 线缆长度限制在 50 m 内，推荐每柜部署 4 台 DGX H100（40.8 kW/柜，8 柜组成 326.4 kW 可扩展单元 SU）[[2]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。到了 Blackwell 代际，大模型张量与专家并行需将 NVLink 域从 8 卡扩至 72 卡：单卡双向带宽 1.8 TB/s，整柜 All-to-All 聚合带宽 130 TB/s、AllReduce 带宽 260 TB/s。若全用光模块，数百只收发器既额外耗电几十千瓦又拉低可靠性；无源铜缆零功耗但百 G SerDes 有效传输距离仅一两米。因此 GB200 NVL72 在柜背用四组线匣封装逾 5,000 根同轴铜缆，将 18 台 1U 计算托盘（每托盘 2 颗 Grace CPU + 4 颗 GPU）与 9 台 1U NVLink 交换托盘盲插在同一垂直背板内[[5]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)，单柜功率直接跳上百千瓦台阶。
+若只是单机变热，工程上本可拆柜摊薄密度；堵死这条退路的是高速电互联衰减。H100 代际单机 8 卡构成一个 NVLink 域，DGX SuperPOD 指南将 InfiniBand 线缆长度限制在 50 m 内，推荐每柜部署 4 台 DGX H100（40.8 kW/柜，8 柜组成 326.4 kW 可扩展单元 SU）[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。到了 Blackwell 代际，大模型张量与专家并行需将 NVLink 域从 8 卡扩至 72 卡：单卡双向带宽 1.8 TB/s，整柜 All-to-All 聚合带宽 130 TB/s、AllReduce 带宽 260 TB/s。若全用光模块，数百只收发器既额外耗电几十千瓦又拉低可靠性；无源铜缆零功耗但百 G SerDes 有效传输距离仅一两米。因此 GB200 NVL72 在柜背用四组线匣封装逾 5,000 根同轴铜缆，将 18 台 1U 计算托盘（每托盘 2 颗 Grace CPU + 4 颗 GPU）与 9 台 1U NVLink 交换托盘盲插在同一垂直背板内[[4]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)，单柜功率直接跳上百千瓦台阶。
 
 ![单柜功率六年放大逾 16 倍且突破风冷上限](assets/17-gpu-rack-power-density/fig-02.svg)
 
 对照公开披露的六个代表性台阶：
 
 - **通用风冷基线（8.4 kW/柜）**：2020 年全球调查均值，71% 站点常见密度低于 10 kW。
-- **风冷 8 卡 GPU 整柜（40.8 kW/柜）**：4 台 DGX H100 叠放（$`4 \times 10.2 = 40.8\text{ kW}`$），为 2020 年均值的 4.9 倍，受散热限制官方不建议单柜超 4 台[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)。
-- **开放机柜单电源架台阶（60.0 kW）**：OCP Open Rack V3 HPR V2 72 kW 电源架规范配置 6×12 kW PSU，按 N+1 与双路输入提供 60 kW 可用输出[[11]](https://www.opencompute.org/documents/open-rack-v3-hpr-v2-72kw-power-shelf-spec-v1-0-0-pdf)。
-- **初代 72 卡整柜（120 kW/柜）**：DGX GB200 NVL72 标称功耗约 120 kW，为 2020 年均值的 14.3 倍、DGX H100 四机柜的 2.94 倍，8 台计算柜合计约 960 kW[[4]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)。
-- **云厂高密计算排（140 kW/柜、1,360 kW/排）**：Microsoft Fairwater AI 超级工厂单柜容纳 72 颗 Blackwell GPU、功率约 140 kW，单排高达 1,360 kW（约 9.7 台满载柜当量），并以两层楼立体排布缩短光铜缆距离[[9]](https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/)。
-- **升级版 72 卡整柜（142 kW/柜）与下一代电源架**：GB300 NVL72 最大整柜功率升至 142 kW（2020 年均值的 16.9 倍）[[6]](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)；NVIDIA Base Command Manager（BCM）11 手册披露的 Vera Rubin 参考架构已配置每柜 4 台 3U 110 kW（54 V DC）电源架，总装机达 440 kW[[7]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)。
+- **风冷 8 卡 GPU 整柜（40.8 kW/柜）**：4 台 DGX H100 叠放（$`4 \times 10.2 = 40.8\text{ kW}`$），为 2020 年均值的 4.9 倍，受散热限制官方不建议单柜超 4 台[[5]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)。
+- **开放机柜单电源架台阶（60.0 kW）**：OCP Open Rack V3 HPR V2 72 kW 电源架规范配置 6×12 kW PSU，按 N+1 与双路输入提供 60 kW 可用输出[[6]](https://www.opencompute.org/documents/open-rack-v3-hpr-v2-72kw-power-shelf-spec-v1-0-0-pdf)。
+- **初代 72 卡整柜（120 kW/柜）**：DGX GB200 NVL72 标称功耗约 120 kW，为 2020 年均值的 14.3 倍、DGX H100 四机柜的 2.94 倍，8 台计算柜合计约 960 kW[[7]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)。
+- **云厂高密计算排（140 kW/柜、1,360 kW/排）**：Microsoft Fairwater AI 超级工厂单柜容纳 72 颗 Blackwell GPU、功率约 140 kW，单排高达 1,360 kW（约 9.7 台满载柜当量），并以两层楼立体排布缩短光铜缆距离[[8]](https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/)。
+- **升级版 72 卡整柜（142 kW/柜）与下一代电源架**：GB300 NVL72 最大整柜功率升至 142 kW（2020 年均值的 16.9 倍）[[9]](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)；NVIDIA Base Command Manager（BCM）11 手册披露的 Vera Rubin 参考架构已配置每柜 4 台 3U 110 kW（54 V DC）电源架，总装机达 440 kW[[10]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)。
 
 ### 1.2 超过 1,800 kg 的柜重、6,000 磅盲插合力与 65 ℃ 电源线耐温死角
 
 单柜跨过 100 kW 时，施工交接最先撞上结构承重与高温排风两道机械门槛。
 
-其一是楼板与机架载荷。单台风冷 DGX H100 净重已达 130.45 kg；整柜液冷形态叠加 27 台计算/交换托盘、8 台电源架、铜母排与分液管后，满配柜重突破 1,800 kg（4,000 lb）[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。GB200 NVL72 柜体还额外加装逾 100 lb 加固钢材，以承受盲插背部铜线匣时高达 6,000 lb（26.7 kN）的总体配合力[[5]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)。Schneider WP 110 给出的工程基线为：机架静载大于 2,270 kg、带载推行时的动载大于 1,600 kg，混凝土楼板按单柜超 3,000 kg 验算；活动地板在 AI 机房里主要用于走管与布线，其静动载能力（尤其搬运重柜时的动载）需单独评估，机柜外廓拓至至少 750 mm 宽、1,200 mm 深、48U 高。
+其一是楼板与机架载荷。单台风冷 DGX H100 净重已达 130.45 kg；整柜液冷形态叠加 27 台计算/交换托盘、8 台电源架、铜母排与分液管后，满配柜重突破 1,800 kg（4,000 lb）[[2]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。GB200 NVL72 柜体还额外加装逾 100 lb 加固钢材，以承受盲插背部铜线匣时高达 6,000 lb（26.7 kN）的总体配合力[[4]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)。Schneider WP 110 给出的工程基线为：机架静载大于 2,270 kg、带载推行时的动载大于 1,600 kg，混凝土楼板按单柜超 3,000 kg 验算；活动地板在 AI 机房里主要用于走管与布线，其静动载能力（尤其搬运重柜时的动载）需单独评估，机柜外廓拓至至少 750 mm 宽、1,200 mm 深、48U 高。
 
-其二是热通道线缆与风向。当排风温度可能超过 60 ℃ 时，信号与电力线需做高温降额或迁至冷通道，架顶交换机需在采购阶段指定接口侧进风、电源侧排风（C2P）前置安装，避免倒吸热风[[2]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。同时标准 IEC 60320 C19/C20 电源插头耐温上限仅 65 ℃，高温排风叠加满载自发热易致护套软化，需替换为耐温 155 ℃ 的 C21/C22 高温连接器（C21 母头兼容设备端 C20 公座）[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。
+其二是热通道线缆与风向。当排风温度可能超过 60 ℃ 时，信号与电力线需做高温降额或迁至冷通道，架顶交换机需在采购阶段指定接口侧进风、电源侧排风（C2P）前置安装，避免倒吸热风[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。同时标准 IEC 60320 C19/C20 电源插头耐温上限仅 65 ℃，高温排风叠加满载自发热易致护套软化，需替换为耐温 155 ℃ 的 C21/C22 高温连接器（C21 母头兼容设备端 C20 公座）[[2]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。
 
 ---
 
@@ -66,12 +66,12 @@ Uptime Institute 在 2020 年全球数据中心调查中统计，剔除 30 kW �
 
 $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}, \qquad I_{\mathrm{DC}} = \frac{P}{V_{\mathrm{DC}}}$$
 
-取满载典型 $`\mathrm{PF} = 0.95`$[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)，同一台 120 kW 机柜在不同配电制式下的电流跨度达 16 倍：
+取满载典型 $`\mathrm{PF} = 0.95`$[[5]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)，同一台 120 kW 机柜在不同配电制式下的电流跨度达 16 倍：
 
-- **北美传统 208 V 三相交流（350.6 A）**：按 NEC 连续负载 80% 降额，单条 120/208 V 60 A 三相支路可用功率仅 $`120\times 3\times 60\times 0.8 = 17.28\text{ kW}`$（WP 126 记 17.3 kW，双条 34.6 kW）。即使给 80 kW 机柜供电，1N 也需 5 条回路、2N 需 10 条回路，而机柜加装扩展件最多只装得下 6 条竖装 rPDU，空间根本放不下[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。
+- **北美传统 208 V 三相交流（350.6 A）**：按 NEC 连续负载 80% 降额，单条 120/208 V 60 A 三相支路可用功率仅 $`120\times 3\times 60\times 0.8 = 17.28\text{ kW}`$（WP 126 记 17.3 kW，双条 34.6 kW）。即使给 80 kW 机柜供电，1N 也需 5 条回路、2N 需 10 条回路，而机柜加装扩展件最多只装得下 6 条竖装 rPDU，空间根本放不下[[11]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。
 - **主流 400 V / 415 V / 480 V 三相交流（182.3 A / 175.7 A / 151.9 A）**：欧亚常采用 230/400 V，北美高密机房普遍升压至 240/415 V 或 277/480 V，进柜电流比 208 V 砍半，使单柜 2–4 条支路接入成为可能。
-- **柜内 50–54 V 直流母排（2,400.0 A / 2,352.9 A / 2,222.2 A）**：交流进电源架整流为低压直流后电流跃升至两千余安：120 kW 在 50 V 下为 2,400.0 A，在 OCP Open Rack V3 定义的 51 V（工作范围 46–52 V）与 54 V（52–56 V）下分别为 2,352.9 A 与 2,222.2 A[[10]](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)。低压直流只能靠柜背厚铜排就近盲插：GB200 NVL72 配置额定电流达 1,400 A 的高容量垂直母排（50/51/54 V 下单段承载 70.0/71.4/75.6 kW）[[5]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)，上下分区馈电覆盖整柜；ORv3 要求单个 IT 盲插连接器至少承载 100 A（51 V 下 5.1 kW），配 1.5 A 功率检测针实现软插拔防拉弧，并支持压降差分监测[[10]](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)。
-- **旁置 800 V 高压直流（150.0 A）**：单柜跨过约 400 kW 后，柜内 54 V 电源架与交流进线将挤占过多计算 U 位。Schneider WP 213 指出行业正收敛至旁置电源柜（Sidecar）输出 +800 V 或 ±400 V 直流，使 120 kW 电流回落至 150.0 A（600 kW 亦仅 750 A）。但直流电流无自然过零点且母线电容微秒级短路放电电流极高，需配固态断路器或专用直流灭弧保护并重设计接地[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
+- **柜内 50–54 V 直流母排（2,400.0 A / 2,352.9 A / 2,222.2 A）**：交流进电源架整流为低压直流后电流跃升至两千余安：120 kW 在 50 V 下为 2,400.0 A，在 OCP Open Rack V3 定义的 51 V（工作范围 46–52 V）与 54 V（52–56 V）下分别为 2,352.9 A 与 2,222.2 A[[12]](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)。低压直流只能靠柜背厚铜排就近盲插：GB200 NVL72 配置额定电流达 1,400 A 的高容量垂直母排（50/51/54 V 下单段承载 70.0/71.4/75.6 kW）[[4]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)，上下分区馈电覆盖整柜；ORv3 要求单个 IT 盲插连接器至少承载 100 A（51 V 下 5.1 kW），配 1.5 A 功率检测针实现软插拔防拉弧，并支持压降差分监测[[12]](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)。
+- **旁置 800 V 高压直流（150.0 A）**：单柜跨过约 400 kW 后，柜内 54 V 电源架与交流进线将挤占过多计算 U 位。Schneider WP 213 指出行业正收敛至旁置电源柜（Sidecar）输出 +800 V 或 ±400 V 直流，使 120 kW 电流回落至 150.0 A（600 kW 亦仅 750 A）。但直流电流无自然过零点且母线电容微秒级短路放电电流极高，需配固态断路器或专用直流灭弧保护并重设计接地[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
 
 ![三种机柜配电架构依次卡在 170 与 400 kW](assets/17-gpu-rack-power-density/fig-03.svg)
 
@@ -79,19 +79,19 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 
 在 40–170 kW 过渡区间，rPDU 选型与冗余接法存在两处高频踩坑点。
 
-第一处是 40.8 kW 风冷 DGX H100 机柜的“伪 2N”断电陷阱。单台 DGX H100 含 6 颗 PSU，硬件要求至少 4 颗带电才能运行（N+2）。若沿用传统双路 2N 习惯只拉 A、B 两条 rPDU、每条接 3 颗 PSU，任一路停电检修都会使存活 PSU 跌至 3 颗，整柜 4 台服务器瞬间掉电，官方电气规范表 8 已将该 2N 接法列为“不可接受”[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)。合规接法是每柜接入 3 条独立 rPDU 构成 N+1（N=2）：平时每路带 13.6 kW（2 颗 PSU/机），单路失电后其余两路保住 4 颗 PSU、各带 20.4 kW。用 IEC 415 V 32 A（单路 21.85 kW，表 7 记 21.8 kW）时搁浅容量仅 1.4 kW（400 V 32 A 为 21.06 kW）；用北美 415 V 60 A（80% 降额，32.78 kW）则每路搁浅 12.3 kW。更需警惕的是：在仅有两套 UPS（A/B）的机房里，3 条 rPDU 必有 2 条同源挂在同一套 UPS 上，单条支路故障虽能容错，但任一套 UPS 整机停机检修仍会让半数机柜同时丢掉 4 颗 PSU 而宕机，唯有三套独立上游电源的增强型 N+1 才支持真在线检修[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)。
+第一处是 40.8 kW 风冷 DGX H100 机柜的“伪 2N”断电陷阱。单台 DGX H100 含 6 颗 PSU，硬件要求至少 4 颗带电才能运行（N+2）。若沿用传统双路 2N 习惯只拉 A、B 两条 rPDU、每条接 3 颗 PSU，任一路停电检修都会使存活 PSU 跌至 3 颗，整柜 4 台服务器瞬间掉电，官方电气规范表 8 已将该 2N 接法列为“不可接受”[[5]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)。合规接法是每柜接入 3 条独立 rPDU 构成 N+1（N=2）：平时每路带 13.6 kW（2 颗 PSU/机），单路失电后其余两路保住 4 颗 PSU、各带 20.4 kW。用 IEC 415 V 32 A（单路 21.85 kW，表 7 记 21.8 kW）时搁浅容量仅 1.4 kW（400 V 32 A 为 21.06 kW）；用北美 415 V 60 A（80% 降额，32.78 kW）则每路搁浅 12.3 kW。更需警惕的是：在仅有两套 UPS（A/B）的机房里，3 条 rPDU 必有 2 条同源挂在同一套 UPS 上，单条支路故障虽能容错，但任一套 UPS 整机停机检修仍会让半数机柜同时丢掉 4 颗 PSU 而宕机，唯有三套独立上游电源的增强型 N+1 才支持真在线检修[[5]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)。
 
-第二处是 100–170 kW 液冷柜的双 rPDU 容量死锁。液冷分液管占去机柜后部一侧通道后，常规液冷柜最多装 2 条竖装 rPDU[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。按 Schneider WP 126 表 2 的三相标称容量核算：
+第二处是 100–170 kW 液冷柜的双 rPDU 容量死锁。液冷分液管占去机柜后部一侧通道后，常规液冷柜最多装 2 条竖装 rPDU[[11]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。按 Schneider WP 126 表 2 的三相标称容量核算：
 
 ![标准 60 A 与 63 A 双 rPDU 均带不动 120 kW 机柜](assets/17-gpu-rack-power-density/fig-04.svg)
 
-非 IEC 最高标准规格 240/415 V 60 A（80% 降额）单条仅 34.5 kW（双条 69.0 kW，距 120 kW 缺 51.0 kW，1N 需 4 条）；IEC 最高标准规格 230/400 V 63 A 单条 43.6 kW，装满 2 条共 87.2 kW，仍缺 32.8 kW[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。要喂饱 120 kW，只能定制 240/415 V 125 A（单条 71.9 kW，双条 143.8 kW）或 IEC 230/400 V 125 A（单条 86.6 kW，双条 173.2 kW），或换 1,400 mm 超深柜塞入第 3 条 100 A rPDU。100 A 规格单条 57.5 kW、双条 115.0 kW，3 条 1N 共 172.5 kW，即约 170 kW 上限[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。若上游用母线插接箱，密闭盒体内的断路器还需再扣一道环境温升降额。
+非 IEC 最高标准规格 240/415 V 60 A（80% 降额）单条仅 34.5 kW（双条 69.0 kW，距 120 kW 缺 51.0 kW，1N 需 4 条）；IEC 最高标准规格 230/400 V 63 A 单条 43.6 kW，装满 2 条共 87.2 kW，仍缺 32.8 kW[[11]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。要喂饱 120 kW，只能定制 240/415 V 125 A（单条 71.9 kW，双条 143.8 kW）或 IEC 230/400 V 125 A（单条 86.6 kW，双条 173.2 kW），或换 1,400 mm 超深柜塞入第 3 条 100 A rPDU。100 A 规格单条 57.5 kW、双条 115.0 kW，3 条 1N 共 172.5 kW，即约 170 kW 上限[[11]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。若上游用母线插接箱，密闭盒体内的断路器还需再扣一道环境温升降额。
 
-为此，GB200/GB300 NVL72 取消竖装插座 rPDU，由工业鞭线直供 8 台 1U 33 kW 电源架（每架 6×5.5 kW 单相风冷 PSU，8 架总装机 264 kW）[[4]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)[[7]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)。在 120 kW 的 GB200 上，4+4 构成双路 N+N 冗余，单侧 4 架输出 132 kW（1.10 倍余量）；但到 142 kW 的 GB300（或瞬态冲上 >150 kW 的 GB200）时，单侧 132 kW 已低于峰值，单路市电失电时，需提前下调 GPU 功耗墙，避免单侧电源架过载。
+为此，GB200/GB300 NVL72 取消竖装插座 rPDU，由工业鞭线直供 8 台 1U 33 kW 电源架（每架 6×5.5 kW 单相风冷 PSU，8 架总装机 264 kW）[[7]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)[[10]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)。在 120 kW 的 GB200 上，4+4 构成双路 N+N 冗余，单侧 4 架输出 132 kW（1.10 倍余量）；但到 142 kW 的 GB300（或瞬态冲上 >150 kW 的 GB200）时，单侧 132 kW 已低于峰值，单路市电失电时，需提前下调 GPU 功耗墙，避免单侧电源架过载。
 
 ### 2.3 行级母线槽、功率块颗粒度与 10 kA 短路故障电流约束
 
-按 8 台 120 kW 机柜成排（960 kW，$`\mathrm{PF}=0.95`$）核算，行级三相总电流在 400 V、415 V、480 V 下分别达 1,459 A、1,406 A、1,215 A；Microsoft Fairwater 的 1,360 kW/排在 415 V 下更高达 1,992 A（480 V 下 1,722 A）。这倒逼上游配电做三项调整[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)：
+按 8 台 120 kW 机柜成排（960 kW，$`\mathrm{PF}=0.95`$）核算，行级三相总电流在 400 V、415 V、480 V 下分别达 1,459 A、1,406 A、1,215 A；Microsoft Fairwater 的 1,360 kW/排在 415 V 下更高达 1,992 A（480 V 下 1,722 A）。这倒逼上游配电做三项调整[[11]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)：
 
 1. **列头功率块扩容至 575 kW 级**：传统 300 kW 列头 PDU 只够带 2.5 台 120 kW 机柜。Schneider 第 108 号参考设计采用 100% 连续额定的 800 A 主断路器：415 V 下为 575 kVA/575 kW（折 4.79 柜），$`\mathrm{PF}=0.95`$ 时对应 546.3 kW 有功（折 4.55 柜），整柜接入最多带 4 台 120 kW 机柜。下游按 2.3 节算出的 1,406–1,992 A 行级电流选架空母线槽按柜插接。
 2. **机柜入口短路电流压在 10 kA 以内**：上游变压器扩容后阻抗下降，低压侧预期短路电流随之增大；一旦机柜入口超过 10 kA，既超出常规分支保护分断能力，又拉高电弧闪络能量等级。工程上需用高阻抗变压器或限流电抗器把机柜端故障电流限制在 10 kA 以下。
@@ -105,17 +105,17 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 
 ### 3.1 157 CFM/kW 风量准则与 42U 空间比：32 张卡对 168 张卡
 
-25 ℃ 空气体积比热容仅 $`1.191\text{ kJ/(m}^3\cdot\text{K)}`$，而 40 ℃ 纯水为 $`4.146\text{ kJ/(L}\cdot\text{K)}`$、PG25 溶液为 $`3.987\text{ kJ/(L}\cdot\text{K)}`$，同体积液体携热能力约为空气的 3,480 倍（见 [FAC-07](./07-liquid-cooling.md)）。DGX SuperPOD H100 指南规定风冷 GPU 机柜最小风量为 157 CFM/kW，即 $`266.7\text{ m}^3/\text{h}\cdot\text{kW}^{-1}`$，对应平均空气温升 11.3 ℃[[2]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。按此换算，8.4 kW 传统柜仅需 1,319 CFM；40.8 kW 四机 DGX H100 柜升至 6,406 CFM，单机标称声功率级 $`L_{\mathrm{WA,m}}`$ 达 97–98.7 dB，冷通道建议宽 ≥1.22 m 并严封盲板。若假想 120 kW 全风冷单柜，则需 18,840 CFM、8 柜一排高达 150,720 CFM（256,075 $`\text{m}^3/\text{h}`$），迎面风速与风扇自耗电均越过工程边界。
+25 ℃ 空气体积比热容仅 $`1.191\text{ kJ/(m}^3\cdot\text{K)}`$，而 40 ℃ 纯水为 $`4.146\text{ kJ/(L}\cdot\text{K)}`$、PG25 溶液为 $`3.987\text{ kJ/(L}\cdot\text{K)}`$，同体积液体携热能力约为空气的 3,480 倍（见 [FAC-07](./07-liquid-cooling.md)）。DGX SuperPOD H100 指南规定风冷 GPU 机柜最小风量为 157 CFM/kW，即 $`266.7\text{ m}^3/\text{h}\cdot\text{kW}^{-1}`$，对应平均空气温升 11.3 ℃[[3]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)。按此换算，8.4 kW 传统柜仅需 1,319 CFM；40.8 kW 四机 DGX H100 柜升至 6,406 CFM，单机标称声功率级 $`L_{\mathrm{WA,m}}`$ 达 97–98.7 dB，冷通道建议宽 ≥1.22 m 并严封盲板。若假想 120 kW 全风冷单柜，则需 18,840 CFM、8 柜一排高达 150,720 CFM（256,075 $`\text{m}^3/\text{h}`$），迎面风速与风扇自耗电均越过工程边界。
 
-垂直空间同样受限：Schneider WP 110 对比显示，42U 机柜最多叠放 4 台 10U 风冷 8 卡服务器（共 32 颗 GPU），改用微通道铜冷板后 8 卡节点缩至 2U，同柜理论可装 21 台共 168 颗 GPU（密度提升 5.25 倍）[[12]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。没有芯片级液冷，72 颗 GPU 根本塞不进单柜铜背板的物理半径。
+垂直空间同样受限：Schneider WP 110 对比显示，42U 机柜最多叠放 4 台 10U 风冷 8 卡服务器（共 32 颗 GPU），改用微通道铜冷板后 8 卡节点缩至 2U，同柜理论可装 21 台共 168 颗 GPU（密度提升 5.25 倍）[[2]](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)。没有芯片级液冷，72 颗 GPU 根本塞不进单柜铜背板的物理半径。
 
 ### 3.2 960 kW 计算排的 85:15 液风核算：816 kW 水回路与不可漏算的 144 kW 空气尾热
 
-冷板只覆盖 CPU、GPU 与 NVSwitch 等高热流芯片；GB200/GB300 柜内的 ConnectX-7/ConnectX-8 网卡、BlueField-3 DPU、内存存储与 8 台风冷电源架仍向空气排热[[4]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)[[6]](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)。按 85:15 液风分摊核算 8×120 kW = 960 kW 计算排：
+冷板只覆盖 CPU、GPU 与 NVSwitch 等高热流芯片；GB200/GB300 柜内的 ConnectX-7/ConnectX-8 网卡、BlueField-3 DPU、内存存储与 8 台风冷电源架仍向空气排热[[7]](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)[[9]](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)。按 85:15 液风分摊核算 8×120 kW = 960 kW 计算排：
 
 ![液冷接走 85% 热量后整排仍剩 144 kW 空气尾热](assets/17-gpu-rack-power-density/fig-05.svg)
 
-- **二次侧液冷（85%，整排 816 kW、单柜 102 kW）**：10 ℃ 温差下纯水需 1,180.9 L/min（单柜 147.6 L/min）、PG25 需 1,228.0 L/min（单柜 153.5 L/min）。放宽至 15 ℃ 温差时纯水降至 787.3 L/min（单柜 98.4 L/min）、PG25 为 818.7 L/min（单柜 102.3 L/min）；BCM 11 手册 `liquidcoolingoverview` 示例输出为 70.938 LPM、压差 31 kPa[[8]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)。
+- **二次侧液冷（85%，整排 816 kW、单柜 102 kW）**：10 ℃ 温差下纯水需 1,180.9 L/min（单柜 147.6 L/min）、PG25 需 1,228.0 L/min（单柜 153.5 L/min）。放宽至 15 ℃ 温差时纯水降至 787.3 L/min（单柜 98.4 L/min）、PG25 为 818.7 L/min（单柜 102.3 L/min）；BCM 11 手册 `liquidcoolingoverview` 示例输出为 70.938 LPM、压差 31 kPa[[14]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)。
 - **空气侧尾热（15%，整排 144 kW、单柜 18 kW）**：单柜残余风热已是 2020 年全球风冷柜均值的 2.1 倍；整排 144 kW 按 15 ℃ 温升仍需行间空调或背门换热器提供 17,079 CFM（29,018 $`\text{m}^3/\text{h}`$；若按 157 CFM/kW 计则为 22,608 CFM）。旧机房液冷改造若误拆风道或漏封盲板，400G/800G 光模块会先于 GPU 越过 70 ℃ 触发训练通信闪断（遥测见 [OBS-18](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)）。
 
 ---
@@ -126,11 +126,11 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 
 ### 4.1 0.2–3 Hz 批量同步摆动：从单柜 60–150 kW 瞬态到站级数十兆瓦冲击
 
-训练前反向矩阵计算时 GPU 贴近 TDP 甚至在 <50 ms 内冲至 110%–150% 电设计功率（EDP），进入跨机 AllReduce 或写检查点时集体回落至约 40% 标称水平[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)[[17]](https://arxiv.org/abs/2508.14318)。三组生产实测印证了同一冲击量级：
+训练前反向矩阵计算时 GPU 贴近 TDP 甚至在 <50 ms 内冲至 110%–150% 电设计功率（EDP），进入跨机 AllReduce 或写检查点时集体回落至约 40% 标称水平[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)[[15]](https://arxiv.org/abs/2508.14318)。三组生产实测印证了同一冲击量级：
 
-- **Meta Llama 3（16,384 张 H100）**：万卡同步等待集合通信、检查点及整作业启停，在站级制造数十兆瓦瞬时波动挑战电网极限；午间高温触发 DVFS 还造成 1%–2% 吞吐日内摆动[[15]](https://arxiv.org/abs/2407.21783)。
-- **Google TPU 训练集群**：批量同步作业的功率波动达数十兆瓦，爬升几乎瞬时，可能每几秒重复一次并持续数周乃至数月，除冲击变压器、母线、UPS 与柴发外，每次跳变还在裸片制造约 20 ℃ 热循环加速界面材料退化[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
-- **GB200 单柜冲顶与 0.2–3 Hz 主频带**：Uptime 披露 GB200 机柜在低温液冷攒出热余量后，最坏瞬态可从 60–70 kW 跃升至 150 kW 以上（相对 132 kW 最大功率规格瞬时过载达 20%）[[19]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)。Choukse 等对生产 DGX H100 训练做频谱分析发现，功率能量集中在 0.2–3 Hz，正中电网区域间（`<1 Hz`）与近区机组机电振荡模态（1–2.5 Hz）敏感带[[17]](https://arxiv.org/abs/2508.14318)。
+- **Meta Llama 3（16,384 张 H100）**：万卡同步等待集合通信、检查点及整作业启停，在站级制造数十兆瓦瞬时波动挑战电网极限；午间高温触发 DVFS 还造成 1%–2% 吞吐日内摆动[[16]](https://arxiv.org/abs/2407.21783)。
+- **Google TPU 训练集群**：批量同步作业的功率波动达数十兆瓦，爬升几乎瞬时，可能每几秒重复一次并持续数周乃至数月，除冲击变压器、母线、UPS 与柴发外，每次跳变还在裸片制造约 20 ℃ 热循环加速界面材料退化[[17]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
+- **GB200 单柜冲顶与 0.2–3 Hz 主频带**：Uptime 披露 GB200 机柜在低温液冷攒出热余量后，最坏瞬态可从 60–70 kW 跃升至 150 kW 以上（相对 132 kW 最大功率规格瞬时过载达 20%）[[18]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)。Choukse 等对生产 DGX H100 训练做频谱分析发现，功率能量集中在 0.2–3 Hz，正中电网区域间（`<1 Hz`）与近区机组机电振荡模态（1–2.5 Hz）敏感带[[15]](https://arxiv.org/abs/2508.14318)。
 
 对比 200 台机柜在 0.5 Hz（周期 2.00 s，占空比 50%）下于 40.0% 与 100.0% 间切换的叠加曲线，横轴按 0.25 s 步长从 0.00 s 采样至 3.00 s：
 
@@ -144,7 +144,7 @@ SCADA 常按 15 分钟均值抄表，但母线与断路器热记忆单元的温�
 
 $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad I_{\mathrm{rms}} = \sqrt{D\, I_{\mathrm{high}}^2 + (1 - D)\, I_{\mathrm{low}}^2}$$
 
-代入 $`I_{\mathrm{low}} = 0.40`$、$`I_{\mathrm{high}} = 1.00`$、$`D = 0.5`$：平均负载率为 $`I_{\mathrm{mean}} = 70.0\%`$，有效值却达 $`I_{\mathrm{rms}} = \sqrt{0.58} \approx 76.2\%`$。单位时间焦耳发热比同均值平稳负载高出 $`0.58/0.49 - 1 = +18.4\%`$；按 15 分钟均值贴边选型的母线会在周期脉冲下累积填满电子脱扣器热记忆积分而跳闸[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。
+代入 $`I_{\mathrm{low}} = 0.40`$、$`I_{\mathrm{high}} = 1.00`$、$`D = 0.5`$：平均负载率为 $`I_{\mathrm{mean}} = 70.0\%`$，有效值却达 $`I_{\mathrm{rms}} = \sqrt{0.58} \approx 76.2\%`$。单位时间焦耳发热比同均值平稳负载高出 $`0.58/0.49 - 1 = +18.4\%`$；按 15 分钟均值贴边选型的母线会在周期脉冲下累积填满电子脱扣器热记忆积分而跳闸[[11]](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)。
 
 ### 4.3 四层功率平抑技术对比与 GB300 每卡 65 J 电容的频率边界
 
@@ -152,10 +152,10 @@ $$I_{\mathrm{mean}} = D\, I_{\mathrm{high}} + (1 - D)\, I_{\mathrm{low}}, \qquad
 
 ![单靠机柜电容或功耗地板挡不住秒级功率摆动](assets/17-gpu-rack-power-density/fig-07.svg)
 
-1. **编译器指令重排**：Google 在 TPU 编译器中识别同步标志，将重计算算子摊平至通信窗口前后，削减近 50% 功率摆幅、把芯片热波动从 20 ℃ 压至 10 ℃，性能损耗 <1%，但挡不住长检查点或整作业停机[[16]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
-2. **伴生虚负载与 GPU 硬件功耗地板（MPF）**：软件方案 Firefly 每 1 ms 监测并在通信间隙唤醒备用 GEMM 填谷（性能损耗 <5%）。GB200 硬件固件支持斜率限制、停机延时与最高 90% TDP 的 MPF，但论文用 StratoSim 对其生产训练波形仿真显示，地板设为 90% TDP 时总能耗增加 10.5%。且 90% TDP 地板与 50 ms 窗口最低 110% TDP 的 EDP 之间仍留出 ≥20% 动态死区：若电网要求 100 MW 作业的动态范围不超过 10 MW（10%），仅靠当前 GPU 功率平滑无法满足[[17]](https://arxiv.org/abs/2508.14318)。
-3. **GB300 电源架内置 65 J/GPU 电容储能**：PSU 腾出一半体积塞入电解电容，72 卡整柜总储量 $`E_{\mathrm{rack}} = 65 \times 72 = 4,680\text{ J}`$[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)。对单柜 48↔120 kW（峰峰值 72 kW，半幅充放 36 kW）方波，4,680 J 最多支撑 $`4,680 / 36,000 = 130\text{ ms}`$，可完全削平的最低频率为 $`f_{\min} = 1/(2\times 0.130) = 3.85\text{ Hz}`$。而在 3 Hz、1 Hz、0.2 Hz 迭代主频下，单次半周期分别需 6.0 kJ、18.0 kJ 与 90.0 kJ（整柜电容的 19.2 倍）。
-4. **三段硬件协同与柜/站双层储能**：GB300 联合慢斜率启动、65 J/卡电容削稳态期间的快速短时波动（实测 Megatron 训练峰值电网需求降 30%）及停机 Power Burner 缓降[[18]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)；超算园区亦可采用柜内超级电容配站级高倍率锂电储能（BESS）覆盖秒至分钟级波动[[14]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
+1. **编译器指令重排**：Google 在 TPU 编译器中识别同步标志，将重计算算子摊平至通信窗口前后，削减近 50% 功率摆幅、把芯片热波动从 20 ℃ 压至 10 ℃，性能损耗 <1%，但挡不住长检查点或整作业停机[[17]](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)。
+2. **伴生虚负载与 GPU 硬件功耗地板（MPF）**：软件方案 Firefly 每 1 ms 监测并在通信间隙唤醒备用 GEMM 填谷（性能损耗 <5%）。GB200 硬件固件支持斜率限制、停机延时与最高 90% TDP 的 MPF，但论文用 StratoSim 对其生产训练波形仿真显示，地板设为 90% TDP 时总能耗增加 10.5%。且 90% TDP 地板与 50 ms 窗口最低 110% TDP 的 EDP 之间仍留出 ≥20% 动态死区：若电网要求 100 MW 作业的动态范围不超过 10 MW（10%），仅靠当前 GPU 功率平滑无法满足[[15]](https://arxiv.org/abs/2508.14318)。
+3. **GB300 电源架内置 65 J/GPU 电容储能**：PSU 腾出一半体积塞入电解电容，72 卡整柜总储量 $`E_{\mathrm{rack}} = 65 \times 72 = 4,680\text{ J}`$[[19]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)。对单柜 48↔120 kW（峰峰值 72 kW，半幅充放 36 kW）方波，4,680 J 最多支撑 $`4,680 / 36,000 = 130\text{ ms}`$，可完全削平的最低频率为 $`f_{\min} = 1/(2\times 0.130) = 3.85\text{ Hz}`$。而在 3 Hz、1 Hz、0.2 Hz 迭代主频下，单次半周期分别需 6.0 kJ、18.0 kJ 与 90.0 kJ（整柜电容的 19.2 倍）。
+4. **三段硬件协同与柜/站双层储能**：GB300 联合慢斜率启动、65 J/卡电容削稳态期间的快速短时波动（实测 Megatron 训练峰值电网需求降 30%）及停机 Power Burner 缓降[[19]](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)；超算园区亦可采用柜内超级电容配站级高倍率锂电储能（BESS）覆盖秒至分钟级波动[[13]](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)。
 
 ---
 
@@ -185,7 +185,7 @@ ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位
 
 ### 5.4 【示意】市电中断转柴发带载期间，6 MW 训练集群检查点恢复引发 3.6 MW 毫秒级阶跃停机
 
-以下为按柴发瞬态带载机制构造的示意场景，数字为算例。某 AI 机房配 4 台 2.5 MW 并机柴发（共 10.0 MW），带 2.1 MW 制冷辅机与 6.0 MW（50 柜）训练集群（常规切换见 [FAC-02](./02-ups-generator.md)）。市电中断转柴发后第 4 分钟，集群正处检查点落盘的 40% 低功耗态（2.4 MW），全站出力 4.5 MW（45.0%），涡轮增压处于半载；检查点写完瞬间调度器未感知柴发工况，毫秒级拉起全量前向计算冲至 6.0 MW。虽总功率 8.1 MW（81.0%）未超铭牌，但 +3.6 MW（总额定 36.0%）单步阶跃落入 Uptime 警示的柴发减寿乃至失效区间（总负载在 1 s 内从设计容量的 45%–50% 跃升至 80%–85% 并以数秒周期往复）[[19]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)，涡轮增压滞后致机组欠频解列级联全停。防线是将 BMS 柴发运行信号硬接入调度器与 Mission Control，强制把单步阶跃锁在柴发容量 10%–15% 内。
+以下为按柴发瞬态带载机制构造的示意场景，数字为算例。某 AI 机房配 4 台 2.5 MW 并机柴发（共 10.0 MW），带 2.1 MW 制冷辅机与 6.0 MW（50 柜）训练集群（常规切换见 [FAC-02](./02-ups-generator.md)）。市电中断转柴发后第 4 分钟，集群正处检查点落盘的 40% 低功耗态（2.4 MW），全站出力 4.5 MW（45.0%），涡轮增压处于半载；检查点写完瞬间调度器未感知柴发工况，毫秒级拉起全量前向计算冲至 6.0 MW。虽总功率 8.1 MW（81.0%）未超铭牌，但 +3.6 MW（总额定 36.0%）单步阶跃落入 Uptime 警示的柴发减寿乃至失效区间（总负载在 1 s 内从设计容量的 45%–50% 跃升至 80%–85% 并以数秒周期往复）[[18]](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)，涡轮增压滞后致机组欠频解列级联全停。防线是将 BMS 柴发运行信号硬接入调度器与 Mission Control，强制把单步阶跃锁在柴发容量 10%–15% 内。
 
 ---
 
@@ -195,7 +195,7 @@ ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位
 
 ![高密机柜供电与温升告警按时间尺度四路分流](assets/17-gpu-rack-power-density/fig-09.svg)
 
-先通过 NVIDIA Mission Control（`cmsh`）与节点命令拉取柜级电、液、支路三相及单卡瞬时功耗基线[[7]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)[[8]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)：
+先通过 NVIDIA Mission Control（`cmsh`）与节点命令拉取柜级电、液、支路三相及单卡瞬时功耗基线[[10]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)[[14]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)：
 
 ```bash
 cmsh -c "rack; electricaloverview"                         # 整柜实时功耗、预算与电隔离状态
@@ -239,41 +239,41 @@ nvidia-smi --query-gpu=index,power.draw.instant,power.draw.average,enforced.powe
 
 [1] Rhonda Ascierto, Andy Lawrence (Uptime Institute). Uptime Institute Global Data Center Survey 2020 (2020) [https://www.lrsitsolutions.com/Resources/f2693775-9704-4281-a0dd-3116d05d0b36/UptimeInstituteAnnualSurvey2020.pdf](https://www.lrsitsolutions.com/Resources/f2693775-9704-4281-a0dd-3116d05d0b36/UptimeInstituteAnnualSurvey2020.pdf)
 
-[2] NVIDIA Corporation. NVIDIA DGX SuperPOD Data Center Design Reference Guide Featuring NVIDIA DGX H100 Systems, DG-11301-001 v4 (2023) [https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)
+[2] Wendy Torell, Maria A. Torres Arango (Schneider Electric). How 6 AI Attributes Change Data Center Design, White Paper 110 Version 3 (2025) [https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)
 
-[3] NVIDIA Corporation. NVIDIA DGX SuperPOD: Data Center Design Featuring NVIDIA DGX H100 Systems — Electrical Specifications (2023) [https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)
+[3] NVIDIA Corporation. NVIDIA DGX SuperPOD Data Center Design Reference Guide Featuring NVIDIA DGX H100 Systems, DG-11301-001 v4 (2023) [https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf)
 
-[4] NVIDIA Corporation. NVIDIA DGX GB Rack Scale Systems User Guide — Hardware Overview (2025) [https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)
+[4] Amr Elmeleegy (NVIDIA). NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project (2024) [https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)
 
-[5] Amr Elmeleegy (NVIDIA). NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project (2024) [https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)
+[5] NVIDIA Corporation. NVIDIA DGX SuperPOD: Data Center Design Featuring NVIDIA DGX H100 Systems — Electrical Specifications (2023) [https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/electrical.html)
 
-[6] NVIDIA Corporation. NVIDIA GB300 NVL72 AI Factory Reference Architecture — System Hardware & Components (2025) [https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)
+[6] Open Compute Project. Open Rack V3 HPR V2 72kW Power Shelf Specification v1.0.0 (2026) [https://www.opencompute.org/documents/open-rack-v3-hpr-v2-72kw-power-shelf-spec-v1-0-0-pdf](https://www.opencompute.org/documents/open-rack-v3-hpr-v2-72kw-power-shelf-spec-v1-0-0-pdf)
 
-[7] NVIDIA Corporation. NVIDIA Base Command Manager 11 — NVIDIA Mission Control: BCM Power Shelf Integration (2025) [https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)
+[7] NVIDIA Corporation. NVIDIA DGX GB Rack Scale Systems User Guide — Hardware Overview (2025) [https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)
 
-[8] NVIDIA Corporation. NVIDIA Base Command Manager 11 — NVIDIA Mission Control: Rack Management and Management Policies (2025) [https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)
+[8] Scott Guthrie (Microsoft). Infinite scale: The architecture behind the Azure AI superfactory (2025) [https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/](https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/)
 
-[9] Scott Guthrie (Microsoft). Infinite scale: The architecture behind the Azure AI superfactory (2025) [https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/](https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/)
+[9] NVIDIA Corporation. NVIDIA GB300 NVL72 AI Factory Reference Architecture — System Hardware & Components (2025) [https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)
 
-[10] Open Compute Project. Open Rack Base Specification Version 3 (2022) [https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)
+[10] NVIDIA Corporation. NVIDIA Base Command Manager 11 — NVIDIA Mission Control: BCM Power Shelf Integration (2025) [https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/powershelf)
 
-[11] Open Compute Project. Open Rack V3 HPR V2 72kW Power Shelf Specification v1.0.0 (2026) [https://www.opencompute.org/documents/open-rack-v3-hpr-v2-72kw-power-shelf-spec-v1-0-0-pdf](https://www.opencompute.org/documents/open-rack-v3-hpr-v2-72kw-power-shelf-spec-v1-0-0-pdf)
+[11] Stuart Sheehan, Allegia (Gia) Wiryawan (Schneider Electric). Retrofitting Existing Power Systems for AI Clusters, White Paper 126 Version 1 (2025) [https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)
 
-[12] Wendy Torell, Maria A. Torres Arango (Schneider Electric). How 6 AI Attributes Change Data Center Design, White Paper 110 Version 3 (2025) [https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN](https://download.se.com/files?p_Doc_Ref=SPD_WP110_EN)
+[12] Open Compute Project. Open Rack Base Specification Version 3 (2022) [https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/](https://www.opencompute.org/documents/open-rack-base-specification-version-3-pdf/)
 
-[13] Stuart Sheehan, Allegia (Gia) Wiryawan (Schneider Electric). Retrofitting Existing Power Systems for AI Clusters, White Paper 126 Version 1 (2025) [https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper](https://download.se.com/files?p_Doc_Ref=SPD_WP126_EN&p_enDocType=White+Paper)
+[13] Wendy Torell, Maria A. Torres Arango, Jim Simonelli (Schneider Electric). 5 Principles for 800 VDC in AI Data Centers: Rack-level Architectures as the Immediate Enabler, White Paper 213 Version 1 (2026) [https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)
 
-[14] Wendy Torell, Maria A. Torres Arango, Jim Simonelli (Schneider Electric). 5 Principles for 800 VDC in AI Data Centers: Rack-level Architectures as the Immediate Enabler, White Paper 213 Version 1 (2026) [https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf](https://download.se.com/files?p_Doc_Ref=SPD_WP213_EN&p_File_Name=WP213_V1.1_EN.pdf)
+[14] NVIDIA Corporation. NVIDIA Base Command Manager 11 — NVIDIA Mission Control: Rack Management and Management Policies (2025) [https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)
 
-[15] Llama Team, AI @ Meta. The Llama 3 Herd of Models, arXiv:2407.21783 (2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
+[15] Esha Choukse et al. (Microsoft, OpenAI, NVIDIA). Power Stabilization for AI Training Datacenters, arXiv:2508.14318 (2025) [https://arxiv.org/abs/2508.14318](https://arxiv.org/abs/2508.14318)
 
-[16] Houle Gan, Parthasarathy Ranganathan (Google Cloud). Mitigating power and thermal fluctuations in ML infrastructure (2025) [https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)
+[16] Llama Team, AI @ Meta. The Llama 3 Herd of Models, arXiv:2407.21783 (2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
 
-[17] Esha Choukse et al. (Microsoft, OpenAI, NVIDIA). Power Stabilization for AI Training Datacenters, arXiv:2508.14318 (2025) [https://arxiv.org/abs/2508.14318](https://arxiv.org/abs/2508.14318)
+[17] Houle Gan, Parthasarathy Ranganathan (Google Cloud). Mitigating power and thermal fluctuations in ML infrastructure (2025) [https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)
 
-[18] Rouslan Dimitrov, Harry Petty, Neeraj Srivastava, Mathias Blake (NVIDIA). How New GB300 NVL72 Features Provide Steady Power for AI (2025) [https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)
+[18] Daniel Bizo (Uptime Institute Intelligence). Electrical considerations with large AI compute (2025) [https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)
 
-[19] Daniel Bizo (Uptime Institute Intelligence). Electrical considerations with large AI compute (2025) [https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/](https://journal.uptimeinstitute.com/electrical-considerations-with-large-ai-compute/)
+[19] Rouslan Dimitrov, Harry Petty, Neeraj Srivastava, Mathias Blake (NVIDIA). How New GB300 NVL72 Features Provide Steady Power for AI (2025) [https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/](https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/)
 
 [20] Chetan Mishra, Luigi Vanfretti, Jaime Delaree Jr., T. J. Purcell, Kevin D. Jones (Dominion Energy, Rensselaer Polytechnic Institute). Understanding the inception of 14.7 Hz oscillations emerging from a data center, Sustainable Energy, Grids and Networks 43: 101735 (2025) [https://doi.org/10.1016/j.segan.2025.101735](https://doi.org/10.1016/j.segan.2025.101735)
 

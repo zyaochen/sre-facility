@@ -7,9 +7,9 @@
 ## 核心结论
 
 - **公开万卡预训练的意外中断近八成落在硬件与物理基础设施**：Meta Llama 3 405B 在 16,384 张 H100（2,048 台 8 卡服务器）上连续观测 54 天，共记录 466 次中断，含 47 次计划内维护与 419 次意外中断。严格计入 GPU、网络与宿主机硬件的意外中断共 324 次（77.3%，加 32 次计划外单机维护为 356 次即 85.0%，原报告概括为约 78%）；其中 GPU 相关 6 个子类合计 268 次（精确占比 64.0%，原表因首行印为 30.1% 而汇总为 58.7%）[[1]](https://arxiv.org/abs/2407.21783)。
-- **不同集群报告的百分比差异首先来自统计分子与分母错位**：按报错次数统计时，软件异常与单台超犯节点主导计数。橡树岭国家实验室（OLCF）Summit 超算 2020 年 251,859 次 Xid 中前三大用户态异常占 95.88%，单台超犯节点包揽了 96.9% 的 NVLink 错 [[8]](https://www.osti.gov/biblio/1833956)。按失败作业数对损失卡时对账时，Acme 集群（Seren 与 Kalos 共 4,704 张 A100）基础设施故障仅占失败数的 11%，却吞噬了 82.06% 的失败卡时，仅 NVLink 错误就占损失卡时的 30.25% [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。
-- **可插拔光模块与尾纤脏污是跨机网络中断的头号耗材**：Alibaba HPN 实测 NIC-ToR 链路月失效率为 0.057%（年化 0.68%，约 780 FIT/链路），ToR 交换机月崩溃率为 0.051%（年化 0.61%），全网日均发生 5,000–60,000 次链路闪断 [[6]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。Microsoft 对 350,000 条交换机间光链路的拆解表明，端面污染（17%–57%）与光纤弯折损伤（14%–48%）占主导，缺乏光功率辅助定位时单次抢修仅约 50% 一次修好 [[15]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。
-- **串联规模定律叠加柠檬节点与早期失效，把万卡作业稳定窗口压进小时级**：Meta RSC-2（视觉轻载集群，$`r_f = 2.34`$ 次/千节点天）与 RSC-1（大模型重载集群，$`r_f = 6.50`$ 次/千节点天）在 16,384 卡规模下的作业级理论 MTBF 仅 5.01 h 与 1.80 h，24 小时完跑率仅剩 0.8% 与接近 0.0% [[2]](https://arxiv.org/abs/2410.21680)。若 2,048 台节点中潜伏 1.5%（31 台）复发倍率为 $`50\times`$ 的柠檬节点，这 31 台机器会制造 43.2% 的中断，把全群有效故障率推高 73.5%。
+- **不同集群报告的百分比差异首先来自统计分子与分母错位**：按报错次数统计时，软件异常与单台超犯节点主导计数。橡树岭国家实验室（OLCF）Summit 超算 2020 年 251,859 次 Xid 中前三大用户态异常占 95.88%，单台超犯节点包揽了 96.9% 的 NVLink 错 [[2]](https://www.osti.gov/biblio/1833956)。按失败作业数对损失卡时对账时，Acme 集群（Seren 与 Kalos 共 4,704 张 A100）基础设施故障仅占失败数的 11%，却吞噬了 82.06% 的失败卡时，仅 NVLink 错误就占损失卡时的 30.25% [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。
+- **可插拔光模块与尾纤脏污是跨机网络中断的头号耗材**：Alibaba HPN 实测 NIC-ToR 链路月失效率为 0.057%（年化 0.68%，约 780 FIT/链路），ToR 交换机月崩溃率为 0.051%（年化 0.61%），全网日均发生 5,000–60,000 次链路闪断 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。Microsoft 对 350,000 条交换机间光链路的拆解表明，端面污染（17%–57%）与光纤弯折损伤（14%–48%）占主导，缺乏光功率辅助定位时单次抢修仅约 50% 一次修好 [[5]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。
+- **串联规模定律叠加柠檬节点与早期失效，把万卡作业稳定窗口压进小时级**：Meta RSC-2（视觉轻载集群，$`r_f = 2.34`$ 次/千节点天）与 RSC-1（大模型重载集群，$`r_f = 6.50`$ 次/千节点天）在 16,384 卡规模下的作业级理论 MTBF 仅 5.01 h 与 1.80 h，24 小时完跑率仅剩 0.8% 与接近 0.0% [[6]](https://arxiv.org/abs/2410.21680)。若 2,048 台节点中潜伏 1.5%（31 台）复发倍率为 $`50\times`$ 的柠檬节点，这 31 台机器会制造 43.2% 的中断，把全群有效故障率推高 73.5%。
 - **拓扑边界改写了备机池算术，搁浅备机迫使容量规划解耦整域恢复与返厂周转**：维持 2,048 台 8 卡节点（$`r_f = 2.34`$、周转 7 天）99% 联合满配率，全局池仅需 48 台备机（2.34%）。切成 16 个轨优化段（128 台/段）需每段 8 台共 128 台（6.25%，与 Alibaba HPN 实配 8/128 一致）；切成 64 个可扩展单元（32 台/SU）需 320 台（15.62%）。到了单柜 72 卡铜背板互联的 GB200 NVL72（228 柜共 16,416 卡），整柜等 14 天 RMA 需 87 柜热备（38.16%）。改用现场 4 小时盲插快换 4 卡托盘承接整柜恢复、另备 87 个散装托盘吸收 14 天 RMA 后，总备机回落至 3 整柜加 87 托盘，两层独立 99% 口径共 564 张卡（占 3.44%，缩减至 1/11.1 即节省 91.0%）。
 
 落回全书四个核心维度：在硬件可靠性上，本篇将 [FAC-13](./13-hardware-failure-rates.md) 的通用 AFR、[FAC-14](./14-burn-in-acceptance.md) 的烤机筛查与 [FAC-15](./15-repair-rma-spares.md) 的单池泊松备件模型推进到紧耦合加速机群。在热余量上，700–1,400 W 芯片热流与架顶光模块超 70 ℃ 热风回流直接把温升转化为双比特翻转、导热硅脂干涸与端口闪断（机柜级液风配比见 [FAC-17](./17-gpu-rack-power-density.md)，单卡热降频慢节点见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）。在物理故障域上，轨优化叶脊段与机柜内逾 5,000 根铜缆把原本可跨柜借用的备机切成孤岛（通用故障域见 [FAC-11](./11-physical-fault-domains.md)）。在电力连续性上，板级电压调节模块（VRM）、电源模块（PSU）与盲插水嘴成为批量掉卡诱因。单机内核 Xid 自愈见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)，万卡光网络演进见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)，检查点间隔与重启预算见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)。
@@ -34,9 +34,9 @@
 在 [FAC-13](./13-hardware-failure-rates.md) 的通用 AFR 与 FIT 之外，公开大模型与超算文献主要采用四种口径：
 
 1. **单场长周期大作业意外中断数（Interruptions per Run）**：固定观察一场横跨数千至上万张卡的同步训练（如 Llama 3 405B 的 54 天窗口），把每次迫使作业回滚检查点的事件记入分子。它直接决定有效训练时间占比，但混入了软件缺陷与看门狗超时。
-2. **千节点天硬件故障率（$`r_f`$，Failures per 1,000 Node-Days）**：Meta 分析 RSC-1（2,000 台 8 卡 A100，16,000 张卡）与 RSC-2（1,000 台 8 卡 A100，8,000 张卡）跨 11 个月、400 万个作业、逾 1.5 亿 GPU 小时的轨迹，定义了该口径。其分子为大于 128 卡的 `NODE_FAIL` 作业及结束前 10 分钟至后 5 分钟内触发关键健康检查告警的 `FAILED` 作业，分母为分配节点运行天数总和 [[2]](https://arxiv.org/abs/2410.21680)。将 $`r_f \times 365 / 1000`$ 即可换算为单节点年均致败硬件事件数。
-3. **失败作业占比对损失 GPU 卡时占比**：多租户研发集群充斥短小调试任务。上海人工智能实验室对 Acme 两套 A100 集群（Seren 2,288 卡、Kalos 2,416 卡，共 4,704 张 A100）6 个月轨迹的对账显示：底层基础设施故障虽仅占失败任务数的 11%（281 次），却因集中击中百卡至千卡预训练作业，吞噬了失败任务总卡时的 82.06% [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。Meta RSC 中硬件故障同样仅命中 0.2% 的作业，却吃掉全集群 18.7% 的 GPU 运行时长 [[2]](https://arxiv.org/abs/2410.21680)。
-4. **全机平均中断间隔（MTTI）与非计划宕机间隔（MTTF）**：OLCF 在年报中用 MTTI 含计划维护、MTTF 仅计全机非计划停服 [[11]](https://www.osti.gov/biblio/2575298)。在 9,408 节点、37,632 张 AMD MI250X 组成的 Frontier 超算上 [[10]](https://www.osti.gov/biblio/2429796)，全机 MTTI 从 2023 年 397 h 升至 2024 年 665 h，全机非计划 MTTF 从 1,621 h 升至 2,192 h [[11]](https://www.osti.gov/biblio/2575298)。注意超算全机 MTTF 统计的是整机全局停服，单节点坏掉被 Slurm 摘除不计入全机宕机，与单场同步训练「坏单卡即停整场作业」的作业级 MTTF 分母完全不同。
+2. **千节点天硬件故障率（$`r_f`$，Failures per 1,000 Node-Days）**：Meta 分析 RSC-1（2,000 台 8 卡 A100，16,000 张卡）与 RSC-2（1,000 台 8 卡 A100，8,000 张卡）跨 11 个月、400 万个作业、逾 1.5 亿 GPU 小时的轨迹，定义了该口径。其分子为大于 128 卡的 `NODE_FAIL` 作业及结束前 10 分钟至后 5 分钟内触发关键健康检查告警的 `FAILED` 作业，分母为分配节点运行天数总和 [[6]](https://arxiv.org/abs/2410.21680)。将 $`r_f \times 365 / 1000`$ 即可换算为单节点年均致败硬件事件数。
+3. **失败作业占比对损失 GPU 卡时占比**：多租户研发集群充斥短小调试任务。上海人工智能实验室对 Acme 两套 A100 集群（Seren 2,288 卡、Kalos 2,416 卡，共 4,704 张 A100）6 个月轨迹的对账显示：底层基础设施故障虽仅占失败任务数的 11%（281 次），却因集中击中百卡至千卡预训练作业，吞噬了失败任务总卡时的 82.06% [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。Meta RSC 中硬件故障同样仅命中 0.2% 的作业，却吃掉全集群 18.7% 的 GPU 运行时长 [[6]](https://arxiv.org/abs/2410.21680)。
+4. **全机平均中断间隔（MTTI）与非计划宕机间隔（MTTF）**：OLCF 在年报中用 MTTI 含计划维护、MTTF 仅计全机非计划停服 [[7]](https://www.osti.gov/biblio/2575298)。在 9,408 节点、37,632 张 AMD MI250X 组成的 Frontier 超算上 [[8]](https://www.osti.gov/biblio/2429796)，全机 MTTI 从 2023 年 397 h 升至 2024 年 665 h，全机非计划 MTTF 从 1,621 h 升至 2,192 h [[7]](https://www.osti.gov/biblio/2575298)。注意超算全机 MTTF 统计的是整机全局停服，单节点坏掉被 Slurm 摘除不计入全机宕机，与单场同步训练「坏单卡即停整场作业」的作业级 MTTF 分母完全不同。
 
 ### 1.2 Llama 3 405B 预训练 54 天 419 次意外中断逐项核对
 
@@ -76,9 +76,9 @@
 
 ![六组公开 GPU 机群的统计分母与主故障源迥异](assets/18-gpu-fleet-hardware-failures/fig-02.svg)
 
-第一，同代硬件在不同负载强度与磨合阶段下，节点故障率可相差近 3 倍至 7 倍。Meta RSC-1 与 RSC-2 同为 DGX A100 节点，RSC-1 均值为 $`r_f = 6.50`$ 次/千节点天，是 RSC-2（$`2.34`$）的 2.78 倍，物理换卡率也约为 3 倍；单集群月度滚动 $`r_f`$ 更在 2.5 至 17.5 次/千节点天之间宽幅波动 [[2]](https://arxiv.org/abs/2410.21680)。万卡生产预训练系统 MegaScale 同样记录到长达数周的百亿至千亿参数训练需从检查点自动恢复逾 100 次，依赖 10 分钟内自检摘除坏机与 15 分钟内追赶维持高于 90% 的有效训练时间 [[4]](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)。
+第一，同代硬件在不同负载强度与磨合阶段下，节点故障率可相差近 3 倍至 7 倍。Meta RSC-1 与 RSC-2 同为 DGX A100 节点，RSC-1 均值为 $`r_f = 6.50`$ 次/千节点天，是 RSC-2（$`2.34`$）的 2.78 倍，物理换卡率也约为 3 倍；单集群月度滚动 $`r_f`$ 更在 2.5 至 17.5 次/千节点天之间宽幅波动 [[6]](https://arxiv.org/abs/2410.21680)。万卡生产预训练系统 MegaScale 同样记录到长达数周的百亿至千亿参数训练需从检查点自动恢复逾 100 次，依赖 10 分钟内自检摘除坏机与 15 分钟内追赶维持高于 90% 的有效训练时间 [[9]](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)。
 
-第二，去噪前后的首要故障源截然不同。High-Flyer 的 Fire-Flyer 2（10,000 张 PCIe A100，靠机械压接式 NVLink Bridge 互联）一年录得 12,970 次 Xid。表层计数里，桥接器松动触发的 `xid_74` 占 42.57%（5,521 次），用户代码越界或杀任务引发的软件态 Xid（`xid_43/31/45/13` 共 7,114 次）占 54.85%。剔除这两类噪声后，其单独统计的半年 292 次硬件事件中，排前三的变成 `xid_63` 显存行重映射（120 次，41.1%）、IB 网络链路闪断（89 次，30.5%；全年统计单日最高 10 次）与宿主机主内存故障（54 次，18.5%）；掉总线 `xid_79` 为 15 次（5.1%），`xid_94/95/64` 共 14 次（4.8%）[[5]](https://arxiv.org/abs/2408.14158)。
+第二，去噪前后的首要故障源截然不同。High-Flyer 的 Fire-Flyer 2（10,000 张 PCIe A100，靠机械压接式 NVLink Bridge 互联）一年录得 12,970 次 Xid。表层计数里，桥接器松动触发的 `xid_74` 占 42.57%（5,521 次），用户代码越界或杀任务引发的软件态 Xid（`xid_43/31/45/13` 共 7,114 次）占 54.85%。剔除这两类噪声后，其单独统计的半年 292 次硬件事件中，排前三的变成 `xid_63` 显存行重映射（120 次，41.1%）、IB 网络链路闪断（89 次，30.5%；全年统计单日最高 10 次）与宿主机主内存故障（54 次，18.5%）；掉总线 `xid_79` 为 15 次（5.1%），`xid_94/95/64` 共 14 次（4.8%）[[10]](https://arxiv.org/abs/2408.14158)。
 
 第三，网络与未明硬件故障的单次排障拖尾远超计算错误。Acme 统计中，54 次 `NVLink Error` 吃掉 30.25% 失败卡时（平均重启耗时 95.6 分钟），而 12 次底层 `Network Error` 虽只占 4.53% 失败卡时，平均重启等待耗时却达 592.1 分钟（9.87 h），超过了故障前平均运行时长（549.6 分钟）[[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。
 
@@ -94,36 +94,36 @@
 
 Llama 3 的 419 次意外中断中，`Faulty GPU` 独占 148 次居首（精确 35.3%），另有 17 次 GSP 协处理器异常（`Xid 119/120`）、6 次导热界面与传感器异常及 6 次静默数据损坏（SDC）[[1]](https://arxiv.org/abs/2407.21783)。固态裸片成为头号故障源，根源在力、热、电三重应力：
 
-- **瞬态电流阶跃与掉出总线（`Xid 79`）**：700 W H100 在不足 1 V 核心电压下需数百安培电流，且随集合通信屏障以毫秒级跳变（见 [FAC-17](./17-gpu-rack-power-density.md)）。当板载 VRM、去耦电容或 SXM 连接器触点存在微虚焊或阻抗漂移时，欠压或锁相环失锁使 GPU 从 PCIe 根复合体消失并抛出 `Xid 79`。Meta RSC 共现统计显示，RSC-1 与 RSC-2 发生宿主机 PCI 错误时分别有 43% 与 63% 伴随 `Xid 79`，21% 与 49% 同时出现 PCI 错误、`Xid 79` 与主板 IPMI 硬件严重中断三类事件 [[2]](https://arxiv.org/abs/2410.21680)，通常需断电冷启（AC Cycle）或换卡。
+- **瞬态电流阶跃与掉出总线（`Xid 79`）**：700 W H100 在不足 1 V 核心电压下需数百安培电流，且随集合通信屏障以毫秒级跳变（见 [FAC-17](./17-gpu-rack-power-density.md)）。当板载 VRM、去耦电容或 SXM 连接器触点存在微虚焊或阻抗漂移时，欠压或锁相环失锁使 GPU 从 PCIe 根复合体消失并抛出 `Xid 79`。Meta RSC 共现统计显示，RSC-1 与 RSC-2 发生宿主机 PCI 错误时分别有 43% 与 63% 伴随 `Xid 79`，21% 与 49% 同时出现 PCI 错误、`Xid 79` 与主板 IPMI 硬件严重中断三类事件 [[6]](https://arxiv.org/abs/2410.21680)，通常需断电冷启（AC Cycle）或换卡。
 - **热循环泵出效应（Pump-out）与导热界面退化**：频繁功率摆动在大尺寸硅中介层与冷板间产生热膨胀剪切，使导热膏被挤出热点或干涸，引发单卡过温锁频（慢节点机制见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）乃至硬中断（Llama 3 中占 6 次）[[1]](https://arxiv.org/abs/2407.21783)。Acme Kalos 集群在夏季机房升温约 5 ℃ 时同样集中爆发 `NVLinkError` 与 `ECCError`，补强制冷后方才回落 [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。
-- **静默数据损坏（SDC）**：电压裕度收窄命中无 ECC 覆盖的计算通路时，张量核不报任何 Xid 却输出错误梯度或 `NaN`。Llama 3 捕获 6 次致断 SDC（1.4%）[[1]](https://arxiv.org/abs/2407.21783)；OLCF Frontier 在 190 万次周期性回填节点筛查中也检出 11 起数值不稳定案例并下线复检维修 [[10]](https://www.osti.gov/biblio/2429796)。
+- **静默数据损坏（SDC）**：电压裕度收窄命中无 ECC 覆盖的计算通路时，张量核不报任何 Xid 却输出错误梯度或 `NaN`。Llama 3 捕获 6 次致断 SDC（1.4%）[[1]](https://arxiv.org/abs/2407.21783)；OLCF Frontier 在 190 万次周期性回填节点筛查中也检出 11 起数值不稳定案例并下线复检维修 [[8]](https://www.osti.gov/biblio/2429796)。
 
 ### 2.2 HBM 显存与片上 SRAM：行重映射 99.19% 拦截率背后的 RMA 边界
 
 Llama 3 意外中断第二位是 `GPU HBM3 Memory`（72 次，17.2%），第六位是 `GPU SRAM Memory`（19 次，4.5%）[[1]](https://arxiv.org/abs/2407.21783)。从备件消耗视角需区分三条硬件防线：
 
-1. **从 64 页退役到 512 行硬件重映射**：V100 动态页面退役全卡上限仅 64 页，Summit（27,756 张 V100）一年即出现 851 次退役与 210 次退役失败（单缺陷节点占 89 次即 42.4%）[[8]](https://www.osti.gov/biblio/1833956)。A100/H100 改为在每个 HBM Bank 预留物理备用行，故障行写入 InfoROM（报 `Xid 63`）并在下次 GPU 复位时物理切行，全卡上限提至 512 次 [[13]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html)。
-2. **现场拦截 99.19% 换卡，但拦不住当次作业重启**：Fire-Flyer 2 全年录得 `xid_63` 成功重映射 245 次，对 `xid_64` 重映射失败仅 2 次，自愈成功率达 $`245 / 247 = 99.19\%`$ [[5]](https://arxiv.org/abs/2408.14158)。但未屏蔽显存错发生时仍会抛 `Xid 94`（遏制错误，终止当前进程）或 `Xid 95`（非遏制错误，排空重置 GPU），且物理切行需复位 GPU 才能生效 [[12]](https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html) [[13]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html)，所以 HBM3 仍在 Llama 3 中造成 72 次训练中断。
-3. **触发 RMA 的真正瓶颈是单 Bank 满 8 行**：按 NVIDIA RMA 阈值手册，同一 HBM Bank 累计重映射满 8 行不可纠正错误后再遇新错、或已重映射行再次出错，即便远未到全卡 512 次上限，也会立即置位 `Row-Remapping Failure` 触发 RMA（Blackwell 新增同 Bank 第 3 次 UCE 时优先启用备用通道修复）[[14]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)。Summit 2.5 年数据证实显存错高度聚集：295 次双比特错误集中在 112 张卡上，33 张复发卡两次报错的中位间隔仅 20 h [[9]](https://www.osti.gov/biblio/2378092)。
-4. **片上 SRAM 无行重映射冗余**：L2 缓存与寄存器 SRAM 没有备用行，奇偶校验 SRAM 同 Bank 超 4 次唯一 UCE 或 SECDED SRAM 同 Bank 超 2 次唯一 UCE 即达 RMA 阈值 [[14]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)，因此占去 Llama 3 中断的 4.5%。
+1. **从 64 页退役到 512 行硬件重映射**：V100 动态页面退役全卡上限仅 64 页，Summit（27,756 张 V100）一年即出现 851 次退役与 210 次退役失败（单缺陷节点占 89 次即 42.4%）[[2]](https://www.osti.gov/biblio/1833956)。A100/H100 改为在每个 HBM Bank 预留物理备用行，故障行写入 InfoROM（报 `Xid 63`）并在下次 GPU 复位时物理切行，全卡上限提至 512 次 [[11]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html)。
+2. **现场拦截 99.19% 换卡，但拦不住当次作业重启**：Fire-Flyer 2 全年录得 `xid_63` 成功重映射 245 次，对 `xid_64` 重映射失败仅 2 次，自愈成功率达 $`245 / 247 = 99.19\%`$ [[10]](https://arxiv.org/abs/2408.14158)。但未屏蔽显存错发生时仍会抛 `Xid 94`（遏制错误，终止当前进程）或 `Xid 95`（非遏制错误，排空重置 GPU），且物理切行需复位 GPU 才能生效 [[12]](https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html) [[11]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html)，所以 HBM3 仍在 Llama 3 中造成 72 次训练中断。
+3. **触发 RMA 的真正瓶颈是单 Bank 满 8 行**：按 NVIDIA RMA 阈值手册，同一 HBM Bank 累计重映射满 8 行不可纠正错误后再遇新错、或已重映射行再次出错，即便远未到全卡 512 次上限，也会立即置位 `Row-Remapping Failure` 触发 RMA（Blackwell 新增同 Bank 第 3 次 UCE 时优先启用备用通道修复）[[13]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)。Summit 2.5 年数据证实显存错高度聚集：295 次双比特错误集中在 112 张卡上，33 张复发卡两次报错的中位间隔仅 20 h [[14]](https://www.osti.gov/biblio/2378092)。
+4. **片上 SRAM 无行重映射冗余**：L2 缓存与寄存器 SRAM 没有备用行，奇偶校验 SRAM 同 Bank 超 4 次唯一 UCE 或 SECDED SRAM 同 Bank 超 2 次唯一 UCE 即达 RMA 阈值 [[13]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)，因此占去 Llama 3 中断的 4.5%。
 
 ### 2.3 板内与柜内高速互联：PCIe 线缆、NVLink 与逾 5,000 根铜背板
 
 柜内与板内互联运行在 900–1,800 GB/s 带宽与严苛插损预算下，呈现三类现场形态：
-- **PCIe 线缆松动降宽至 x4**：8 卡机箱维护拉拽极易碰松内部高速线束。Imbue 点亮 511 台 H100 主机时发现部分内部高速线缆报 `limited width: x4 < x16`，更新 PCIe 交换总线固件后全集群仍有约 1/4（约 128 台）主机需重插内部 PCIe 线缆 [[18]](https://imbue.com/research/70b-infrastructure/)；Meta RSC 柠檬节点中 `PCIE` 亦占 15.4% 居第三位 [[2]](https://arxiv.org/abs/2410.21680)。
-- **HGX 板载 NVLink / NVSwitch 卡死与长尾集中**：CUDA 核函数直接对 NVLink 发 Load/Store 时，远端链路异常常令读写指令静默挂起直至看门狗超时 [[1]](https://arxiv.org/abs/2407.21783)；而在 Summit 全年 8,736 次 NVLink 错误中，单超犯节点一台机器就占了 96.9%（8,462 次）[[8]](https://www.osti.gov/biblio/1833956)。
-- **GB200 NVL72 逾 5,000 根铜缆锁死单柜 72 卡域**：GB200 NVL72 将 18 个 1U 4 卡液冷计算托盘与 9 个 NVSwitch 交换托盘装入同柜，背部 4 个线缆盒用逾 5,000 根同轴铜缆实现单卡 1.8 TB/s 全互连，盲插啮合力达 6,000 磅、母排电流 1,400 A [[17]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)。省掉数百只光模块的同时，铜背板把不可拆分的最小 Scale-Up 物理故障域从 8 卡放大了 9 倍至单柜 72 卡。
+- **PCIe 线缆松动降宽至 x4**：8 卡机箱维护拉拽极易碰松内部高速线束。Imbue 点亮 511 台 H100 主机时发现部分内部高速线缆报 `limited width: x4 < x16`，更新 PCIe 交换总线固件后全集群仍有约 1/4（约 128 台）主机需重插内部 PCIe 线缆 [[15]](https://imbue.com/research/70b-infrastructure/)；Meta RSC 柠檬节点中 `PCIE` 亦占 15.4% 居第三位 [[6]](https://arxiv.org/abs/2410.21680)。
+- **HGX 板载 NVLink / NVSwitch 卡死与长尾集中**：CUDA 核函数直接对 NVLink 发 Load/Store 时，远端链路异常常令读写指令静默挂起直至看门狗超时 [[1]](https://arxiv.org/abs/2407.21783)；而在 Summit 全年 8,736 次 NVLink 错误中，单超犯节点一台机器就占了 96.9%（8,462 次）[[2]](https://www.osti.gov/biblio/1833956)。
+- **GB200 NVL72 逾 5,000 根铜缆锁死单柜 72 卡域**：GB200 NVL72 将 18 个 1U 4 卡液冷计算托盘与 9 个 NVSwitch 交换托盘装入同柜，背部 4 个线缆盒用逾 5,000 根同轴铜缆实现单卡 1.8 TB/s 全互连，盲插啮合力达 6,000 磅、母排电流 1,400 A [[16]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)。省掉数百只光模块的同时，铜背板把不可拆分的最小 Scale-Up 物理故障域从 8 卡放大了 9 倍至单柜 72 卡。
 
 ### 2.4 跨机光模块、尾纤污染与架顶交换机：单次抢修仅约 50% 一次修好
 
 跨机柜 400G/800G 织网的现场数据揭示了光互连的高失效率与高返工率：
-- **NIC-ToR 月失效 0.057% 与 ToR 交换机月崩溃 0.051%**：Alibaba HPN 生产网统计显示，每月 0.057% 的接入链路硬失效（16,384 条单上联链路月均断 9.34 根），每月 0.051% 的 ToR 交换机严重崩溃，全网日均发生 5,000–60,000 次链路闪断。同时，多芯片框式交换机的严重故障总数是在网数量多 32.6 倍的单芯片交换机的 3.77 倍，推动训练网转向单芯片双平面双上联架构 [[6]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。
-- **脏污占 17%–57%，单次抢修仅约 50% 一次修好**：Microsoft CorrOpt 监控 15 座数据中心 350,000 条交换机间光链路，对逾 300 张排障工单的根因拆解指出，端面污染占 17%–57%、光纤弯折损伤占 14%–48%、坏光模块或松动占 6%–45%、分支线缆或背板共享件占 10%–26%，激光器老化不足 1%（另据 3,400 张工单统计平均每单耗时 2 天）。技术员盲目插拔擦纤时单次抢修仅约 50% 一次修好，上线基于 DOM 光功率阈值的定位建议后升至 80%（完整算法还包含邻口相关性）[[15]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。
-- **热回流超 70 ℃ 闪断与非对称丢包**：高速光模块与交换机端口极怕热风回流，Imbue 就因机柜内交换机间留有空隙，尚未跑流量便出现端口温度超 70 ℃ 的大批高温告警 [[18]](https://imbue.com/research/70b-infrastructure/)；MegaScale 亦指出 AOC 信号裕度劣化会引发频繁秒级闪断打崩默认超时的集合通信 [[4]](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)；HPN 还记录到单向光衰时网卡因固件缺陷忽略链路故障信令（LFS）而持续向坏口黑洞灌包 [[6]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)（网络侧自愈详见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)）。
+- **NIC-ToR 月失效 0.057% 与 ToR 交换机月崩溃 0.051%**：Alibaba HPN 生产网统计显示，每月 0.057% 的接入链路硬失效（16,384 条单上联链路月均断 9.34 根），每月 0.051% 的 ToR 交换机严重崩溃，全网日均发生 5,000–60,000 次链路闪断。同时，多芯片框式交换机的严重故障总数是在网数量多 32.6 倍的单芯片交换机的 3.77 倍，推动训练网转向单芯片双平面双上联架构 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。
+- **脏污占 17%–57%，单次抢修仅约 50% 一次修好**：Microsoft CorrOpt 监控 15 座数据中心 350,000 条交换机间光链路，对逾 300 张排障工单的根因拆解指出，端面污染占 17%–57%、光纤弯折损伤占 14%–48%、坏光模块或松动占 6%–45%、分支线缆或背板共享件占 10%–26%，激光器老化不足 1%（另据 3,400 张工单统计平均每单耗时 2 天）。技术员盲目插拔擦纤时单次抢修仅约 50% 一次修好，上线基于 DOM 光功率阈值的定位建议后升至 80%（完整算法还包含邻口相关性）[[5]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。
+- **热回流超 70 ℃ 闪断与非对称丢包**：高速光模块与交换机端口极怕热风回流，Imbue 就因机柜内交换机间留有空隙，尚未跑流量便出现端口温度超 70 ℃ 的大批高温告警 [[15]](https://imbue.com/research/70b-infrastructure/)；MegaScale 亦指出 AOC 信号裕度劣化会引发频繁秒级闪断打崩默认超时的集合通信 [[9]](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)；HPN 还记录到单向光衰时网卡因固件缺陷忽略链路故障信令（LFS）而持续向坏口黑洞灌包 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)（网络侧自愈详见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)）。
 
 ### 2.5 宿主机基础设施：DIMM、PSU、NVMe 锁死与盲插水嘴
 
-在 120 kW 机柜与 8 卡主机中，廉价宿主机件握有一票否决权：Meta RSC 的 40 台柠檬节点根因中，宿主机 `DIMM` 占 20.5% 仅次于 GPU（28.2%），`PSU` 占 5.1% [[2]](https://arxiv.org/abs/2410.21680)；Fire-Flyer 2 半年硬件事件中主内存同样占 18.5% [[5]](https://arxiv.org/abs/2408.14158)。Imbue 遇到过未报故障但一访问就锁死整机 CPU 的 NVMe 盘（后由 Dell 通过固件升级修复）[[18]](https://imbue.com/research/70b-infrastructure/)；OLCF Frontier 针对引发供电故障的特定部件开展靶向更换后，HACC 研究阶段供电故障下降了 75% [[10]](https://www.osti.gov/biblio/2429796)；液冷托盘尾部的盲插水嘴若未推到位半开或密封微渗，也会在数秒内诱发托盘热节流或母排短路（见 [FAC-07](./07-liquid-cooling.md)）。
+在 120 kW 机柜与 8 卡主机中，廉价宿主机件握有一票否决权：Meta RSC 的 40 台柠檬节点根因中，宿主机 `DIMM` 占 20.5% 仅次于 GPU（28.2%），`PSU` 占 5.1% [[6]](https://arxiv.org/abs/2410.21680)；Fire-Flyer 2 半年硬件事件中主内存同样占 18.5% [[10]](https://arxiv.org/abs/2408.14158)。Imbue 遇到过未报故障但一访问就锁死整机 CPU 的 NVMe 盘（后由 Dell 通过固件升级修复）[[15]](https://imbue.com/research/70b-infrastructure/)；OLCF Frontier 针对引发供电故障的特定部件开展靶向更换后，HACC 研究阶段供电故障下降了 75% [[8]](https://www.osti.gov/biblio/2429796)；液冷托盘尾部的盲插水嘴若未推到位半开或密封微渗，也会在数秒内诱发托盘热节流或母排短路（见 [FAC-07](./07-liquid-cooling.md)）。
 
 ---
 
@@ -137,7 +137,7 @@ Llama 3 意外中断第二位是 `GPU HBM3 Memory`（72 次，17.2%），第六�
 
 $$M(N) = \frac{24{,}000}{N_{\text{node}} \cdot r_f} = \frac{24{,}000 \cdot g}{N \cdot r_f} \quad (\text{小时}), \qquad R(t; N) = \exp\left(-\frac{t}{M(N)}\right)$$
 
-这正是 Meta RSC 论文（`arXiv:2410.21680` 第 III-B 节）外推万卡与十万卡 MTTF 的公式 [[2]](https://arxiv.org/abs/2410.21680)。将 RSC-2 轻载集群（$`r_f = 2.34`$）、Llama 3 意外中断折算口径（$`r_f = 3.79`$）、RSC-1 重载集群（$`r_f = 6.50`$）与 RSC-1 月度波峰（$`r_f = 17.50`$）代入不同规模，复算结果如下（见 `calc/18.py` 第 3A 节）：
+这正是 Meta RSC 论文（`arXiv:2410.21680` 第 III-B 节）外推万卡与十万卡 MTTF 的公式 [[6]](https://arxiv.org/abs/2410.21680)。将 RSC-2 轻载集群（$`r_f = 2.34`$）、Llama 3 意外中断折算口径（$`r_f = 3.79`$）、RSC-1 重载集群（$`r_f = 6.50`$）与 RSC-1 月度波峰（$`r_f = 17.50`$）代入不同规模，复算结果如下（见 `calc/18.py` 第 3A 节）：
 
 ![串联规模越过万卡后作业级 MTBF 压入小时级](assets/18-gpu-fleet-hardware-failures/fig-04.svg)
 
@@ -152,11 +152,11 @@ $$M(N) = \frac{24{,}000}{N_{\text{node}} \cdot r_f} = \frac{24{,}000 \cdot g}{N 
 | 65,536 卡 | 8,192 | 1.25 h（0.0%） | 0.77 h（0.0%） | 0.45 h（0.0%） | 0.17 h |
 | 131,072 卡 | 16,384 | 0.63 h（0.0%） | 0.39 h（0.0%） | 0.23 h（0.0%） | 0.08 h |
 
-规模分水岭一目了然。需先说明：论文图 7 报告 1,024 卡作业的实测 MTTF 为 7.9 h，原文注明训练失败综合来自用户程序、系统软件与硬件故障，未单独剔除软硬件交叉因素 [[2]](https://arxiv.org/abs/2410.21680)。按理论串联口径，256 卡及以下作业 MTBF 达 115.38–1,282.05 h，24 小时完跑率超八成；跨过 4,096 卡（512 节点）后跌破 24 小时红线（20.03 h 至 7.21 h）。到了 16,384 卡，RSC-2 轻载口径每 5.01 h 撞上一次硬件故障（24 小时完跑率仅 0.8%），RSC-1 重载口径仅 1.80 h。外推至 131,072 卡十万卡规模，作业 MTBF 压缩到 0.63 h、0.39 h 乃至 0.23 h（波峰期仅 0.08 h 即约 5.0 分钟），分钟级异步检查点与秒级热备切机成为刚需。
+规模分水岭一目了然。需先说明：论文图 7 报告 1,024 卡作业的实测 MTTF 为 7.9 h，原文注明训练失败综合来自用户程序、系统软件与硬件故障，未单独剔除软硬件交叉因素 [[6]](https://arxiv.org/abs/2410.21680)。按理论串联口径，256 卡及以下作业 MTBF 达 115.38–1,282.05 h，24 小时完跑率超八成；跨过 4,096 卡（512 节点）后跌破 24 小时红线（20.03 h 至 7.21 h）。到了 16,384 卡，RSC-2 轻载口径每 5.01 h 撞上一次硬件故障（24 小时完跑率仅 0.8%），RSC-1 重载口径仅 1.80 h。外推至 131,072 卡十万卡规模，作业 MTBF 压缩到 0.63 h、0.39 h 乃至 0.23 h（波峰期仅 0.08 h 即约 5.0 分钟），分钟级异步检查点与秒级热备切机成为刚需。
 
 ### 3.2 威布尔早期失效（$`\beta < 1`$）：未烤透的新卡与返修件如何放大首周风险
 
-新交付或刚走完 RMA 换件的板卡普遍服从威布尔（Weibull）早期失效分布（见 [FAC-13](./13-hardware-failure-rates.md)），累积失效概率 $`F(t) = 1 - \exp[-(t/\eta)^\beta]`$，瞬时风险率为 [[19]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm)：
+新交付或刚走完 RMA 换件的板卡普遍服从威布尔（Weibull）早期失效分布（见 [FAC-13](./13-hardware-failure-rates.md)），累积失效概率 $`F(t) = 1 - \exp[-(t/\eta)^\beta]`$，瞬时风险率为 [[17]](https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm)：
 
 $$h(t) = \frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta - 1}$$
 
@@ -169,7 +169,7 @@ $$h(t) = \frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta - 1}$$
 
 ### 3.3 柠檬节点（Lemon Nodes）两总体混合模型：1.5% 坏机吃掉四成预算
 
-成熟集群偏离均匀泊松分布的另一根源是反复杀死多机作业却能混过常规短检的柠檬节点。Meta RSC-1 与 RSC-2 筛出的柠檬节点仅占 1.2%（24 台）与 1.7%（16 台），其中 RSC-1 的 24 台坏机每天波及 13% 的作业；上线主动摘除后，512 卡以上大作业失败率从 14% 降至 4%，完跑率提升超 30% [[2]](https://arxiv.org/abs/2410.21680)。OLCF Frontier 也曾通过与健康节点交叉对调硬件（A/B Shuffling）才抓出单机测试全过、跑 MPI 却有 10% 概率崩溃的顽固节点 [[10]](https://www.osti.gov/biblio/2429796)；Imbue 同样指出每周约 3% 的待修率高度集中在少数反复报错的主机上 [[18]](https://imbue.com/research/70b-infrastructure/)。
+成熟集群偏离均匀泊松分布的另一根源是反复杀死多机作业却能混过常规短检的柠檬节点。Meta RSC-1 与 RSC-2 筛出的柠檬节点仅占 1.2%（24 台）与 1.7%（16 台），其中 RSC-1 的 24 台坏机每天波及 13% 的作业；上线主动摘除后，512 卡以上大作业失败率从 14% 降至 4%，完跑率提升超 30% [[6]](https://arxiv.org/abs/2410.21680)。OLCF Frontier 也曾通过与健康节点交叉对调硬件（A/B Shuffling）才抓出单机测试全过、跑 MPI 却有 10% 概率崩溃的顽固节点 [[8]](https://www.osti.gov/biblio/2429796)；Imbue 同样指出每周约 3% 的待修率高度集中在少数反复报错的主机上 [[15]](https://imbue.com/research/70b-infrastructure/)。
 
 用两总体混合模型定量刻画。设全群 $`N_{\text{node}}`$ 台节点中，占比 $`1 - p_{\text{lemon}}`$ 的健康主体故障率为 $`r_0`$，占比 $`p_{\text{lemon}}`$ 的柠檬亚群故障率为 $`\kappa r_0`$（$`\kappa \ge 1`$），则未隔离时的混合有效故障率 $`r_{\text{eff}}`$ 与柠檬节点占总中断的份额 $`S_{\text{lemon}}`$ 为：
 
@@ -191,7 +191,7 @@ $$r_{\text{eff}} = r_0 \bigl[1 + p_{\text{lemon}}(\kappa - 1)\bigr], \qquad S_{\
 
 ## 第 4 章 · GPU 备机池与拓扑约束容量算术：搁浅备机与超节点解耦
 
-摘除坏机后，同步训练需要立即补入等量热备机以维持并行切分不变。[FAC-15](./15-repair-rma-spares.md) 已用帕尔姆定理（$`\mathrm{M/G/\infty}`$ 稳态分布）给出通用单池备件公式：故障独立以速率 $`\lambda`$ 到达、平均离池周转期为 $`T_{\text{repair}}`$ 时，在修机器数严格服从均值 $`\lambda T_{\text{repair}}`$ 的泊松分布，与维修时间分布形状无关 [[20]](https://www.columbia.edu/~ww2040/physics.pdf)。但把单池公式搬进万卡 GPU 机房会撞上物理拓扑硬墙，因为光纤轨段与铜背板不允许跨域借机。
+摘除坏机后，同步训练需要立即补入等量热备机以维持并行切分不变。[FAC-15](./15-repair-rma-spares.md) 已用帕尔姆定理（$`\mathrm{M/G/\infty}`$ 稳态分布）给出通用单池备件公式：故障独立以速率 $`\lambda`$ 到达、平均离池周转期为 $`T_{\text{repair}}`$ 时，在修机器数严格服从均值 $`\lambda T_{\text{repair}}`$ 的泊松分布，与维修时间分布形状无关 [[18]](https://www.columbia.edu/~ww2040/physics.pdf)。但把单池公式搬进万卡 GPU 机房会撞上物理拓扑硬墙，因为光纤轨段与铜背板不允许跨域借机。
 
 ### 4.1 基准线：无拓扑约束全局热备池与维修周转期 $`T_{\text{repair}}`$
 
@@ -201,7 +201,7 @@ $$r_{\text{eff}} = r_0 \bigl[1 + p_{\text{lemon}}(\kappa - 1)\bigr], \qquad S_{\
 
 ### 4.2 轨优化叶脊段与 SuperPOD 单元：分域搁浅备机算术
 
-主流万卡训练网普遍采用分域轨优化物理连线。Alibaba HPN 每个 Tier-1 段含 128 台活跃 8 卡主机（1,024 卡），并在同段接入交换机预留 8 台备份主机端口（`8/128 = 6.25%`）[[6]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。NVIDIA DGX H100 SuperPOD 以 32 台节点（256 卡）组成 1 个轨对齐可扩展单元（SU），16,384 卡对应 64 个 SU [[16]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html)；Llama 3 则以 3,072 卡无阻塞 Pod 拼装，跨 Pod 为 1:7 超额订阅 [[1]](https://arxiv.org/abs/2407.21783)。
+主流万卡训练网普遍采用分域轨优化物理连线。Alibaba HPN 每个 Tier-1 段含 128 台活跃 8 卡主机（1,024 卡），并在同段接入交换机预留 8 台备份主机端口（`8/128 = 6.25%`）[[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。NVIDIA DGX H100 SuperPOD 以 32 台节点（256 卡）组成 1 个轨对齐可扩展单元（SU），16,384 卡对应 64 个 SU [[19]](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html)；Llama 3 则以 3,072 卡无阻塞 Pod 拼装，跨 Pod 为 1:7 超额订阅 [[1]](https://arxiv.org/abs/2407.21783)。
 
 当满配大作业要求全部 $`K`$ 个拓扑域同时凑齐额定活跃节点以避免跨段阻塞时，第 3 号段里的空闲备机无法在物理端口上替代第 11 号段坏掉的第 4 台机器，沦为搁浅备机（Stranded Spares）。设每域预置 $`s`$ 台本地备机，总备机 $`S_{\text{topo}} = K \cdot s`$，单域在修均值 $`\lambda_{\text{dom}} = \lambda_{\text{global}} / K`$，则全集群 $`K`$ 个域联合满配概率与期望闲置搁浅备机数分别为：
 
@@ -218,7 +218,7 @@ $$P_{\text{joint}}(s; K) = \left[\sum_{i=0}^{s} \frac{e^{-\lambda_{\text{dom}}} 
 | 14 天 | 67.09 台 | 87 台（4.25%） | 12 台/段 = 192 台（9.38%，2.21×） | 6 台/SU = 384 台（18.75%，4.41×） |
 | 30 天 | 143.77 台 | 172 台（8.40%） | 20 台/段 = 320 台（15.62%，1.86×） | 9 台/SU = 576 台（28.12%，3.35×） |
 
-核对周转 7 天那一行：纯由 16 段联合泊松公式算出的备机恰好为每段 8 台（`8/128 = 6.25%`，共 128 台，全局池的 2.67 倍），与 Alibaba HPN 硬件实配的 `128 活跃 + 8 备份` 分毫不差 [[6]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。若切成 64 个严格隔离 SU 则涨至 15.62%；RSC-1 高压故障率下更达 21.88%，印证了 Imbue 预留 10%–20% 热备机的实战比例 [[18]](https://imbue.com/research/70b-infrastructure/)。
+核对周转 7 天那一行：纯由 16 段联合泊松公式算出的备机恰好为每段 8 台（`8/128 = 6.25%`，共 128 台，全局池的 2.67 倍），与 Alibaba HPN 硬件实配的 `128 活跃 + 8 备份` 分毫不差 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。若切成 64 个严格隔离 SU 则涨至 15.62%；RSC-1 高压故障率下更达 21.88%，印证了 Imbue 预留 10%–20% 热备机的实战比例 [[15]](https://imbue.com/research/70b-infrastructure/)。
 
 若规划时误把全局池算出的 48 台备机平分进 16 个段（每段 $`s = 3`$ 台、单段均值 $`\lambda_{\text{seg}} = 2.10`$ 台），扫描 $`s = 1 \dots 8`$ 台/段可见严重的搁浅效应（见 `calc/18.py` 第 4B 节）：
 
@@ -233,7 +233,7 @@ $$P_{\text{joint}}(s; K) = \left[\sum_{i=0}^{s} \frac{e^{-\lambda_{\text{dom}}} 
 ![GB200 铜背板超节点靠双层换件把备机压回 3.44%](assets/18-gpu-fleet-hardware-failures/fig-08.svg)
 
 1. **反面模式（整柜直接等 14 天或 7 天周转）**：若无现场备用托盘，坏单盘迫使 72 卡整柜下线等 14 天板卡 RMA，平均在修高达 67.22 柜（4,840 张卡），99% 不缺柜需额外配 87 台整柜热备（6,264 张卡，占 38.16%）；即便缩至 7 天周转，平均在修仍达 33.61 柜（2,420 张卡），需 48 台整柜热备（3,456 张卡，占 21.05%）。
-2. **推荐架构（盲插滑轨 4 小时快换托盘 + 托盘级 14 天 RMA 双层解耦）**：利用 OCP 贡献版盲插滑轨与浮动液冷快插接头 [[17]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)，将恢复拆成两级独立泊松池：
+2. **推荐架构（盲插滑轨 4 小时快换托盘 + 托盘级 14 天 RMA 双层解耦）**：利用 OCP 贡献版盲插滑轨与浮动液冷快插接头 [[16]](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)，将恢复拆成两级独立泊松池：
    - **第一层（整柜热备池，承接 4 小时换盘窗口）**：驻场工程师用预烤合格的 4 卡备用托盘在 4 h 内完成盲插更换与单柜自检，228 柜同时在修均值压低至 0.80 柜，99% 不缺柜仅需 3 台整柜热备（216 张卡，1.32%）；
    - **第二层（现场散装托盘池，承接 14 天返厂 RMA）**：拔下的坏托盘单独发厂走 14 天 RMA，全群 4,104 个托盘在途均值 67.22 盘（每盘仅占 4 卡），99% 不断粮仅需备 87 个 4 卡计算托盘（348 张卡，2.12%）。
 
@@ -245,15 +245,15 @@ $$P_{\text{joint}}(s; K) = \left[\sum_{i=0}^{s} \frac{e^{-\lambda_{\text{dom}}} 
 
 ### 5.1 【公开事故】橡树岭 Titan 超算 18,688 张 GPU 贴片电阻硫化银腐蚀与热梯度分化（2016–2018）
 
-原始材料来自橡树岭国家实验室（OLCF）发表于 SC20 的 7 年生存分析报告 `OSTI 1771896`，具体单日排障时刻表与商务索赔细节未公开，本文不作推测 [[7]](https://www.osti.gov/biblio/1771896)。Titan 超算共部署 18,688 台单卡节点（18,688 张 K20X GPU），分装于 200 台机柜（每柜下中上 3 层 Cage），自 2013 年初服役至 2019 年退役跨度近 7 年。2014 年前完成两轮 GPU 子卡至主板 PCIe 连接器机械装配返工后，`2015-Q4` 之前全机系统级 GPU MTBF 总体稳定高于 33 h。然而自 `2015-Q2` 起全机 MTBF 持续下滑，`2015-Q4` 已跌至 7.7 h，2016 年下半年故障进一步激增。根因追溯到第二轮返工换入的该批次 GPU 电路板上一颗电阻发生硫化银（$`\mathrm{Ag_2S}`$）空气腐蚀，累积至临界腐蚀量后集中引发双比特错误（DBE）与掉出总线（OTB）：`2016-Q4` 单季故障冲上 813 次峰值，全机 GPU MTBF 跌至 2.7 h，坏机摘除还在 3D Torus 环网里留下通信空洞。
+原始材料来自橡树岭国家实验室（OLCF）发表于 SC20 的 7 年生存分析报告 `OSTI 1771896`，具体单日排障时刻表与商务索赔细节未公开，本文不作推测 [[20]](https://www.osti.gov/biblio/1771896)。Titan 超算共部署 18,688 台单卡节点（18,688 张 K20X GPU），分装于 200 台机柜（每柜下中上 3 层 Cage），自 2013 年初服役至 2019 年退役跨度近 7 年。2014 年前完成两轮 GPU 子卡至主板 PCIe 连接器机械装配返工后，`2015-Q4` 之前全机系统级 GPU MTBF 总体稳定高于 33 h。然而自 `2015-Q2` 起全机 MTBF 持续下滑，`2015-Q4` 已跌至 7.7 h，2016 年下半年故障进一步激增。根因追溯到第二轮返工换入的该批次 GPU 电路板上一颗电阻发生硫化银（$`\mathrm{Ag_2S}`$）空气腐蚀，累积至临界腐蚀量后集中引发双比特错误（DBE）与掉出总线（OTB）：`2016-Q4` 单季故障冲上 813 次峰值，全机 GPU MTBF 跌至 2.7 h，坏机摘除还在 3D Torus 环网里留下通信空洞。
 
 ![Titan 贴片电阻硫化银腐蚀迫使更换 58.9% GPU](assets/18-gpu-fleet-hardware-failures/fig-09.svg)
 
-OLCF 展开逾一年的滚动换卡，累计更换约 11,000 张老批次 GPU（占总量 58.9%）。受控队列对照呈现两项关键结论：第一，老批次累计触发 5,320 次 DBE/OTB，新批次仅 127 次；至 `2018-Q4`，在场老批次群体 MTBF 为 7.9 h，新批次达 96 h，相差 12.2 倍。第二，Titan 机柜采用垂直下送风，每往上一层 Cage 进风升温约 4 ℃，顶层高温明显加速了老批次电阻的硫化腐蚀失效率，而更换后的新批次 GPU 对这 8 ℃ 温差无明显敏感 [[7]](https://www.osti.gov/biblio/1771896)。
+OLCF 展开逾一年的滚动换卡，累计更换约 11,000 张老批次 GPU（占总量 58.9%）。受控队列对照呈现两项关键结论：第一，老批次累计触发 5,320 次 DBE/OTB，新批次仅 127 次；至 `2018-Q4`，在场老批次群体 MTBF 为 7.9 h，新批次达 96 h，相差 12.2 倍。第二，Titan 机柜采用垂直下送风，每往上一层 Cage 进风升温约 4 ℃，顶层高温明显加速了老批次电阻的硫化腐蚀失效率，而更换后的新批次 GPU 对这 8 ℃ 温差无明显敏感 [[20]](https://www.osti.gov/biblio/1771896)。
 
 ### 5.2 【公开事故】Imbue 4,088 卡 H100 集群开荒期批量停机、PCIe 降宽与热回流闪断（2024 年披露）
 
-原始材料来自 Imbue 公开披露的 70B 基础设施报告，合作与硬件供应方具名为 Voltage Park、Dell、H5 与 NVIDIA，具体交付月份未公开，本文不作推测 [[18]](https://imbue.com/research/70b-infrastructure/)。该集群含 4,088 张 H100（511 台 Dell 8 卡主机）、320 台 IB 交换机与 10,000 条链路，点亮交付期连遇三波冲击。首次裸机 PXE 加电时，约 10%（约 51 台）主机因物理硬件与接线问题无法启动，涵盖网线未接或接错、iDRAC 故障、坏 PSU、坏 NVMe 盘、内部缺线及网卡或 GPU 未识别。部分内部线缆报 `limited width: x4 < x16`，更新 PCIe 交换总线固件后全集群约 1/4（约 128 台）主机仍需重插内部 PCIe 线缆。网络机柜内交换机之间留有空隙引发热风回流，未跑流量即几乎全部交换机端口报高温（部分超 70 ℃）、触发约 10,000 条高温告警；承载实际流量后又暴露出约 1,800 条高误码与闪断告警，当约 10% 织网异常时自适应路由难以稳定绕障。团队在数据中心合作方协助下处置回流热风、重插线束，随后设计发起使大多数端口超理论容量 97% 的全网 IB 压测以筛除故障端口与线缆，并建立黄金节点池与 10%–20%（约 51–102 台）热备冗余后方转入稳态训练 [[18]](https://imbue.com/research/70b-infrastructure/)。
+原始材料来自 Imbue 公开披露的 70B 基础设施报告，合作与硬件供应方具名为 Voltage Park、Dell、H5 与 NVIDIA，具体交付月份未公开，本文不作推测 [[15]](https://imbue.com/research/70b-infrastructure/)。该集群含 4,088 张 H100（511 台 Dell 8 卡主机）、320 台 IB 交换机与 10,000 条链路，点亮交付期连遇三波冲击。首次裸机 PXE 加电时，约 10%（约 51 台）主机因物理硬件与接线问题无法启动，涵盖网线未接或接错、iDRAC 故障、坏 PSU、坏 NVMe 盘、内部缺线及网卡或 GPU 未识别。部分内部线缆报 `limited width: x4 < x16`，更新 PCIe 交换总线固件后全集群约 1/4（约 128 台）主机仍需重插内部 PCIe 线缆。网络机柜内交换机之间留有空隙引发热风回流，未跑流量即几乎全部交换机端口报高温（部分超 70 ℃）、触发约 10,000 条高温告警；承载实际流量后又暴露出约 1,800 条高误码与闪断告警，当约 10% 织网异常时自适应路由难以稳定绕障。团队在数据中心合作方协助下处置回流热风、重插线束，随后设计发起使大多数端口超理论容量 97% 的全网 IB 压测以筛除故障端口与线缆，并建立黄金节点池与 10%–20%（约 51–102 台）热备冗余后方转入稳态训练 [[15]](https://imbue.com/research/70b-infrastructure/)。
 
 ### 5.3 【示意】按全局池配置 48 台分域备机导致的万卡作业搁浅断粮
 
@@ -261,7 +261,7 @@ OLCF 展开逾一年的滚动换卡，累计更换约 11,000 张老批次 GPU（
 
 ### 5.4 【示意】未烤机返修卡混入与单 Bank 8 行重映射耗尽引发的连环回滚
 
-以下为对齐第 2.2 节与第 3.2 节的可复算示意算例。某 8,192 卡集群夜间抢修后，将 4 台刚换完 GPU 未跑 24 h 烤机的返修机直接并池，并把一台总重映射行数仅 `Uncorrectable = 8`（恰好集中于同一 HBM Bank）的 `Xid 63` 节点重启放回。大作业拉起后 2.5 h，未烤机节点因插座边缘虚接报 `Xid 79` 掉卡（$`\beta = 0.55`$ 首日风险放大 14.22 倍）；重拉后第 5.8 h，前述 `Xid 63` 节点在该 HBM Bank 撞上第 9 次不可纠正错，因单 Bank 8 条备用行早已耗尽而报 `Row Remapping Failure` 硬锁死 [[13]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html) [[14]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)。此后团队在 Epilog 强拦 `DCGM_FI_DEV_ROW_REMAP_FAILURE == 1` 与单 Bank 低余量，并对所有换件节点执行 24 h 隔离烤机。
+以下为对齐第 2.2 节与第 3.2 节的可复算示意算例。某 8,192 卡集群夜间抢修后，将 4 台刚换完 GPU 未跑 24 h 烤机的返修机直接并池，并把一台总重映射行数仅 `Uncorrectable = 8`（恰好集中于同一 HBM Bank）的 `Xid 63` 节点重启放回。大作业拉起后 2.5 h，未烤机节点因插座边缘虚接报 `Xid 79` 掉卡（$`\beta = 0.55`$ 首日风险放大 14.22 倍）；重拉后第 5.8 h，前述 `Xid 63` 节点在该 HBM Bank 撞上第 9 次不可纠正错，因单 Bank 8 条备用行早已耗尽而报 `Row Remapping Failure` 硬锁死 [[11]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html) [[13]](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)。此后团队在 Epilog 强拦 `DCGM_FI_DEV_ROW_REMAP_FAILURE == 1` 与单 Bank 低余量，并对所有换件节点执行 24 h 隔离烤机。
 
 ---
 
@@ -300,43 +300,43 @@ OLCF 展开逾一年的滚动换卡，累计更换约 11,000 张老批次 GPU（
 
 [1] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri et al. (Meta Llama Team). *The Llama 3 Herd of Models* (2024) [https://arxiv.org/abs/2407.21783](https://arxiv.org/abs/2407.21783)
 
-[2] Apostolos Kokolis, Michael Kuchnik, John Hoffman et al. (Meta). *Revisiting Reliability in Large-Scale Machine Learning Research Clusters* (2024) [https://arxiv.org/abs/2410.21680](https://arxiv.org/abs/2410.21680)
+[2] Woong Shin, Vladyslav Oles, Ahmad Maroof Karimi et al. (ORNL). *Revealing Power, Energy and Thermal Dynamics of a 200PF Pre-Exascale Supercomputer* (SC21, 2021) [https://www.osti.gov/biblio/1833956](https://www.osti.gov/biblio/1833956)
 
 [3] Qinghao Hu, Zhisheng Ye, Zerui Wang et al. *Characterization of Large Language Model Development in the Datacenter* (USENIX NSDI 2024) [https://www.usenix.org/conference/nsdi24/presentation/hu](https://www.usenix.org/conference/nsdi24/presentation/hu)
 
-[4] Ziheng Jiang, Haibin Lin, Yinmin Zhong et al. *MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs* (USENIX NSDI 2024) [https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)
+[4] Kun Qian, Yongqing Xi, Jiamin Cao et al. (Alibaba Cloud). *Alibaba HPN: A Data Center Network for Large Language Model Training* (ACM SIGCOMM 2024) [https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)
 
-[5] Wei An, Xiao Bi, Guanting Chen et al. (DeepSeek-AI). *Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning* (SC24, 2024) [https://arxiv.org/abs/2408.14158](https://arxiv.org/abs/2408.14158)
+[5] Danyang Zhuo, Monia Ghobadi, Ratul Mahajan et al. (UW & Microsoft). *Understanding and Mitigating Packet Corruption in Data Center Networks* (ACM SIGCOMM 2017) [https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)
 
-[6] Kun Qian, Yongqing Xi, Jiamin Cao et al. (Alibaba Cloud). *Alibaba HPN: A Data Center Network for Large Language Model Training* (ACM SIGCOMM 2024) [https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)
+[6] Apostolos Kokolis, Michael Kuchnik, John Hoffman et al. (Meta). *Revisiting Reliability in Large-Scale Machine Learning Research Clusters* (2024) [https://arxiv.org/abs/2410.21680](https://arxiv.org/abs/2410.21680)
 
-[7] George Ostrouchov, Don Maxwell, Rizwan A. Ashraf et al. (ORNL). *GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability* (SC20, 2020) [https://www.osti.gov/biblio/1771896](https://www.osti.gov/biblio/1771896)
+[7] Oak Ridge Leadership Computing Facility. *High-Performance Computing Facility 2024 Operational Assessment* (ORNL/SPR-2025/3841, 2025) [https://www.osti.gov/biblio/2575298](https://www.osti.gov/biblio/2575298)
 
-[8] Woong Shin, Vladyslav Oles, Ahmad Maroof Karimi et al. (ORNL). *Revealing Power, Energy and Thermal Dynamics of a 200PF Pre-Exascale Supercomputer* (SC21, 2021) [https://www.osti.gov/biblio/1833956](https://www.osti.gov/biblio/1833956)
+[8] Nick Hagerty, Andy Warner, and Jordan Webb (ORNL & HPE). *Multi-stage Approach for Identifying Defective Hardware in Frontier* (CUG 2024) [https://www.osti.gov/biblio/2429796](https://www.osti.gov/biblio/2429796)
 
-[9] Vladyslav Oles, Anna Schmedding, George Ostrouchov et al. (ORNL & William and Mary). *Understanding GPU Memory Corruption at Extreme Scale: The Summit Case Study* (ACM ICS 2024) [https://www.osti.gov/biblio/2378092](https://www.osti.gov/biblio/2378092)
+[9] Ziheng Jiang, Haibin Lin, Yinmin Zhong et al. *MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs* (USENIX NSDI 2024) [https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)
 
-[10] Nick Hagerty, Andy Warner, and Jordan Webb (ORNL & HPE). *Multi-stage Approach for Identifying Defective Hardware in Frontier* (CUG 2024) [https://www.osti.gov/biblio/2429796](https://www.osti.gov/biblio/2429796)
+[10] Wei An, Xiao Bi, Guanting Chen et al. (DeepSeek-AI). *Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning* (SC24, 2024) [https://arxiv.org/abs/2408.14158](https://arxiv.org/abs/2408.14158)
 
-[11] Oak Ridge Leadership Computing Facility. *High-Performance Computing Facility 2024 Operational Assessment* (ORNL/SPR-2025/3841, 2025) [https://www.osti.gov/biblio/2575298](https://www.osti.gov/biblio/2575298)
+[11] NVIDIA Corporation. *NVIDIA GPU Memory Error Management: Row Remapping* (2026) [https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html)
 
 [12] NVIDIA Corporation. *XID Errors: Analyzing Xid Errors with the Xid Catalog* (2026) [https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html](https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html)
 
-[13] NVIDIA Corporation. *NVIDIA GPU Memory Error Management: Row Remapping* (2026) [https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/row-remapping.html)
+[13] NVIDIA Corporation. *NVIDIA GPU Memory Error Management: RMA Policy* (2026) [https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)
 
-[14] NVIDIA Corporation. *NVIDIA GPU Memory Error Management: RMA Policy* (2026) [https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html](https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/rma-policy-thresholds-for-row-remapping.html)
+[14] Vladyslav Oles, Anna Schmedding, George Ostrouchov et al. (ORNL & William and Mary). *Understanding GPU Memory Corruption at Extreme Scale: The Summit Case Study* (ACM ICS 2024) [https://www.osti.gov/biblio/2378092](https://www.osti.gov/biblio/2378092)
 
-[15] Danyang Zhuo, Monia Ghobadi, Ratul Mahajan et al. (UW & Microsoft). *Understanding and Mitigating Packet Corruption in Data Center Networks* (ACM SIGCOMM 2017) [https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)
+[15] Imbue Team. *From bare metal to a 70B model: infrastructure set-up and scripts* (2024) [https://imbue.com/research/70b-infrastructure/](https://imbue.com/research/70b-infrastructure/)
 
-[16] NVIDIA Corporation. *NVIDIA DGX SuperPOD: Data Center Design Featuring NVIDIA DGX H100 Systems — Planning a Data Center Deployment* (2025) [https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html)
+[16] Amr Elmeleegy (NVIDIA). *NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project* (2024) [https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)
 
-[17] Amr Elmeleegy (NVIDIA). *NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project* (2024) [https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/](https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/)
+[17] NIST/SEMATECH. *e-Handbook of Statistical Methods, Section 8.1.6.2: Weibull* (2012) [https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm](https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm)
 
-[18] Imbue Team. *From bare metal to a 70B model: infrastructure set-up and scripts* (2024) [https://imbue.com/research/70b-infrastructure/](https://imbue.com/research/70b-infrastructure/)
+[18] Stephen G. Eick, William A. Massey, and Ward Whitt (AT&T Bell Laboratories). *The Physics of the M_t/G/∞ Queue* (Operations Research, 41(4):731–742, 1993) [https://www.columbia.edu/~ww2040/physics.pdf](https://www.columbia.edu/~ww2040/physics.pdf)
 
-[19] NIST/SEMATECH. *e-Handbook of Statistical Methods, Section 8.1.6.2: Weibull* (2012) [https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm](https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm)
+[19] NVIDIA Corporation. *NVIDIA DGX SuperPOD: Data Center Design Featuring NVIDIA DGX H100 Systems — Planning a Data Center Deployment* (2025) [https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/planning.html)
 
-[20] Stephen G. Eick, William A. Massey, and Ward Whitt (AT&T Bell Laboratories). *The Physics of the M_t/G/∞ Queue* (Operations Research, 41(4):731–742, 1993) [https://www.columbia.edu/~ww2040/physics.pdf](https://www.columbia.edu/~ww2040/physics.pdf)
+[20] George Ostrouchov, Don Maxwell, Rizwan A. Ashraf et al. (ORNL). *GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability* (SC20, 2020) [https://www.osti.gov/biblio/1771896](https://www.osti.gov/biblio/1771896)
 
 ---
 

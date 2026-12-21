@@ -7,10 +7,10 @@
 ## 核心结论
 
 - **人为失误的三组数字口径不同**：Uptime 年报估计，人为失误直接或间接参与了三分之二到五分之四的重大停机，这是「参与」口径 [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。同一份年报的韧性调查里，40% 的受访组织说近三年遇到过人为失误造成的重大停机；在这些组织里，选「员工未遵循规程」的占 58%，比 2024 年高 10 个百分点，选「规程或流程本身有误」的占 45% [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)；两项合计覆盖 85% [[2]](https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025)。
-- **单路检修窗口的停机有三条来路**：Uptime Tier 标准写明，冗余组件或一条配电路径停下检修时，剩余路径一旦故障，关键环境面临更高的中断风险 [[5]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。沿用 [FAC-04](./04-tier-availability-math.md) 的示意参数，8 h 窗口里在役路随机故障的概率是 0.090%；在役路距上次全面核查已过 30 天时，带着隐性故障的概率是 0.819%，为前者的 9.1 倍；10 个关键操作步、每步 0.05% 的操作失误合计 0.50%。
-- **公开复盘里，检修多半是把隐患翻出来**：Google Compute Engine 2016 年 us-central1-f 断网，起因是 35 天前一次 UPS 测试让路由设备一侧的电源模块被静默禁用 [[6]](https://status.cloud.google.com/incident/compute/16017)。Wikimedia eqsin 2018 年有一个机柜的上半部分在 A 路恢复后仍未来电，35 小时后 B 路按计划检修，站点全黑 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。Azure West Europe 2023 年两台 PDU 断路器的整定值停留在热负载测试时的 160 A，设计值是 380 A [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。三家复盘的改进方向都指向同一件事：另一路停电之前先确认在役路真的健康。Azure 改为每次维护前预核断路器整定值，Google 用监控补上维护前人工巡检漏掉的电源模块状态，Wikimedia 在结论里写明重新放入流量之前先清告警（复盘的行动项一节为空）。
-- **双人确认的价值取决于独立性**：Uptime 的 MOP 要求每步写明预期结果并签字，建议同时记录时间，双人执行时一人读 MOP 并监护、另一人核对并操作，以电流是否真的转移判定完成 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)[[10]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)；美国能源部的人因手册指出，并肩进行的同步核验做不到真正独立 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。按本篇示意参数，同场核验只把关键步失误降到原来的 1/1.8，时间和地点分开的独立核验降到 1/6.9。
-- **LOTO 保护检修人员，冗余要另防共享控制回路**：OSHA 29 CFR 1910.147 规定了从停机准备到验证隔离的六步顺序 [[12]](https://www.law.cornell.edu/cfr/text/29/1910.147)，目的是保护检修人员不被意外送电或储能释放伤害。EPO 按设计可以越过数据中心全部冗余与容错 [[13]](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)；Cologix MIN1 2026 年 8 月 6 日两套 UPS 同时收到一条遗留远程 EPO 回路的信号，55 分钟后供电恢复 [[14]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。
+- **单路检修窗口的停机有三条来路**：Uptime Tier 标准写明，冗余组件或一条配电路径停下检修时，剩余路径一旦故障，关键环境面临更高的中断风险 [[3]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。沿用 [FAC-04](./04-tier-availability-math.md) 的示意参数，8 h 窗口里在役路随机故障的概率是 0.090%；在役路距上次全面核查已过 30 天时，带着隐性故障的概率是 0.819%，为前者的 9.1 倍；10 个关键操作步、每步 0.05% 的操作失误合计 0.50%。
+- **公开复盘里，检修多半是把隐患翻出来**：Google Compute Engine 2016 年 us-central1-f 断网，起因是 35 天前一次 UPS 测试让路由设备一侧的电源模块被静默禁用 [[4]](https://status.cloud.google.com/incident/compute/16017)。Wikimedia eqsin 2018 年有一个机柜的上半部分在 A 路恢复后仍未来电，35 小时后 B 路按计划检修，站点全黑 [[5]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。Azure West Europe 2023 年两台 PDU 断路器的整定值停留在热负载测试时的 160 A，设计值是 380 A [[6]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。三家复盘的改进方向都指向同一件事：另一路停电之前先确认在役路真的健康。Azure 改为每次维护前预核断路器整定值，Google 用监控补上维护前人工巡检漏掉的电源模块状态，Wikimedia 在结论里写明重新放入流量之前先清告警（复盘的行动项一节为空）。
+- **双人确认的价值取决于独立性**：Uptime 的 MOP 要求每步写明预期结果并签字，建议同时记录时间，双人执行时一人读 MOP 并监护、另一人核对并操作，以电流是否真的转移判定完成 [[7]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)[[8]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)；美国能源部的人因手册指出，并肩进行的同步核验做不到真正独立 [[9]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。按本篇示意参数，同场核验只把关键步失误降到原来的 1/1.8，时间和地点分开的独立核验降到 1/6.9。
+- **LOTO 保护检修人员，冗余要另防共享控制回路**：OSHA 29 CFR 1910.147 规定了从停机准备到验证隔离的六步顺序 [[10]](https://www.law.cornell.edu/cfr/text/29/1910.147)，目的是保护检修人员不被意外送电或储能释放伤害。EPO 按设计可以越过数据中心全部冗余与容错 [[11]](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)；Cologix MIN1 2026 年 8 月 6 日两套 UPS 同时收到一条遗留远程 EPO 回路的信号，55 分钟后供电恢复 [[12]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。
 
 本篇落在全书的物理故障域维度。[FAC-11](./11-physical-fault-domains.md) 讲空间上的共享：同楼、同园区、同一条光缆路由。本篇讲时间上的共享：检修窗口把两路冗余临时变成一路，同一批人、同一份规程、同一条 EPO 回路成了两路共同的故障点。电力连续性维度的单路算术接 [FAC-04](./04-tier-availability-math.md) 第 3 章；热余量维度里，冷源检修与 EOP 的时间约束接 [FAC-06](./06-chillers-heatwave.md) 与 [FAC-08](./08-thermal-ride-through.md)；硬件可靠性维度里，固件分批升级的变更纪律放在 [FAC-16](./16-firmware-bmc-fleet.md)。
 
@@ -31,7 +31,7 @@
 
 ### 1.1 「三分之二到五分之四」是参与口径
 
-Uptime 2023、2024、2025 三年的年度停机分析都有一节专门讲人为因素，措辞基本一致：Uptime 把人为失误看作促成因素，很少把它当作单一根因；按 25 年的数据估计，人为失误在三分之二到五分之四的停机中起了作用 [[3]](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)[[4]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。2025 年的版本写成「三分之二到五分之四的重大 IT 与数据中心停机含有人为失误的成分」[[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。
+Uptime 2023、2024、2025 三年的年度停机分析都有一节专门讲人为因素，措辞基本一致：Uptime 把人为失误看作促成因素，很少把它当作单一根因；按 25 年的数据估计，人为失误在三分之二到五分之四的停机中起了作用 [[13]](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)[[14]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。2025 年的版本写成「三分之二到五分之四的重大 IT 与数据中心停机含有人为失误的成分」[[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。
 
 这个区间有两点限制。第一，它是参与口径：一次停机里只要有人的因素，例如规程写漏了一步、告警被静音、整定值没复原，就算一次；同一次停机往往同时被归入供电或制冷类别，所以它和「供电占多少」这类分类比例不能相加。第二，年报自己承认定义有争议，例如工厂里的软件缺陷导致设备故障算不算人为失误。引用这个区间时，写清楚是「参与」，不写成「由人为失误造成」。
 
@@ -51,7 +51,7 @@ Uptime 2023、2024、2025 三年的年度停机分析都有一节专门讲人为
 | 预防性维护频率问题 | 12% | 14% | 16% |
 | 设计缺陷或遗漏 | 12% | 10% | 14% |
 
-数据分别取自三年年报的人为失误原因图 [[3]](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)[[4]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)[[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。读这张表要注意三处口径：
+数据分别取自三年年报的人为失误原因图 [[13]](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)[[14]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)[[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。读这张表要注意三处口径：
 
 - 2023 年问的是 major outage，2024 与 2025 年改成 significant, serious, or severe IT service outage，严重度门槛的写法变了；
 - 第二问是多选，2024 年报注明各项之和超过 100%；
@@ -67,7 +67,7 @@ $$58\% + 45\% - 85\% = 18\%$$
 
 ### 1.3 「可以预防」的比例与这些数字的边界
 
-第三组数字是「最近一次影响较大的停机，若管理和流程更好，能否避免」。2023 年报汇总 2019–2022 年的全球调查，回答「能」的比例依次为 60%（`n=187`）、75%（`n=150`）、76%（`n=187`）、78%（`n=137`）[[3]](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)；2025 年报引用 2024 年调查，比例为 80%（`n=97`）[[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。
+第三组数字是「最近一次影响较大的停机，若管理和流程更好，能否避免」。2023 年报汇总 2019–2022 年的全球调查，回答「能」的比例依次为 60%（`n=187`）、75%（`n=150`）、76%（`n=187`）、78%（`n=137`）[[13]](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)；2025 年报引用 2024 年调查，比例为 80%（`n=97`）[[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。
 
 ```text
 $ python3 calc/12.py
@@ -87,7 +87,7 @@ $ python3 calc/12.py
 
 ### 2.1 四类规程的分工
 
-Uptime Institute Journal 2015 年的文章把设施规程分成四类 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)：
+Uptime Institute Journal 2015 年的文章把设施规程分成四类 [[7]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)：
 
 - **SCP（站点配置规程）**：由设计与调试文档、图纸、表格和研究报告组成，记录站点的正常配置，是执行任何 SOP 或 MOP 的初始条件；
 - **SOP（标准操作规程）**：正常运行期间控制变更怎么做的总纲；
@@ -98,11 +98,11 @@ Schneider Electric 第 4 号白皮书的划分可以互相印证 [[15]](https://
 
 ![四类规程分工：SCP 定基线，SOP 管日常，MOP 管变更，EOP 管异常](assets/12-facility-ops-human-error/fig-03.svg)
 
-四类里最容易被忽视的是 SCP。它不描述动作，只描述「正常」长什么样：哪些开关常开、哪些常闭、每台断路器的整定值是多少。一次 MOP 做完，现场要回到 SCP 描述的状态；一次测试做完也一样。Azure West Europe 2023 年那次事故（第 5.1 节）的两台断路器，整定值停留在热负载测试时的设定，没有回到站点设计值 [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。用本章的分类说，这是调试活动结束时 SCP 没有复原，问题在出事那次检修之前就已埋下。
+四类里最容易被忽视的是 SCP。它不描述动作，只描述「正常」长什么样：哪些开关常开、哪些常闭、每台断路器的整定值是多少。一次 MOP 做完，现场要回到 SCP 描述的状态；一次测试做完也一样。Azure West Europe 2023 年那次事故（第 5.1 节）的两台断路器，整定值停留在热负载测试时的设定，没有回到站点设计值 [[6]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)。用本章的分类说，这是调试活动结束时 SCP 没有复原，问题在出事那次检修之前就已埋下。
 
 ### 2.2 一份 MOP 的骨架
 
-同一篇 Uptime 文章列出了 MOP 的核心组成 [[9]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)：基本信息（标题、说明、作者、批准人签字、日期、唯一编号、版本控制）、开工前的前提条件以及含 LOTO 验证的安全要求。操作正文须为每一步写明预期结果（例如哪个告警会响、哪盏指示灯会变），逐行留出执行人签名栏并建议记录时间。回退计划须放在核验步骤或 Go/No-Go 检查点之后，逐步写明如何回到初始状态；MOP 至少每年复审一次，基础设施变更后也要复审。Schneider 第 4 号白皮书补充了一项：每份 MOP 带一个反馈栏，记录实际执行和书面步骤之间的偏差，改进写进新版本 [[15]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8RNGL7_EN)。
+同一篇 Uptime 文章列出了 MOP 的核心组成 [[7]](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)：基本信息（标题、说明、作者、批准人签字、日期、唯一编号、版本控制）、开工前的前提条件以及含 LOTO 验证的安全要求。操作正文须为每一步写明预期结果（例如哪个告警会响、哪盏指示灯会变），逐行留出执行人签名栏并建议记录时间。回退计划须放在核验步骤或 Go/No-Go 检查点之后，逐步写明如何回到初始状态；MOP 至少每年复审一次，基础设施变更后也要复审。Schneider 第 4 号白皮书补充了一项：每份 MOP 带一个反馈栏，记录实际执行和书面步骤之间的偏差，改进写进新版本 [[15]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8RNGL7_EN)。
 
 下面是一份 UPS 转外部维护旁路的 MOP 片段。动作序列取自 ABB DPA 500 外部维护旁路柜（MBC）用户手册第 6.2 节，柜内三台断路器为 UPS 输入断路器 UIB、维护旁路断路器 MBB、维护隔离断路器 MIB，由钥匙联锁控制，手册步骤中用到钥匙 A-1 与 B-1 [[16]](https://library.e.abb.com/public/4c57ded9ad3d4297b9c4b75819b8feb6/94-1100-00002852_MBC%20user%20manual_091621.pdf)。前提条件和预期结果两栏是示意写法：
 
@@ -128,9 +128,9 @@ GO/NO-GO  第 5 步实测电流与预期偏差 > 10% 或任一告警新出现 ->
 
 ### 2.3 以电流判定完成：跟着负载走
 
-Uptime 的事故报告库（AIRs）收录了二十年间超过 5,000 起数据中心事件和差错 [[10]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)。2016 年一篇基于这个库的文章讲了两个与 MOP 有关的例子。第一个是文章演示怎样检索这个库时用的案例研究，文章注明 AIRs 报告受保密协议约束，这段案例研究是假设的（hypothetical）：UPS 厂商技术员在模块转旁路之前先分了输出断路器，负载失电；案例里提交报告的站点事后改了整套做法，每次操作要两名技术员到场，一人读 MOP 并监护，另一人核对、执行并确认，两人都在完成的步骤上签字。第二个是作者自己的经历：夜间做预防性维护时把 UPS 转到维护旁路，MOP 要求目视确认旁路断路器已合，再分 UPS 输出断路器；团队完全按书面步骤操作，负载还是掉了。事后分析发现旁路断路器内部故障，手柄在合位，触头其实没有闭合，而这台断路器一年内刚通过一次侧注入试验（primary injection testing），上面还贴着测试合格的标签。文章的结论是，团队在切换过程中没有跟着负载走，没有确认电流已经转移到旁路断路器上；如果做了这一步，就能看到问题并启动回退。
+Uptime 的事故报告库（AIRs）收录了二十年间超过 5,000 起数据中心事件和差错 [[8]](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)。2016 年一篇基于这个库的文章讲了两个与 MOP 有关的例子。第一个是文章演示怎样检索这个库时用的案例研究，文章注明 AIRs 报告受保密协议约束，这段案例研究是假设的（hypothetical）：UPS 厂商技术员在模块转旁路之前先分了输出断路器，负载失电；案例里提交报告的站点事后改了整套做法，每次操作要两名技术员到场，一人读 MOP 并监护，另一人核对、执行并确认，两人都在完成的步骤上签字。第二个是作者自己的经历：夜间做预防性维护时把 UPS 转到维护旁路，MOP 要求目视确认旁路断路器已合，再分 UPS 输出断路器；团队完全按书面步骤操作，负载还是掉了。事后分析发现旁路断路器内部故障，手柄在合位，触头其实没有闭合，而这台断路器一年内刚通过一次侧注入试验（primary injection testing），上面还贴着测试合格的标签。文章的结论是，团队在切换过程中没有跟着负载走，没有确认电流已经转移到旁路断路器上；如果做了这一步，就能看到问题并启动回退。
 
-双人规则管的是动作有没有做对，跟着负载走管的是动作有没有生效。美国能源部《人因绩效改进手册》第 2 卷把这些动作拆成可训练的工具 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)：STAR 自检（停、想、做、复核）；三方沟通，即下令、复诵、确认；位置保持，例如把当前步骤号圈起来表示进行中，完成后在圈上划一道斜线，防止漏步和重复。
+双人规则管的是动作有没有做对，跟着负载走管的是动作有没有生效。美国能源部《人因绩效改进手册》第 2 卷把这些动作拆成可训练的工具 [[9]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)：STAR 自检（停、想、做、复核）；三方沟通，即下令、复诵、确认；位置保持，例如把当前步骤号圈起来表示进行中，完成后在圈上划一道斜线，防止漏步和重复。
 
 ![双人执行的关键一步：读票、复诵、操作，再看电流是否真的转过去](assets/12-facility-ops-human-error/fig-04.svg)
 
@@ -158,10 +158,10 @@ $$P_{\text{win}} \approx q_{\text{latent}} + p_{\text{rand}} + p_{\text{op}}$$
 
 隐性故障指已经发生、但没有告警或告警没人处理的故障。双路供电时它不影响负载，所以可以一直潜伏；停下另一路的那一刻，它才变成停机。公开资料里有四类：
 
-- 设备自己把一侧电源静默关掉。Google 2016 年复盘写道，一次 UPS 测试中断了一路供电，路由设备随即静默禁用了这一侧的电源模块，这是此前没见过的行为，监控也没有通知网络工程师 [[6]](https://status.cloud.google.com/incident/compute/16017)；
-- 整定值没有复原。Azure 2023 年两台 PDU 断路器停在热负载测试的 160 A [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)；
-- 告警还挂着就恢复了业务。Wikimedia 2018 年 A 路检修后把站点放回服务时，还有多条告警未清除，机柜 0603 上半部分（包括全部网络设备）并未来电 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；
-- 备用电源早已不能用。一篇 IEEE 电气司法鉴定论文记录了一个小型机房：市电中断时，柴发已因燃油系统失去引油（loss of prime）停用了 14 天，告警面板据信被静音过 [[20]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)。
+- 设备自己把一侧电源静默关掉。Google 2016 年复盘写道，一次 UPS 测试中断了一路供电，路由设备随即静默禁用了这一侧的电源模块，这是此前没见过的行为，监控也没有通知网络工程师 [[4]](https://status.cloud.google.com/incident/compute/16017)；
+- 整定值没有复原。Azure 2023 年两台 PDU 断路器停在热负载测试的 160 A [[6]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)；
+- 告警还挂着就恢复了业务。Wikimedia 2018 年 A 路检修后把站点放回服务时，还有多条告警未清除，机柜 0603 上半部分（包括全部网络设备）并未来电 [[5]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；
+- 备用电源早已不能用。一篇 IEEE 电气司法鉴定论文记录了一个小型机房：市电中断时，柴发已因燃油系统失去引油（loss of prime）停用了 14 天，告警面板据信被静音过 [[18]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)。
 
 设每条路径每年发生 $`\lambda_s`$ 次隐性故障，上次全面核查距开窗已过 $`\tau`$，则开窗时隐患已在的概率为：
 
@@ -191,11 +191,11 @@ $$q(\tau) = 1 - e^{-\lambda_s \tau}$$
 
 $`\lambda_s`$ 的取值没有公开统计，换一个值，交叉点按比例移动：$`\lambda_s`$ 取 0.2 次/年，交叉点缩到 39.4 h，约 1.6 天。结论的方向不依赖具体数值：把窗口从 8 h 缩到 4 h，只能让 0.090% 减半；把全面核查挪到开窗前 24 h 内，被核查覆盖的那部分隐患从 0.819% 降到 0.027%。
 
-窗前核查有覆盖率问题。Google 那次，变更前后都做了沿线巡检，依然没有发现被禁用的电源模块 [[6]](https://status.cloud.google.com/incident/compute/16017)；断路器整定值也不会显示在面板指示灯上。设窗前核查能看到 80% 的隐患类型，其余 20% 仍停留在 30 天前的状态，隐患项为：
+窗前核查有覆盖率问题。Google 那次，变更前后都做了沿线巡检，依然没有发现被禁用的电源模块 [[4]](https://status.cloud.google.com/incident/compute/16017)；断路器整定值也不会显示在面板指示灯上。设窗前核查能看到 80% 的隐患类型，其余 20% 仍停留在 30 天前的状态，隐患项为：
 
 $$q = 0.2 \times q(30\text{ d}) + 0.8 \times q(1\text{ d}) \approx 0.186\%$$
 
-覆盖率靠核查清单里读的是什么。巡检时看指示灯，只能发现会亮灯的隐患；从设备管理接口读每个电源模块的状态，从保护装置读实际整定值并与 SCP 整定表比对，确认 BMS 和 DCIM 上没有未清告警，才能把那 20% 往下压。Wikimedia 的复盘结论之一，就是重新放入流量之前先做一次监控健康检查，所有告警清除或能给出合理解释 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；这条同样适用于开窗之前。
+覆盖率靠核查清单里读的是什么。巡检时看指示灯，只能发现会亮灯的隐患；从设备管理接口读每个电源模块的状态，从保护装置读实际整定值并与 SCP 整定表比对，确认 BMS 和 DCIM 上没有未清告警，才能把那 20% 往下压。Wikimedia 的复盘结论之一，就是重新放入流量之前先做一次监控健康检查，所有告警清除或能给出合理解释 [[5]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)；这条同样适用于开窗之前。
 
 ### 3.3 三项合在一起：四个场景
 
@@ -228,7 +228,7 @@ $$P_{\text{MOP}} = 1 - (1 - p)^m$$
 
 按每步 0.05%（示意），10 步 0.50%，20 步 1.00%，40 步 1.98%。步骤越多，越需要第二个人。
 
-DOE 手册区分了几种第二人核验 [[11]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。同行检查（peer-checking）是两人同时同地，在动作之前防止执行人出错。同步核验（concurrent verification）也是两人同时同地，在动作前、中、后分别确认部件状态，手册明说由于两人并肩工作，做不到真正的独立。独立核验（independent verification）由另一个人在时间和距离上与执行动作分开，不依赖执行人的口头确认，自己去查部件状态，手册认为它发现差错的概率高于前两者。距离上分开的标准是，两人彼此听不到、看不到。
+DOE 手册区分了几种第二人核验 [[9]](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)。同行检查（peer-checking）是两人同时同地，在动作之前防止执行人出错。同步核验（concurrent verification）也是两人同时同地，在动作前、中、后分别确认部件状态，手册明说由于两人并肩工作，做不到真正的独立。独立核验（independent verification）由另一个人在时间和距离上与执行动作分开，不依赖执行人的口头确认，自己去查部件状态，手册认为它发现差错的概率高于前两者。距离上分开的标准是，两人彼此听不到、看不到。
 
 两个人的漏看为什么会相关？他们看同一块表、读同一份写错的步骤、共享同一个「刚才应当做对了」的预期。用 [FAC-04](./04-tier-availability-math.md) 第 4.1 节 $`\beta`$ 因子的形式描述这种依赖：核验人有比例 $`\beta`$ 的漏看与执行人同源，其余部分独立，独立漏看概率为 $`p_2`$，则：
 
@@ -251,7 +251,7 @@ $$P(\text{漏看} \mid \text{出错}) = \beta + (1 - \beta)\, p_2$$
 
 ### 4.2 夜间窗口与人手
 
-设施检修常放在凌晨业务低谷，这样即使掉电，影响的请求也少。代价是人的可靠性在这个时段最低。HEART 人因可靠性方法的 2016 年整合研究给出了几组诱错条件的乘子 [[18]](https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf)：
+设施检修常放在凌晨业务低谷，这样即使掉电，影响的请求也少。代价是人的可靠性在这个时段最低。HEART 人因可靠性方法的 2016 年整合研究给出了几组诱错条件的乘子 [[19]](https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf)：
 
 - 时段：一天中可靠性最高约在 16:00，最低约在 03:00，两者相差约 2.4 倍；
 - 干扰与打断：使失误增加 2 到 4 倍，评估时上限取 4；
@@ -260,11 +260,11 @@ $$P(\text{漏看} \mid \text{出错}) = \beta + (1 - \beta)\, p_2$$
 
 HEART 把乘子当作上限，按该条件在任务中适用的比例折算。本篇的场景 C 直接把 2.4 乘在每步失误上，是偏保守的上限算法：10 步窗口从 0.50% 升到 1.19%，20 步从 1.00% 升到 2.37%，40 步从 1.98% 升到 4.69%。业务流量低带来的收益，要和这部分上升放在一起比较；对于需要多步倒闸、恢复时间以小时计的电气操作，白天窗口加上提前迁走无状态流量，往往比凌晨窗口划算。
 
-人手与 EOP 的顺序也属于这一项。Uptime 2025 年的调查里，选「人手不足」的从 2023 年的 14% 升到 18% [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。Azure Australia East 2023 年 8 月 30 日的事故在 [FAC-06](./06-chillers-heatwave.md) 第 5.2 节有完整复盘，这里只看它的规程一面 [[21]](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)：08:41 UTC（当地 18:41）电压暂降后，13 台冷机没能自动重启，现场团队上屋顶按「相邻」顺序逐栋手动复位，09:45 抵达最后一组时，距暂降已过 64 分钟，回路水温高到冷机自保护禁止重启。终版复盘写明，EOP 已从相邻顺序改为按机房负载排序，先让每个受影响的机房都恢复部分制冷；事后作为临时措施增加了技术人员；并且认定，若当时按负载排序，现有人手就足以避免影响。复盘还更正，初版公布的现场人数只计入了关键环境人员。人手和 EOP 顺序在这里是同一个问题的两面，加人之前先看规程的顺序是否与热时间常数（[FAC-08](./08-thermal-ride-through.md)）对齐。
+人手与 EOP 的顺序也属于这一项。Uptime 2025 年的调查里，选「人手不足」的从 2023 年的 14% 升到 18% [[1]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.AnnualOutageAnalysis.pdf)。Azure Australia East 2023 年 8 月 30 日的事故在 [FAC-06](./06-chillers-heatwave.md) 第 5.2 节有完整复盘，这里只看它的规程一面 [[20]](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)：08:41 UTC（当地 18:41）电压暂降后，13 台冷机没能自动重启，现场团队上屋顶按「相邻」顺序逐栋手动复位，09:45 抵达最后一组时，距暂降已过 64 分钟，回路水温高到冷机自保护禁止重启。终版复盘写明，EOP 已从相邻顺序改为按机房负载排序，先让每个受影响的机房都恢复部分制冷；事后作为临时措施增加了技术人员；并且认定，若当时按负载排序，现有人手就足以避免影响。复盘还更正，初版公布的现场人数只计入了关键环境人员。人手和 EOP 顺序在这里是同一个问题的两面，加人之前先看规程的顺序是否与热时间常数（[FAC-08](./08-thermal-ride-through.md)）对齐。
 
 ### 4.3 上锁挂牌：保护检修人员的六步
 
-OSHA 29 CFR 1910.147 是美国关于危险能量控制（LOTO）的通用工业标准 [[12]](https://www.law.cornell.edu/cfr/text/29/1910.147)。它的 (d) 款规定了六步顺序：停机准备，授权人员先弄清能量的类型、大小和控制方法；按既定程序停机；操作全部能量隔离装置，把设备与能量源隔开；授权人员在每个隔离装置上加锁或挂牌；释放、断开或约束残余储能；开工前由授权人员验证隔离和断电已经完成。
+OSHA 29 CFR 1910.147 是美国关于危险能量控制（LOTO）的通用工业标准 [[10]](https://www.law.cornell.edu/cfr/text/29/1910.147)。它的 (d) 款规定了六步顺序：停机准备，授权人员先弄清能量的类型、大小和控制方法；按既定程序停机；操作全部能量隔离装置，把设备与能量源隔开；授权人员在每个隔离装置上加锁或挂牌；释放、断开或约束残余储能；开工前由授权人员验证隔离和断电已经完成。
 
 其余几款在数据中心场景里同样常用：
 
@@ -274,7 +274,7 @@ OSHA 29 CFR 1910.147 是美国关于危险能量控制（LOTO）的通用工业�
 - 交接班和人员变动时，要有专门程序保证锁挂保护连续，包括离班与接班人员之间的有序移交（(f)(4)）；
 - 能量控制程序至少每年检查一次，由使用该程序之外的授权人员执行（(c)(6)）。
 
-1910.147 的适用范围排除了在用电设施的导体或设备上、附近作业时的电气危害，这部分由 Subpart S 管辖 [[12]](https://www.law.cornell.edu/cfr/text/29/1910.147)。对应条款 1910.333(b)(2)(iv) 对验证断电写得更具体：由合格人员操作控制装置或以其他方式确认设备不能重新启动；用测试仪器检测将要接触的电路部件确实无电，并检查是否有感应电压或无关电源倒送；电路标称电压超过 600 V 时，测试仪器在检测前后都要校验一次 [[19]](https://www.law.cornell.edu/cfr/text/29/1910.333)。
+1910.147 的适用范围排除了在用电设施的导体或设备上、附近作业时的电气危害，这部分由 Subpart S 管辖 [[10]](https://www.law.cornell.edu/cfr/text/29/1910.147)。对应条款 1910.333(b)(2)(iv) 对验证断电写得更具体：由合格人员操作控制装置或以其他方式确认设备不能重新启动；用测试仪器检测将要接触的电路部件确实无电，并检查是否有感应电压或无关电源倒送；电路标称电压超过 600 V 时，测试仪器在检测前后都要校验一次 [[21]](https://www.law.cornell.edu/cfr/text/29/1910.333)。
 
 ![上锁挂牌六步以验电收尾，锁保护的是检修人，不是在役负载](assets/12-facility-ops-human-error/fig-07.svg)
 
@@ -282,9 +282,9 @@ LOTO 锁住的是检修那一路的隔离点，它让检修人员不会被意外
 
 ### 4.4 EPO 与共享控制回路：一个信号越过两路冗余
 
-紧急断电（EPO）是为消防救援设计的：一个按钮切断整个机房的电源，包括 UPS 的输出。Schneider Electric 第 22 号白皮书写得很直接：EPO 是专门设计来越过数据中心物理基础设施全部冗余和容错的子系统；白皮书写道，据估计 25% 到 50% 的非计划数据中心停机由 EPO 动作造成，同时说明这类事件没有正式的统计机制，只有零散证据显示其中九成以上是非有意触发，常见原因包括误触、按错按钮、接线错误和维护中的意外短路 [[13]](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)。25%–50% 这个区间是估计值，引用时宜注明。
+紧急断电（EPO）是为消防救援设计的：一个按钮切断整个机房的电源，包括 UPS 的输出。Schneider Electric 第 22 号白皮书写得很直接：EPO 是专门设计来越过数据中心物理基础设施全部冗余和容错的子系统；白皮书写道，据估计 25% 到 50% 的非计划数据中心停机由 EPO 动作造成，同时说明这类事件没有正式的统计机制，只有零散证据显示其中九成以上是非有意触发，常见原因包括误触、按错按钮、接线错误和维护中的意外短路 [[11]](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)。25%–50% 这个区间是估计值，引用时宜注明。
 
-两个有据可查的例子说明 EPO 回路怎样在维护中被触发。Backblaze 2014 年 2 月 5 日的复盘：施工人员在地板下拆除旧线缆时，意外剥出并碰在一起两根以上现用系统的带电导线，EPO 系统把它当成火警自动动作；没有起火，停机从 09:08 持续到 10:51（PST），共 1 小时 43 分钟；事后拆旧线的工作被放弃，并计划升级 EPO 硬件，要求第二个触发条件才动作 [[22]](https://www.backblaze.com/blog/data-center-outage/)。前面提到的 IEEE 论文里，小型机房的 EPO 控制回路安装时偏离了施工图，市电一断就向 UPS 发出全系统关断信号，UPS 已经正常转到电池后又被这个信号关掉 [[20]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)。
+两个有据可查的例子说明 EPO 回路怎样在维护中被触发。Backblaze 2014 年 2 月 5 日的复盘：施工人员在地板下拆除旧线缆时，意外剥出并碰在一起两根以上现用系统的带电导线，EPO 系统把它当成火警自动动作；没有起火，停机从 09:08 持续到 10:51（PST），共 1 小时 43 分钟；事后拆旧线的工作被放弃，并计划升级 EPO 硬件，要求第二个触发条件才动作 [[22]](https://www.backblaze.com/blog/data-center-outage/)。前面提到的 IEEE 论文里，小型机房的 EPO 控制回路安装时偏离了施工图，市电一断就向 UPS 发出全系统关断信号，UPS 已经正常转到电池后又被这个信号关掉 [[18]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)。
 
 这类回路是 2N 系统里少见的真正单点：两套 UPS 可以各自独立，但如果它们的 EPO 输入接到同一个按钮、同一个火警联动或同一段控制线，冗余就只剩一半。审图时把所有能让 UPS 停机或转旁路的控制输入列出来，逐条看它接到哪里、谁能碰到、施工时会不会被扰动。第 5.3 节的 Cologix 事故就是一条遗留的远程 EPO 回路，另一端在业主控制的共享电气间里。
 
@@ -294,7 +294,7 @@ LOTO 锁住的是检修那一路的隔离点，它让检修人员不会被意外
 
 ### 5.1 【公开事故】Azure West Europe，2023-01-18：单路检修撞上 160 A 遗留整定值
 
-Microsoft 的事后复盘（PIR，追踪号 6S_Q-JT8）记录 [[8]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)：2023 年 1 月 18 日 09:44 至 13:10 UTC，West Europe 区域部分存储客户遇到高于预期的延迟、超时或 HTTP 500 错误，依赖这批存储的 SQL Database、虚拟机、Container Registry 等服务也受到影响。
+Microsoft 的事后复盘（PIR，追踪号 6S_Q-JT8）记录 [[6]](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)：2023 年 1 月 18 日 09:44 至 13:10 UTC，West Europe 区域部分存储客户遇到高于预期的延迟、超时或 HTTP 500 错误，依赖这批存储的 SQL Database、虚拟机、Container Registry 等服务也受到影响。
 
 复盘写明的经过：所有服务器机柜都有冗余双路供电；计划电力维护时一路被停下，另一路出现故障，受影响机柜断电。直接原因是为这些机柜供电的两台 PDU 断路器跳闸，它们的整定值是 160 A，低于应设的 380 A；这个低值是此前热负载测试遗留的，测试结束后本该恢复到站点设计值。一路停电后，负载全部转到另一路，断路器过载跳闸。影响范围是一个可用区里一个数据中心的部分存储和网络设备。
 
@@ -310,7 +310,7 @@ Microsoft 的事后复盘（PIR，追踪号 6S_Q-JT8）记录 [[8]](https://azur
 
 ### 5.2 【公开事故】Google Compute Engine us-central1-f，2016-08-22：35 天前的测试留下静默隐患
 
-Google Cloud 状态页的 #16017 事故报告 [[6]](https://status.cloud.google.com/incident/compute/16017)：2016 年 8 月 22 日 07:05 至 07:30（太平洋时间），us-central1-f 可用区与区外的网络连接中断 25 分钟，区内流量不受影响，同区域其他可用区不受影响。
+Google Cloud 状态页的 #16017 事故报告 [[4]](https://status.cloud.google.com/incident/compute/16017)：2016 年 8 月 22 日 07:05 至 07:30（太平洋时间），us-central1-f 可用区与区外的网络连接中断 25 分钟，区内流量不受影响，同区域其他可用区不受影响。
 
 根因有两段。7 月 18 日，Google 做了一次计划维护，检查和测试某可用区一路供电上的 UPS；这次维护中断了控制 us-central1-f 进出路由的网络设备的一路供电。当时没有造成服务中断，但这些设备出乎意料地静默禁用了受影响的电源模块，这是此前没见过的行为；监控没有通知网络工程师，维护结束后这些电源模块也就没有被重新启用。8 月 22 日，工程师进行另一次计划维护，停掉这些设备的第二路供电，设备把另一侧电源模块也禁用，完全关机。复盘特别写道：按标准流程，维护前后都对所有关键设备做了详细的沿线巡检，这一次没有发现被禁用的电源模块。
 
@@ -322,11 +322,11 @@ Google Cloud 状态页的 #16017 事故报告 [[6]](https://status.cloud.google.
 
 整改包括：立即审计机群里同型号的全部网络设备，确认没有被禁用的电源模块；增强监控，检测电源模块被禁用的情况，补上人工巡检漏掉的部分；修改设备配置，使供电中断不再导致电源模块被禁用；让数据面在控制面故障时继续转发。前两条分别对应窗前核查的一次性清零和覆盖率提升，第三条直接消除了这一类隐性故障的来源，即把 $`\lambda_s`$ 降下来。
 
-图中另外两起案件也指向潜伏隐患。Wikimedia eqsin 2018 年那次在 [FAC-03](./03-rack-power-budget.md) 第 5.2 节有完整复盘：从 10 月 13 日 03:07 带着未清告警重新放入流量，到 10 月 14 日 14:15 B 路按计划失电，隐患至少潜伏了 35 小时 8 分钟（35.1 h；A 路恢复送电时机柜内断路器就已跳开，确切起点复盘未写），站点离线约 130 分钟 [[7]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。IEEE 论文里的小型机房，柴发在市电中断前已经 14 天（336 h）不可用 [[20]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)，该案例没有公开机构名称，只作为机制佐证。
+图中另外两起案件也指向潜伏隐患。Wikimedia eqsin 2018 年那次在 [FAC-03](./03-rack-power-budget.md) 第 5.2 节有完整复盘：从 10 月 13 日 03:07 带着未清告警重新放入流量，到 10 月 14 日 14:15 B 路按计划失电，隐患至少潜伏了 35 小时 8 分钟（35.1 h；A 路恢复送电时机柜内断路器就已跳开，确切起点复盘未写），站点离线约 130 分钟 [[5]](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)。IEEE 论文里的小型机房，柴发在市电中断前已经 14 天（336 h）不可用 [[18]](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)，该案例没有公开机构名称，只作为机制佐证。
 
 ### 5.3 【公开事故】Cologix MIN1，2026-08-06：共享电气间里的遗留远程 EPO 回路
 
-Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事故报告（工单 1879022），8 月 21 日由一家客户的网络运营人员作为 RFO 附件转发到 MICE 公开邮件列表 mice-discuss 存档。本篇没有找到 Cologix 在官网或状态页公开发布的版本，也没有监管报告，下文依据的是这份经客户转发的运营方客户通报 [[14]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。报告摘要：为 MIN1 供电的两套 UPS 收到紧急断电（EPO）信号后同时转为离线，MIN1 断电，其他 MIN 机房里依赖 MIN1 互联的部分客户也受到连接影响。
+Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事故报告（工单 1879022），8 月 21 日由一家客户的网络运营人员作为 RFO 附件转发到 MICE 公开邮件列表 mice-discuss 存档。本篇没有找到 Cologix 在官网或状态页公开发布的版本，也没有监管报告，下文依据的是这份经客户转发的运营方客户通报 [[12]](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)。报告摘要：为 MIN1 供电的两套 UPS 收到紧急断电（EPO）信号后同时转为离线，MIN1 断电，其他 MIN 机房里依赖 MIN1 互联的部分客户也受到连接影响。
 
 时间线（美国中部时间）：
 
@@ -350,9 +350,9 @@ Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事�
 
 某机房白班 14:00 开始对 B 路 UPS 做年度保养：按第 2.2 节的 MOP 把 UPS 转到外部维护旁路，检修人员在 UIB 和电池开关上挂个人锁，钥匙 B-1 放进钥匙释放器。保养比计划多用了 5 小时，交接时白班把锁箱移交给夜班，但交接记录只写了「保养完成，待恢复」，没有写当前停在哪一步、哪些告警是预期内的。
 
-夜班两人在 03:00 开始执行返回序列。按手册，返回正常运行共 9 步，第 1 步是确认 UPS 处于旁路模式 [[16]](https://library.e.abb.com/public/4c57ded9ad3d4297b9c4b75819b8feb6/94-1100-00002852_MBC%20user%20manual_091621.pdf)。按本篇示意参数，白天执行这 9 步，至少错一步的概率为 0.45%；凌晨按 2.4 倍时段系数为 1.07%；若其中一人对这个型号不熟悉，HEART 对不熟悉的乘子上限约为 17 倍 [[18]](https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf)，失误概率还会成倍增加。
+夜班两人在 03:00 开始执行返回序列。按手册，返回正常运行共 9 步，第 1 步是确认 UPS 处于旁路模式 [[16]](https://library.e.abb.com/public/4c57ded9ad3d4297b9c4b75819b8feb6/94-1100-00002852_MBC%20user%20manual_091621.pdf)。按本篇示意参数，白天执行这 9 步，至少错一步的概率为 0.45%；凌晨按 2.4 倍时段系数为 1.07%；若其中一人对这个型号不熟悉，HEART 对不熟悉的乘子上限约为 17 倍 [[19]](https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf)，失误概率还会成倍增加。
 
-这个场景里能起作用的控制点按顺序是：交接记录写到步骤号与预期状态，满足 1910.147(f)(4) 对交接连续性的要求 [[12]](https://www.law.cornell.edu/cfr/text/29/1910.147)；恢复送电的 MOP 由同一班组完成，做不到时推迟到白天；返回序列的关键步由钥匙联锁保证顺序；恢复后由另一班次独立核对开关位置、整定值和告警，即第 4.1 节的独立核验。
+这个场景里能起作用的控制点按顺序是：交接记录写到步骤号与预期状态，满足 1910.147(f)(4) 对交接连续性的要求 [[10]](https://www.law.cornell.edu/cfr/text/29/1910.147)；恢复送电的 MOP 由同一班组完成，做不到时推迟到白天；返回序列的关键步由钥匙联锁保证顺序；恢复后由另一班次独立核对开关位置、整定值和告警，即第 4.1 节的独立核验。
 
 ## 第 6 章 · Runbook：单路检修窗口前、中、后的检查项
 
@@ -392,29 +392,29 @@ Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事�
 
 [2] Uptime Institute. Uptime Announces Annual Outage Analysis Report 2025, press release (2025) [https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025](https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025)
 
-[3] Andy Lawrence, Lenny Simon. Annual Outage Analysis 2023 (Uptime Institute, 2023) [https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)
+[3] Uptime Institute. Data Center Site Infrastructure Tier Standard: Topology (2018) [https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)
 
-[4] Uptime Institute. Annual Outage Analysis 2024, executive summary (2024) [https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)
+[4] Google Cloud. Google Compute Engine Incident #16017: Networking issue with Google Compute Engine services (2016) [https://status.cloud.google.com/incident/compute/16017](https://status.cloud.google.com/incident/compute/16017)
 
-[5] Uptime Institute. Data Center Site Infrastructure Tier Standard: Topology (2018) [https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)
+[5] Wikimedia Foundation. Incidents/2018-10-15 eqsin-power (Wikitech, 2018) [https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)
 
-[6] Google Cloud. Google Compute Engine Incident #16017: Networking issue with Google Compute Engine services (2016) [https://status.cloud.google.com/incident/compute/16017](https://status.cloud.google.com/incident/compute/16017)
+[6] Microsoft Azure. Post Incident Review: Single zone power event – West Europe, Tracking ID 6S_Q-JT8 (2023) [https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)
 
-[7] Wikimedia Foundation. Incidents/2018-10-15 eqsin-power (Wikitech, 2018) [https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power](https://wikitech.wikimedia.org/wiki/Incidents/2018-10-15_eqsin-power)
+[7] Alfonso Aranda, Lee Kirby. The Making of a Good Method of Procedure (Uptime Institute Journal, 2015) [https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)
 
-[8] Microsoft Azure. Post Incident Review: Single zone power event – West Europe, Tracking ID 6S_Q-JT8 (2023) [https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8](https://azure.status.microsoft/en-us/status/history/?trackingId=6S_Q-JT8)
+[8] Ron Davis. Data-Driven Approach to Reduce Failures (Uptime Institute Journal, 2016) [https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)
 
-[9] Alfonso Aranda, Lee Kirby. The Making of a Good Method of Procedure (Uptime Institute Journal, 2015) [https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/](https://journal.uptimeinstitute.com/the-making-of-a-good-method-of-procedure/)
+[9] U.S. Department of Energy. DOE-HDBK-1028-2009 Human Performance Improvement Handbook, Volume 2: Human Performance Tools for Individuals, Work Teams, and Management (2009) [https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)
 
-[10] Ron Davis. Data-Driven Approach to Reduce Failures (Uptime Institute Journal, 2016) [https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/](https://journal.uptimeinstitute.com/data-driven-approach-reduce-failures/)
+[10] U.S. Occupational Safety and Health Administration. 29 CFR 1910.147 The control of hazardous energy (lockout/tagout) (Cornell LII text) [https://www.law.cornell.edu/cfr/text/29/1910.147](https://www.law.cornell.edu/cfr/text/29/1910.147)
 
-[11] U.S. Department of Energy. DOE-HDBK-1028-2009 Human Performance Improvement Handbook, Volume 2: Human Performance Tools for Individuals, Work Teams, and Management (2009) [https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf](https://www.energy.gov/sites/default/files/2026-04/1028-2009_Volume%202.pdf)
+[11] Stephen McCluer. Understanding EPO and Its Downtime Risks, White Paper 22 Rev 5 (Schneider Electric) [https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)
 
-[12] U.S. Occupational Safety and Health Administration. 29 CFR 1910.147 The control of hazardous energy (lockout/tagout) (Cornell LII text) [https://www.law.cornell.edu/cfr/text/29/1910.147](https://www.law.cornell.edu/cfr/text/29/1910.147)
+[12] Cologix. Customer incident notice to MIN customers, Ticket 1879022, dated 2026-08-10 (customer-forwarded RFO, archived as an attachment on the mice-discuss mailing list, 2026-08-21; not published by Cologix) [https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)
 
-[13] Stephen McCluer. Understanding EPO and Its Downtime Risks, White Paper 22 Rev 5 (Schneider Electric) [https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN](https://download.se.com/files?p_Doc_Ref=SPD_ASTE-5T3TTT_EN)
+[13] Andy Lawrence, Lenny Simon. Annual Outage Analysis 2023 (Uptime Institute, 2023) [https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf](https://uptimeinstitute.com/uptime_assets/5f40588be8d57272f91e4526dc8f821521950b7bec7148f815b6612651d5a9b3-annual-outages-analysis-2023.pdf)
 
-[14] Cologix. Customer incident notice to MIN customers, Ticket 1879022, dated 2026-08-10 (customer-forwarded RFO, archived as an attachment on the mice-discuss mailing list, 2026-08-21; not published by Cologix) [https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf](https://lists.micemn.net/hyperkitty/list/mice-discuss@lists.micemn.net/message/UHV7GX3J47EQJEHYDBRR44ZMBITSQMDU/attachment/12/2026.08.10MINFacilityUPSIssue.pdf)
+[14] Uptime Institute. Annual Outage Analysis 2024, executive summary (2024) [https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)
 
 [15] Bob Woolley. The Importance of Critical Site Documentation and Training, White Paper 4 Rev 0 (Schneider Electric) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8RNGL7_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8RNGL7_EN)
 
@@ -422,13 +422,13 @@ Cologix 在 2026 年 8 月 10 日向明尼阿波利斯（MIN）客户发出事�
 
 [17] Staco Energy Products. Technical Paper TP-001: Maintenance Bypass Interlocks (2013) [https://www.stacoenergy.com/images/staco/literature_finder/english/ups/firstlinep/white-paper/Technical%20Paper%20TP-001%20UPS.P.Pl%20MBP%20Interlocks.pdf](https://www.stacoenergy.com/images/staco/literature_finder/english/ups/firstlinep/white-paper/Technical%20Paper%20TP-001%20UPS.P.Pl%20MBP%20Interlocks.pdf)
 
-[18] J. Bell, J. C. Williams. Consolidation of the HEART Human Reliability Assessment Principles, IChemE Hazards 26 Symposium Series No. 161 (2016) [https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf](https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf)
+[18] Kurt Clemente, Erling Hesla. Two Electrical Forensic Engineering Case Studies, IEEE Transactions on Industry Applications 50(6) (2014) [http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)
 
-[19] U.S. Occupational Safety and Health Administration. 29 CFR 1910.333 Selection and use of work practices (Cornell LII text) [https://www.law.cornell.edu/cfr/text/29/1910.333](https://www.law.cornell.edu/cfr/text/29/1910.333)
+[19] J. Bell, J. C. Williams. Consolidation of the HEART Human Reliability Assessment Principles, IChemE Hazards 26 Symposium Series No. 161 (2016) [https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf](https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf)
 
-[20] Kurt Clemente, Erling Hesla. Two Electrical Forensic Engineering Case Studies, IEEE Transactions on Industry Applications 50(6) (2014) [http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf](http://www.clarknexsen.com/wp-content/uploads/2015/01/IEEE-article-NovDec2014-Transactions-on-Industry-Applications.pdf)
+[20] Microsoft Azure. Post Incident Review: Services impacted after power/cooling issue – Australia East, Tracking ID VVTQ-J98 (2023) [https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)
 
-[21] Microsoft Azure. Post Incident Review: Services impacted after power/cooling issue – Australia East, Tracking ID VVTQ-J98 (2023) [https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)
+[21] U.S. Occupational Safety and Health Administration. 29 CFR 1910.333 Selection and use of work practices (Cornell LII text) [https://www.law.cornell.edu/cfr/text/29/1910.333](https://www.law.cornell.edu/cfr/text/29/1910.333)
 
 [22] Backblaze. Get More Information on the Backblaze Data Center Outage February 2014 (Backblaze Blog, 2014) [https://www.backblaze.com/blog/data-center-outage/](https://www.backblaze.com/blog/data-center-outage/)
 

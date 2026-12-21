@@ -6,11 +6,11 @@
 
 ## 核心结论
 
-- **冷量够不够看冷机，热点出不出看气流短路**：未封闭架空地板常漏掉 25%–50% 冷风（旁通），封闭系统可压到 3%–10% [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。空 U 位不装盲板会让热排风翻回进风侧（回流）：APC 实测装上盲板后，最热服务器进风从 35 ℃ 降到 23 ℃（降幅 12 ℃），混布机房降幅也在 2.8–8.3 ℃ [[5]](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)。
-- **冷通道封闭与热通道封闭的差距出在未封闭工作区**：不限室温时两者能效相同；一旦把人员常驻的未封闭区限在 24 ℃，Schneider WP 135 的 700 kW 算例显示冷通道封闭被迫把送风压到 10 ℃、自然冷却归 0 小时、PUE 升至 1.98，而热通道封闭维持 24 ℃ 送风、拿到 5,319 小时自然冷却、PUE 降至 1.69，省下 43% 年度制冷电费 [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。
-- **ASHRAE 推荐区间管长期可靠，允许区间只管短期能跑**：2021 第 5 版将 A1–A4 推荐进风统一设为 18–27 ℃（露点 -9–15 ℃，相对湿度上限 70% 或 50%），允许区间依次为 15–32 ℃、10–35 ℃、5–40 ℃、5–45 ℃；高密风冷 H1 推荐收窄到 18–22 ℃、允许 15–25 ℃。允许区间仅验证功能，设备在其间可能主动降频 [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。
-- **进风超过约 25 ℃ 后，服务器风扇按三次方增功，可能吃掉冷机节电**：风扇提速 30% 时功耗升至 2.197 倍 [[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)（LBNL 同时指出多数情况下制冷节电仍远大于风扇增功），Schneider 与 Dell 实测的 IT 加制冷总电耗甜点落在 24–27 ℃ [[10]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf) [[11]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。因服务器风扇计入 PUE 分母，本篇 1,000 台服务器算例从 25 ℃ 升到 32 ℃ 时总输入功率从 679.8 kW 涨到 812.5 kW（多耗 132.7 kW），PUE 却从 1.348 降到 1.305。
-- **PUE 不报测量类别与边界就无法横向比较**：联合工作组区分峰值功率 Category 0 与 12 个月电量 Category 1–3 [[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)，ISO/IEC 30134-2:2026 进一步规范混用建筑与未计量能源 [[14]](https://www.iso.org/standard/30134-2)。同一座年均总输入 1,400.0 kW、IT 净载 1,000.0 kW 的机房按不同点位可测出 1.10–1.46。Uptime 2026 全球均值 1.52 [[15]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)，Google 2025 大型机群滚动 12 个月 PUE 为 1.09 [[16]](https://datacenters.google/efficiency/)。
+- **冷量够不够看冷机，热点出不出看气流短路**：未封闭架空地板常漏掉 25%–50% 冷风（旁通），封闭系统可压到 3%–10% [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。空 U 位不装盲板会让热排风翻回进风侧（回流）：APC 实测装上盲板后，最热服务器进风从 35 ℃ 降到 23 ℃（降幅 12 ℃），混布机房降幅也在 2.8–8.3 ℃ [[2]](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)。
+- **冷通道封闭与热通道封闭的差距出在未封闭工作区**：不限室温时两者能效相同；一旦把人员常驻的未封闭区限在 24 ℃，Schneider WP 135 的 700 kW 算例显示冷通道封闭被迫把送风压到 10 ℃、自然冷却归 0 小时、PUE 升至 1.98，而热通道封闭维持 24 ℃ 送风、拿到 5,319 小时自然冷却、PUE 降至 1.69，省下 43% 年度制冷电费 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。
+- **ASHRAE 推荐区间管长期可靠，允许区间只管短期能跑**：2021 第 5 版将 A1–A4 推荐进风统一设为 18–27 ℃（露点 -9–15 ℃，相对湿度上限 70% 或 50%），允许区间依次为 15–32 ℃、10–35 ℃、5–40 ℃、5–45 ℃；高密风冷 H1 推荐收窄到 18–22 ℃、允许 15–25 ℃。允许区间仅验证功能，设备在其间可能主动降频 [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。
+- **进风超过约 25 ℃ 后，服务器风扇按三次方增功，可能吃掉冷机节电**：风扇提速 30% 时功耗升至 2.197 倍 [[4]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)（LBNL 同时指出多数情况下制冷节电仍远大于风扇增功），Schneider 与 Dell 实测的 IT 加制冷总电耗甜点落在 24–27 ℃ [[5]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf) [[6]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。因服务器风扇计入 PUE 分母，本篇 1,000 台服务器算例从 25 ℃ 升到 32 ℃ 时总输入功率从 679.8 kW 涨到 812.5 kW（多耗 132.7 kW），PUE 却从 1.348 降到 1.305。
+- **PUE 不报测量类别与边界就无法横向比较**：联合工作组区分峰值功率 Category 0 与 12 个月电量 Category 1–3 [[7]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)，ISO/IEC 30134-2:2026 进一步规范混用建筑与未计量能源 [[8]](https://www.iso.org/standard/30134-2)。同一座年均总输入 1,400.0 kW、IT 净载 1,000.0 kW 的机房按不同点位可测出 1.10–1.46。Uptime 2026 全球均值 1.52 [[9]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)，Google 2025 大型机群滚动 12 个月 PUE 为 1.09 [[10]](https://datacenters.google/efficiency/)。
 
 本篇是热余量维度的第一篇，聚焦芯片热量离开机箱后的室内空气回路、进风包络与 PUE 口径。室外冷机、冷却塔与热浪留给 [FAC-06](./06-chillers-heatwave.md)，液冷留给 [FAC-07](./07-liquid-cooling.md)，断冷后的升温时间常数与蓄冷留给 [FAC-08](./08-thermal-ride-through.md)，碳强度与需求响应留给 [FAC-20](./20-efficiency-sustainability.md)。其余三根主线在此交汇：配电振荡打停空调风机连向供电链（[FAC-01](./01-power-chain.md)、[FAC-02](./02-ups-generator.md)），共用风道与空调 PLC 构成物理故障域（[FAC-11](./11-physical-fault-domains.md)），高温与结露折损电源寿命连向硬件可靠性（[FAC-13](./13-hardware-failure-rates.md)、[FAC-16](./16-firmware-bmc-fleet.md)）。
 
@@ -31,26 +31,26 @@
 
 ### 1.1 末端空调设备：CRAC 与 CRAH，房间级与列间级
 
-机房末端空气处理设备按冷媒形态分为两类 [[3]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-5UDTU5_EN&p_enDocType=White+Paper)：
+机房末端空气处理设备按冷媒形态分为两类 [[11]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-5UDTU5_EN&p_enDocType=White+Paper)：
 
 - **CRAC（机房精密空调）**：采用直接膨胀（DX）制冷循环，蒸发器盘管在室内柜内，室内外走制冷剂铜管。造价低、维护简单，但冷媒管路受距离和高差限制，多见于约 7–200 kW 的中小型机房。
 - **CRAH（机房空气处理机组）**：由室外集中冷机生产约 8–15 ℃ 冷冻水泵送到室内盘管，柜内主要是风机、水盘管与调节阀。单机排热大、水路可长距离服务整栋楼，常见于 200 kW 以上大型数据中心；小于 100 kW 时初投资偏高。超大规模机房还常配屋顶新风空气处理机组（AHU），引入过滤新风或配合蒸发喷淋散热（如第 5.1 节 Prineville 机房）。
 
-按送风几何位置又分房间级与列间级。房间级下送风把 CRAH 摆在四周，冷风压入架空地板下静压箱，从机柜前方穿孔砖吹出。Schneider WP 156 指出，未做封闭的周边下送风在单柜超过约 7 kW 后，就越来越难稳定冷却房间内的全部机柜；列间级空调嵌进机柜列就近送回风，但单柜到 30 kW 及以上时会出现明显的列间空调成本代价 [[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)。
+按送风几何位置又分房间级与列间级。房间级下送风把 CRAH 摆在四周，冷风压入架空地板下静压箱，从机柜前方穿孔砖吹出。Schneider WP 156 指出，未做封闭的周边下送风在单柜超过约 7 kW 后，就越来越难稳定冷却房间内的全部机柜；列间级空调嵌进机柜列就近送回风，但单柜到 30 kW 及以上时会出现明显的列间空调成本代价 [[12]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)。
 
 ### 1.2 两类气流短路：旁通与回流
 
-把机柜面对面、背靠背排成冷热通道后，只要未封闭或留有缝隙，空气就会沿压差形成两条方向相反的短路 [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)：
+把机柜面对面、背靠背排成冷热通道后，只要未封闭或留有缝隙，空气就会沿压差形成两条方向相反的短路 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)：
 
-第一条是旁通（bypass air，冷风泄漏）：冷风没进服务器，就从放错位置的穿孔砖、机柜底线缆孔或楼层 PDU 下方缝隙漏出，直接流回空调。未封闭架空地板的泄漏率常达 25%–50%，良好封闭系统可压到 3%–10% [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。旁通既空耗风机与水泵电功，又掺冷回风拉低盘管传热温差、削减 CRAH 出力；若空调按回风温度控制 [[11]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)，偏低的回风读数还会骗空调关小水阀或降速，加剧远端机柜缺风。
+第一条是旁通（bypass air，冷风泄漏）：冷风没进服务器，就从放错位置的穿孔砖、机柜底线缆孔或楼层 PDU 下方缝隙漏出，直接流回空调。未封闭架空地板的泄漏率常达 25%–50%，良好封闭系统可压到 3%–10% [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。旁通既空耗风机与水泵电功，又掺冷回风拉低盘管传热温差、削减 CRAH 出力；若空调按回风温度控制 [[6]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)，偏低的回风读数还会骗空调关小水阀或降速，加剧远端机柜缺风。
 
-第二条是回流（recirculation air，热风泄漏）：局部供风量小于服务器风扇总抽风量时，服务器会直接把后方热排风从空置 U 位、机柜侧隙、柜顶上方或通道尾端抽回前门。空 U 位的柜内回流连通道封闭也挡不住：APC WP 44 在模拟长排高密机柜的单柜实验中（30 台 1U 服务器模拟器共 4.5 kW，柜中留出 11U 空位）不装盲板时，空位上方最热服务器进风达 35 ℃（柜底 21 ℃）；装上盲板后同一台机器进风降到 23 ℃，消除 12 ℃ 温升；混布机房实测装盲板也能降温 2.8–8.3 ℃ [[5]](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)。传统未封闭机房常被迫把送风压到约 13 ℃，靠全厅过冷去填补局部回流热点 [[10]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。
+第二条是回流（recirculation air，热风泄漏）：局部供风量小于服务器风扇总抽风量时，服务器会直接把后方热排风从空置 U 位、机柜侧隙、柜顶上方或通道尾端抽回前门。空 U 位的柜内回流连通道封闭也挡不住：APC WP 44 在模拟长排高密机柜的单柜实验中（30 台 1U 服务器模拟器共 4.5 kW，柜中留出 11U 空位）不装盲板时，空位上方最热服务器进风达 35 ℃（柜底 21 ℃）；装上盲板后同一台机器进风降到 23 ℃，消除 12 ℃ 温升；混布机房实测装盲板也能降温 2.8–8.3 ℃ [[2]](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)。传统未封闭机房常被迫把送风压到约 13 ℃，靠全厅过冷去填补局部回流热点 [[5]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。
 
 ### 1.3 冷通道封闭（CACS）与热通道封闭（HACS）
 
-冷通道封闭（CACS）用顶板和端门封住冷通道，外部大厅整体充当热风回流箱，存量架空地板机房无需改风管即可低成本加装；热通道封闭（HACS）反过来封住热通道，经排风烟囱或吊顶风管把热风直接引回空调，外部大厅保持低温冷风环境 [[7]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN)。
+冷通道封闭（CACS）用顶板和端门封住冷通道，外部大厅整体充当热风回流箱，存量架空地板机房无需改风管即可低成本加装；热通道封闭（HACS）反过来封住热通道，经排风烟囱或吊顶风管把热风直接引回空调，外部大厅保持低温冷风环境 [[13]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN)。
 
-两者的分水岭在于「未封闭大厅限制在多少度」。Schneider WP 135 对芝加哥一座 700 kW 负载（100 柜 × 7 kW、温升 13.9 ℃）的模型机房对比了三种约束，基线为含 40% 地板旁通与 20% 回流的未封闭机房（送风 13 ℃、房间 24 ℃、全年自然冷却 2,814 小时、PUE 1.84）[[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)：
+两者的分水岭在于「未封闭大厅限制在多少度」。Schneider WP 135 对芝加哥一座 700 kW 负载（100 柜 × 7 kW、温升 13.9 ℃）的模型机房对比了三种约束，基线为含 40% 地板旁通与 20% 回流的未封闭机房（送风 13 ℃、房间 24 ℃、全年自然冷却 2,814 小时、PUE 1.84）[[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)：
 
 - **场景 1（不限大厅温度，IT 进风设为 27 ℃）**：CACS 与 HACS 均获 6,218 小时自然冷却，PUE 同为 1.65；但 CACS 大厅升至 41 ℃（WBGT 28 ℃，逼近 OSHA 连续作业上限 30 ℃），大厅内独立存储与人员难以承受。
 - **场景 2（未封闭区限温 27 ℃）**：HACS 维持 27 ℃ 送风、PUE 1.65；CACS 为把排入大厅的热风压回 27 ℃，被迫把送风降到 13 ℃，自然冷却缩至 2,075 小时，PUE 升至 1.86。
@@ -58,11 +58,11 @@
 
 ![工作区限温 24 ℃ 时，热通道封闭省制冷电费 43%](assets/05-air-cooling-airflow/fig-02.svg)
 
-此外 CACS 冷风还要多承受外圈地板与楼层 PDU 开孔泄漏，冷风漏率比 HACS 高约 50% [[6]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。因此新建机房优先选 HACS；既有架空地板机房选 CACS 时不能再按 24 ℃ 大厅室温倒逼低温送风，并需校核封闭顶板与喷淋灭火联动（见 [FAC-09](./09-fire-suppression.md)）。
+此外 CACS 冷风还要多承受外圈地板与楼层 PDU 开孔泄漏，冷风漏率比 HACS 高约 50% [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)。因此新建机房优先选 HACS；既有架空地板机房选 CACS 时不能再按 24 ℃ 大厅室温倒逼低温送风，并需校核封闭顶板与喷淋灭火联动（见 [FAC-09](./09-fire-suppression.md)）。
 
 ### 1.4 量化气流质量的三个无量纲指标：RCI、SHI 与 RTI
 
-Magnus Herrlin 在 PG&E 2010 年的研究报告中整理了气流管理的常用指标，下面三个中 RCI 与 RTI 是美国能源部 Air Management Tool 采用的两个高层指标，SHI 出自 Sharma 等 2002 年 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)：
+Magnus Herrlin 在 PG&E 2010 年的研究报告中整理了气流管理的常用指标，下面三个中 RCI 与 RTI 是美国能源部 Air Management Tool 采用的两个高层指标，SHI 出自 Sharma 等 2002 年 [[14]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)：
 
 1. **机柜冷却指数（$`\text{RCI}_{\text{HI}}`$ 与 $`\text{RCI}_{\text{LO}}`$）**：汇总全部 $`n`$ 个进风测点 $`T_x`$ 对推荐与允许区间的偏离，高温端为
 
@@ -80,42 +80,42 @@ $$\text{SHI} = \frac{T_{\text{in}} - T_{\text{sup}}}{T_{\text{out}} - T_{\text{s
 
 $$\text{RTI} = \frac{\Delta T_{\text{AHU}}}{\Delta T_{\text{IT}}} \times 100\% = \frac{Q_{\text{IT}}}{Q_{\text{supply}}} \times 100\%$$
 
-$`\text{RTI} < 100\%`$ 表示净旁通，$`\text{RTI} > 100\%`$ 表示送风不足净回流。PG&E 激励项目中 7 座机房改造前实测平均过量送风比 $`100/\text{RTI}`$ 达 2.72，PG&E 算法估计采用最佳气流管理加变频后可压到 1.20（估计值，非改造后实测）；另一份 PG&E 2007 报告实测冷通道封闭加变频使空调风机节电 75%、CRAH 冷量提升 30%–49% [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
+$`\text{RTI} < 100\%`$ 表示净旁通，$`\text{RTI} > 100\%`$ 表示送风不足净回流。PG&E 激励项目中 7 座机房改造前实测平均过量送风比 $`100/\text{RTI}`$ 达 2.72，PG&E 算法估计采用最佳气流管理加变频后可压到 1.20（估计值，非改造后实测）；另一份 PG&E 2007 报告实测冷通道封闭加变频使空调风机节电 75%、CRAH 冷量提升 30%–49% [[14]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
 
 ## 第 2 章 · ASHRAE 温度与湿度区间：推荐包络、A1–A4 与 H1 允许包络
 
 ### 2.1 进风口口径与推荐、允许两层包络
 
-Quirk、Davidson 与 Schmidt 在《ASHRAE Journal》2022 年 5 月的专栏中提醒：热指南列出的温湿度范围全部指 IT 设备进风口条件（ITE inlet conditions），不能与房间空间温度、空调出风或回风温度混用 [[2]](https://www.dlbassociates.com/publications/2022-05-thermal-guidelines-air-cooled-evolution-66522e915707.pdf)。测点离开实际进风开孔几英寸，读数就可能因冷热掺混出现偏差 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
+Quirk、Davidson 与 Schmidt 在《ASHRAE Journal》2022 年 5 月的专栏中提醒：热指南列出的温湿度范围全部指 IT 设备进风口条件（ITE inlet conditions），不能与房间空间温度、空调出风或回风温度混用 [[15]](https://www.dlbassociates.com/publications/2022-05-thermal-guidelines-air-cooled-evolution-66522e915707.pdf)。测点离开实际进风开孔几英寸，读数就可能因冷热掺混出现偏差 [[14]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
 
-ASHRAE TC 9.9 第 5 版（2021）将风冷环境拆成两层包络 [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)：
+ASHRAE TC 9.9 第 5 版（2021）将风冷环境拆成两层包络 [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)：
 
 - **推荐区间（Recommended）**：日常设计与全年主力运行目标，兼顾长期可靠性与能效。
 - **允许区间（Allowable）**：厂商测试验证设备「仍能维持功能」的边界，不构成长期可靠性承诺；在允许区间内运行时，设备可能主动触发功耗封顶与降频以防芯片结温越限。
 
-表 2.1 与表 2.2 汇总了海平面下 A1–A4 与新增高密风冷等级 H1 的包络参数 [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)：
+表 2.1 与表 2.2 汇总了海平面下 A1–A4 与新增高密风冷等级 H1 的包络参数 [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)：
 
 ![推荐进风统一为 18–27 ℃，高密 H1 收窄到 22 ℃](assets/05-air-cooling-airflow/fig-03.svg)
 
-三个常被误读的边界都在原表附注里 [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)：
+三个常被误读的边界都在原表附注里 [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)：
 
 1. **A1–A4 的差别只在允许区间**：四类设备推荐进风干球温度统一为 18–27 ℃，允许干球温度依次放宽为 15–32 ℃（A1）、10–35 ℃（A2）、5–40 ℃（A3）、5–45 ℃（A4）。
-2. **高密风冷 H1 把上限往回收了 5–7 ℃**：面向高功耗 CPU/GPU 的风冷机型归入 H1，推荐进风收窄至 18–22 ℃，允许进风收窄至 15–25 ℃ [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。把 H1 节点混插进 26 ℃ 供风的 A2 冷通道，虽未超 A2 推荐上限，却已越过 H1 允许上限。
+2. **高密风冷 H1 把上限往回收了 5–7 ℃**：面向高功耗 CPU/GPU 的风冷机型归入 H1，推荐进风收窄至 18–22 ℃，允许进风收窄至 15–25 ℃ [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。把 H1 节点混插进 26 ℃ 供风的 A2 冷通道，虽未超 A2 推荐上限，却已越过 H1 允许上限。
 3. **温度变化幅度（5/20 规则）**：除磁带设备限 5 ℃/h 外，IT 设备要求任意 1 小时最高与最低进风温差不超过 20 ℃，且任意 15 分钟窗口内温差幅度不超过 5 ℃（3 分钟跳变 6 ℃ 即违规）。
 
 ### 2.2 湿度、露点、静电与腐蚀边界
 
-下限防静电（ESD）：A1–A4 与 H1 允许区间最低湿度取「-12 ℃ 露点」与「8% 相对湿度」中含湿量较高者，推荐露点下限为 -9 ℃；为支撑这一低湿下限，ASHRAE 列出最低要求：可移动家具与设备采用导电或静电耗散材料并接地，维护硬件时佩戴接地腕带；地面与鞋不防静电的机房可能需要提高湿度 [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。
+下限防静电（ESD）：A1–A4 与 H1 允许区间最低湿度取「-12 ℃ 露点」与「8% 相对湿度」中含湿量较高者，推荐露点下限为 -9 ℃；为支撑这一低湿下限，ASHRAE 列出最低要求：可移动家具与设备采用导电或静电耗散材料并接地，维护硬件时佩戴接地腕带；地面与鞋不防静电的机房可能需要提高湿度 [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。
 
-上限防结露与腐蚀：推荐区间上限同时受「15 ℃ 露点」与「相对湿度上限（铜银片腐蚀达标时 70%，气态污染偏高时收紧至 50%）」约束 [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf) [[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)；允许区间最高露点在 A1/H1 为 17 ℃、A2 为 21 ℃、A3/A4 为 24 ℃，相对湿度上限依次为 80%、80%、85%、90%（均要求不结露）。高湿热风一旦遇到长期被冷风吹透的楼板或冷态电容，表面低于露点就会析出水珠。
+上限防结露与腐蚀：推荐区间上限同时受「15 ℃ 露点」与「相对湿度上限（铜银片腐蚀达标时 70%，气态污染偏高时收紧至 50%）」约束 [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf) [[4]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)；允许区间最高露点在 A1/H1 为 17 ℃、A2 为 21 ℃、A3/A4 为 24 ℃，相对湿度上限依次为 80%、80%、85%、90%（均要求不结露）。高湿热风一旦遇到长期被冷风吹透的楼板或冷态电容，表面低于露点就会析出水珠。
 
 ### 2.3 海拔降额：稀薄空气削弱质量流量
 
-带走热量靠的是空气质量流量，而定速风扇推动的是体积流量。海拔超过 900 m（上限 3,050 m）后，ASHRAE 对最大允许干球温度做线性降额：A1/A2 每升高 300 m 下调 1 ℃，A3 每 175 m 下调 1 ℃，A4 每 125 m 下调 1 ℃，H1 每 500 m 下调 1 ℃ [[1]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。按 `calc/05.py` 复算，10 kW 机柜（温升 12 ℃）海平面需 2,488 m³/h（1,464 CFM）。到海拔 1,500 m 空气密度降至 1.036 kg/m³，需风量 2,880 m³/h，A1、A3、H1 允许上限分别降为 30.0 ℃、36.6 ℃、23.8 ℃；到 2,400 m 需 3,152 m³/h，A1 允许上限降到 27.0 ℃，H1 降到 22.0 ℃。
+带走热量靠的是空气质量流量，而定速风扇推动的是体积流量。海拔超过 900 m（上限 3,050 m）后，ASHRAE 对最大允许干球温度做线性降额：A1/A2 每升高 300 m 下调 1 ℃，A3 每 175 m 下调 1 ℃，A4 每 125 m 下调 1 ℃，H1 每 500 m 下调 1 ℃ [[3]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。按 `calc/05.py` 复算，10 kW 机柜（温升 12 ℃）海平面需 2,488 m³/h（1,464 CFM）。到海拔 1,500 m 空气密度降至 1.036 kg/m³，需风量 2,880 m³/h，A1、A3、H1 允许上限分别降为 30.0 ℃、36.6 ℃、23.8 ℃；到 2,400 m 需 3,152 m³/h，A1 允许上限降到 27.0 ℃，H1 降到 22.0 ℃。
 
 ### 2.4 从服务器侧直接读进风与转速：Redfish 与 IPMI
 
-每台服务器前面板后方都带有进风传感器，按机柜与 1U–42U 高度汇总即可得到 U 位级热力图。DMTF Redfish 在 `ThermalSubsystem` 下定义了 `ThermalMetrics`（v1.3.2）[[17]](https://redfish.dmtf.org/schemas/v1/ThermalMetrics.v1_3_2.yaml) 与 `Fan`（v1.6.0）[[18]](https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml)，分别暴露 `Intake`、`Exhaust` 温度以及风扇转速百分比 `SpeedPercent.Reading`：
+每台服务器前面板后方都带有进风传感器，按机柜与 1U–42U 高度汇总即可得到 U 位级热力图。DMTF Redfish 在 `ThermalSubsystem` 下定义了 `ThermalMetrics`（v1.3.2）[[16]](https://redfish.dmtf.org/schemas/v1/ThermalMetrics.v1_3_2.yaml) 与 `Fan`（v1.6.0）[[17]](https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml)，分别暴露 `Intake`、`Exhaust` 温度以及风扇转速百分比 `SpeedPercent.Reading`：
 
 ```bash
 # query Redfish ThermalMetrics (intake/exhaust C) and Fan SpeedPercent
@@ -155,7 +155,7 @@ ipmitool -I lanplus -H "$BMC" -U "$BMC_USER" -P "$BMC_PASS" sdr type Fan
 
 $$Q = \frac{P}{\rho \cdot c_p \cdot \Delta T}$$
 
-海平面干空气取 $`\rho = 1.20\ \text{kg/m}^3`$、$`c_p = 1.005\ \text{kJ/(kg}\cdot\text{K)}`$，则 $`\rho c_p = 1.206\ \text{kJ/(m}^3\cdot\text{K)}`$。$`P`$ 取 kW、$`\Delta T`$ 取 ℃ 时，$`Q`$ 为 $`\text{m}^3/\text{s}`$，乘 3,600 得 $`\text{m}^3/\text{h}`$、乘 2,118.88 得 CFM。例如 $`\Delta T = 14\ \text{℃}`$ 时约需 125.5 CFM/kW，与 Schneider WP 156 采用的 125 CFM/kW 一致 [[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)。WP 156 脚注 3 误把摄氏换算印成 `0.176 * ΔT(C) * CFM`，量纲复算应为 `0.569 * ΔT(C) * CFM`。
+海平面干空气取 $`\rho = 1.20\ \text{kg/m}^3`$、$`c_p = 1.005\ \text{kJ/(kg}\cdot\text{K)}`$，则 $`\rho c_p = 1.206\ \text{kJ/(m}^3\cdot\text{K)}`$。$`P`$ 取 kW、$`\Delta T`$ 取 ℃ 时，$`Q`$ 为 $`\text{m}^3/\text{s}`$，乘 3,600 得 $`\text{m}^3/\text{h}`$、乘 2,118.88 得 CFM。例如 $`\Delta T = 14\ \text{℃}`$ 时约需 125.5 CFM/kW，与 Schneider WP 156 采用的 125 CFM/kW 一致 [[12]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)。WP 156 脚注 3 误把摄氏换算印成 `0.176 * ΔT(C) * CFM`，量纲复算应为 `0.569 * ΔT(C) * CFM`。
 
 ```text
 == 1. Sensible heat airflow equation Q = P / (rho * cp * delta_T)
@@ -172,7 +172,7 @@ $$Q = \frac{P}{\rho \cdot c_p \cdot \Delta T}$$
 
 ### 3.2 旁通气流放大算术：漏掉一半风，风机多花 8 倍功
 
-设旁通占比为 $`\beta = Q_{\text{bypass}} / Q_{\text{supply}}`$。为保证穿过服务器的净风量不低于 $`Q_{\text{IT}}`$，空调总送风量、回风温度（零回流下）与固定阻力风道的送风机轴功率分别为 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)：
+设旁通占比为 $`\beta = Q_{\text{bypass}} / Q_{\text{supply}}`$。为保证穿过服务器的净风量不低于 $`Q_{\text{IT}}`$，空调总送风量、回风温度（零回流下）与固定阻力风道的送风机轴功率分别为 [[14]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)：
 
 $$Q_{\text{supply}} = \frac{Q_{\text{IT}}}{1 - \beta}, \qquad T_{\text{ret}} = T_{\text{sup}} + (1 - \beta)\,\Delta T_{\text{IT}}, \qquad \frac{P_{\text{CRAH\_fan}}}{P_{\text{CRAH\_fan},0}} = \frac{1}{(1 - \beta)^3}$$
 
@@ -190,7 +190,7 @@ $$Q_{\text{supply}} = \frac{Q_{\text{IT}}}{1 - \beta}, \qquad T_{\text{ret}} = T
 
 ![旁通占一半时送风翻倍，空调风机功耗升至 8 倍](assets/05-air-cooling-airflow/fig-04.svg)
 
-严密封闭（$`\beta = 5\%`$）只需 1.05× 风量（2,618 m³/h）、风机功 1.17×；未封闭 40% 旁通（WP 135 基线）需 1.67× 风量（4,146 m³/h）、风机功 4.63×；漏掉一半风（50%）需 2.00× 风量（4,975 m³/h）、风机功达 8.00×。PG&E 改造前均值 2.72×（$`\beta \approx 63.2\%`$，约 6,766 m³/h），理论风机倍率约 20.1×；压回 1.20× 后风量削减 55.9%，按三次方定律风机功可降约 91%。这里 1.20 是 PG&E 算法估计的可达值，而 PG&E 2007 报告实测的 75% 风机节电对应约 37% 的风量削减，两者分属不同数据组 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
+严密封闭（$`\beta = 5\%`$）只需 1.05× 风量（2,618 m³/h）、风机功 1.17×；未封闭 40% 旁通（WP 135 基线）需 1.67× 风量（4,146 m³/h）、风机功 4.63×；漏掉一半风（50%）需 2.00× 风量（4,975 m³/h）、风机功达 8.00×。PG&E 改造前均值 2.72×（$`\beta \approx 63.2\%`$，约 6,766 m³/h），理论风机倍率约 20.1×；压回 1.20× 后风量削减 55.9%，按三次方定律风机功可降约 91%。这里 1.20 是 PG&E 算法估计的可达值，而 PG&E 2007 报告实测的 75% 风机节电对应约 37% 的风量削减，两者分属不同数据组 [[14]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)。
 
 ### 3.3 回流温升算术：为什么提温 4 ℃ 就让机柜顶部越过 32 ℃
 
@@ -214,15 +214,15 @@ $$T_{\text{in}} = T_{\text{sup}} + \frac{\text{SHI}}{1 - \text{SHI}}\,\Delta T_{
 
 ![送风提至 24 ℃ 让回流区提前越过 32 ℃ 上限](assets/05-air-cooling-airflow/fig-05.svg)
 
-$`T_{\text{sup}} = 20\ \text{℃}`$ 时，顶部即便因漏装盲板出现 $`\text{SHI} = 0.30`$ 回流，进风 26.0 ℃ 仍在推荐区间（18–27 ℃）内，到 $`\text{SHI} = 0.47`$ 才越过 A1 允许上限 32 ℃（32.4 ℃）。不封盲板直接提温至 24 ℃ 后，$`\text{SHI} = 0.20`$ 即超 27 ℃（27.5 ℃），$`\text{SHI} = 0.40`$（常规机房上限 [[8]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)）已达 33.3 ℃ 越过 A1 允许上限，$`\text{SHI} = 0.52`$ 推高到 39.2 ℃。在 `calc/05.py` 第 5 节的 20 测点机柜列算例中，送风从 20 ℃ 提到 24 ℃ 后全列平均进风仅从 22.15 ℃ 升至 26.15 ℃（看似仍在推荐区间），最高点却从 29.5 ℃ 冲到 33.5 ℃，$`\text{RCI}_{\text{HI}}`$ 从 96.5% 跌至 `83.0%*`。
+$`T_{\text{sup}} = 20\ \text{℃}`$ 时，顶部即便因漏装盲板出现 $`\text{SHI} = 0.30`$ 回流，进风 26.0 ℃ 仍在推荐区间（18–27 ℃）内，到 $`\text{SHI} = 0.47`$ 才越过 A1 允许上限 32 ℃（32.4 ℃）。不封盲板直接提温至 24 ℃ 后，$`\text{SHI} = 0.20`$ 即超 27 ℃（27.5 ℃），$`\text{SHI} = 0.40`$（常规机房上限 [[14]](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)）已达 33.3 ℃ 越过 A1 允许上限，$`\text{SHI} = 0.52`$ 推高到 39.2 ℃。在 `calc/05.py` 第 5 节的 20 测点机柜列算例中，送风从 20 ℃ 提到 24 ℃ 后全列平均进风仅从 22.15 ℃ 升至 26.15 ℃（看似仍在推荐区间），最高点却从 29.5 ℃ 冲到 33.5 ℃，$`\text{RCI}_{\text{HI}}`$ 从 96.5% 跌至 `83.0%*`。
 
 ### 3.4 服务器风扇三次方定律与「PUE 下降、总电耗反升」悖论
 
-即便彻底消除回流（$`\text{SHI} = 0`$），把送风推过 25–27 ℃ 也会撞上机箱内部风扇的相似定律 [[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)：
+即便彻底消除回流（$`\text{SHI} = 0`$），把送风推过 25–27 ℃ 也会撞上机箱内部风扇的相似定律 [[4]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)：
 
 $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \left(\frac{N_2}{N_1}\right)^{2}, \qquad \frac{P_{\text{fan},2}}{P_{\text{fan},1}} = \left(\frac{N_2}{N_1}\right)^{3}$$
 
-进风从 25 ℃ 升至约 32.8 ℃ 使风扇提速 30%（$`1.30\times`$）时，风扇功耗增至 $`1.30^3 = 2.197`$ 倍（+119.7%）[[9]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)。Moss 与 Bean 在 WP 138 中实测主流重负载机型从 17 ℃ 升至 35 ℃ 整机功耗增加超 80 W，而锁死风扇转速时测得的整机功耗温漂不到 0.9 W/℃（原文推测来自半导体漏电）；联测表明 IT 加制冷的总电耗最低点落在 24–27 ℃，超过 29 ℃ 后未封闭列间系统的制冷电耗本身也因大风量而反转上升 [[10]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。Dell 白皮书同样确认服务器风扇在约 24 ℃ 触及最低转速平台 [[11]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。
+进风从 25 ℃ 升至约 32.8 ℃ 使风扇提速 30%（$`1.30\times`$）时，风扇功耗增至 $`1.30^3 = 2.197`$ 倍（+119.7%）[[4]](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)。Moss 与 Bean 在 WP 138 中实测主流重负载机型从 17 ℃ 升至 35 ℃ 整机功耗增加超 80 W，而锁死风扇转速时测得的整机功耗温漂不到 0.9 W/℃（原文推测来自半导体漏电）；联测表明 IT 加制冷的总电耗最低点落在 24–27 ℃，超过 29 ℃ 后未封闭列间系统的制冷电耗本身也因大风量而反转上升 [[5]](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)。Dell 白皮书同样确认服务器风扇在约 24 ℃ 触及最低转速平台 [[6]](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)。
 
 `calc/05.py` 第 6 节对 1,000 台 2U 示意服务器做复算：20 ℃ 非风扇负载 480.0 W、漏电 0.9 W/℃；≤25 ℃ 风扇 40% 占空比耗电 20.0 W，>25 ℃ 每度 +5% 占空比按三次方计功；制冷 $`\text{COP} = 3.2 + 0.12\,(T_{\text{in}} - 18)`$，配电损耗 10%。结果如下：
 
@@ -245,23 +245,23 @@ $$\frac{Q_2}{Q_1} = \frac{N_2}{N_1}, \qquad \frac{\Delta P_2}{\Delta P_1} = \lef
 
 ## 第 4 章 · PUE 的定义、测量口径（Category 0–3）与常见失真
 
-PUE（Power Usage Effectiveness）由 The Green Grid 于 2007 年提出、WP#49 汇总完整规范 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，并于 2026 年 1 月发布国际标准第二版 ISO/IEC 30134-2:2026 [[14]](https://www.iso.org/standard/30134-2)。
+PUE（Power Usage Effectiveness）由 The Green Grid 于 2007 年提出、WP#49 汇总完整规范 [[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，并于 2026 年 1 月发布国际标准第二版 ISO/IEC 30134-2:2026 [[8]](https://www.iso.org/standard/30134-2)。
 
 ### 4.1 标准定义、物理下限与行业真实水位
 
-PUE 定义为数据中心总设施能耗与 IT 设备能耗之比 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)：
+PUE 定义为数据中心总设施能耗与 IT 设备能耗之比 [[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)：
 
 $$\text{PUE} = \frac{E_{\text{total}}}{E_{\text{IT}}} = 1 + \frac{E_{\text{cooling}} + E_{\text{power\_loss}} + E_{\text{misc}}}{E_{\text{IT}}}$$
 
-分子包含 IT 用电之外的全部冷站、末端风机、变压器与 UPS/PDU 损耗、照明安防与 BMS。由于配电与制冷损耗恒正，PUE 理论下限为 1.0（向 The Green Grid 正式报告时小于 1.0 的申报会被自动驳回）[[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。余热回收外供另走 ERE 指标 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，厂区自发可再生能源与市电同取源权重 1.0，均不得扣减分子。混用天然气或区域冷源时按源能源权重折算：美国口径为电力 1.0、天然气 0.31、燃油 0.30、区域冷冻水 0.31、蒸汽 0.43；跨地区比较采用全球协调口径，天然气与燃油 0.35、区域冷冻水与蒸汽 0.4 [[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf) [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。
+分子包含 IT 用电之外的全部冷站、末端风机、变压器与 UPS/PDU 损耗、照明安防与 BMS。由于配电与制冷损耗恒正，PUE 理论下限为 1.0（向 The Green Grid 正式报告时小于 1.0 的申报会被自动驳回）[[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。余热回收外供另走 ERE 指标 [[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)，厂区自发可再生能源与市电同取源权重 1.0，均不得扣减分子。混用天然气或区域冷源时按源能源权重折算：美国口径为电力 1.0、天然气 0.31、燃油 0.30、区域冷冻水 0.31、蒸汽 0.43；跨地区比较采用全球协调口径，天然气与燃油 0.35、区域冷冻水与蒸汽 0.4 [[7]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf) [[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)。
 
 行业水位可对照两条公开基线：
-- **全球广泛样本**：Uptime Institute 2026 年调查（$`n = 644`$）行业平均年化 PUE 为 1.52，2007 年 2.50 降至 2014 年 1.65 后停滞在 1.52–1.59，27% 受访者仍在运维超 15 年老机房，大型旗舰中心均值 1.45 [[15]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)。
-- **超大规模自建机群**：Google 2025 年全球大型数据中心滚动 12 个月综合 PUE 为 1.09，非 IT 额外开销（0.09 对 Uptime 2025 年均值 1.54 的 0.54）低约 83% [[16]](https://datacenters.google/efficiency/)。
+- **全球广泛样本**：Uptime Institute 2026 年调查（$`n = 644`$）行业平均年化 PUE 为 1.52，2007 年 2.50 降至 2014 年 1.65 后停滞在 1.52–1.59，27% 受访者仍在运维超 15 年老机房，大型旗舰中心均值 1.45 [[9]](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)。
+- **超大规模自建机群**：Google 2025 年全球大型数据中心滚动 12 个月综合 PUE 为 1.09，非 IT 额外开销（0.09 对 Uptime 2025 年均值 1.54 的 0.54）低约 83% [[10]](https://datacenters.google/efficiency/)。
 
 ### 4.2 四个测量等级（Category 0–3）：电表装在哪一级
 
-联合工作组 V2 报告定义了四个标准测量类别 [[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)，对应 WP#49 的 L1–L3 分级 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)：
+联合工作组 V2 报告定义了四个标准测量类别 [[7]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)，对应 WP#49 的 L1–L3 分级 [[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)：
 
 | 测量类别 | 分母（IT）计量位置 | 物理量与周期 | 口径局限与要求 |
 |---|---|---|---|
@@ -270,11 +270,11 @@ $$\text{PUE} = \frac{E_{\text{total}}}{E_{\text{IT}}} = 1 + \frac{E_{\text{cooli
 | Category 2（L2） | 楼层 PDU 输出端 | 连续 12 个月电量（kWh） | 剥离 PDU 损耗，机柜支路损耗与外挂风扇仍在分母 |
 | Category 3（L3） | IT 设备电源插座入口 | 连续 12 个月电量（kWh） | 精度最高，彻底剥离全部配电损耗与非 IT 附属设备 |
 
-若 UPS 或楼层 PDU 下游混挂了列间空调或 CRAH 风机，Category 1/2 要求单独装表从输出读数中扣除该非 IT 电量 [[13]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)。
+若 UPS 或楼层 PDU 下游混挂了列间空调或 CRAH 风机，Category 1/2 要求单独装表从输出读数中扣除该非 IT 电量 [[7]](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)。
 
 ### 4.3 局部 pPUE 边界与轻载固定损耗
 
-另一类常见失真是把只圈住模块化箱体或机房白空间的局部 PUE（`pPUE`）当全站 PUE 报出，漏掉室外冷站与中压配电损耗 [[12]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；ISO/IEC 30134-2:2026 对此及混用建筑 `mPUE` 做了严格界定 [[14]](https://www.iso.org/standard/30134-2)。用 `calc/05.py` 第 7 节对同一座示意机房对账：IT 入口年均 1,000.0 kW，支路损耗 20.0 kW 使 PDU 输出 1,020.0 kW，PDU 损耗 31.5 kW 使 UPS 输出 1,051.5 kW，UPS 与中压损耗 69.3 kW。制冷侧末端风机 45.0 kW 加集中冷站 215.0 kW 合计 260.0 kW，照明与 BMS 19.2 kW；年均总表 1,400.0 kW，夏季峰值总表 1,540.0 kW。结果如下：
+另一类常见失真是把只圈住模块化箱体或机房白空间的局部 PUE（`pPUE`）当全站 PUE 报出，漏掉室外冷站与中压配电损耗 [[18]](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)；ISO/IEC 30134-2:2026 对此及混用建筑 `mPUE` 做了严格界定 [[8]](https://www.iso.org/standard/30134-2)。用 `calc/05.py` 第 7 节对同一座示意机房对账：IT 入口年均 1,000.0 kW，支路损耗 20.0 kW 使 PDU 输出 1,020.0 kW，PDU 损耗 31.5 kW 使 UPS 输出 1,051.5 kW，UPS 与中压损耗 69.3 kW。制冷侧末端风机 45.0 kW 加集中冷站 215.0 kW 合计 260.0 kW，照明与 BMS 19.2 kW；年均总表 1,400.0 kW，夏季峰值总表 1,540.0 kW。结果如下：
 
 ```text
 == 7. PUE measurement categories & part-load curve (illustrative 1,000 kW IT facility)
@@ -355,41 +355,41 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 
 ## 参考文献
 
-[1] ASHRAE TC 9.9. 2021 Equipment Thermal Guidelines for Data Processing Environments, Reference Card (Fifth Edition, Revised and Expanded) (ASHRAE, 2021) [https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)
+[1] John Niemann, Kevin Brown, Victor Avelar. Impact of Hot and Cold Aisle Containment on Data Center Temperature and Efficiency, White Paper 135 Rev 5 (Schneider Electric, 2017) [https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)
 
-[2] David Quirk, Tom Davidson, Roger Schmidt. ASHRAE's Data Center Thermal Guidelines—Air-Cooled Evolution (ASHRAE Journal, 2022) [https://www.dlbassociates.com/publications/2022-05-thermal-guidelines-air-cooled-evolution-66522e915707.pdf](https://www.dlbassociates.com/publications/2022-05-thermal-guidelines-air-cooled-evolution-66522e915707.pdf)
+[2] Neil Rasmussen. Improving Rack Cooling Performance Using Airflow Management Blanking Panels, White Paper 44 Rev 4 (Schneider Electric, 2011) [https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)
 
-[3] Tony Evans. The Different Technologies for Cooling Data Centers, White Paper 59 Rev 2 (Schneider Electric, 2012) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-5UDTU5_EN&p_enDocType=White+Paper](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-5UDTU5_EN&p_enDocType=White+Paper)
+[3] ASHRAE TC 9.9. 2021 Equipment Thermal Guidelines for Data Processing Environments, Reference Card (Fifth Edition, Revised and Expanded) (ASHRAE, 2021) [https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)
 
-[4] Kevin Brown, Wendy Torell, Victor Avelar. Choosing the Optimal Data Center Power Density, White Paper 156 Rev 0 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)
+[4] Lawrence Berkeley National Laboratory & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
 
-[5] Neil Rasmussen. Improving Rack Cooling Performance Using Airflow Management Blanking Panels, White Paper 44 Rev 4 (Schneider Electric, 2011) [https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPLKQ_EN)
+[5] David Moss, John H. Bean, Jr. Energy Impact of Increased Server Inlet Temperature, White Paper 138 Rev 1 (Dell & Schneider Electric, 2009) [https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)
 
-[6] John Niemann, Kevin Brown, Victor Avelar. Impact of Hot and Cold Aisle Containment on Data Center Temperature and Efficiency, White Paper 135 Rev 5 (Schneider Electric, 2017) [https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7EDLE8_EN)
+[6] Dell Inc. Data Center Operating Temperature: The Sweet Spot (2011) [https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)
 
-[7] Paul Lin, Victor Avelar, John Niemann. Implementing Hot and Cold Air Containment in Existing Data Centers, White Paper 153 Rev 0 (Schneider Electric, 2013) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN)
+[7] Data Center Metrics Task Force (7x24 Exchange, ASHRAE, The Green Grid, U.S. DOE, U.S. EPA ENERGY STAR, USGBC, Uptime Institute). Recommendations for Measuring and Reporting Overall Data Center Efficiency, Version 2 – Measuring PUE for Data Centers (2011) [https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)
 
-[8] Magnus K. Herrlin. Data Center Air Management Research (PG&E Emerging Technologies Program, Application Assessment Report #0912, 2010) [https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)
+[8] ISO/IEC. ISO/IEC 30134-2:2026 Information technology — Data centres key performance indicators — Part 2: Power usage effectiveness (PUE), Edition 2 (2026) [https://www.iso.org/standard/30134-2](https://www.iso.org/standard/30134-2)
 
-[9] Lawrence Berkeley National Laboratory & U.S. DOE FEMP. Best Practices Guide for Energy-Efficient Data Center Design, Revised July 2024 (2024) [https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf](https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf)
+[9] Uptime Institute. Uptime Institute Global Data Center Survey 2026 (2026) [https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)
 
-[10] David Moss, John H. Bean, Jr. Energy Impact of Increased Server Inlet Temperature, White Paper 138 Rev 1 (Dell & Schneider Electric, 2009) [https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf](https://on365.co.uk/wp-content/uploads/2026/03/WP138-Energy-Impact-of-Increased-Server-Inlet-Temperature.pdf)
+[10] Google. Power usage effectiveness – Google Data Centers (2026) [https://datacenters.google/efficiency/](https://datacenters.google/efficiency/)
 
-[11] Dell Inc. Data Center Operating Temperature: The Sweet Spot (2011) [https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf](https://i.dell.com/sites/content/business/solutions/whitepapers/en/Documents/data-center-operating-temperature-white-paper.pdf)
+[11] Tony Evans. The Different Technologies for Cooling Data Centers, White Paper 59 Rev 2 (Schneider Electric, 2012) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-5UDTU5_EN&p_enDocType=White+Paper](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-5UDTU5_EN&p_enDocType=White+Paper)
 
-[12] Victor Avelar, Dan Azevedo, Alan French (Eds.). PUE: A Comprehensive Examination of the Metric, White Paper #49 (The Green Grid, 2012) [https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)
+[12] Kevin Brown, Wendy Torell, Victor Avelar. Choosing the Optimal Data Center Power Density, White Paper 156 Rev 0 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8B3VJQ_EN)
 
-[13] Data Center Metrics Task Force (7x24 Exchange, ASHRAE, The Green Grid, U.S. DOE, U.S. EPA ENERGY STAR, USGBC, Uptime Institute). Recommendations for Measuring and Reporting Overall Data Center Efficiency, Version 2 – Measuring PUE for Data Centers (2011) [https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf](https://www.energystar.gov/sites/default/files/Data_Center_Metrics_Task_Force_Recommendations_V2.pdf)
+[13] Paul Lin, Victor Avelar, John Niemann. Implementing Hot and Cold Air Containment in Existing Data Centers, White Paper 153 Rev 0 (Schneider Electric, 2013) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-8K6P9G_EN)
 
-[14] ISO/IEC. ISO/IEC 30134-2:2026 Information technology — Data centres key performance indicators — Part 2: Power usage effectiveness (PUE), Edition 2 (2026) [https://www.iso.org/standard/30134-2](https://www.iso.org/standard/30134-2)
+[14] Magnus K. Herrlin. Data Center Air Management Research (PG&E Emerging Technologies Program, Application Assessment Report #0912, 2010) [https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf](https://datacenters.lbl.gov/sites/default/files/AirManagement_Herrlin2010.pdf)
 
-[15] Uptime Institute. Uptime Institute Global Data Center Survey 2026 (2026) [https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)
+[15] David Quirk, Tom Davidson, Roger Schmidt. ASHRAE's Data Center Thermal Guidelines—Air-Cooled Evolution (ASHRAE Journal, 2022) [https://www.dlbassociates.com/publications/2022-05-thermal-guidelines-air-cooled-evolution-66522e915707.pdf](https://www.dlbassociates.com/publications/2022-05-thermal-guidelines-air-cooled-evolution-66522e915707.pdf)
 
-[16] Google. Power usage effectiveness – Google Data Centers (2026) [https://datacenters.google/efficiency/](https://datacenters.google/efficiency/)
+[16] DMTF. Redfish ThermalMetrics schema v1.3.2 (2023) [https://redfish.dmtf.org/schemas/v1/ThermalMetrics.v1_3_2.yaml](https://redfish.dmtf.org/schemas/v1/ThermalMetrics.v1_3_2.yaml)
 
-[17] DMTF. Redfish ThermalMetrics schema v1.3.2 (2023) [https://redfish.dmtf.org/schemas/v1/ThermalMetrics.v1_3_2.yaml](https://redfish.dmtf.org/schemas/v1/ThermalMetrics.v1_3_2.yaml)
+[17] DMTF. Redfish Fan schema v1.6.0 (2025) [https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml](https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml)
 
-[18] DMTF. Redfish Fan schema v1.6.0 (2025) [https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml](https://redfish.dmtf.org/schemas/v1/Fan.v1_6_0.yaml)
+[18] Victor Avelar, Dan Azevedo, Alan French (Eds.). PUE: A Comprehensive Examination of the Metric, White Paper #49 (The Green Grid, 2012) [https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf](https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf)
 
 [19] Veerendra Mulay. Learning Lessons at the Prineville Data Center (Open Compute Project, 2011) [https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/](https://www.opencompute.org/news/learning-lessons-at-the-prineville-data-center/)
 
@@ -400,5 +400,3 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 ---
 
 上一篇：[FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md) · [目录](./README.md) · 下一篇：[FAC-06｜制冷｜冷机、冷却塔与热浪：制冷链冗余、设计湿球温度与极端高温下的制冷失效](./06-chillers-heatwave.md)
-
-

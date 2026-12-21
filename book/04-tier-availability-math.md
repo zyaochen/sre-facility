@@ -6,11 +6,11 @@
 
 ## 核心结论
 
-- **Tier I–IV 是拓扑能力检验，不等于可用性百分比**：Uptime《Tier Standard: Topology》（2018）按计划维护与单次故障容错两项结果检验划分四级，不绑定固定架构标签 [[1]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)[[5]](https://uptimeinstitute.com/myths)；TIA-942 自 2014 年起移除 Tier 一词，改用 Rated-1 到 Rated-4 按条款核对，两套体系都取最弱子系统定级 [[6]](https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement)[[9]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)。
-- **流传的 99.671%–99.995% 来自早期现场停机均值，单机房五个九在算术上不自洽**：Uptime 2008 年白皮书按 16 个机房运行记录与每次中断 4 小时 IT 恢复，给出 Tier I–IV 年均停机 28.8 h、22.0 h、1.6 h（96 分钟）和 0.8 h（48 分钟）[[2]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)。五个九（99.999%）全年仅允许 5.26 分钟停机 [[11]](https://sre.google/sre-book/availability-table/)，Tier IV 统计停机是它的 9.1 倍，一次 4 小时中断要 45.6 年零故障补回；Uptime 已在 2009 年删除预期停机数字 [[4]](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)。
+- **Tier I–IV 是拓扑能力检验，不等于可用性百分比**：Uptime《Tier Standard: Topology》（2018）按计划维护与单次故障容错两项结果检验划分四级，不绑定固定架构标签 [[1]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)[[2]](https://uptimeinstitute.com/myths)；TIA-942 自 2014 年起移除 Tier 一词，改用 Rated-1 到 Rated-4 按条款核对，两套体系都取最弱子系统定级 [[3]](https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement)[[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)。
+- **流传的 99.671%–99.995% 来自早期现场停机均值，单机房五个九在算术上不自洽**：Uptime 2008 年白皮书按 16 个机房运行记录与每次中断 4 小时 IT 恢复，给出 Tier I–IV 年均停机 28.8 h、22.0 h、1.6 h（96 分钟）和 0.8 h（48 分钟）[[5]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)。五个九（99.999%）全年仅允许 5.26 分钟停机 [[6]](https://sre.google/sre-book/availability-table/)，Tier IV 统计停机是它的 9.1 倍，一次 4 小时中断要 45.6 年零故障补回；Uptime 已在 2009 年删除预期停机数字 [[7]](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)。
 - **并行维护先把冗余占用掉，单路运行窗口是停机主因**：Tier III 与 Tier IV 停下一路检修时都退化为单路 N。在单路年停机 472.91 分钟的示意参数下，正常 2N 双路同时故障仅 0.43 分钟/年，但全年 64 小时单路窗口的第二故障贡献 0.86–3.46 分钟/年，每次窗口 0.5% 误跳闸再加 4.8 分钟/年；N+1 若不守住 90% 红线，一台检修再遇一台故障就会冲到 150.0% 过载。
-- **共因失效比例 $`\beta`$ 决定并联上限，增益不超过 $`1/\beta`$**：按 NUREG/CR-5485 的 $`\beta`$ 因子模型，单路故障只要有比例 $`\beta`$ 让多路同倒，并联不可用度就下不去 $`\beta U`$ [[13]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)。当 $`\beta = 5\%`$ 时，2N 年停机从 0.43 分钟升到 24.03 分钟，加到三路 1oo3 也只降到 23.65 分钟。
-- **整站可用性等于各子系统串联相乘，2N 供电会被单路径冷源或电弧拉平**：Uptime 2024 报告引用其 2023 年全球调查：受访者最近一次有影响的事故或中断，首要原因为供电的占 52%、制冷占 19% [[17]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。2N 供电（24.03 分钟）串上单路径冷冻水管网（262.80 分钟）后，整站 286.82 分钟停机有 91.6% 由制冷决定；Google Cloud 2024 年 `europe-west3-c` 事故中，一台 PDU 电弧同时损伤供电与制冷，耗时 459 分钟（7 小时 39 分钟）才结束 [[19]](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)。
+- **共因失效比例 $`\beta`$ 决定并联上限，增益不超过 $`1/\beta`$**：按 NUREG/CR-5485 的 $`\beta`$ 因子模型，单路故障只要有比例 $`\beta`$ 让多路同倒，并联不可用度就下不去 $`\beta U`$ [[8]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)。当 $`\beta = 5\%`$ 时，2N 年停机从 0.43 分钟升到 24.03 分钟，加到三路 1oo3 也只降到 23.65 分钟。
+- **整站可用性等于各子系统串联相乘，2N 供电会被单路径冷源或电弧拉平**：Uptime 2024 报告引用其 2023 年全球调查：受访者最近一次有影响的事故或中断，首要原因为供电的占 52%、制冷占 19% [[9]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)。2N 供电（24.03 分钟）串上单路径冷冻水管网（262.80 分钟）后，整站 286.82 分钟停机有 91.6% 由制冷决定；Google Cloud 2024 年 `europe-west3-c` 事故中，一台 PDU 电弧同时损伤供电与制冷，耗时 459 分钟（7 小时 39 分钟）才结束 [[10]](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)。
 
 本篇是供电阶段收束篇，主维度是电力连续性，同时拼合全书四个核心维度的算术接口：FAC-01 拆解供电链元件与拓扑，FAC-02 算清 UPS 与柴发时间接力，FAC-03 给出机柜三相降额与功率封顶；本篇站在整站视角回答设施等级证明了什么、全年停机分钟数怎么算。与此同时，制冷子系统与供电串联相乘，衔接热余量边界（FAC-05 至 FAC-08）；硬件、操作与环境三类耦合因子刻画物理故障域与维护窗口风险（FAC-11、FAC-12）；组件 MTBF 与 MTTR 则来自硬件故障率与备件完整链路（FAC-13、FAC-15）。
 
@@ -38,29 +38,29 @@ Uptime Institute 现行规范《Data Center Site Infrastructure Tier Standard: T
 - Tier III（并行维护，Concurrently Maintainable）：容量组件至少 N+1，电力主干具备 1 主 1 备（1 Active and 1 Alternate），关键配电为 2 路同时在用（2 Simultaneously Active）送达双电源 IT 设备。任何容量组件或路径元件都可按计划停下检修而不影响负载，但非计划单次故障仍可能影响负载。
 - Tier IV（容错，Fault Tolerant）：容量组件满足「故障后仍有 N」（N After any Failure），电力主干与关键配电均为 2 路同时在用。除并行维护外，任何单个组件或路径故障都能自动检测、隔离并保持负载连续运行，无需人工介入。
 
-该标准采取结果导向，不绑定固定电路图。Uptime 在《Tier Myths and Misconceptions》中澄清，单写 `N+1`、`N+2`、`S+S` 或 `2(N+1)` 并不能决定 Tier 等级 [[5]](https://uptimeinstitute.com/myths)：标称 2N 的 UPS 若共用电池室空调、共用主控逻辑或冷源只有单环路，整站仍过不了 Tier IV 乃至 Tier III。标准第 2 节的三条条款与第 3 节评注中的一条说明常被摘要漏掉：
+该标准采取结果导向，不绑定固定电路图。Uptime 在《Tier Myths and Misconceptions》中澄清，单写 `N+1`、`N+2`、`S+S` 或 `2(N+1)` 并不能决定 Tier 等级 [[2]](https://uptimeinstitute.com/myths)：标称 2N 的 UPS 若共用电池室空调、共用主控逻辑或冷源只有单环路，整站仍过不了 Tier IV 乃至 Tier III。标准第 2 节的三条条款与第 3 节评注中的一条说明常被摘要漏掉：
 
 第一，Tier IV 要求物理隔离（Compartmentalization，2.4.1 c 节）：互补的冗余组件与双路配电要置于独立防火与物理分区，防止单处火灾、爆管或电弧同时毁掉两路。第二，连续制冷（Continuous Cooling，2.4.1 d 节）：Tier IV 要求关键空间的温度变化保持在 ASHRAE 规定的最大变化率以内，并持续到机械系统在极端室外条件下恢复额定制冷；市电切柴发期间冷机若断电停转，进风温度可能在冷机重启完成前越界，工程上常用蓄冷罐或 UPS 支撑实现（见 [FAC-08](./08-thermal-ride-through.md)）。第三，现场发电机组才是标准认定的主电源（2.5 与 2.10 节）：只要现场柴发无运行时限（仅受燃料补给约束，见 [FAC-02](./02-ups-generator.md)），市电进线是 1 路还是 2 路不计入 Tier 判定。第四，第 3 节评注（不属于标准正文）3.6 节指出，「Tier 2.5」「Tier III+」这类小数或增量等级说法不恰当且具误导性，加入更高等级的个别属性也不会提高整体等级。
 
 ### 1.2 三阶段认证：从设计图纸、建成现场到运维可持续性
 
-看到「Tier III 认证」时还要追问证书处在哪个阶段。Uptime 把认证拆成递进三档 [[4]](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)：
+看到「Tier III 认证」时还要追问证书处在哪个阶段。Uptime 把认证拆成递进三档 [[7]](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)：
 
 1. 设计文档认证（TCDD）：仅审查单线图、管路图与控制原理图在纸面上是否满足目标等级。
 2. 建成设施认证（TCCF）：竣工后到现场找出设计图纸与实装设备的差异，观察验证 Tier 合规的测试与演示，最后做一次完整的「拔插头」（pull the plug）测试。
 3. 运维可持续性认证（TCOS）：评估人员编制、维护规程、培训与风险控制能否守住硬件拓扑能力。
 
-Uptime 统计多年现场评审发现，在执行 TCCF 实测之前，超过 85% 的数据中心设计在施工阶段存在落地偏差。Cloudflare 2023 年波特兰 PDX-04 机房动工前拿过 Tier III 设计认证（TCDD）。其复盘在注明尚未获运营商确认的推测一节（Informed Speculation On What Happened Next）里写道：约 11:40 现场一台变压器接地故障触发保护动作，将全部 10 台柴发一并关停；标称能撑约 10 分钟的 UPS 电池，按 Cloudflare 设备失效看约 4 分钟后便开始失效 [[23]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)（细节见 [FAC-01](./01-power-chain.md) 第 5.3 节）。未经建成后带载拉闸验证的纸面证书，不能直接当作线上容灾依据。
+Uptime 统计多年现场评审发现，在执行 TCCF 实测之前，超过 85% 的数据中心设计在施工阶段存在落地偏差。Cloudflare 2023 年波特兰 PDX-04 机房动工前拿过 Tier III 设计认证（TCDD）。其复盘在注明尚未获运营商确认的推测一节（Informed Speculation On What Happened Next）里写道：约 11:40 现场一台变压器接地故障触发保护动作，将全部 10 台柴发一并关停；标称能撑约 10 分钟的 UPS 电池，按 Cloudflare 设备失效看约 4 分钟后便开始失效 [[11]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)（细节见 [FAC-01](./01-power-chain.md) 第 5.3 节）。未经建成后带载拉闸验证的纸面证书，不能直接当作线上容灾依据。
 
 ### 1.3 TIA-942 Rated-1–4、ISO/IEC 22237 与最弱子系统法则
 
-另一套常见分级来自美国通信工业协会（TIA）下属 TR-42 委员会编写、ANSI 认可的《ANSI/TIA-942》标准 [[8]](https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/)。2005 年初版在资料性附录 G 借用了 Tier 1–4 名称；Schneider Electric 白皮书 WP 122 表 A1 对比指出，附录 G 原注为非强制资料性说明，且在等级 3、4 要求两路市电进线，而 Uptime 不看市电条数 [[9]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)。
+另一套常见分级来自美国通信工业协会（TIA）下属 TR-42 委员会编写、ANSI 认可的《ANSI/TIA-942》标准 [[12]](https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/)。2005 年初版在资料性附录 G 借用了 Tier 1–4 名称；Schneider Electric 白皮书 WP 122 表 A1 对比指出，附录 G 原注为非强制资料性说明，且在等级 3、4 要求两路市电进线，而 Uptime 不看市电条数 [[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)。
 
-2014 年 3 月 Uptime 与 TIA 联合宣布永久区分各自的基准体系，TIA 将修订标准、移除 Tier 一词 [[6]](https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement)；现行 TIA-942 使用 Rated-1 到 Rated-4 [[7]](https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf)，Uptime 则建议用罗马数字 Tier I–IV 标示其等级 [[5]](https://uptimeinstitute.com/myths)。现行 TIA-942 按建筑、电气、机械、通信、消防与安防条款逐项评审，建成设施证书有效期 3 年，含年度监督审核与第 3 年复审 [[7]](https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf)[[8]](https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/)。国际标准《ISO/IEC 22237-1:2021》（源自欧洲 EN 50600）则从业务风险出发，把可用性、物理安全与能效拆成三个独立维度各分 1–4 级 [[10]](https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf)。
+2014 年 3 月 Uptime 与 TIA 联合宣布永久区分各自的基准体系，TIA 将修订标准、移除 Tier 一词 [[3]](https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement)；现行 TIA-942 使用 Rated-1 到 Rated-4 [[13]](https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf)，Uptime 则建议用罗马数字 Tier I–IV 标示其等级 [[2]](https://uptimeinstitute.com/myths)。现行 TIA-942 按建筑、电气、机械、通信、消防与安防条款逐项评审，建成设施证书有效期 3 年，含年度监督审核与第 3 年复审 [[13]](https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf)[[12]](https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/)。国际标准《ISO/IEC 22237-1:2021》（源自欧洲 EN 50600）则从业务风险出发，把可用性、物理安全与能效拆成三个独立维度各分 1–4 级 [[14]](https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf)。
 
 ![Tier 与 Rated 同为四级，判定口径并不相同](assets/04-tier-availability-math/fig-02.svg)
 
-Uptime 与 TIA-942 在整站定级规则上一致：整站等级受限于影响运行的最弱子系统。Uptime 2008 年白皮书指出，现代机房至少包含 16 个机械、电气、消防、安防等主要子系统 [[2]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)；白皮书没有逐项列出，电气与暖通侧常见的有配电主干、UPS、电池、柴发、供油管路、冷机、冷却塔、补水、风道、自控阀门与 BMS 供电。哪怕 UPS 建成 2N（Tier IV），只要柴发并机排无法在线分段检修（Tier II），或冷却塔补水管单阀无法不停水更换（Tier I），整站就只能定在最低那一级。
+Uptime 与 TIA-942 在整站定级规则上一致：整站等级受限于影响运行的最弱子系统。Uptime 2008 年白皮书指出，现代机房至少包含 16 个机械、电气、消防、安防等主要子系统 [[5]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)；白皮书没有逐项列出，电气与暖通侧常见的有配电主干、UPS、电池、柴发、供油管路、冷机、冷却塔、补水、风道、自控阀门与 BMS 供电。哪怕 UPS 建成 2N（Tier IV），只要柴发并机排无法在线分段检修（Tier II），或冷却塔补水管单阀无法不停水更换（Tier I），整站就只能定在最低那一级。
 
 ## 第 2 章 · Tier 不等于几个九：现场停机统计、五个九预算与时间口径
 
@@ -68,7 +68,7 @@ Uptime 与 TIA-942 在整站定级规则上一致：整站等级受限于影响�
 
 ### 2.1 99.671% 到 99.995% 的来历：16 座机房运行数据与 4 小时 IT 恢复
 
-2001 年白皮书 TUI705 首次列出 Tier I 99.671%、Tier II 99.741%、Tier III 99.982%、Tier IV 99.995% [[3]](https://critical-eng.com/wp-content/uploads/2020/09/Uptime-Industry-Standard-Tier-Classifications.pdf)。2008 年修订版白皮书 TUI3026F 表 2 公开了背后的统计口径 [[2]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)：基于 16 个实际运行机房最长 10 年的监测记录，Tier I 与 Tier II 每次典型计划停机按 12 小时计；任何等级只要发生一次影响负载的设施中断（哪怕瞬时断电），IT 重启、存储自检与应用恢复统一按 4 小时计，再按全年 $`365 \times 24 = 8760`$ 小时换算：
+2001 年白皮书 TUI705 首次列出 Tier I 99.671%、Tier II 99.741%、Tier III 99.982%、Tier IV 99.995% [[15]](https://critical-eng.com/wp-content/uploads/2020/09/Uptime-Industry-Standard-Tier-Classifications.pdf)。2008 年修订版白皮书 TUI3026F 表 2 公开了背后的统计口径 [[5]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)：基于 16 个实际运行机房最长 10 年的监测记录，Tier I 与 Tier II 每次典型计划停机按 12 小时计；任何等级只要发生一次影响负载的设施中断（哪怕瞬时断电），IT 重启、存储自检与应用恢复统一按 4 小时计，再按全年 $`365 \times 24 = 8760`$ 小时换算：
 
 $$A = 1 - \frac{D_{\text{hours}}}{8760}$$
 
@@ -103,9 +103,9 @@ $$A = 1 - \frac{D_{\text{hours}}}{8760}$$
 
 ### 2.2 五个九（5.26 分钟/年）为什么在单站点上不自洽
 
-按 Google《Site Reliability Engineering》附录 A 对照表（全年 525,600 分钟），三个九（99.9%）年允许停机 525.60 分钟（8.76 小时），四个九（99.99%）允许 52.6 分钟（按 525,600 分钟精确计算为 52.56 分钟），五个九（99.999%）仅允许 5.26 分钟（精确值 5.256 分钟）[[11]](https://sre.google/sre-book/availability-table/)。
+按 Google《Site Reliability Engineering》附录 A 对照表（全年 525,600 分钟），三个九（99.9%）年允许停机 525.60 分钟（8.76 小时），四个九（99.99%）允许 52.6 分钟（按 525,600 分钟精确计算为 52.56 分钟），五个九（99.999%）仅允许 5.26 分钟（精确值 5.256 分钟）[[6]](https://sre.google/sre-book/availability-table/)。
 
-对比现场数据：Tier IV 统计年停机 48 分钟，是五个九预算的 9.1 倍。Uptime 2008 年白皮书第 9 页进一步指出，单座站点一旦经历 1 次 4 小时（240 分钟）中断，靠后续 100% 零故障运行把累计可用性补回 99.999% 所需的年限为 [[2]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)：
+对比现场数据：Tier IV 统计年停机 48 分钟，是五个九预算的 9.1 倍。Uptime 2008 年白皮书第 9 页进一步指出，单座站点一旦经历 1 次 4 小时（240 分钟）中断，靠后续 100% 零故障运行把累计可用性补回 99.999% 所需的年限为 [[5]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)：
 
 $$T_{\text{recover}} = \frac{4 \times 60\text{ min}}{5.26\text{ min/yr}} = 45.6\text{ yr}$$
 
@@ -113,13 +113,13 @@ $$T_{\text{recover}} = \frac{4 \times 60\text{ min}}{5.26\text{ min/yr}} = 45.6\
 
 ![Tier IV 的统计停机每年 48 分钟，是五个九的 9.1 倍](assets/04-tier-availability-math/fig-04.svg)
 
-Uptime 于 2009 年在使用 Tier 标准时删去了所有「每年预期停机」的表述，现行 Topology 标准不再为各级给出可用性预测；Uptime 给出的原因是行业成熟，以及认识到运维行为对站点可用性的影响可能超过设计与建造水平 [[4]](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)。
+Uptime 于 2009 年在使用 Tier 标准时删去了所有「每年预期停机」的表述，现行 Topology 标准不再为各级给出可用性预测；Uptime 给出的原因是行业成熟，以及认识到运维行为对站点可用性的影响可能超过设计与建造水平 [[7]](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)。
 
 ### 2.3 时间可用性、请求可用性与租赁合同 SLA 的错位
 
 为什么托管合同敢写「100% 供电 SLA」，而分布式业务又能做到五个九？背后有两层口径差。
 
-一是「插座有电」与「业务可用」的边界差。机房租赁 SLA 常以柜顶插座的供电为口径（示意）：双路闪断 15 秒后柴发恢复，按这个口径设施侧只算 15 秒中断；但服务器内存清空、存储校验与控制面冷启动要耗去数小时（见 [SRE-22](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)）。二是「单站点时间可用性」与「全局请求成功率（Yield）」的维度差。Google SRE 第 3 章指出，跨地域分布式服务以成功请求占比定义可用性 [[12]](https://sre.google/sre-book/embracing-risk/)（见 [SRE-02](https://zyaochen.github.io/sre-runbook/02-slo-math/)）：单可用区停机 4 小时，只要流量在 1–2 分钟内切往其他可用区，全局只损失切流窗口内的少量请求，前提是多个可用区之间没有共享物理共因。
+一是「插座有电」与「业务可用」的边界差。机房租赁 SLA 常以柜顶插座的供电为口径（示意）：双路闪断 15 秒后柴发恢复，按这个口径设施侧只算 15 秒中断；但服务器内存清空、存储校验与控制面冷启动要耗去数小时（见 [SRE-22](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)）。二是「单站点时间可用性」与「全局请求成功率（Yield）」的维度差。Google SRE 第 3 章指出，跨地域分布式服务以成功请求占比定义可用性 [[16]](https://sre.google/sre-book/embracing-risk/)（见 [SRE-02](https://zyaochen.github.io/sre-runbook/02-slo-math/)）：单可用区停机 4 小时，只要流量在 1–2 分钟内切往其他可用区，全局只损失切流窗口内的少量请求，前提是多个可用区之间没有共享物理共因。
 
 ## 第 3 章 · 维护窗口与单路径负载：并行维护把冗余先用掉
 
@@ -154,11 +154,11 @@ $$p_{\text{win}} = 1 - \exp\!\left(-\lambda \cdot \frac{w}{8760}\right) \approx 
 
 ![检修窗口里的单路运行，贡献的停机多于两路同时故障](assets/04-tier-availability-math/fig-06.svg)
 
-要减少这 64 h 中组件级检修造成的单路退化，可采用每路内部仍带冗余的 `2(N+1)` 架构（整条路径的母排或开关柜检修仍会退化为单路），代价是 UPS 模块更多、成本在各架构中最高，且模块长期低负载运行、效率偏低 [[15]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。
+要减少这 64 h 中组件级检修造成的单路退化，可采用每路内部仍带冗余的 `2(N+1)` 架构（整条路径的母排或开关柜检修仍会退化为单路），代价是 UPS 模块更多、成本在各架构中最高，且模块长期低负载运行、效率偏低 [[17]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。
 
 ### 3.2 N+1 与分布式冗余的 90% 红线负载率
 
-在 `N+1` 或分布式冗余系统里，维护窗口还会推高在役设备的实时负载率。Uptime 2008 年白皮书指出，为提高稳定性，关键系统的持续合计负载常被限制在不含冗余组件的标称容量的 90%，称为红线额定值（Redline rating），其表 2 中 Tier III、IV 的可用临界负载为 `90% N`[[2]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)。Schneider WP 122 指出，即便是冗余供电架构，也可能因 IT 设备更新换代而从 N+1 降级为 1N；WP 75 则建议为 N+1 系统设置容量触发阈值，负载增长到一定比例时提前订购新的冗余模块 [[9]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)[[15]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。
+在 `N+1` 或分布式冗余系统里，维护窗口还会推高在役设备的实时负载率。Uptime 2008 年白皮书指出，为提高稳定性，关键系统的持续合计负载常被限制在不含冗余组件的标称容量的 90%，称为红线额定值（Redline rating），其表 2 中 Tier III、IV 的可用临界负载为 `90% N`[[5]](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)。Schneider WP 122 指出，即便是冗余供电架构，也可能因 IT 设备更新换代而从 N+1 降级为 1N；WP 75 则建议为 N+1 系统设置容量触发阈值，负载增长到一定比例时提前订购新的冗余模块 [[4]](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)[[17]](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)。
 
 以 `4 × 500 kW` 并机 UPS（`N = 3`）为例，运行 `calc/04.py` 第 5 节对比有无红线：
 
@@ -172,7 +172,7 @@ $$p_{\text{win}} = 1 - \exp\!\left(-\lambda \cdot \frac{w}{8760}\right) \approx 
 
 ### 3.3 检修操作失误与窗口纪律：每次 0.5% 误跳闸的代价
 
-维护窗口里更常见的是检修操作本身误碰在役路。Uptime 2008 白皮书统计人为原因约占站点故障的 70%，2024 年度报告汇总 25 年数据给出的区间为三分之二到五分之四 [[17]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)（详见 [FAC-12](./12-facility-ops-human-error.md)）。
+维护窗口里更常见的是检修操作本身误碰在役路。Uptime 2008 白皮书统计人为原因约占站点故障的 70%，2024 年度报告汇总 25 年数据给出的区间为三分之二到五分之四 [[9]](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)（详见 [FAC-12](./12-facility-ops-human-error.md)）。
 
 按图 6 示意参数，设每次单路窗口在倒闸、挂牌上锁（LOTO）或并机恢复时有 0.5% 概率误触发在役路跳闸，全年 8 个窗口即 0.04 次/年，按 2 h 恢复折合 4.8 分钟/年，是正常双路独立故障（0.43 分钟/年）的 11 倍。把正常双路故障（0.43）、检修期第二故障（0.86–3.46）与检修误跳闸（4.8）相加，超过九成期望停机都集中在那 64 h 计划窗口内。对无老化征兆的固态配电设备，能用红外热像、局放在线监测替代的停电拆检，尽量不进单路窗口。
 
@@ -182,7 +182,7 @@ $$p_{\text{win}} = 1 - \exp\!\left(-\lambda \cdot \frac{w}{8760}\right) \approx 
 
 ### 4.1 串并联算术与 β 因子模型：冗余增益为什么停在 1/β
 
-《IEEE Std 3006.7-2013》给出了 7×24 连续供电系统的概率可靠性分析方法 [[16]](https://standards.ieee.org/ieee/3006.7/4446/)（软件侧对应方法见 [SRE-03](https://zyaochen.github.io/sre-runbook/03-failure-domains/)）。对 $`m`$ 个串联环节，记第 $`i`$ 环不可用度 $`U_i = 1 - A_i`$，当 $`U_i \ll 1`$ 时：
+《IEEE Std 3006.7-2013》给出了 7×24 连续供电系统的概率可靠性分析方法 [[18]](https://standards.ieee.org/ieee/3006.7/4446/)（软件侧对应方法见 [SRE-03](https://zyaochen.github.io/sre-runbook/03-failure-domains/)）。对 $`m`$ 个串联环节，记第 $`i`$ 环不可用度 $`U_i = 1 - A_i`$，当 $`U_i \ll 1`$ 时：
 
 $$A_{\text{series}} = \prod_{i=1}^{m} A_i, \qquad U_{\text{series}} = 1 - \prod_{i=1}^{m} (1 - U_i) \approx \sum_{i=1}^{m} U_i$$
 
@@ -192,7 +192,7 @@ $$U_{1\text{oo}2,\text{ind}} = U^2, \qquad U_{2\text{oo}3,\text{ind}} = 3U^2(1 -
 
 代入第 3.1 节的单条供电路径 $`U = 8.9975 \times 10^{-4}`$（年停机 472.91 分钟），独立假设下 `2N（1oo2）` 可用性达 0.9999992、年停机仅 0.43 分钟（比单路提升 1111x），`三路需两路（2oo3）` 为 1.28 分钟，`三路需一路（1oo3）` 更是压到 0.0004 分钟（`3.8e-04` 分钟）。
 
-一旦存在让多条路径同倒的共因事件，高阶小量就会被一阶项主导。美国核管会指南《NUREG/CR-5485》附录 A 的 $`\beta`$ 因子模型把单路不可用度 $`U`$ 拆为独立部分 $`(1 - \beta)U`$ 与共因部分 $`\beta U`$ [[13]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)，共因发生时同组全部通道同时失效：
+一旦存在让多条路径同倒的共因事件，高阶小量就会被一阶项主导。美国核管会指南《NUREG/CR-5485》附录 A 的 $`\beta`$ 因子模型把单路不可用度 $`U`$ 拆为独立部分 $`(1 - \beta)U`$ 与共因部分 $`\beta U`$ [[8]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)，共因发生时同组全部通道同时失效：
 
 $$U_{1\text{oo}2}(\beta) = \bigl((1 - \beta)U\bigr)^2 + \beta U, \qquad U_{1\text{oo}3}(\beta) = \bigl((1 - \beta)U\bigr)^3 + \beta U$$
 
@@ -202,7 +202,7 @@ $$U_{2\text{oo}3}(\beta) = 3\bigl((1 - \beta)U\bigr)^2\bigl(1 - (1 - \beta)U\big
 
 $$G_{\max} = \frac{U}{U_{\text{sys}}(\beta)} = \frac{U}{\bigl((1 - \beta)U\bigr)^n + \beta U} \xrightarrow{(1-\beta)^n U^{n-1} \ll \beta} \frac{1}{\beta}$$
 
-功能安全标准 IEC 61508 第 6 部分附录 D6 列出的经验范围是：可编程电子控制设备（如 PLC）$`\beta`$ 取 0.005–0.05，现场机电设备（如断路器、阀门）取 0.01–0.1 [[14]](https://www.exida.com/blog/the-importance-of-considering-common-cause-with-redundant-systems)。运行 `calc/04.py` 第 3 节，可直接读出 $`\beta`$ 取 0、1%、2%、5%、10% 时的年停机分钟数：
+功能安全标准 IEC 61508 第 6 部分附录 D6 列出的经验范围是：可编程电子控制设备（如 PLC）$`\beta`$ 取 0.005–0.05，现场机电设备（如断路器、阀门）取 0.01–0.1 [[19]](https://www.exida.com/blog/the-importance-of-considering-common-cause-with-redundant-systems)。运行 `calc/04.py` 第 3 节，可直接读出 $`\beta`$ 取 0、1%、2%、5%、10% 时的年停机分钟数：
 
 ```text
 == 3. Beta-factor model on FAC-01's illustrative path
@@ -258,7 +258,7 @@ $$A_{\text{site}} = A_{\text{power}} \times A_{\text{cooling}}, \qquad U_{\text{
 
 ### 5.1 【公开事故】AWS Sydney（ap-southeast-2），2016-06-04：长电压暂降与隔离断路器迟缓让多套 DRUPS 同时耗尽
 
-2016 年 6 月 4 日晚（美国太平洋夏令时 PDT），恶劣天气导致悉尼一座区域变电站失电，AWS `ap-southeast-2` 区域多座机房失去市电，其中一座机房双路冗余失效，造成单个可用区大量 EC2 实例与 EBS 卷断电下线 [[18]](https://aws.amazon.com/message/4372T8/)。
+2016 年 6 月 4 日晚（美国太平洋夏令时 PDT），恶劣天气导致悉尼一座区域变电站失电，AWS `ap-southeast-2` 区域多座机房失去市电，其中一座机房双路冗余失效，造成单个可用区大量 EC2 实例与 EBS 卷断电下线 [[23]](https://aws.amazon.com/message/4372T8/)。
 
 该机房每台实例原本都接在两条独立的供电列（Independent power delivery line-ups）上，均采用将柴油机与飞轮机械储能合为一体的动态不间断电源 DRUPS（原理见 [FAC-02](./02-ups-generator.md)）：正常由市电带动飞轮高速旋转；市电断电时，市电隔离断路器迅速跳开，飞轮动能支撑机房负载直至一体化柴油机带载。当天变电站故障走出了一段异常漫长的电压暂降（Unusually long voltage sag）而非干脆断电，一组负责把 DRUPS 与市电隔离的断路器未能及时跳开，本该供给机房的飞轮储能迅速倒灌进劣化电网而耗尽。DRUPS 随即停机，已启动的柴发无法接入机房负载，受影响实例的主备供电列同时掉电。
 
@@ -275,7 +275,7 @@ $$A_{\text{site}} = A_{\text{power}} \times A_{\text{cooling}}, \qquad U_{\text{
 
 ### 5.2 【公开事故】Google Cloud europe-west3-c，2024-10-23：一台 PDU 电弧同时损伤供电与制冷，持续 7 小时 39 分钟
 
-2024 年 10 月 23 日至 24 日，德国法兰克福 Google Cloud `europe-west3-c` 可用区发生一起单台配电设备跨界拖累制冷的事故（报告 `e3yQSE1ysCGjCVEn2q1h`）[[19]](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)。
+2024 年 10 月 23 日至 24 日，德国法兰克福 Google Cloud `europe-west3-c` 可用区发生一起单台配电设备跨界拖累制冷的事故（报告 `e3yQSE1ysCGjCVEn2q1h`）[[10]](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)。
 
 美国太平洋时间 `2024-10-23 18:22`，`europe-west3-c` 一台 PDU 发生电弧闪络（Electrical arc flash），造成部分失电，并同时波及制冷基础设施导致机房环境温度上升。未失电的设备随之面临升温风险。按报告节点相减复算（括号内为距起弧分钟数）：
 
@@ -348,41 +348,41 @@ $$A_{\text{site}} = A_{\text{power}} \times A_{\text{cooling}}, \qquad U_{\text{
 
 [1] Uptime Institute. Data Center Site Infrastructure Tier Standard: Topology (2018) [https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)
 
-[2] W. Pitt Turner IV, John H. Seader, Vince Renaud, Kenneth G. Brill. Tier Classifications Define Site Infrastructure Performance, White Paper TUI3026F (Uptime Institute, 2008) [https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)
+[2] Uptime Institute. Tier Myths and Misconceptions (2010) [https://uptimeinstitute.com/myths](https://uptimeinstitute.com/myths)
 
-[3] W. Pitt Turner IV, Kenneth G. Brill. Industry Standard Tier Classifications Define Site Infrastructure Performance, White Paper TUI705 (Uptime Institute, 2001) [https://critical-eng.com/wp-content/uploads/2020/09/Uptime-Industry-Standard-Tier-Classifications.pdf](https://critical-eng.com/wp-content/uploads/2020/09/Uptime-Industry-Standard-Tier-Classifications.pdf)
+[3] Telecommunications Industry Association, Uptime Institute. Uptime Institute and TIA Reach Agreement (2014) [https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement](https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement)
 
-[4] Matt Stansberry. Explaining the Uptime Institute's Tier Classification System, April 2021 Update (Uptime Institute Journal, 2021) [https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)
+[4] Victor Avelar. Guidelines for Specifying Data Center Criticality / Tier Levels, White Paper 122 Rev 2 (Schneider Electric, 2011) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)
 
-[5] Uptime Institute. Tier Myths and Misconceptions (2010) [https://uptimeinstitute.com/myths](https://uptimeinstitute.com/myths)
+[5] W. Pitt Turner IV, John H. Seader, Vince Renaud, Kenneth G. Brill. Tier Classifications Define Site Infrastructure Performance, White Paper TUI3026F (Uptime Institute, 2008) [https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf](https://fsta.dk/wp-content/uploads/2023/07/Tier-Classifications-Define-Site-Infrastructure-Performance.pdf)
 
-[6] Telecommunications Industry Association, Uptime Institute. Uptime Institute and TIA Reach Agreement (2014) [https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement](https://standards.tiaonline.org/news-media/press-releases/uptime-institute-and-tia-reach-agreement)
+[6] Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.). Site Reliability Engineering, Appendix A: Availability Table (Google, 2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
 
-[7] Telecommunications Industry Association. ANSI/TIA-942: The Global Data Center Standard (2021) [https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf](https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf)
+[7] Matt Stansberry. Explaining the Uptime Institute's Tier Classification System, April 2021 Update (Uptime Institute Journal, 2021) [https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/)
 
-[8] Telecommunications Industry Association. TIA-942 Certifications and Ratings (2024) [https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/](https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/)
+[8] A. Mosleh, D. M. Rasmuson, F. M. Marshall. Guidelines on Modeling Common-Cause Failures in Probabilistic Risk Assessment, NUREG/CR-5485 (U.S. Nuclear Regulatory Commission, 1998) [https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)
 
-[9] Victor Avelar. Guidelines for Specifying Data Center Criticality / Tier Levels, White Paper 122 Rev 2 (Schneider Electric, 2011) [https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN](https://download.se.com/files?p_Doc_Ref=SPD_VAVR-6PHPBU_EN)
+[9] Douglas Donnellan, Andy Lawrence. Annual Outage Analysis 2024 (Uptime Institute, 2024) [https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)
 
-[10] ISO/IEC. ISO/IEC 22237-1:2021 Information technology — Data centre facilities and infrastructures — Part 1: General concepts (2021) [https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf](https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf)
+[10] Google Cloud. Multiple GCP services impacted in the europe-west3-c zone, Incident Report e3yQSE1ysCGjCVEn2q1h (2024) [https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)
 
-[11] Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.). Site Reliability Engineering, Appendix A: Availability Table (Google, 2016) [https://sre.google/sre-book/availability-table/](https://sre.google/sre-book/availability-table/)
+[11] Matthew Prince. Post mortem on the Cloudflare Control Plane and Analytics Outage (Cloudflare Blog, 2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
 
-[12] Marc Alvidrez. Site Reliability Engineering, Chapter 3: Embracing Risk (Google, 2016) [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
+[12] Telecommunications Industry Association. TIA-942 Certifications and Ratings (2024) [https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/](https://tiaonline.org/our-work/certifications/tia-942-certification/certifications-and-ratings/)
 
-[13] A. Mosleh, D. M. Rasmuson, F. M. Marshall. Guidelines on Modeling Common-Cause Failures in Probabilistic Risk Assessment, NUREG/CR-5485 (U.S. Nuclear Regulatory Commission, 1998) [https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)
+[13] Telecommunications Industry Association. ANSI/TIA-942: The Global Data Center Standard (2021) [https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf](https://tiaonline.org/wp-content/uploads/dlm_uploads/2021/01/TIA-942-Standard_OnePager-230615.pdf)
 
-[14] Steve Gandy. The Importance Of Considering Common Cause with Redundant Systems (exida, 2023) [https://www.exida.com/blog/the-importance-of-considering-common-cause-with-redundant-systems](https://www.exida.com/blog/the-importance-of-considering-common-cause-with-redundant-systems)
+[14] ISO/IEC. ISO/IEC 22237-1:2021 Information technology — Data centre facilities and infrastructures — Part 1: General concepts (2021) [https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf](https://cdn.standards.iteh.ai/samples/78550/f79955c9aa3f4590a90c8b19ee5d31ce/ISO-IEC-22237-1-2021.pdf)
 
-[15] Kevin McCarthy, Victor Avelar. Comparing UPS System Design Configurations, White Paper 75 Rev 4 (Schneider Electric, 2016) [https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)
+[15] W. Pitt Turner IV, Kenneth G. Brill. Industry Standard Tier Classifications Define Site Infrastructure Performance, White Paper TUI705 (Uptime Institute, 2001) [https://critical-eng.com/wp-content/uploads/2020/09/Uptime-Industry-Standard-Tier-Classifications.pdf](https://critical-eng.com/wp-content/uploads/2020/09/Uptime-Industry-Standard-Tier-Classifications.pdf)
 
-[16] IEEE. IEEE Std 3006.7-2013 Recommended Practice for Determining the Reliability of 7x24 Continuous Power Systems in Industrial and Commercial Facilities (2013) [https://standards.ieee.org/ieee/3006.7/4446/](https://standards.ieee.org/ieee/3006.7/4446/)
+[16] Marc Alvidrez. Site Reliability Engineering, Chapter 3: Embracing Risk (Google, 2016) [https://sre.google/sre-book/embracing-risk/](https://sre.google/sre-book/embracing-risk/)
 
-[17] Douglas Donnellan, Andy Lawrence. Annual Outage Analysis 2024 (Uptime Institute, 2024) [https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf](https://uptimeinstitute.com/uptime_assets/2564c126499732e5fb721dd333bc7daade3c4f6dff9875b2763a3051578518bf-GA-2024-03-annual-outage-analysis-2024.pdf)
+[17] Kevin McCarthy, Victor Avelar. Comparing UPS System Design Configurations, White Paper 75 Rev 4 (Schneider Electric, 2016) [https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf](https://download.schneider-electric.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN&p_enDocType=White+Paper&p_File_Name=SADE-5TPL8X_R4_EN.pdf)
 
-[18] Amazon Web Services. Summary of the AWS Service Event in the Sydney Region (2016) [https://aws.amazon.com/message/4372T8/](https://aws.amazon.com/message/4372T8/)
+[18] IEEE. IEEE Std 3006.7-2013 Recommended Practice for Determining the Reliability of 7x24 Continuous Power Systems in Industrial and Commercial Facilities (2013) [https://standards.ieee.org/ieee/3006.7/4446/](https://standards.ieee.org/ieee/3006.7/4446/)
 
-[19] Google Cloud. Multiple GCP services impacted in the europe-west3-c zone, Incident Report e3yQSE1ysCGjCVEn2q1h (2024) [https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h](https://status.cloud.google.com/incidents/e3yQSE1ysCGjCVEn2q1h)
+[19] Steve Gandy. The Importance Of Considering Common Cause with Redundant Systems (exida, 2023) [https://www.exida.com/blog/the-importance-of-considering-common-cause-with-redundant-systems](https://www.exida.com/blog/the-importance-of-considering-common-cause-with-redundant-systems)
 
 [20] Google Cloud. Multiple services were experiencing issues in the europe-west2 region, Incident Report Xs2XTHzAVC9YnafnPyzj (2026) [https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj](https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj)
 
@@ -390,7 +390,7 @@ $$A_{\text{site}} = A_{\text{power}} \times A_{\text{cooling}}, \qquad U_{\text{
 
 [22] Amazon Web Services. Summary of the Amazon EC2, Amazon EBS, and Amazon RDS Service Event in the EU West Region (2011) [https://aws.amazon.com/message/2329B7/](https://aws.amazon.com/message/2329B7/)
 
-[23] Matthew Prince. Post mortem on the Cloudflare Control Plane and Analytics Outage (Cloudflare Blog, 2023) [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
+[23] Amazon Web Services. Summary of the AWS Service Event in the Sydney Region (2016) [https://aws.amazon.com/message/4372T8/](https://aws.amazon.com/message/4372T8/)
 
 ---
 

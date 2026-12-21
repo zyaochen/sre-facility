@@ -6,11 +6,11 @@
 
 ## 核心结论
 
-- **UPS 保住了满载发热，冷源却留下 4–15 分钟产冷空窗**：Schneider Electric WP 179（Rev 1）指出，市电中断时 IT 负载由 UPS 持续供电排热，而冷机控制器只能耐受不到 1/4 工频周期（50 Hz 为 5 ms，60 Hz 为 4 ms）的断电；哪怕柴发 60 秒合闸，标准冷机自检建压并恢复产冷仍需 10–15 分钟，快启冷机也需 4–5 分钟 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)。IT 设备靠备用电源继续运行、冷却设备要等柴发供电后才能重启，这段少冷或无冷的时段是机房升温的起点 [[9]](https://doi.org/10.1109/ITHERM.2018.8419583)。
-- **撑住分钟级窗口的是气流耦合的服务器金属热容，但高密机柜把窗口压进读秒级**：按第 4 章 100 柜机房算例，单柜净空气热容仅 38.2 kJ/℃，而 545 kg 钢架与服务器的名义固体热容达 314.5 kJ/℃（空气的 8.2 倍）。Pardey 与 VanGilder 实测 2U 服务器瞬态换热有效度在 0.85–1 之间 [[8]](https://doi.org/10.1109/ITHERM.2014.6892433)。按单柜有效耦合热容 274.3 kJ/℃ 从 22 ℃ 起算，5 kW/柜升至 32 ℃（A1）和 40 ℃（关机线）分别有 9.1 分钟和 16.5 分钟；40 kW/柜则缩至 1.1 分钟（69 秒）和 2.1 分钟（123 秒）。
-- **Uptime 三类连续制冷中仅 Class A 消除断电温升，蓄冷容积取决于温差与分层效率**：TUI809 将连续制冷分为无 UPS 的 Class C、仅风机进 UPS 的 Class B，以及风机与二次泵进 UPS 配蓄冷罐的 Class A [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)；仅 Tier IV 强制要求连续制冷 [[3]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf) [[4]](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)。立式分层蓄冷罐分层效率因子（FOM）通常为 85%–95% [[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)；2,000 kW 冷负荷下将温差从 6.0 ℃ 拉大到 8.3 ℃（FOM 按 0.85→0.90）并配 5 分钟快启冷机，储水体积可从 84.4 m³ 压至 19.2 m³。
-- **编排层需在 28–40 ℃ 主动分级卸载，把控制面与带外留到最后**：Dell iDRAC9 RACADM 手册示例输出中进风告警线为 42 ℃、严重告警线为 47 ℃ [[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)，等到硬件自保会引发脏页丢失、存储重平衡风暴与控制台失联。1,000 kW 混合机房按 28 ℃ 切无状态、31 ℃ 训练异步存盘停机 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)、34 ℃ 停缓存、37 ℃ 冻结刷盘停存储 [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)、40 ℃ 停控制面执行降载，触及 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍）。
-- **修冷源往往只需几小时，存储校验与逆序拉起却耗时十余小时**：2026 年 7 月 Google Cloud 荷兰 `europe-west4-a` 因 3 ms 电压暂降停掉水泵，大厅升至 44 ℃，6 组 NetApp 存储集群先于裸金属服务器高温关机；281 分钟后制冷恢复，网络、存储与裸金属服务器的恢复又持续到次日 08:42，客户影响窗口共 14 小时 55 分钟 [[21]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。回冷速率还受 ASHRAE 任意 15 分钟温变 ≤5 ℃ 限制 [[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)，超温运行曾使某站点随后 6 周硬件故障率升至常态 4 倍以上 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。
+- **UPS 保住了满载发热，冷源却留下 4–15 分钟产冷空窗**：Schneider Electric WP 179（Rev 1）指出，市电中断时 IT 负载由 UPS 持续供电排热，而冷机控制器只能耐受不到 1/4 工频周期（50 Hz 为 5 ms，60 Hz 为 4 ms）的断电；哪怕柴发 60 秒合闸，标准冷机自检建压并恢复产冷仍需 10–15 分钟，快启冷机也需 4–5 分钟 [[1]](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)。IT 设备靠备用电源继续运行、冷却设备要等柴发供电后才能重启，这段少冷或无冷的时段是机房升温的起点 [[2]](https://doi.org/10.1109/ITHERM.2018.8419583)。
+- **撑住分钟级窗口的是气流耦合的服务器金属热容，但高密机柜把窗口压进读秒级**：按第 4 章 100 柜机房算例，单柜净空气热容仅 38.2 kJ/℃，而 545 kg 钢架与服务器的名义固体热容达 314.5 kJ/℃（空气的 8.2 倍）。Pardey 与 VanGilder 实测 2U 服务器瞬态换热有效度在 0.85–1 之间 [[3]](https://doi.org/10.1109/ITHERM.2014.6892433)。按单柜有效耦合热容 274.3 kJ/℃ 从 22 ℃ 起算，5 kW/柜升至 32 ℃（A1）和 40 ℃（关机线）分别有 9.1 分钟和 16.5 分钟；40 kW/柜则缩至 1.1 分钟（69 秒）和 2.1 分钟（123 秒）。
+- **Uptime 三类连续制冷中仅 Class A 消除断电温升，蓄冷容积取决于温差与分层效率**：TUI809 将连续制冷分为无 UPS 的 Class C、仅风机进 UPS 的 Class B，以及风机与二次泵进 UPS 配蓄冷罐的 Class A [[4]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)；仅 Tier IV 强制要求连续制冷 [[5]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf) [[6]](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)。立式分层蓄冷罐分层效率因子（FOM）通常为 85%–95% [[7]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)；2,000 kW 冷负荷下将温差从 6.0 ℃ 拉大到 8.3 ℃（FOM 按 0.85→0.90）并配 5 分钟快启冷机，储水体积可从 84.4 m³ 压至 19.2 m³。
+- **编排层需在 28–40 ℃ 主动分级卸载，把控制面与带外留到最后**：Dell iDRAC9 RACADM 手册示例输出中进风告警线为 42 ℃、严重告警线为 47 ℃ [[8]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)，等到硬件自保会引发脏页丢失、存储重平衡风暴与控制台失联。1,000 kW 混合机房按 28 ℃ 切无状态、31 ℃ 训练异步存盘停机 [[9]](https://pytorch.org/blog/reducing-checkpointing-times/)、34 ℃ 停缓存、37 ℃ 冻结刷盘停存储 [[10]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)、40 ℃ 停控制面执行降载，触及 40 ℃ 的时间从 8.2 分钟拉长至 30.7 分钟（3.7 倍）。
+- **修冷源往往只需几小时，存储校验与逆序拉起却耗时十余小时**：2026 年 7 月 Google Cloud 荷兰 `europe-west4-a` 因 3 ms 电压暂降停掉水泵，大厅升至 44 ℃，6 组 NetApp 存储集群先于裸金属服务器高温关机；281 分钟后制冷恢复，网络、存储与裸金属服务器的恢复又持续到次日 08:42，客户影响窗口共 14 小时 55 分钟 [[11]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。回冷速率还受 ASHRAE 任意 15 分钟温变 ≤5 ℃ 限制 [[12]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)，超温运行曾使某站点随后 6 周硬件故障率升至常态 4 倍以上 [[4]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。
 
 本篇处在散热连续性维度的瞬态收口处：FAC-05 讲稳态风冷气流组织，FAC-06 讲一次侧冷机与热浪出力退化，FAC-07 讲液冷二次侧回路，本篇回答制冷中断后几分钟内怎样升温、蓄冷与有序退场。它与另外三个维度直接咬合：UPS 与柴发接力（[FAC-02](./02-ups-generator.md)）制造了「IT 不断电而空调断电」的前提；单区关机后区域控制面是否存活取决于物理故障域隔离（[FAC-11](./11-physical-fault-domains.md)）；高密 GPU 机柜则把设施热缓冲与软件功率封顶绑成同一个控制环（[FAC-17](./17-gpu-rack-power-density.md)）。
 
@@ -49,7 +49,7 @@ $$c_{\text{air,rack}} = 31.8 \times 1.196 \times 1.005 \approx 38.2\text{ kJ/℃
 
 而 WP 179 算例中单柜连同设备总重 $`545\text{ kg}`$，本篇按示意比例拆为两项。其一是 $`125\text{ kg}`$ 钢架与地板，比热容 $`0.50\text{ kJ/(kg·℃)}`$，热容 $`62.5\text{ kJ/℃}`$。其二是 $`420\text{ kg}`$ 2U 服务器群，综合比热容 $`0.60\text{ kJ/(kg·℃)}`$，热容 $`252.0\text{ kJ/℃}`$；单柜名义固体热容合计 $`314.5\text{ kJ/℃}`$，是空气的 8.2 倍。
 
-固体热容能否及时吸热取决于气固换热。VanGilder 等人在 ASME InterPACK 2013 回顾了紧凑瞬态服务器热模型，其中无量纲「服务器换热有效度」$`\varepsilon \in [0, 1]`$ 表征服务器与过流空气的换热能力，并建立了测量 ε 的实验方法 [[7]](https://doi.org/10.1115/IPACK2013-73155)。Pardey 与 VanGilder 随后用改进的实验装置实测三种 2U 服务器配置，测得 $`\varepsilon`$ 为 0.85–1，内部板卡、电源与硬盘装填越密越接近 1 [[8]](https://doi.org/10.1109/ITHERM.2014.6892433)。这解释了失冷后的两段斜率：
+固体热容能否及时吸热取决于气固换热。VanGilder 等人在 ASME InterPACK 2013 回顾了紧凑瞬态服务器热模型，其中无量纲「服务器换热有效度」$`\varepsilon \in [0, 1]`$ 表征服务器与过流空气的换热能力，并建立了测量 ε 的实验方法 [[13]](https://doi.org/10.1115/IPACK2013-73155)。Pardey 与 VanGilder 随后用改进的实验装置实测三种 2U 服务器配置，测得 $`\varepsilon`$ 为 0.85–1，内部板卡、电源与硬盘装填越密越接近 1 [[3]](https://doi.org/10.1109/ITHERM.2014.6892433)。这解释了失冷后的两段斜率：
 
 1. **最初 30–60 秒快变斜率**：刚停风或热风短路回流时，机架和厚外壳尚未来得及建立温差，本篇假设仅空气与约 20% 的服务器热容（散热片表层）参与吸热（单柜快变热容约 $`88.6\text{ kJ/℃}`$），10 kW/柜下初始斜率达 $`6.8\text{ ℃/min}`$，符合 WP 179「无制冷时最大升温速率易达 5 ℃/min 以上」的观察。
 2. **分钟级循环耦合斜率**：气流持续冲刷服务器腔体后，本篇作简化假设，把服务器热容按 $`\varepsilon_{\text{srv}} = 0.85`$ 折算参与、被动钢架短时按 $`0.35`$ 参与。需要说明的是，在 VanGilder 与 Pardey 的紧凑模型里，热容与换热有效度是两个独立参数，有效度描述气流与服务器之间的换热能力，而非热容的参与比例。按此折算，单柜有效耦合热容升至 $`c_{\text{eff}} = 38.2 + 0.85 \times 252.0 + 0.35 \times 62.5 = 274.3\text{ kJ/℃}`$（百柜全厅 $`27.43\text{ MJ/℃}`$），10 kW/柜斜率回落至 $`2.19\text{ ℃/min}`$。
@@ -71,25 +71,25 @@ $$c_{\text{air,rack}} = 31.8 \times 1.196 \times 1.005 \approx 38.2\text{ kJ/℃
 
 ### 2.1 Uptime 连续制冷 Class A/B/C 与 Tier IV 硬约束
 
-Uptime Institute 在 TUI809 白皮书中定义了三级连续制冷，并在 $`2,800\text{ m}^2`$ 机房做了假负载断电实测 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)：
+Uptime Institute 在 TUI809 白皮书中定义了三级连续制冷，并在 $`2,800\text{ m}^2`$ 机房做了假负载断电实测 [[4]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)：
 
 - **Class C（可中断制冷）**：无任何制冷设备进 UPS。实测在 $`215\text{ W/m}^2`$（0.6 kW/柜）下断电 14 分钟升温 9 ℃ 至 30.8 ℃、湿度跌至 25%；翻倍至 $`431\text{ W/m}^2`$（1.2 kW/柜）时，10 分钟即升温 14 ℃ 达 35.5 ℃、湿度跌至 19%。
 - **Class B（连续送风循环）**：仅空调风机挂 UPS，水泵不挂。持续循环的气流把热量传给机房内预冷的围护表面（TUI809 称 cold soaked skin of the room），同场地实测 14 分钟仅升温 2.2 ℃（4 °F），TUI809 建议 Class B 用于中、高密度区（0.6–3.3 kW/柜），超过 4 kW/柜的超高密度区要求 Class A。
 - **Class A（不间断制冷）**：CRAH 风机、二次冷冻水泵及切换阀控全部常态挂在 UPS 上，并配冷冻水蓄冷罐（TES），支撑时长覆盖机械制冷恢复额定出力全过程（且不短于 UPS 电池时长），断电期间温湿度保持稳态。
 
-Uptime《Tier Standard: Topology》中，Tier I–III 均不强制要求连续制冷，唯有 Tier IV 在 §2.4.1(d) 将其列为硬指标，要求机械系统重启期间关键空间温变满足 ASHRAE 15 分钟限值 [[3]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf) [[4]](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)。按整站最短板原则，Tier IV 的 UPS 配置配上 Tier II 的冷冻水系统，整站只能评为 Tier II [[3]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。
+Uptime《Tier Standard: Topology》中，Tier I–III 均不强制要求连续制冷，唯有 Tier IV 在 §2.4.1(d) 将其列为硬指标，要求机械系统重启期间关键空间温变满足 ASHRAE 15 分钟限值 [[5]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf) [[6]](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)。按整站最短板原则，Tier IV 的 UPS 配置配上 Tier II 的冷冻水系统，整站只能评为 Tier II [[5]](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)。
 
 ![Uptime 三类连续制冷中仅 Class A 消除断电温升](assets/08-thermal-ride-through/fig-03.svg)
 
 ### 2.2 水泵、风机与控制器进 UPS 的电气边界
 
-落地 Class A 有三条电气硬边界。第一，二次泵与风机要常态挂在（机械专用）UPS 后，搭配变频器（VFD）或 EC 电机运行，切忌平时接市电、断电再用 ATS 切入 UPS。TUI809 指出这种断电后才把机械负载切到 UPS 的设计风险很高，需防止级联故障，进 UPS 的风机水泵平时就应由该电源供电 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。按示意配比（本篇假设），二次水泵约占 IT 功率 2.5%，CRAH 的 EC 风机约占 5.5%，合计增配约 8.0% UPS 容量（2,000 kW IT 增配 160 kW）。第二，冷机、水泵与电动阀的 PLC 控制电源同样要进 UPS，避免毫秒级闪断导致控制板掉线停泵。第三，UPS 配电室与电池间空调也要纳入连续制冷，防止逆变器满载放电损耗（4%–6%）先让配电室过温保护。
+落地 Class A 有三条电气硬边界。第一，二次泵与风机要常态挂在（机械专用）UPS 后，搭配变频器（VFD）或 EC 电机运行，切忌平时接市电、断电再用 ATS 切入 UPS。TUI809 指出这种断电后才把机械负载切到 UPS 的设计风险很高，需防止级联故障，进 UPS 的风机水泵平时就应由该电源供电 [[4]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。按示意配比（本篇假设），二次水泵约占 IT 功率 2.5%，CRAH 的 EC 风机约占 5.5%，合计增配约 8.0% UPS 容量（2,000 kW IT 增配 160 kW）。第二，冷机、水泵与电动阀的 PLC 控制电源同样要进 UPS，避免毫秒级闪断导致控制板掉线停泵。第三，UPS 配电室与电池间空调也要纳入连续制冷，防止逆变器满载放电损耗（4%–6%）先让配电室过温保护。
 
 ### 2.3 分层冷冻水蓄冷罐：斜温层、分层系数 FOM 与容积公式
 
-相比储冷密度更高但充放冷设备更复杂的冰蓄冷，冷冻水蓄冷设备最简单；冷冻水蓄冷中自然分层已成为首选做法 [[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf) [[11]](https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf)。它利用水密度差将冷水沉底、温回水浮顶，两份资料给出的常规值为蓄冷 39–42 °F（约 4–6 ℃）、回水 58–60 °F（约 14–16 ℃）或更高。上下低速多孔布水器可抑制湍流掺混，在交界面维持一层厚约 0.23–0.38 m（9–15 英寸）的斜温层（thermocline）。放冷时冷水从罐底抽出、温回水从罐顶注入，斜温层像活塞一样下移。
+相比储冷密度更高但充放冷设备更复杂的冰蓄冷，冷冻水蓄冷设备最简单；冷冻水蓄冷中自然分层已成为首选做法 [[7]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf) [[14]](https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf)。它利用水密度差将冷水沉底、温回水浮顶，两份资料给出的常规值为蓄冷 39–42 °F（约 4–6 ℃）、回水 58–60 °F（约 14–16 ℃）或更高。上下低速多孔布水器可抑制湍流掺混，在交界面维持一层厚约 0.23–0.38 m（9–15 英寸）的斜温层（thermocline）。放冷时冷水从罐底抽出、温回水从罐顶注入，斜温层像活塞一样下移。
 
-扣除斜温层混合带与死水区后的有效容积占比称为分层效率因子（FOM），设计良好的立式分层罐 FOM 在 85%–95% 之间（保守取 0.85–0.90）[[10]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)。给定冷负荷 $`P_{\text{cool}}`$（kW）、支撑时长 $`t_{\text{ride}}`$（min）、供回水温差 $`\Delta T_w`$（℃）与 $`\text{FOM}`$，零温漂储水体积为：
+扣除斜温层混合带与死水区后的有效容积占比称为分层效率因子（FOM），设计良好的立式分层罐 FOM 在 85%–95% 之间（保守取 0.85–0.90）[[7]](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)。给定冷负荷 $`P_{\text{cool}}`$（kW）、支撑时长 $`t_{\text{ride}}`$（min）、供回水温差 $`\Delta T_w`$（℃）与 $`\text{FOM}`$，零温漂储水体积为：
 
 $$V_{\text{TES}} = \frac{60 \cdot P_{\text{cool}} \cdot t_{\text{ride}}}{\rho_w \cdot c_{p,w} \cdot \Delta T_w \cdot \text{FOM}}$$
 
@@ -101,7 +101,7 @@ $$V_{\text{TES}} = \frac{60 \cdot P_{\text{cool}} \cdot t_{\text{ride}}}{\rho_w 
 
 ![蓄冷罐靠斜温层隔离冷热水，冷机复产后旁路直供](assets/08-thermal-ride-through/fig-04.svg)
 
-二是防范回冷热冲击。ASHRAE TC 9.9 第五版附注 f 限定：磁带设备温变 ≤5 ℃/h；其余 IT 设备 ≤20 ℃/h，且任意 15 分钟滑动窗口内最大进风温差不超过 5 ℃（指窗口内最高减最低值）[[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。TUI809 实测恢复制冷后 4 分钟内冷热通道平均室温急降 13 ℃（3.25 ℃/min），达 15 分钟 5 ℃ 上限的 2.6 倍；热胀冷缩与局部结露会造成焊点与磁盘隐性损伤，某财富 100 强站点局部超 35 ℃ 硬撑后，随后 6 周硬件故障率升至常态基线的 4 倍以上 [[2]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。因此复冷时需梯度调节混水阀与风速，把降温速率压在 5 ℃ / 15 分钟以内。
+二是防范回冷热冲击。ASHRAE TC 9.9 第五版附注 f 限定：磁带设备温变 ≤5 ℃/h；其余 IT 设备 ≤20 ℃/h，且任意 15 分钟滑动窗口内最大进风温差不超过 5 ℃（指窗口内最高减最低值）[[12]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。TUI809 实测恢复制冷后 4 分钟内冷热通道平均室温急降 13 ℃（3.25 ℃/min），达 15 分钟 5 ℃ 上限的 2.6 倍；热胀冷缩与局部结露会造成焊点与磁盘隐性损伤，某财富 100 强站点局部超 35 ℃ 硬撑后，随后 6 周硬件故障率升至常态基线的 4 倍以上 [[4]](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)。因此复冷时需梯度调节混水阀与风速，把降温速率压在 5 ℃ / 15 分钟以内。
 
 ## 第 3 章 · 温度阈值与有序关机：在硬件无序自保前主动卸载
 
@@ -109,13 +109,13 @@ $$V_{\text{TES}} = \frac{60 \cdot P_{\text{cool}} \cdot t_{\text{ride}}}{\rho_w 
 
 ### 3.1 从机柜进风到芯片硅片的五层异步热阈值
 
-ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基准点 [[6]](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)。2021 年第五版参考卡中，A1–A4 推荐运行带均为 18–27 ℃，允许运行上限依次为 A1 32 ℃（15–32 ℃）、A2 35 ℃（10–35 ℃）、A3 40 ℃（5–40 ℃）、A4 45 ℃（5–45 ℃）；高密服务器 H1 类推荐带收紧为 18–22 ℃、允许上限 25 ℃ [[5]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。海拔超过 900 m 后还需按空气密度折减最高允许温度：A1/A2 每 300 m 降 1 ℃，A3 每 175 m 降 1 ℃，A4 每 125 m 降 1 ℃。
+ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基准点 [[15]](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)。2021 年第五版参考卡中，A1–A4 推荐运行带均为 18–27 ℃，允许运行上限依次为 A1 32 ℃（15–32 ℃）、A2 35 ℃（10–35 ℃）、A3 40 ℃（5–40 ℃）、A4 45 ℃（5–45 ℃）；高密服务器 H1 类推荐带收紧为 18–22 ℃、允许上限 25 ℃ [[12]](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)。海拔超过 900 m 后还需按空气密度折减最高允许温度：A1/A2 每 300 m 降 1 ℃，A3 每 175 m 降 1 ℃，A4 每 125 m 降 1 ℃。
 
 但服务器 BMC、内核与芯片并不会在 32 ℃ 通知集群迁移，而是各守一套偏高的本地自保阈值：
 
-- **带外 BMC 进风层**：DMTF Redfish `Sensor` 模型（v1.1.0）定义 `UpperCaution`、`UpperCritical` 与致命级 `UpperFatal` 三级上限及 `DwellTime` 防抖 [[12]](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)。以 Dell iDRAC9 RACADM 手册 `getsensorinfo` 的示例输出为例（阈值标为可写，手册没有说明这是出厂默认值），主板进风告警线（upper non-critical，对应 Redfish `UpperCaution`）为 42 ℃、严重线（upper critical，对应 `UpperCritical`）为 47 ℃（出风为 70/75 ℃）[[13]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)。若靠默认 BMC 告警才发现失冷，进风已达 42 ℃，按 10 kW/柜算例距 47 ℃ 严重告警线仅剩约 2 分钟；手册没有说明越过该线后 BMC 是否自动断电。
-- **Linux 内核热管理层**：`/sys/class/thermal/thermal_zone*/` 暴露 `active`、`passive`、`hot` 与 `critical` 触发点；跨过 `critical` 时内核直接发起 `power-off` 并在超时后强制断电，不等待分布式状态收敛 [[15]](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)。
-- **CPU/GPU 硅片硬件层**：NVIDIA `nvidia-smi` 定义 `GPU Max Operating Temp`、`GPU Slowdown Temp`（硬件降频节流，见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）与 `GPU Shutdown Temp`（硬件直接断电），并给出距最高工作温度（Max Operating Temp）的余量 `T.Limit Temp` [[14]](https://docs.nvidia.com/deploy/nvidia-smi/)。进风越过 35–40 ℃ 时，满载 GPU 常先于 BMC 42 ℃ 线触发降频或掉卡，导致训练集合通信（NCCL）超时挂死。
+- **带外 BMC 进风层**：DMTF Redfish `Sensor` 模型（v1.1.0）定义 `UpperCaution`、`UpperCritical` 与致命级 `UpperFatal` 三级上限及 `DwellTime` 防抖 [[16]](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)。以 Dell iDRAC9 RACADM 手册 `getsensorinfo` 的示例输出为例（阈值标为可写，手册没有说明这是出厂默认值），主板进风告警线（upper non-critical，对应 Redfish `UpperCaution`）为 42 ℃、严重线（upper critical，对应 `UpperCritical`）为 47 ℃（出风为 70/75 ℃）[[8]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)。若靠默认 BMC 告警才发现失冷，进风已达 42 ℃，按 10 kW/柜算例距 47 ℃ 严重告警线仅剩约 2 分钟；手册没有说明越过该线后 BMC 是否自动断电。
+- **Linux 内核热管理层**：`/sys/class/thermal/thermal_zone*/` 暴露 `active`、`passive`、`hot` 与 `critical` 触发点；跨过 `critical` 时内核直接发起 `power-off` 并在超时后强制断电，不等待分布式状态收敛 [[17]](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)。
+- **CPU/GPU 硅片硬件层**：NVIDIA `nvidia-smi` 定义 `GPU Max Operating Temp`、`GPU Slowdown Temp`（硬件降频节流，见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）与 `GPU Shutdown Temp`（硬件直接断电），并给出距最高工作温度（Max Operating Temp）的余量 `T.Limit Temp` [[18]](https://docs.nvidia.com/deploy/nvidia-smi/)。进风越过 35–40 ℃ 时，满载 GPU 常先于 BMC 42 ℃ 线触发降频或掉卡，导致训练集合通信（NCCL）超时挂死。
 
 ![等到 BMC 42 ℃ 告警才动作，早已错过有序卸载窗口](assets/08-thermal-ride-through/fig-06.svg)
 
@@ -125,7 +125,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 第一，交换机与带外控制台先死，机房变盲区。机柜顶置（ToR）交换机多装在排风热通道侧，比冷通道高 15–25 ℃，光模块和芯片最先突破 60–70 ℃ 关机；一旦管理网或串口控制台（console server）掉电，远端连 `ssh` 与 `ipmitool` 关机指令都发不进去。
 
-第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 0（未激活）[[16]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
+第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 0（未激活）[[19]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
 
 第三，分布式存储先掉局部节点引爆全网重平衡风暴。热死角存储柜比其他机柜早 1–3 分钟热关机，若未提前冻结集群，存活节点会拉起高带宽副本回填（backfill），推高磁盘功耗加速升温，并在数据搬运半途集体掉电。
 
@@ -133,10 +133,10 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 有序卸载遵循两条准则：先砍状态迁移成本最低的发热大户以拉平温升斜率；把存储、核心网络、共识控制面与带外管理留到最后。以稳态进风 22 ℃ 的混合机房为例（取同通道至少 3 柜 BMC 进风中位数并设 15 s 防抖）：
 
-- **T1 = 28 ℃（越过 27 ℃ 推荐带）：切走无状态流量并限频封顶**。通过 GSLB/网关将无状态服务切往异地可用区（见 [SRE-13](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)、[CTL-06](https://zyaochen.github.io/sre-control/06-load-shedding/)），并下发 CPU/GPU 功率封顶（见 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)），约 15 秒削减 25% 发热。跨区切流的前提是对端留够冗余：据 CNN 获得的 Twitter 工程副总裁内部备忘录，2022 年 9 月 5 日 Twitter 因极端天气失去萨克拉门托（`SMF`）数据中心区域，`SMF` 物理设备全部关停；亚特兰大与波特兰数据中心仍在运行，但整体处于「非冗余状态」，再失去其中一个就可能无法为全部用户提供服务 [[24]](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)。这是媒体转述的内部备忘录，不是 Twitter 的公开复盘；Twitter 发言人对 CNN 表示当时用户访问未受影响。
-- **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[17]](https://slurm.schedmd.com/scancel.html)（见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。PyTorch 报告指出，传统 `torch.save()` 存单个 11B 模型最长可达 30 分钟（PyTorch 1.13），分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[18]](https://pytorch.org/blog/reducing-checkpointing-times/)（见 [SYS-19](https://zyaochen.github.io/sre-system/19-ai-storage-checkpoint/)）。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
+- **T1 = 28 ℃（越过 27 ℃ 推荐带）：切走无状态流量并限频封顶**。通过 GSLB/网关将无状态服务切往异地可用区（见 [SRE-13](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)、[CTL-06](https://zyaochen.github.io/sre-control/06-load-shedding/)），并下发 CPU/GPU 功率封顶（见 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)），约 15 秒削减 25% 发热。跨区切流的前提是对端留够冗余：据 CNN 获得的 Twitter 工程副总裁内部备忘录，2022 年 9 月 5 日 Twitter 因极端天气失去萨克拉门托（`SMF`）数据中心区域，`SMF` 物理设备全部关停；亚特兰大与波特兰数据中心仍在运行，但整体处于「非冗余状态」，再失去其中一个就可能无法为全部用户提供服务 [[20]](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)。这是媒体转述的内部备忘录，不是 Twitter 的公开复盘；Twitter 发言人对 CNN 表示当时用户访问未受影响。
+- **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[21]](https://slurm.schedmd.com/scancel.html)（见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。PyTorch 报告指出，传统 `torch.save()` 存单个 11B 模型最长可达 30 分钟（PyTorch 1.13），分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[9]](https://pytorch.org/blog/reducing-checkpointing-times/)（见 [SYS-19](https://zyaochen.github.io/sre-system/19-ai-storage-checkpoint/)）。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
 - **T3 = 34 ℃（逼近 A2 上限 35 ℃）：排空缓存与只读副本**。旁路缓存集群，停止缓存与数据库非仲裁只读节点，K8s 节点按优先级驱逐普通 Pod，总功率降至满载约五分之一。
-- **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后逐条设置冻结标志：`ceph osd set noout`，再依次设 `norecover`、`norebalance`、`nobackfill`、`nodown`、`pause`。已发布版本的 `osd set` 每次仅接受一个标志，单条命令设多个标志的写法 2026-11 才合入 Ceph main 分支 [[19]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)。随后执行 `sync` 并逐台 `systemctl stop ceph-osd.target` 下电 [[20]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
+- **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后逐条设置冻结标志：`ceph osd set noout`，再依次设 `norecover`、`norebalance`、`nobackfill`、`nodown`、`pause`。已发布版本的 `osd set` 每次仅接受一个标志，单条命令设多个标志的写法 2026-11 才合入 Ceph main 分支 [[10]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)。随后执行 `sync` 并逐台 `systemctl stop ceph-osd.target` 下电 [[22]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
 - **T5 = 40 ℃（A3 上限，抢在 BMC 42/47 ℃ 前）：停共识控制面**。最后依次关停 `ceph-mon.target`、`etcd` 仲裁节点（见 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)）与业务交换机，仅留低功耗带外与串口探针监测回冷。
 
 ![分批卸载先砍发热大户，把控制面与带外留到最后](assets/08-thermal-ride-through/fig-07.svg)
@@ -228,7 +228,7 @@ $ python3 calc/08.py
 
 ### 5.1 【公开事故】Google Cloud 荷兰 `europe-west4-a`（2026-07-15）：3 ms 电压暂降停掉水泵，机房升至 44 ℃，客户影响近 15 小时
 
-2026 年 7 月 15 日，Google Cloud 荷兰 `europe-west4-a` 一座数据中心因失冷导致 GCVE、BMS 与 GCNV 中断 14 小时 55 分钟（895 分钟）[[21]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。官方时间线（美国太平洋时间）如下：
+2026 年 7 月 15 日，Google Cloud 荷兰 `europe-west4-a` 一座数据中心因失冷导致 GCVE、BMS 与 GCNV 中断 14 小时 55 分钟（895 分钟）[[11]](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)。官方时间线（美国太平洋时间）如下：
 
 - **16:24（0 min）：3 ms 闪断保住发热却停掉水泵**。上游电网 3 ms 电压暂降使 A、B 进线断路器跳开、切向 DRUPS；B 路零中断接管，A 路 DRUPS 因电气元件故障未能接管，16:37 第 1、2 列机柜切至 B 路继续运行，第 3 列转换失败、过载保护跳闸断电。冷机主电源虽在，但冷机控制器在暂降中掉线，未能通知冷冻水分配泵重启，水泵停转使冷机 A 停机，冗余冷源恰因施工不可用。
 - **16:32–17:05（8–41 min）：高温告警与交换机超 60 ℃**。16:32 收到高温与交换机故障告警；17:05（41 min）GCVE 交换机超 60 ℃ 告警，17:09 客户南北向探针报错。
@@ -242,13 +242,13 @@ $ python3 calc/08.py
 
 ### 5.2 【公开事故】AWS 东京 `ap-northeast-1`（2019-08-23）：温控主机切换触发缺陷、控制系统与 PLC 失去响应引发超温掉电及可用区控制面退化
 
-2019 年 8 月 23 日，AWS 东京（`ap-northeast-1`）单可用区局部温控故障导致 EC2 与 EBS 受损近 6 小时 [[22]](https://aws.amazon.com/message/56489/)。环境控制系统主备切换触发第三方逻辑缺陷，过量交互使控制系统失去响应，部分空调机组的 PLC 也失去响应（复盘说缺陷机理仍在与厂商排查）：数据中心一小部分区域既未按失效安全设计转入最大制冷（其余大部分区域已正常切入），也无法手动开启紧急排风（purge），同时失去远程温度可视性（见 [FAC-12](./12-facility-ops-human-error.md)）。
+2019 年 8 月 23 日，AWS 东京（`ap-northeast-1`）单可用区局部温控故障导致 EC2 与 EBS 受损近 6 小时 [[23]](https://aws.amazon.com/message/56489/)。环境控制系统主备切换触发第三方逻辑缺陷，过量交互使控制系统失去响应，部分空调机组的 PLC 也失去响应（复盘说缺陷机理仍在与厂商排查）：数据中心一小部分区域既未按失效安全设计转入最大制冷（其余大部分区域已正常切入），也无法手动开启紧急排风（purge），同时失去远程温度可视性（见 [FAC-12](./12-facility-ops-human-error.md)）。
 
 JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及该可用区 EC2 控制面，且区域内带幂等令牌（idempotency token）的 `RunInstances` 调用（含依赖它的 Auto Scaling 扩容）也开始报错，持续 90 分钟至 14:51（复盘未说明原因；受影响可用区的新实例启动失败持续到 16:05 EC2 控制面子系统恢复）。现场人工逐台排查、复位受影响设备与无响应的 PLC 后于 15:21（165 分钟）复冷，又经 189 分钟（至 18:30，累计 354 分钟）恢复大部分实例与卷，少数过热宿主机永久损坏退役。
 
 ### 5.3 【公开事故】Microsoft Azure 美东 `East US 2`（2022-06-07）：UPS 增益振荡保住 IT 却停掉空调，8 个存储扩展单元受重创并引发 120 秒磁盘超时级联
 
-2022 年 6 月 7 日 02:41–14:30 UTC（709 分钟），Azure `East US 2` 一座数据中心失冷（`NMB2-ND0`）[[23]](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)。一套 UPS 模块控制增益偏高，随负载增加诱发功率振荡：UPS 后的计算、网络与存储毫发无损继续发热，配电母线上的空气处理机组（AHU）却因电气畸变自保停机闭锁。现场直接复位 AHU 因振荡仍在而失败，被迫先将全站进线从市电手切至现场柴发改变供电回路特性、避免振荡（见 [CTL-04](https://zyaochen.github.io/sre-control/04-oscillation-stability/)），再手动复位 AHU。升温期间部分网络、存储与计算设备自动热关机，8 个存储扩展单元因直接热关机或所连网络设备热关机导致的断连而严重受影响；未超温宿主机上的虚拟机也因远端磁盘 I/O 连续 120 秒超时被平台保护性关机，部分交换机回冷后仍需拔电冷启。
+2022 年 6 月 7 日 02:41–14:30 UTC（709 分钟），Azure `East US 2` 一座数据中心失冷（`NMB2-ND0`）[[24]](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)。一套 UPS 模块控制增益偏高，随负载增加诱发功率振荡：UPS 后的计算、网络与存储毫发无损继续发热，配电母线上的空气处理机组（AHU）却因电气畸变自保停机闭锁。现场直接复位 AHU 因振荡仍在而失败，被迫先将全站进线从市电手切至现场柴发改变供电回路特性、避免振荡（见 [CTL-04](https://zyaochen.github.io/sre-control/04-oscillation-stability/)），再手动复位 AHU。升温期间部分网络、存储与计算设备自动热关机，8 个存储扩展单元因直接热关机或所连网络设备热关机导致的断连而严重受影响；未超温宿主机上的虚拟机也因远端磁盘 I/O 连续 120 秒超时被平台保护性关机，部分交换机回冷后仍需拔电冷启。
 
 ### 5.4 【示意】40 kW/柜 AI 训练与存储混合机房：无序热保护与自动分级卸载对照推演
 
@@ -316,51 +316,51 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
 
 [1] Paul Lin, Simon Zhang, Jim VanGilder. Data Center Temperature Rise During a Cooling System Outage, White Paper 179 Rev 1 (Schneider Electric, 2014) [https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf](https://download.se.com/files?p_Doc_Ref=SPD_DBOY-7CDJNW_EN&p_File_Name=DBOY-7CDJNW_R1_EN.pdf)
 
-[2] Rob Menuet, W. Pitt Turner IV. Continuous Cooling Is Required for Continuous Availability, White Paper TUI809 (Uptime Institute, 2006) [http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)
+[2] Christopher M. Healey, James W. VanGilder, Michael Condor, Wei Tian. Transient Data Center Temperatures After a Primary Power Outage (IEEE ITherm, 2018) [https://doi.org/10.1109/ITHERM.2018.8419583](https://doi.org/10.1109/ITHERM.2018.8419583)
 
-[3] Uptime Institute. Data Center Site Infrastructure Tier Standard: Topology (2018) [https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)
+[3] Zachary M. Pardey, James W. VanGilder. Further Exploration of a Compact Transient Server Model (IEEE ITherm, 2014) [https://doi.org/10.1109/ITHERM.2014.6892433](https://doi.org/10.1109/ITHERM.2014.6892433)
 
-[4] Kevin Heslin. Myths and Misconceptions Regarding the Uptime Institute's Tier Certification System (Uptime Institute Journal, 2017) [https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)
+[4] Rob Menuet, W. Pitt Turner IV. Continuous Cooling Is Required for Continuous Availability, White Paper TUI809 (Uptime Institute, 2006) [http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf](http://wilsonengineered.com/Tech/TUI809ContinuousCooling_WP.pdf)
 
-[5] ASHRAE TC 9.9. Thermal Guidelines for Data Processing Environments, Fifth Edition Reference Card (ASHRAE, 2021) [https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)
+[5] Uptime Institute. Data Center Site Infrastructure Tier Standard: Topology (2018) [https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf](https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf)
 
-[6] ASHRAE TC 9.9. 2011 Thermal Guidelines for Data Processing Environments – Expanded Data Center Classes and Usage Guidance (ASHRAE, 2011) [https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)
+[6] Kevin Heslin. Myths and Misconceptions Regarding the Uptime Institute's Tier Certification System (Uptime Institute Journal, 2017) [https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/](https://journal.uptimeinstitute.com/myths-and-misconceptions-regarding-the-uptime-institutes-tier-certification-system/)
 
-[7] James W. VanGilder, Zachary M. Pardey, Xuanhang Zhang, Christopher M. Healey. Experimental Measurement of Server Thermal Effectiveness for Compact Transient Data Center Models (ASME InterPACK, 2013) [https://doi.org/10.1115/IPACK2013-73155](https://doi.org/10.1115/IPACK2013-73155)
+[7] A. Bhatia. Air Conditioning with Thermal Energy Storage, Course No. M04-028 (CED Engineering, n.d.) [https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)
 
-[8] Zachary M. Pardey, James W. VanGilder. Further Exploration of a Compact Transient Server Model (IEEE ITherm, 2014) [https://doi.org/10.1109/ITHERM.2014.6892433](https://doi.org/10.1109/ITHERM.2014.6892433)
+[8] Dell Technologies. Integrated Dell Remote Access Controller 9 RACADM CLI Guide – getsensorinfo (2024) [https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)
 
-[9] Christopher M. Healey, James W. VanGilder, Michael Condor, Wei Tian. Transient Data Center Temperatures After a Primary Power Outage (IEEE ITherm, 2018) [https://doi.org/10.1109/ITHERM.2018.8419583](https://doi.org/10.1109/ITHERM.2018.8419583)
+[9] PyTorch Team. Reducing Model Checkpointing Times by Over 10x with PyTorch Distributed Asynchronous Checkpointing (PyTorch Blog, 2024) [https://pytorch.org/blog/reducing-checkpointing-times/](https://pytorch.org/blog/reducing-checkpointing-times/)
 
-[10] A. Bhatia. Air Conditioning with Thermal Energy Storage, Course No. M04-028 (CED Engineering, n.d.) [https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf](https://www.cedengineering.ca/userfiles/M04-028%20-%20Air%20Conditioning%20with%20Thermal%20Energy%20Storage.pdf)
+[10] Ceph Authors. Health Checks, Ceph Documentation (latest/main development branch, 2026) [https://docs.ceph.com/en/latest/rados/operations/health-checks/](https://docs.ceph.com/en/latest/rados/operations/health-checks/)
 
-[11] Pacific Gas and Electric Company. Thermal Energy Storage Strategies for Commercial HVAC Systems, Application Note (PG&E, 1997) [https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf](https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf)
+[11] Google Cloud. Google Cloud VMware Engine, Google Cloud NetApp Volumes, and Bare Metal Solutions Service Outage in europe-west4-a Due to a Cooling Failure, Incident Report (2026) [https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)
 
-[12] DMTF. Redfish Sensor Schema v1.1.0, DSP8010 (2019) [https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)
+[12] ASHRAE TC 9.9. Thermal Guidelines for Data Processing Environments, Fifth Edition Reference Card (ASHRAE, 2021) [https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf](https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Supplemental%20Files/Therm-Gdlns-5th-R-E-RefCard.pdf)
 
-[13] Dell Technologies. Integrated Dell Remote Access Controller 9 RACADM CLI Guide – getsensorinfo (2024) [https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)
+[13] James W. VanGilder, Zachary M. Pardey, Xuanhang Zhang, Christopher M. Healey. Experimental Measurement of Server Thermal Effectiveness for Compact Transient Data Center Models (ASME InterPACK, 2013) [https://doi.org/10.1115/IPACK2013-73155](https://doi.org/10.1115/IPACK2013-73155)
 
-[14] NVIDIA. NVIDIA System Management Interface (nvidia-smi) Documentation (2024) [https://docs.nvidia.com/deploy/nvidia-smi/](https://docs.nvidia.com/deploy/nvidia-smi/)
+[14] Pacific Gas and Electric Company. Thermal Energy Storage Strategies for Commercial HVAC Systems, Application Note (PG&E, 1997) [https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf](https://web.archive.org/web/20170829084611/http://pge.com/includes/docs/pdfs/about/edusafety/training/pec/inforesource/thrmstor.pdf)
 
-[15] The Kernel Development Community. Generic Thermal Sysfs Driver How To, Linux Kernel Documentation (n.d.) [https://docs.kernel.org/driver-api/thermal/sysfs-api.html](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)
+[15] ASHRAE TC 9.9. 2011 Thermal Guidelines for Data Processing Environments – Expanded Data Center Classes and Usage Guidance (ASHRAE, 2011) [https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)
 
-[16] Kubernetes Authors. Node Shutdowns – Graceful Node Shutdown, Kubernetes Documentation (2026) [https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)
+[16] DMTF. Redfish Sensor Schema v1.1.0, DSP8010 (2019) [https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)
 
-[17] SchedMD. scancel – Slurm Workload Manager Documentation (2026) [https://slurm.schedmd.com/scancel.html](https://slurm.schedmd.com/scancel.html)
+[17] The Kernel Development Community. Generic Thermal Sysfs Driver How To, Linux Kernel Documentation (n.d.) [https://docs.kernel.org/driver-api/thermal/sysfs-api.html](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)
 
-[18] PyTorch Team. Reducing Model Checkpointing Times by Over 10x with PyTorch Distributed Asynchronous Checkpointing (PyTorch Blog, 2024) [https://pytorch.org/blog/reducing-checkpointing-times/](https://pytorch.org/blog/reducing-checkpointing-times/)
+[18] NVIDIA. NVIDIA System Management Interface (nvidia-smi) Documentation (2024) [https://docs.nvidia.com/deploy/nvidia-smi/](https://docs.nvidia.com/deploy/nvidia-smi/)
 
-[19] Ceph Authors. Health Checks, Ceph Documentation (latest/main development branch, 2026) [https://docs.ceph.com/en/latest/rados/operations/health-checks/](https://docs.ceph.com/en/latest/rados/operations/health-checks/)
+[19] Kubernetes Authors. Node Shutdowns – Graceful Node Shutdown, Kubernetes Documentation (2026) [https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)
 
-[20] Red Hat. Stopping and Rebooting a Ceph Storage Cluster, Red Hat Ceph Storage 4 Administration Guide (2021) [https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)
+[20] Donie O'Sullivan, Brian Fung, Sean Lyngaas. Extreme California Heat Knocks Key Twitter Data Center Offline (CNN Business, 2022) [https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)
 
-[21] Google Cloud. Google Cloud VMware Engine, Google Cloud NetApp Volumes, and Bare Metal Solutions Service Outage in europe-west4-a Due to a Cooling Failure, Incident Report (2026) [https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw](https://status.cloud.google.com/incidents/3BvH3LVGcupoYqV6F4Nw)
+[21] SchedMD. scancel – Slurm Workload Manager Documentation (2026) [https://slurm.schedmd.com/scancel.html](https://slurm.schedmd.com/scancel.html)
 
-[22] Amazon Web Services. Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region (2019) [https://aws.amazon.com/message/56489/](https://aws.amazon.com/message/56489/)
+[22] Red Hat. Stopping and Rebooting a Ceph Storage Cluster, Red Hat Ceph Storage 4 Administration Guide (2021) [https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)
 
-[23] Microsoft Azure. Post Incident Review (PIR) – Datacenter cooling event – East US 2, Tracking ID NMB2-ND0 (2022) [https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)
+[23] Amazon Web Services. Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region (2019) [https://aws.amazon.com/message/56489/](https://aws.amazon.com/message/56489/)
 
-[24] Donie O'Sullivan, Brian Fung, Sean Lyngaas. Extreme California Heat Knocks Key Twitter Data Center Offline (CNN Business, 2022) [https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)
+[24] Microsoft Azure. Post Incident Review (PIR) – Datacenter cooling event – East US 2, Tracking ID NMB2-ND0 (2022) [https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)
 
 ---
 
