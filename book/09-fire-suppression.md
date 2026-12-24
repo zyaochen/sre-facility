@@ -181,11 +181,11 @@ FM 的对策清单可以直接用于验收[[1]](https://fireprotectionsupport.nl
 
 当火在楼内蔓延开，楼里所有设备一起退出服务，冗余只在楼与楼之间才起作用。OVH SBG2 在运行的 14,046 台服务器全部损毁[[9]](https://corporate.ovhcloud.com/en/newsroom/news/informations-site-strasbourg/)；BEA-RI 引用公开数据称，高峰时约 360 万个网站、46.4 万个域名无法访问，约占 OVH 前两周活跃 IP 的 18%[[2]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。相邻的 SBG1 由集装箱叠放而成，12 个机房中 4 个部分损毁（33.3%）；SBG3 与 SBG2 之间有 2 小时防火墙和一段楼梯间隔开，受损明显较轻，尽管撤离时有防火门被留在开启状态[[2]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。
 
-对上层系统来说，这里有两个直接的结论。第一，楼内的 A/B 双路、2N UPS 都不能当作火灾场景下的独立故障域，跨楼才算；BEA-RI 建议互为冗余或备份的机房之间用防火墙和防火楼板分隔，就是在建筑层面把故障域切开[[2]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。第二，用来恢复服务的工具本身也要在另一个故障域里。Kakao 的复盘写明，火灾断电后监控和分析工具一起瘫痪，服务器迁移和重装所需的环境配置信息大多在板桥，内部账号认证、代码管理、应用发布、wiki 等运维工具有一部分没有做冗余，拖慢了故障初期开发者恢复服务的速度，其中应用发布工具只在板桥内部做了冗余，没有跨数据中心冗余[[10]](https://www.kakaocorp.com/page/detail/9900)。韩国政府的通报还指出，Kakao 的灾备演练只针对部分服务器和网络故障，对一个数据中心整体失效的大型灾难准备不足[[3]](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)。多活架构本身的设计在 [SRE-12](https://zyaochen.github.io/sre-runbook/12-multi-active-cells/) 和 [SRE-11](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)，本篇只强调一点：演练时要把整栋楼连同它里面的运维工具一起摘掉。
+对上层系统来说，这里有两个直接的结论。第一，楼内的 A/B 双路、2N UPS 都不能当作火灾场景下的独立故障域，跨楼才算；BEA-RI 建议互为冗余或备份的机房之间用防火墙和防火楼板分隔，就是在建筑层面把故障域切开[[2]](https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf)。第二，用来恢复服务的工具本身也要在另一个故障域里。Kakao 的复盘写明，火灾断电后监控和分析工具一起瘫痪，服务器迁移和重装所需的环境配置信息大多在板桥，内部账号认证、代码管理、应用发布、wiki 等运维工具有一部分没有做冗余，拖慢了故障初期开发者恢复服务的速度，其中应用发布工具只在板桥内部做了冗余，没有跨数据中心冗余[[10]](https://www.kakaocorp.com/page/detail/9900)。韩国政府的通报还指出，Kakao 的灾备演练只针对部分服务器和网络故障，对一个数据中心整体失效的大型灾难准备不足[[3]](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156540855)。多活架构本身的设计在 SRE-12 和 SRE-11，本篇只强调一点：演练时要把整栋楼连同它里面的运维工具一起摘掉。
 
 ## 第 5 章 · 典型故障与公开事故：电源室起火、断电延误与放气噪声
 
-三起公开事故分别对应本篇的三个机制：OVH 是断电延误与整楼蔓延，板桥是锂电池与运维工具同楼，ING 是灭火系统自身的副作用。Google Cloud europe-west9 2023 年的漏水引发电池室火灾在本书 [FAC-11](./11-physical-fault-domains.md) 第 5.1 节有完整复盘，SRE-RunBook 的 [SRE-11](https://zyaochen.github.io/sre-runbook/11-dr-objectives/) 和 [SRE-03](https://zyaochen.github.io/sre-runbook/03-failure-domains/) 讨论了 RTO 与副本分布，这里只补一个本篇关心的细节：事件时间线记录了建筑消防系统的供水在 22:45（美国太平洋时间）用完[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
+三起公开事故分别对应本篇的三个机制：OVH 是断电延误与整楼蔓延，板桥是锂电池与运维工具同楼，ING 是灭火系统自身的副作用。Google Cloud europe-west9 2023 年的漏水引发电池室火灾在本书 [FAC-11](./11-physical-fault-domains.md) 第 5.1 节有完整复盘，SRE-RunBook 的 SRE-11 和 SRE-03 讨论了 RTO 与副本分布，这里只补一个本篇关心的细节：事件时间线记录了建筑消防系统的供水在 22:45（美国太平洋时间）用完[[4]](https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY)。
 
 ### 5.1 【公开事故】OVHcloud 斯特拉斯堡 SBG2（2021-03-10）：从下令断电到能射水用了 92 分钟
 
@@ -268,9 +268,6 @@ OVH 官方的事故页面把起火时间写为 00:47，本篇时间线统一采�
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：楼、园区与可用区之间共享什么、隔多远。
 - [FAC-12｜灾害与故障域｜设施运维与人为失误：MOP 与 SOP、维护窗口、单路检修期间的风险暴露](./12-facility-ops-human-error.md)：灭火系统测试与 EPO 误触这类设施变更的流程控制。
 - [FAC-13｜硬件机群｜硬件故障率：磁盘 AFR、DRAM 错误、浴缸曲线与故障率统计口径](./13-hardware-failure-rates.md)：放气噪声之外的硬盘故障率基线。
-- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/) 与 [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Google Cloud europe-west9 火灾与区域副本分布的完整讨论。
-- [SRE-12｜韧性｜多活与单元化：从主备到 cell 架构](https://zyaochen.github.io/sre-runbook/12-multi-active-cells/)：整栋楼消失后流量和数据怎样在其他故障域里接住。
-- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：备份放在哪个故障域、恢复演练怎样算时间，整楼损毁时这些决定了数据能否找回。
 
 ## 参考文献
 

@@ -202,7 +202,7 @@ FM DS 5-32 的抗震条款落在同一批设备上：消防管道与气瓶组、
 - **灾害暴露**：洪水看 500 年一遇水位和 0.3–0.6 m 超高[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)，地震看断层和 FM 地震分区，雷暴看当地地闪密度。三者都可以用第 1 章的公式换算成寿命期概率。
 - **生命线**：FM 要求至少两路市电进线来自不同变电站，变电站之间在电气上尽量独立，一路故障不会让另一路跳闸，任何单一事件（变电站火灾、车辆撞击、山火、开挖）都不能同时影响两路，单路即可带满全部负载[[3]](https://fireprotectionsupport.nl/wp-content/uploads/2024/03/FMDS0532-2024-01.pdf)；燃料按第 2.2 节的 24 小时要求。通信线路方面，TIA-942-2005 提醒，只找多家运营商并不能保证连续性，因为它们常共享局房和路权；建议服务来自不同运营商局端，到局端的路径异路由，全程至少间隔 20 m，两个入局人孔和引入管道位于建筑两侧、相距至少 20 m[[14]](http://wpage.unina.it/rcanonic/didattica/dcn/docs/TIA-942.pdf)。
 - **气候**：气候决定自然冷却能用多少小时，也决定热浪时冷机的余量。The Green Grid 的白皮书按 ASHRAE 2011 区间重算了自然冷却地图：在 A2 允许区间（短时允许到 35 ℃）下，北美 75%、欧洲 97% 的地区全年每小时都可用风侧节能器，日本只有 14%；设备能在 A3 区间（短时 40 ℃）运行时，91% 到 99% 的地区全年可用，包括日本[[21]](https://datacenters.lbl.gov/sites/default/files/WP46UpdatedAirsideFreeCoolingMapsTheImpactofASHRAE2011AllowableRanges.pdf)。设计湿球温度和热浪下的冷机失效见 [FAC-06](./06-chillers-heatwave.md)。
-- **距离**：两个站点离得越远，共享同一场风暴、同一个电网的可能越小，同步复制的时延也越大。AWS 的表述是同一区域内的可用区彼此相距最远约 100 km（60 英里），既能避开市电、断水、光缆中断、地震、火灾、龙卷风和洪水这类共同命运，又能以个位数毫秒的时延做同步复制[[10]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)。Availability Digest 在 Sandy 汇编里则提出疑问：Sandy 的风场跨度上千英里时，主备站点相距 100 英里是否足够[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)；NHC 的报告记录，Sandy 登陆前热带风暴级风区的直径约 870 n mi（约 1,000 英里）[[13]](https://www.nhc.noaa.gov/data/tcr/AL182012_Sandy.pdf)。距离与时延的算术见 [NET-12](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)，可用区之间共享什么见 [FAC-11](./11-physical-fault-domains.md)。
+- **距离**：两个站点离得越远，共享同一场风暴、同一个电网的可能越小，同步复制的时延也越大。AWS 的表述是同一区域内的可用区彼此相距最远约 100 km（60 英里），既能避开市电、断水、光缆中断、地震、火灾、龙卷风和洪水这类共同命运，又能以个位数毫秒的时延做同步复制[[10]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)。Availability Digest 在 Sandy 汇编里则提出疑问：Sandy 的风场跨度上千英里时，主备站点相距 100 英里是否足够[[12]](https://availabilitydigest.com/public_articles/0712/hurricane_sandy.pdf)；NHC 的报告记录，Sandy 登陆前热带风暴级风区的直径约 870 n mi（约 1,000 英里）[[13]](https://www.nhc.noaa.gov/data/tcr/AL182012_Sandy.pdf)。距离与时延的算术见 NET-12，可用区之间共享什么见 [FAC-11](./11-physical-fault-domains.md)。
 
 四组条件之间有取舍。地闪密度低、离河远的场地，可能离变电站和光缆骨干也远；气候凉爽、自然冷却小时数多的地区，可能处在地震带上。选址的结果通常是接受其中一两项风险偏高，再用防护等级和跨站点冗余补上，关键是把接受了哪些风险写下来，并让它出现在后面的容量和容灾规划里。
 
@@ -301,10 +301,6 @@ Azure 状态页当时发布的初步 RCA 写明[[6]](https://web.archive.org/web
 - [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：第 5.2 节 47 分钟热缓冲背后的升温算术。
 - [FAC-09｜灾害与故障域｜火灾与灭火：锂电池热失控、气体与水喷淋、早期烟雾探测与整栋楼损毁](./09-fire-suppression.md)：另一类会带走整栋楼的灾害。
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：可用区之间的距离与共享设施。
-- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障让冗余打折的方法论。
-- [SRE-11｜韧性｜容灾的目标：RTO/RPO、容灾等级与成本](https://zyaochen.github.io/sre-runbook/11-dr-objectives/)：Azure 选择原地恢复数据而不切到其他数据中心，背后是 RPO 的取舍；Google 的复盘则提醒客户自己准备切换到另一个可用区。
-- [NET-12｜多数据中心｜多活与跨地域网络：光速时延下限、同城双活、异地单元化与流量逃逸](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)：站点距离与同步复制时延的算术。
-- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：已确认写入丢失之后，快照与恢复演练怎样备用保障。
 
 ## 参考文献
 

@@ -115,7 +115,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 - **带外 BMC 进风层**：DMTF Redfish `Sensor` 模型（v1.1.0）定义 `UpperCaution`、`UpperCritical` 与致命级 `UpperFatal` 三级上限及 `DwellTime` 防抖 [[16]](https://redfish.dmtf.org/schemas/v1/Sensor.v1_1_0.yaml)。以 Dell iDRAC9 RACADM 手册 `getsensorinfo` 的示例输出为例（阈值标为可写，手册没有说明这是出厂默认值），主板进风告警线（upper non-critical，对应 Redfish `UpperCaution`）为 42 ℃、严重线（upper critical，对应 `UpperCritical`）为 47 ℃（出风为 70/75 ℃）[[8]](https://www.dell.com/support/manuals/en-us/poweredge-r7615/idrac9_7.xx_racadm_pub/getsensorinfo?guid=guid-a0d65099-56ce-460b-baef-18ff746ffd02&lang=en-us)。若靠默认 BMC 告警才发现失冷，进风已达 42 ℃，按 10 kW/柜算例距 47 ℃ 严重告警线仅剩约 2 分钟；手册没有说明越过该线后 BMC 是否自动断电。
 - **Linux 内核热管理层**：`/sys/class/thermal/thermal_zone*/` 暴露 `active`、`passive`、`hot` 与 `critical` 触发点；跨过 `critical` 时内核直接发起 `power-off` 并在超时后强制断电，不等待分布式状态收敛 [[17]](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)。
-- **CPU/GPU 硅片硬件层**：NVIDIA `nvidia-smi` 定义 `GPU Max Operating Temp`、`GPU Slowdown Temp`（硬件降频节流，见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）与 `GPU Shutdown Temp`（硬件直接断电），并给出距最高工作温度（Max Operating Temp）的余量 `T.Limit Temp` [[18]](https://docs.nvidia.com/deploy/nvidia-smi/)。进风越过 35–40 ℃ 时，满载 GPU 常先于 BMC 42 ℃ 线触发降频或掉卡，导致训练集合通信（NCCL）超时挂死。
+- **CPU/GPU 硅片硬件层**：NVIDIA `nvidia-smi` 定义 `GPU Max Operating Temp`、`GPU Slowdown Temp`与 `GPU Shutdown Temp`（硬件直接断电），并给出距最高工作温度（Max Operating Temp）的余量 `T.Limit Temp` [[18]](https://docs.nvidia.com/deploy/nvidia-smi/)。进风越过 35–40 ℃ 时，满载 GPU 常先于 BMC 42 ℃ 线触发降频或掉卡，导致训练集合通信（NCCL）超时挂死。
 
 ![等到 BMC 42 ℃ 告警才动作，早已错过有序卸载窗口](assets/08-thermal-ride-through/fig-06.svg)
 
@@ -125,7 +125,7 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 第一，交换机与带外控制台先死，机房变盲区。机柜顶置（ToR）交换机多装在排风热通道侧，比冷通道高 15–25 ℃，光模块和芯片最先突破 60–70 ℃ 关机；一旦管理网或串口控制台（console server）掉电，远端连 `ssh` 与 `ipmitool` 关机指令都发不进去。
 
-第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 0（未激活）[[19]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂（见 [SYS-15](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/)）。
+第二，容器编排陷入僵尸卷死锁。Kubernetes `GracefulNodeShutdown` 靠 `systemd` inhibitor lock 申请关机宽限期，但 `shutdownGracePeriod` 与 `shutdownGracePeriodCriticalPods` 默认均为 0（未激活）[[19]](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。且 BMC 硬掐电源不走 ACPI，StatefulSet Pod 会卡在 `Terminating`，`VolumeAttachment` 默认卡 6 分钟，甚至需人工确认断电并打上 `node.kubernetes.io/out-of-service` 污点后才能重挂。
 
 第三，分布式存储先掉局部节点引爆全网重平衡风暴。热死角存储柜比其他机柜早 1–3 分钟热关机，若未提前冻结集群，存活节点会拉起高带宽副本回填（backfill），推高磁盘功耗加速升温，并在数据搬运半途集体掉电。
 
@@ -133,11 +133,11 @@ ASHRAE TC 9.9 以「IT 设备进风口」干球温度作为唯一环境合规基
 
 有序卸载遵循两条准则：先砍状态迁移成本最低的发热大户以拉平温升斜率；把存储、核心网络、共识控制面与带外管理留到最后。以稳态进风 22 ℃ 的混合机房为例（取同通道至少 3 柜 BMC 进风中位数并设 15 s 防抖）：
 
-- **T1 = 28 ℃（越过 27 ℃ 推荐带）：切走无状态流量并限频封顶**。通过 GSLB/网关将无状态服务切往异地可用区（见 [SRE-13](https://zyaochen.github.io/sre-runbook/13-traffic-failover/)、[CTL-06](https://zyaochen.github.io/sre-control/06-load-shedding/)），并下发 CPU/GPU 功率封顶（见 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)），约 15 秒削减 25% 发热。跨区切流的前提是对端留够冗余：据 CNN 获得的 Twitter 工程副总裁内部备忘录，2022 年 9 月 5 日 Twitter 因极端天气失去萨克拉门托（`SMF`）数据中心区域，`SMF` 物理设备全部关停；亚特兰大与波特兰数据中心仍在运行，但整体处于「非冗余状态」，再失去其中一个就可能无法为全部用户提供服务 [[20]](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)。这是媒体转述的内部备忘录，不是 Twitter 的公开复盘；Twitter 发言人对 CNN 表示当时用户访问未受影响。
-- **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[21]](https://slurm.schedmd.com/scancel.html)（见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。PyTorch 报告指出，传统 `torch.save()` 存单个 11B 模型最长可达 30 分钟（PyTorch 1.13），分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[9]](https://pytorch.org/blog/reducing-checkpointing-times/)（见 [SYS-19](https://zyaochen.github.io/sre-system/19-ai-storage-checkpoint/)）。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
+- **T1 = 28 ℃（越过 27 ℃ 推荐带）：切走无状态流量并限频封顶**。通过 GSLB/网关将无状态服务切往异地可用区，并下发 CPU/GPU 功率封顶，约 15 秒削减 25% 发热。跨区切流的前提是对端留够冗余：据 CNN 获得的 Twitter 工程副总裁内部备忘录，2022 年 9 月 5 日 Twitter 因极端天气失去萨克拉门托（`SMF`）数据中心区域，`SMF` 物理设备全部关停；亚特兰大与波特兰数据中心仍在运行，但整体处于「非冗余状态」，再失去其中一个就可能无法为全部用户提供服务 [[20]](https://www.cnn.com/2022/09/12/tech/twitter-data-center-california-heat-wave)。这是媒体转述的内部备忘录，不是 Twitter 的公开复盘；Twitter 发言人对 CNN 表示当时用户访问未受影响。
+- **T2 = 31 ℃（逼近 A1 上限 32 ℃）：训练与批处理抢存检查点并关机**。Slurm 默认 `scancel -s` 只把非 `SIGKILL` 信号发给作业步、不发给批处理脚本；由批处理脚本 trap 信号触发抢存时用 `scancel -b -s SIGUSR1 <job_id>`（只通知批处理 shell，不通知其子进程），需要连同子进程一起通知时改用 `-f/--full` [[21]](https://slurm.schedmd.com/scancel.html)。PyTorch 报告指出，传统 `torch.save` 存单个 11B 模型最长可达 30 分钟（PyTorch 1.13），分布式同步检查点存 7B 模型需 148.8 秒，而分布式异步检查点（`async_save`）分两步：先花 6–14 秒（7B 实测 6.3 秒）把权重从 GPU 拷至 CPU 内存，再由 CPU 异步落盘 [[9]](https://pytorch.org/blog/reducing-checkpointing-times/)。失冷关机前需等第二步持久落盘完成（本篇按共约 30–45 秒估算，博客未给出落盘耗时）再关停 GPU 节点，一次砍去近半发热。
 - **T3 = 34 ℃（逼近 A2 上限 35 ℃）：排空缓存与只读副本**。旁路缓存集群，停止缓存与数据库非仲裁只读节点，K8s 节点按优先级驱逐普通 Pod，总功率降至满载约五分之一。
 - **T4 = 37 ℃：冻结存储重平衡、刷盘并停存储数据面**。以 Ceph 为例，确认客户端停写后逐条设置冻结标志：`ceph osd set noout`，再依次设 `norecover`、`norebalance`、`nobackfill`、`nodown`、`pause`。已发布版本的 `osd set` 每次仅接受一个标志，单条命令设多个标志的写法 2026-11 才合入 Ceph main 分支 [[10]](https://docs.ceph.com/en/latest/rados/operations/health-checks/)。随后执行 `sync` 并逐台 `systemctl stop ceph-osd.target` 下电 [[22]](https://docs.redhat.com/en/documentation/red_hat_ceph_storage/4/html/administration_guide/understanding-process-management-for-ceph)，仅留不到 10% 的网络、控制面与带外功率。
-- **T5 = 40 ℃（A3 上限，抢在 BMC 42/47 ℃ 前）：停共识控制面**。最后依次关停 `ceph-mon.target`、`etcd` 仲裁节点（见 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)）与业务交换机，仅留低功耗带外与串口探针监测回冷。
+- **T5 = 40 ℃（A3 上限，抢在 BMC 42/47 ℃ 前）：停共识控制面**。最后依次关停 `ceph-mon.target`、`etcd` 仲裁节点与业务交换机，仅留低功耗带外与串口探针监测回冷。
 
 ![分批卸载先砍发热大户，把控制面与带外留到最后](assets/08-thermal-ride-through/fig-07.svg)
 
@@ -248,7 +248,7 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
 
 ### 5.3 【公开事故】Microsoft Azure 美东 `East US 2`（2022-06-07）：UPS 增益振荡保住 IT 却停掉空调，8 个存储扩展单元受重创并引发 120 秒磁盘超时级联
 
-2022 年 6 月 7 日 02:41–14:30 UTC（709 分钟），Azure `East US 2` 一座数据中心失冷（`NMB2-ND0`）[[24]](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)。一套 UPS 模块控制增益偏高，随负载增加诱发功率振荡：UPS 后的计算、网络与存储毫发无损继续发热，配电母线上的空气处理机组（AHU）却因电气畸变自保停机闭锁。现场直接复位 AHU 因振荡仍在而失败，被迫先将全站进线从市电手切至现场柴发改变供电回路特性、避免振荡（见 [CTL-04](https://zyaochen.github.io/sre-control/04-oscillation-stability/)），再手动复位 AHU。升温期间部分网络、存储与计算设备自动热关机，8 个存储扩展单元因直接热关机或所连网络设备热关机导致的断连而严重受影响；未超温宿主机上的虚拟机也因远端磁盘 I/O 连续 120 秒超时被平台保护性关机，部分交换机回冷后仍需拔电冷启。
+2022 年 6 月 7 日 02:41–14:30 UTC（709 分钟），Azure `East US 2` 一座数据中心失冷（`NMB2-ND0`）[[24]](https://azure.status.microsoft/en-us/status/history/?trackingId=NMB2-ND0)。一套 UPS 模块控制增益偏高，随负载增加诱发功率振荡：UPS 后的计算、网络与存储毫发无损继续发热，配电母线上的空气处理机组（AHU）却因电气畸变自保停机闭锁。现场直接复位 AHU 因振荡仍在而失败，被迫先将全站进线从市电手切至现场柴发改变供电回路特性、避免振荡，再手动复位 AHU。升温期间部分网络、存储与计算设备自动热关机，8 个存储扩展单元因直接热关机或所连网络设备热关机导致的断连而严重受影响；未超温宿主机上的虚拟机也因远端磁盘 I/O 连续 120 秒超时被平台保护性关机，部分交换机回冷后仍需拔电冷启。
 
 ### 5.4 【示意】40 kW/柜 AI 训练与存储混合机房：无序热保护与自动分级卸载对照推演
 
@@ -309,8 +309,6 @@ JST 12:36 起底层服务器超温掉电；45 分钟后的 13:21，故障波及�
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：单可用区失冷关机时，如何避免区域级控制面因与受损可用区共享物理设施而一起失效。
 - [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：批量读写 Redfish 温度传感器、下发软关机指令与带外独立管理网的高可用设计。
 - [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：单柜功率迈向百千瓦级后，供电、蓄冷与液冷架构的系统性重构。
-- [CTL-17｜功率封顶控制环](https://zyaochen.github.io/sre-control/17-power-capping-control/) 与 [CTL-19｜训练作业控制与检查点间隔](https://zyaochen.github.io/sre-control/19-training-job-control/)：T1 硬件功率封顶的闭环稳定性，以及 T2 训练检查点最优频率与抢存算术。
-- [SYS-15｜Kubelet QoS 与节点驱逐](https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/) 与 [DATA-08｜etcd 与 ZooKeeper 控制面仲裁](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)：节点优雅关机锁、僵尸卷解挂以及共识控制面最后关停与最先拉起的仲裁条件。
 
 ## 参考文献
 

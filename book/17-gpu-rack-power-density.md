@@ -116,13 +116,13 @@ $$I_{\mathrm{AC,3\phi}} = \frac{P}{\sqrt{3}\, V_{\mathrm{LL}} \cdot \mathrm{PF}}
 ![液冷接走 85% 热量后整排仍剩 144 kW 空气尾热](assets/17-gpu-rack-power-density/fig-05.svg)
 
 - **二次侧液冷（85%，整排 816 kW、单柜 102 kW）**：10 ℃ 温差下纯水需 1,180.9 L/min（单柜 147.6 L/min）、PG25 需 1,228.0 L/min（单柜 153.5 L/min）。放宽至 15 ℃ 温差时纯水降至 787.3 L/min（单柜 98.4 L/min）、PG25 为 818.7 L/min（单柜 102.3 L/min）；BCM 11 手册 `liquidcoolingoverview` 示例输出为 70.938 LPM、压差 31 kPa[[14]](https://docs.nvidia.com/base-command-manager/product-manuals/11/nvidia-mission-control/rackmanagement)。
-- **空气侧尾热（15%，整排 144 kW、单柜 18 kW）**：单柜残余风热已是 2020 年全球风冷柜均值的 2.1 倍；整排 144 kW 按 15 ℃ 温升仍需行间空调或背门换热器提供 17,079 CFM（29,018 $`\text{m}^3/\text{h}`$；若按 157 CFM/kW 计则为 22,608 CFM）。旧机房液冷改造若误拆风道或漏封盲板，400G/800G 光模块会先于 GPU 越过 70 ℃ 触发训练通信闪断（遥测见 [OBS-18](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)）。
+- **空气侧尾热（15%，整排 144 kW、单柜 18 kW）**：单柜残余风热已是 2020 年全球风冷柜均值的 2.1 倍；整排 144 kW 按 15 ℃ 温升仍需行间空调或背门换热器提供 17,079 CFM（29,018 $`\text{m}^3/\text{h}`$；若按 157 CFM/kW 计则为 22,608 CFM）。旧机房液冷改造若误拆风道或漏封盲板，400G/800G 光模块会先于 GPU 越过 70 ℃ 触发训练通信闪断。
 
 ---
 
 ## 第 4 章 · 同步训练的功率摆动与平抑边界：从几十兆瓦阶跃到 65 J/卡电容储能
 
-批量同步并行（BSP）训练让数万张 GPU 在软件屏障指挥下毫秒级同起同停，彻底消灭了传统多租户机房的统计平滑（对比 [FAC-03](./03-rack-power-budget.md) 与 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)）。
+批量同步并行（BSP）训练让数万张 GPU 在软件屏障指挥下毫秒级同起同停，彻底消灭了传统多租户机房的统计平滑（对比 [FAC-03](./03-rack-power-budget.md) 与 CTL-17）。
 
 ### 4.1 0.2–3 Hz 批量同步摆动：从单柜 60–150 kW 瞬态到站级数十兆瓦冲击
 
@@ -181,7 +181,7 @@ ERCOT 当即将该站用电上限压制在 300 MW 及以下，联合排查定位
 
 ### 5.3 【示意】按 15 分钟均值选型的 1,250 A 行级母线槽，在同步方波下触发热记忆脱扣
 
-以下为按第 2.3 节与第 4.2 节机制构造的示意场景，数字为可复算算例。某改造机房一排 8 台 120 kW 液冷柜（415 V，$`\mathrm{PF}=0.95`$）初期按列头 15 分钟均值 768 kW（96 kW/柜，1,125 A）复用了存量 1,250 A 母线槽（容量 853.6 kW，均值负载率 90.0%）。整排同步预训练上线后，功率以 0.5 Hz 在 48 kW/柜与瞬态冲顶 144 kW/柜间切换：15 分钟均值仍显示 768 kW（1,125 A），但真实有效值已达单柜 107.3 kW、整排 858.7 kW（1,257 A，额定值的 100.6%，焦耳热高出 +25.0%）。随后进入连续纯计算段维持 120 kW/柜（960 kW，1,406 A，112.5%），已被预热的电子脱扣器热记忆迅速积分饱和跳闸。防线是按满载加瞬态余量选配 1,600–2,000 A 母线，并在有效值超 80%–90% 时联动 GPU 封顶（见 [CTL-17](https://zyaochen.github.io/sre-control/17-power-capping-control/)、[CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）。
+以下为按第 2.3 节与第 4.2 节机制构造的示意场景，数字为可复算算例。某改造机房一排 8 台 120 kW 液冷柜（415 V，$`\mathrm{PF}=0.95`$）初期按列头 15 分钟均值 768 kW（96 kW/柜，1,125 A）复用了存量 1,250 A 母线槽（容量 853.6 kW，均值负载率 90.0%）。整排同步预训练上线后，功率以 0.5 Hz 在 48 kW/柜与瞬态冲顶 144 kW/柜间切换：15 分钟均值仍显示 768 kW（1,125 A），但真实有效值已达单柜 107.3 kW、整排 858.7 kW（1,257 A，额定值的 100.6%，焦耳热高出 +25.0%）。随后进入连续纯计算段维持 120 kW/柜（960 kW，1,406 A，112.5%），已被预热的电子脱扣器热记忆迅速积分饱和跳闸。防线是按满载加瞬态余量选配 1,600–2,000 A 母线，并在有效值超 80%–90% 时联动 GPU 封顶。
 
 ### 5.4 【示意】市电中断转柴发带载期间，6 MW 训练集群检查点恢复引发 3.6 MW 毫秒级阶跃停机
 
@@ -229,11 +229,6 @@ nvidia-smi --query-gpu=index,power.draw.instant,power.draw.average,enforced.powe
 - [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：冷板液冷二次侧水质、快插水锤与失流秒级温升。
 - [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：高密紧耦合机群的硬件中断构成与备机算术。
 - [FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量](./19-power-capacity-supply-chain.md)：百兆瓦园区并网排队、主变交期与电压暂降穿越。
-- [CTL-17｜算力与流量保护｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：从机柜到列头的多级功率封顶时延设计。
-- [CTL-18｜算力与流量保护｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：单卡功耗墙与热降频如何放大为同步训练慢节点。
-- [CTL-19｜算力与流量保护｜训练作业控制：慢节点检测、Checkpoint 间隔的 Young/Daly 公式与自动重启预算](https://zyaochen.github.io/sre-control/19-training-job-control/)：检查点间隔优化与自动重启控制环。
-- [SYS-18｜AI 系统｜AI 节点系统解剖：HGX/NVL72 机内拓扑、内核驱动、锁页内存风暴与统一内存](https://zyaochen.github.io/sre-system/18-ai-node-architecture/)：HGX 与 NVL72 节点机内 NVLink 与 C2C 拓扑。
-- [OBS-18｜AI 遥测与成本｜万卡硬件与通信遥测：DCGM SM 有效利用率、毫秒级功率/PFC 微突发高频采样与训练慢节点（Straggler）定位](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：毫秒级功率微突发与光模块高频遥测。
 
 ## 参考文献
 

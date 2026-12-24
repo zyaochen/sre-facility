@@ -143,7 +143,7 @@ ipmitool -I lanplus -H "$BMC" -U "$BMC_USER" -P "$BMC_PASS" sdr type Temperature
 ipmitool -I lanplus -H "$BMC" -U "$BMC_USER" -P "$BMC_PASS" sdr type Fan
 ```
 
-同一机柜从 1U 到 42U 进风若逐级抬升超过 5 ℃，说明冷风未送达顶部、存在跨顶或空 U 位回流；用 `(intake_c - T_sup) / (exhaust_c - T_sup)` 即可算出该 U 位的实测 `SHI`。机群 BMC 管理见 [FAC-16](./16-firmware-bmc-fleet.md)，硬件遥测采集见 [OBS-18](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)。
+同一机柜从 1U 到 42U 进风若逐级抬升超过 5 ℃，说明冷风未送达顶部、存在跨顶或空 U 位回流；用 `(intake_c - T_sup) / (exhaust_c - T_sup)` 即可算出该 U 位的实测 `SHI`。机群 BMC 管理见 [FAC-16](./16-firmware-bmc-fleet.md)，硬件遥测采集见 OBS-18。
 
 ## 第 3 章 · 风冷算术：显热风量方程、旁通放大、回流温升与风扇三次方惩罚
 
@@ -310,7 +310,7 @@ OCP 官方复盘记录了 Prineville 数据中心投运初期的两起风路故�
 三道防线先后失效，后两道都卡在同一批无响应的 AHU PLC 上 [[20]](https://aws.amazon.com/message/56489/)：
 1. **控制主机切换触发通信风暴**：高可用控制主机故障切换同步状态时，第三方通信代码缺陷引发过度交互，拖垮整套控制系统。
 2. **默认最大制冷局部失效**：上层失联时绝大部分区域自动切入最大制冷模式，唯独受影响区域未能切入反而停机。
-3. **人工排风（purge）被卡死的 PLC 拦住**：现场尝试绕过上层直接切 `purge` 排风也失败；逐台排查发现直接控制那批 AHU 的嵌入式 PLC 同样无响应，同时阻断了默认最大制冷与人工 `purge`。AWS 在复盘中表示已临时停用触发缺陷的控制主机切换模式，并正在改造受影响 AHU 的控制方式，使 `purge` 模式能完全绕过 PLC 控制器（最新机房设计已开始采用）（反馈保护机制独立性另见 [CTL-01](https://zyaochen.github.io/sre-control/01-feedback-loop-anatomy/)）。
+3. **人工排风（purge）被卡死的 PLC 拦住**：现场尝试绕过上层直接切 `purge` 排风也失败；逐台排查发现直接控制那批 AHU 的嵌入式 PLC 同样无响应，同时阻断了默认最大制冷与人工 `purge`。AWS 在复盘中表示已临时停用触发缺陷的控制主机切换模式，并正在改造受影响 AHU 的控制方式，使 `purge` 模式能完全绕过 PLC 控制器（最新机房设计已开始采用）。
 
 ### 5.3 【公开事故】Microsoft Azure East US 2，2022-06-07：UPS 增益振荡触发末端 AHU 自保护停机
 
@@ -320,7 +320,7 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 
 以下为按机制构造的示意场景，数字为算例。
 
-某冷通道封闭机房送风 $`T_{\text{sup}} = 23\ \text{℃}`$，原装 A2 通用服务器。扩容时拆走 20U–28U 旧机未补 9U 盲板，在 29U–40U 上架 3 台 ASHRAE H1（允许上限 25 ℃）风冷 GPU 节点。高峰期 3 台节点延迟翻倍、GPU 降频 25%，BMS 冷通道均值 23.4 ℃ 却无告警。Redfish 采集显示 9U 敞口造成后方约 41.7 ℃ 热风倒灌，29U–40U 处 $`\text{SHI} = 0.25`$，按 $`\Delta T_{\text{srv}} = 14\ \text{℃}`$ 算得进风达 $`23 + (0.25/0.75)\times 14 = 27.7\ \text{℃}`$，越过 H1 允许上限 2.7 ℃ 触发热降频（见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）。补齐 9U 盲板将 `SHI` 压回 0.05 并把送风调至 20.5 ℃ 后，进风回到 18–22 ℃ 推荐区间。
+某冷通道封闭机房送风 $`T_{\text{sup}} = 23\ \text{℃}`$，原装 A2 通用服务器。扩容时拆走 20U–28U 旧机未补 9U 盲板，在 29U–40U 上架 3 台 ASHRAE H1（允许上限 25 ℃）风冷 GPU 节点。高峰期 3 台节点延迟翻倍、GPU 降频 25%，BMS 冷通道均值 23.4 ℃ 却无告警。Redfish 采集显示 9U 敞口造成后方约 41.7 ℃ 热风倒灌，29U–40U 处 $`\text{SHI} = 0.25`$，按 $`\Delta T_{\text{srv}} = 14\ \text{℃}`$ 算得进风达 $`23 + (0.25/0.75)\times 14 = 27.7\ \text{℃}`$，越过 H1 允许上限 2.7 ℃ 触发热降频。补齐 9U 盲板将 `SHI` 压回 0.05 并把送风调至 20.5 ℃ 后，进风回到 18–22 ℃ 推荐区间。
 
 ## 第 6 章 · Runbook：风冷热点排障、提温变更与 PUE 口径核查
 
@@ -348,10 +348,6 @@ Azure 复盘（`NMB2-ND0`）记录，2022 年 6 月 7 日 East US 2 一座数据
 - [FAC-16｜硬件机群｜固件与 BMC 机群管理：Redfish 与 IPMI、固件分批升级、固件缺陷与带外管理安全](./16-firmware-bmc-fleet.md)：第 2.4 节 Redfish 温度与风扇遥测在大规模机群中的采集架构、BMC 固件调速曲线缺陷与升级管控。
 - [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：AI 训练与推理机柜怎样重塑风液混合散热比例与机房改造边界。
 - [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：第 4 章 PUE 之外的水耗指标 WUE（蒸发冷却的节电与耗水权衡）、范围二碳核算与电网需求响应。
-- [CTL-01｜控制论基础｜反馈回路解剖：传感、控制器与执行器，时延、增益、死区与迟滞](https://zyaochen.github.io/sre-control/01-feedback-loop-anatomy/)：第 5.1 节相邻 AHU 风阀打架与第 5.3 节 UPS 高增益振荡背后的反馈控制原理。
-- [CTL-18｜算力与流量保护｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：第 5.4 节局部热点触发单机热降频后，在同步分布式训练中怎样拖慢整个作业。
-- [OBS-18｜AI 遥测与成本｜万卡硬件与通信遥测：DCGM SM 有效利用率、毫秒级功率/PFC 微突发高频采样与训练慢节点（Straggler）定位](https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/)：如何把机柜进风温度、风扇占空比与 GPU 降频原因码关联起来定位慢节点。
-- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：电源瞬态打停制冷、PLC 卡死阻断人工排风这类跨系统共因失效的分析方法。
 
 ## 参考文献
 

@@ -184,7 +184,7 @@ headroom: 100 MW at 35 MW, g=30%: 4.00 years
 
 增长率是本篇的示意参数，不是任何一家公司的数据。可以对照的是，PJM 预测的区域夏季峰值年增长是 3.6%[[13]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，按 5 年交付，$`u^*`$ 是 83.8%，传统的「用到八成再扩」在这个增长率下还来得及；单个园区的增长率可以远高于区域平均，本篇示意取到年增长 30%，此时，交付 5 年就要在 26.9% 立项。100 MW 的园区用到 60 MW 时，在 30% 增长下只剩 1.95 年，比第 2 章变压器的平均交期（约 27.6 个月）还短；用到 35 MW 时还剩 4.00 年。
 
-这个公式假设增长率不变、通电后一次给足。现实中两处会改变结论：增长率本身有误差，误差随提前量放大，这部分的缓冲算法见 [CTL-10](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)；大负载常常分期通电、逐年爬升，NERC 的二级警示专门要求对分多年爬升的负载在每一期都做投运验收[[9]](https://web.archive.org/web/20261123201403/https://www.nerc.com/globalassets/programs/bpsa/alerts/2025/nerc-alert-level-2--large-loads.pdf)，计划要按分期的日期逐段计算。
+这个公式假设增长率不变、通电后一次给足。现实中两处会改变结论：增长率本身有误差，误差随提前量放大，这部分的缓冲算法见 CTL-10；大负载常常分期通电、逐年爬升，NERC 的二级警示专门要求对分多年爬升的负载在每一期都做投运验收[[9]](https://web.archive.org/web/20261123201403/https://www.nerc.com/globalassets/programs/bpsa/alerts/2025/nerc-alert-level-2--large-loads.pdf)，计划要按分期的日期逐段计算。
 
 ### 4.2 关键路径：并行的几条链取最长
 
@@ -291,10 +291,6 @@ JLARC 2024 年 12 月的报告记录了这件事[[4]](https://jlarc.virginia.gov
 - [FAC-10｜灾害与故障域｜雷击、洪水、地震与选址：外部灾害的概率、防护等级与选址取舍](./10-natural-hazards-siting.md)：选址的灾害与气候一面。
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：共享变电站与共享输电约束怎样进入故障域清单。
 - [FAC-20｜AI 设施｜能效与可持续：PUE、WUE、碳强度口径与需求响应](./20-efficiency-sustainability.md)：NERC 2024-07-10 事件的完整经过，以及需求响应的算术。
-- [CTL-10｜伸缩与编排｜预测式扩缩与容量缓冲：预测误差、提前量、缓冲量算术与预测失效时的回退](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)：提前量越长、预测误差越大时，缓冲量怎样算。
-- [CTL-17｜算力与流量保护｜功率封顶控制环：机柜与机房超额订阅、封顶时延与优先级降频](https://zyaochen.github.io/sre-control/17-power-capping-control/)：容量不够时，站内怎样用功率封顶守住上限。
-- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：多站点共因动作的方法论。
-- [SRE-10｜地基｜容量与过载：排队论、利用率与压测](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)：服务层的容量规划与利用率。
 
 ## 参考文献
 

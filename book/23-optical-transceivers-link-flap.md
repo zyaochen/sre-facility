@@ -12,7 +12,7 @@
 - **同步训练与无状态业务的预测性换件盈亏精确率相差一个量级，平衡多信号策略可年省 69.3%**。【示意】万卡训练单次非计划换件含 17.5 分钟停算损失达 10,477 美元，是窗口期预防换件（840 美元）的 12.47 倍，盈亏平衡精确率低至 8.02%；无状态 ECMP 业务无作业回滚代价（1,020 美元），盈亏精确率高达 82.35%。在 81,920 只模块算例中，「DOM 斜率 + Pre-FEC BER > 1e-4」联合预警（召回 80%、精确 60%）可将年化总成本由 1,288 万美元降至 395 万美元（省 69.30%）；激进单静态阈值（精确 15%）年误换 6,267 只好模块，成本反弹至 748 万美元且以日均 20.54 次拔插击穿驻场人力。
 - **备件须按不可互换 SKU 分池核算，现场严守「先查双端 DOM 与清洁端面，再 A/B 换件」**。Microsoft 对 350,000 条光链路的实证表明，端面脏污与弯折占主导，缺光功率定位时单次抢修仅约 50% 一次修好 [[7]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。【示意】81,920 只模块（1.5% AFR、30 天周转）统一池需 125 只备件，拆为 4 类 SKU 孤岛池（联合 99%）需 160 只（+28.0%），3× 批次浪涌需 344 只（0.420%）。
 
-落回全书四维框架：热余量维将 [FAC-05](./05-air-cooling-airflow.md) 回流与 [FAC-17](./17-gpu-rack-power-density.md) 液风混柜推进到 15 W 光模块前脸散热；硬件可靠性维将 [FAC-13](./13-hardware-failure-rates.md)、[FAC-14](./14-burn-in-acceptance.md) 与 [FAC-18](./18-gpu-fleet-hardware-failures.md) 细化至激光器与硅光机理；物理故障域维揭示单条轨光纤经同步屏障的全局放大；维修维扩展 [FAC-15](./15-repair-rma-spares.md) 至多 SKU 分池与预测性 TCO。网络层 RoCEv2 与包喷洒见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)，检查点周期优化见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)。
+落回全书四维框架：热余量维将 [FAC-05](./05-air-cooling-airflow.md) 回流与 [FAC-17](./17-gpu-rack-power-density.md) 液风混柜推进到 15 W 光模块前脸散热；硬件可靠性维将 [FAC-13](./13-hardware-failure-rates.md)、[FAC-14](./14-burn-in-acceptance.md) 与 [FAC-18](./18-gpu-fleet-hardware-failures.md) 细化至激光器与硅光机理；物理故障域维揭示单条轨光纤经同步屏障的全局放大；维修维扩展 [FAC-15](./15-repair-rma-spares.md) 至多 SKU 分池与预测性 TCO。网络层 RoCEv2 与包喷洒见 NET-20，检查点周期优化见 CTL-19。
 
 ![400G/800G 光链路失效沿光器件到集合通信逐层放大](assets/23-optical-transceivers-link-flap/fig-01.svg)
 
@@ -177,7 +177,7 @@ $$P_{\text{ucw}}(p_b) = \sum_{i=16}^{544} \binom{544}{i} p_s^{i} (1 - p_s)^{544 
 
 ### 3.2 静默灰故障如何借 RoCEv2 Go-Back-N 把 16,384 卡步时拖慢 80%（【示意】）
 
-卡在 Pre-FEC BER 5.0e-4 至 1.5e-3 区间的静默灰故障经两层放大摧毁万卡吞吐：一方面，传统 RoCEv2 硬件采用 Go-Back-N 重传，每秒数百至上万次 CRC 丢帧会反复打断 QP 序号并触发 DCQCN 降速，令单条 400G 链路好吞吐暴跌至 80–200 Gbps，而稀疏小包的 BGP/BFD 会话依然存活、端口维持 `UP/UP`（详见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)）；另一方面，同步 AllReduce 的全局屏障强迫全部 16,384 张卡等待最慢单轨完成梯度交换。
+卡在 Pre-FEC BER 5.0e-4 至 1.5e-3 区间的静默灰故障经两层放大摧毁万卡吞吐：一方面，传统 RoCEv2 硬件采用 Go-Back-N 重传，每秒数百至上万次 CRC 丢帧会反复打断 QP 序号并触发 DCQCN 降速，令单条 400G 链路好吞吐暴跌至 80–200 Gbps，而稀疏小包的 BGP/BFD 会话依然存活、端口维持 `UP/UP`；另一方面，同步 AllReduce 的全局屏障强迫全部 16,384 张卡等待最慢单轨完成梯度交换。
 
 在 `calc/23.py` Model 3 【示意】模型中，设健康单步含计算 400.0 ms 与暴露通信 100.0 ms（总步时 500.0 ms）。全群 40,960 条链路中只要有 1 条关键轨进入灰故障、把该轨暴露通信拖慢 2×/4×/5×，全局损失见下表与图 5：
 
@@ -194,7 +194,7 @@ $$P_{\text{ucw}}(p_b) = \sum_{i=16}^{544} \binom{544}{i} p_s^{i} (1 - p_s)^{544 
 
 ### 3.3 硬链路闪断的时间拆解与柠檬链路复发惩罚
 
-当光功率继续下跌或触发过温保护时，端口进入毫秒至百毫秒级的硬闪断（Link Flap），足以触发 NCCL/RDMA 看门狗超时并迫使整场万卡作业回滚。按 `calc/23.py` Model 3 【示意】拆解（图 6）：15 分钟检查点周期平均作废 7.5 min 已算梯度（参见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)），加上 5.0 min 故障定界与端口/节点隔离、5.0 min 热备重排 Rank 与载入检查点，单次硬闪断共消耗 17.5 min（0.2917 h）全群算力。
+当光功率继续下跌或触发过温保护时，端口进入毫秒至百毫秒级的硬闪断（Link Flap），足以触发 NCCL/RDMA 看门狗超时并迫使整场万卡作业回滚。按 `calc/23.py` Model 3 【示意】拆解（图 6）：15 分钟检查点周期平均作废 7.5 min 已算梯度，加上 5.0 min 故障定界与端口/节点隔离、5.0 min 热备重排 Rank 与载入检查点，单次硬闪断共消耗 17.5 min（0.2917 h）全群算力。
 
 ![单次光链路硬闪断在万卡集群造成 17.5 分钟停算损失](assets/23-optical-transceivers-link-flap/fig-06.svg)
 
@@ -226,7 +226,7 @@ $$P_{\text{ucw}}(p_b) = \sum_{i=16}^{544} \binom{544}{i} p_s^{i} (1 - p_s)^{544 
 光层自愈控制面按四条硬约束执行：
 1. **软硬异常分级**：24 h 闪断 `>= 2` 次或 5 min 内 Post-FEC UCW 持续增长进入 P1 即时隔离；Pre-FEC BER 持续 15 min `> 1.0e-4`、Tx Bias 较基线抬升 `>= +30%`、单通道 Rx 偏度 `>= 2.5 dB` 或壳温 `>= 68 ℃` 进入维护窗排空队列。
 2. **双层拓扑差异化排空**：Leaf–Spine/Core 主干链路存在 ECMP 等价路径，先发 BGP graceful shutdown 并确认流量归零再 `admin shutdown`，全程零中断业务 [[1]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf) [[8]](https://dl.acm.org/doi/10.1145/3651890.3672233)；单归属 Host–Leaf 链路先给节点打 `NoSchedule` 污点，待最近一次异步检查点落盘后由同轨热备无感接管（双平面架构如 Alibaba HPN 可直接降半速切走单平面，免摘整机）[[1]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。
-3. **自动隔离速率熔断**：参照 [CTL-12](https://zyaochen.github.io/sre-control/12-remediation-rate-limits/)，单台交换机并发自动摘除上联不得超过 12.5%，单轨节点隔离不得超过热备余量；触顶即冻结自动化并转人工，防范空调失冷或监控采集故障触发连环自杀。
+3. **自动隔离速率熔断**：参照 CTL-12，单台交换机并发自动摘除上联不得超过 12.5%，单轨节点隔离不得超过热备余量；触顶即冻结自动化并转人工，防范空调失冷或监控采集故障触发连环自杀。
 4. **先双端 DOM 定界与清洁，再 A/B 换件**：现场先对照双端 Tx/Rx 功率与偏置电流（本端 Tx 正常而对端 Rx 骤降优先查光纤与端面；本端 Tx Bias 飙升配 Tx 下降锁定发射端老化），并按 IEC 61300-3-35 用端面显微镜与一键清洁笔处理跳线及光口 [[18]](https://webstore.iec.ch/en/publication/64254)，彻底斩断盲换好模块与交叉污染的返工循环 [[7]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。
 
 ### 4.3 预测性换件的精确率盈亏红线：为什么 AI 训练是 8.02% 而 Web 集群是 82.35%（【示意】）
@@ -307,9 +307,6 @@ Google 在 ACM SIGCOMM 2022（Jupiter Evolving）与 OFC/JLT 2023 光互连总�
 - [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：Llama 3、RSC 与 HPN 全栈硬件中断对账与轨分域备机。
 - [FAC-21｜索引｜设施排障 Runbook 总表与公开设施事故案例库](./21-facility-runbook-index.md)：全书排障清单总表与公开事故案例库。
 - [FAC-22｜索引｜设施工程算术速查：七组公式、适用条件与复算脚本](./22-facility-arithmetic.md)：`tools/arith.py` 设施工程算术速查。
-- [NET-20｜AI 基础设施｜万卡集群网络演进与运维：包喷洒、UEC、PD 分离 KV 网络、光模块闪断与慢节点定位](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)：RoCEv2 Go-Back-N、包喷洒与 NCCL 慢节点协议层排障。
-- [CTL-19｜算力与流量保护｜训练作业控制：慢节点检测、Checkpoint 间隔的 Young/Daly 公式与自动重启预算](https://zyaochen.github.io/sre-control/19-training-job-control/)：结合 MTBI 与恢复耗时优化检查点周期。
-
 ---
 
 ## 参考文献
