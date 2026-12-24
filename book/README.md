@@ -81,25 +81,6 @@
 | 值班要快速定界，或者想把公开事故改成演练题 | FAC-21 第 2、6 章 | 对应篇目第 6 章的 Runbook |
 | 评审一组设施参数：冗余配置、电池时长、备件数、扩容提前量 | FAC-22 第 9 章 | FAC-22 第 1–7 章对应的正文篇 |
 
-## 与系列其他书的分工
-
-本书只讲物理层：故障域的事实，冗余与时间常数的算术，设施和机群的运维动作。下表是正文里明确交给别的书展开的部分。
-
-| 主题 | 在这里 | 在别处 |
-|---|---|---|
-| 故障域与相关故障的通用方法、RTO/RPO、多活、副本摆放、切流与混沌演练 | FAC-04、FAC-09、FAC-11 只讲物理层故障域的事实与共因算术，引用 SRE-03、SRE-11、SRE-12、SRE-14 的结论；FAC-08、FAC-20 的切流引到 SRE-13；FAC-01、FAC-02、FAC-21 的演练方法引到 SRE-16 | [SRE-RunBook](https://zyaochen.github.io/sre-runbook/) |
-| 网络设备层的故障域、光层与专线、跨地域同步复制的时延、光模块闪断 | FAC-11 只讲共享光缆管道和距离的上下限；FAC-10、FAC-11、FAC-22 的时延算例引到 NET-12；FAC-14 的光模块排查引到 NET-20 | [SRE-Network](https://zyaochen.github.io/sre-network/) NET-06、NET-10、NET-12、NET-20 |
-| 单机 MCE/EDAC 与 SDC 检测、启动链与 Secure Boot、kubelet 驱逐与节点关机、AI 节点拓扑、检查点落盘、GPU 节点的 Xid 与自愈 | FAC-13、FAC-14 只讲机群层的故障率统计与筛查流程；FAC-08 只给失冷时的分级降载与关机次序；FAC-15 只讲维修完整链路与备件池 | [SRE-System](https://zyaochen.github.io/sre-system/) SYS-01、SYS-09、SYS-15、SYS-18、SYS-19、SYS-20 |
-| 静默损坏与备份、纠删码与重建算术、etcd 控制面 | FAC-13 只给磁盘与 SSD 故障率的物理统计，重建时间与丢失概率引到 DATA-05、DATA-18；FAC-08 只决定 etcd 仲裁节点何时停 | [SRE-Data](https://zyaochen.github.io/sre-data/) DATA-05、DATA-08、DATA-18 |
-| 跳板与访问审计、软件供应链 | FAC-16 只讲 BMC 的暴露面、补丁节奏和带外网隔离 | [SRE-Security](https://zyaochen.github.io/sre-security/) SEC-13、SEC-16 |
-| 带外逃生通道的监控、硬件遥测采集 | FAC-05 只讲读哪些进风温度，FAC-16 只讲带外网的设计要点 | [SRE-Observability](https://zyaochen.github.io/sre-observability/) OBS-05、OBS-18 |
-| 功率封顶控制器、弃载、配置推送与渐进发布的控制回路、预测缓冲、自动化修复的速率限制、训练作业调度 | FAC-03、FAC-17、FAC-20 只讲配电与功率的物理面，封顶与降频回路引到 CTL-17、CTL-18；FAC-08 失冷时的弃载与封顶引到 CTL-06、CTL-17；FAC-16 的分批升级引到 CTL-13、CTL-14；FAC-15 的维修速率限制引到 CTL-12；FAC-18 的作业弹性与检查点引到 CTL-19；FAC-19 的增长率误差引到 CTL-10 | 姊妹书 [SRE-Control](https://zyaochen.github.io/sre-control/) CTL-06、CTL-10、CTL-12、CTL-13、CTL-14、CTL-17、CTL-18、CTL-19 |
-| GPU 算力池化、万卡训练容错与检查点、在线推理显存、模型网关与 AI 单位经济学 | FAC-17–20 只讲高密液冷供电、物理失效率与机房电力供应链，上层 AI 平台外链 | [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) |
-| 应用进程内存与 GC、进程内并发、客户端 SDK、消息幂等与单进程取证 | 本书聚焦物理机房与硬件机群，应用进程运行时外链 | [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) |
-| IaC 状态管理、CI/CD 交付流水线、多集群治理、混沌工程与区域级冷启动 | FAC-01、FAC-19、FAC-20 只讲物理故障域与电力基建，软件平台交付与冷启动自举外链 | [SRE-Platform](https://zyaochen.github.io/sre-platform/) |
-| 全球边缘 POP 摘除、多 CDN 调度、缓存护源、移动端弱网与 95 计费 FinOps | FAC-01..20 聚焦中心数据中心供电制冷与物理故障域，机房墙外全球边缘与端侧韧性外链 | [SRE-Edge](https://zyaochen.github.io/sre-edge/) |
-| 分布式算法演进史、22 起跨层大停机逐分钟解剖、50 道开放架构推演题与 TLA+/DES 形式化仿真 | 本书聚焦一线值班排障、定量算术与 Runbook，协议理论、跨层全栈事故、评审推演与形式化仿真外链五卷编外体系 | [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)、[世界级生产事故解剖录](https://zyaochen.github.io/outage-anatomy/)、[SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)、[可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/)、[生产故障现场取证与排障实录](https://zyaochen.github.io/sre-debugging-labs/) |
-
 ## 限制
 
 - 事实与数字只取公开资料：Uptime Institute、ASHRAE、IEC、NFPA、NERC 等机构的标准与报告，FAST、ISCA 等会议论文，云厂商与运营方公开发布的事故复盘，以及厂商公告。正文每个事实带内联引用，可以点开核对。

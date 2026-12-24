@@ -450,7 +450,7 @@ ipmitool sdr type "Power Supply"     # expect: one supply reports input lost, an
 ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok without manual action
 ```
 
-10 分钟与 60 秒为本篇建议值。复电后仍报禁用或缺失，即复现了 GCE 2016 隐患。演练方法见 [SRE-RunBook 混沌演练篇](https://zyaochen.github.io/sre-runbook/16-chaos-drills/)。
+10 分钟与 60 秒为本篇建议值。复电后仍报禁用或缺失，即复现了 GCE 2016 隐患。演练方法见 SRE-RunBook 混沌演练篇。
 
 ## 第 7 章 · Runbook：设施值班、检修窗口和年度评审怎样用这些清单
 
@@ -474,9 +474,6 @@ ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok wit
 - [FAC-00｜索引｜SRE-Facility：地图、篇目与阅读路径](./README.md)：全书四维与阅读路径。
 - [FAC-22｜索引｜设施工程算术速查：七组公式、适用条件与复算脚本](./22-facility-arithmetic.md)：第 2 章跳过算术项的 `tools/arith.py` 汇总。
 - [FAC-12｜灾害与故障域｜设施运维与人为失误](./12-facility-ops-human-error.md)：放大器 3 完整机制。
-- [NET-21｜索引｜网络排障 Runbook 总表与公开网络事故案例库](https://zyaochen.github.io/sre-network/21-runbook-outage-index/)：网络层同类索引。
-- [SRE-RunBook 第 3 篇：故障域](https://zyaochen.github.io/sre-runbook/03-failure-domains/)、[第 16 篇：混沌演练](https://zyaochen.github.io/sre-runbook/16-chaos-drills/)、[第 27 篇：Runbook 索引](https://zyaochen.github.io/sre-runbook/27-runbook-index/)：相关故障、演练与清单方法。
-- [CTL-17 功率封顶控制](https://zyaochen.github.io/sre-control/17-power-capping-control/)：FAC-08 第 7 项功率封顶控制侧。
 
 ## 参考文献
 

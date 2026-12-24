@@ -203,7 +203,7 @@ Google 的 Schroeder、Lagisetty 与 Merchant 在 FAST 2016 发表了 6 年、�
 
 ![SSD 换得少，不可纠正错误却更常见](assets/13-hardware-failure-rates/fig-06.svg)
 
-按 Google 的比例换算，一个 1 万块 SSD 的机群，平均每天有 20–60 块盘出现读错误；4 年 4%–10% 的更换比例折成年率是 1.02%–2.60%。两组数字说的是两件事：前者是存储软件每天要处理的读失败，靠副本或纠删码兜住（重建算术见 [DATA-18](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)）；后者是备件和换盘人力。SSD 的看板只放更换率，会把前一件事藏起来。
+按 Google 的比例换算，一个 1 万块 SSD 的机群，平均每天有 20–60 块盘出现读错误；4 年 4%–10% 的更换比例折成年率是 1.02%–2.60%。两组数字说的是两件事：前者是存储软件每天要处理的读失败，靠副本或纠删码兜住；后者是备件和换盘人力。SSD 的看板只放更换率，会把前一件事藏起来。
 
 ### 3.4 故障间隔不服从指数分布
 
@@ -220,7 +220,7 @@ FAST 2007 还检验了两次换盘之间的间隔。它不服从指数分布，�
 
 ![形状参数 0.7 时，刚换完盘最容易再换一块](assets/13-hardware-failure-rates/fig-07.svg)
 
-均值相同时，形状参数 0.7 下，下一次更换落在 0.1 个平均间隔以内的概率是 21.0%，指数分布是 9.5%，约 2.2 倍；落在 0.05 个平均间隔以内是 13.5% 对 4.9%，约 2.8 倍；到 1 个平均间隔时两者接近，69.3% 对 63.2%。推断到冗余组：第一块盘坏掉后的重建窗口，可能正落在下一块盘更容易接着坏的时段（论文统计的是整个集群的换盘间隔，不是同一冗余组内）。RAID 和纠删码的数据丢失概率如果按独立指数模型估算，会偏乐观；具体的重建时间与丢失概率接 [DATA-05](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)。
+均值相同时，形状参数 0.7 下，下一次更换落在 0.1 个平均间隔以内的概率是 21.0%，指数分布是 9.5%，约 2.2 倍；落在 0.05 个平均间隔以内是 13.5% 对 4.9%，约 2.8 倍；到 1 个平均间隔时两者接近，69.3% 对 63.2%。推断到冗余组：第一块盘坏掉后的重建窗口，可能正落在下一块盘更容易接着坏的时段（论文统计的是整个集群的换盘间隔，不是同一冗余组内）。RAID 和纠删码的数据丢失概率如果按独立指数模型估算，会偏乐观；具体的重建时间与丢失概率接 DATA-05。
 
 ## 第 4 章 · DRAM 错误：CE、UE 与集中度
 
@@ -228,7 +228,7 @@ FAST 2007 还检验了两次换盘之间的间隔。它不服从指数分布，�
 
 ### 4.1 CE 与 UE 的定义
 
-Linux 内核文档把错误分成几类（另有一类是 UE 落在未使用部件上的非致命错误），与本章相关的是三类：可纠正错误（CE），错误检测机制发现并纠正了它，通常不致命；不可纠正错误（UE），错误数超过纠错能力，系统无法自动纠正；致命错误，UE 落在系统关键部件上，例如内核的一部分被破坏，避免数据损坏唯一可靠的办法是挂起或重启机器 [[19]](https://docs.kernel.org/admin-guide/RAS/main.html)。EDAC 子系统按内存控制器和内存条暴露计数器，路径是 `/sys/devices/system/edac/mc/mc*/ce_count` 与 `mc*/dimm*/dimm_ce_count`、`dimm_ue_count`；文档同时写明，CE 可以、但不一定是未来 UE 的预兆 [[19]](https://docs.kernel.org/admin-guide/RAS/main.html)。单机上 MCE 与 EDAC 的检测机制见 [SYS-01](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)，本章只讲机群层面的统计。
+Linux 内核文档把错误分成几类（另有一类是 UE 落在未使用部件上的非致命错误），与本章相关的是三类：可纠正错误（CE），错误检测机制发现并纠正了它，通常不致命；不可纠正错误（UE），错误数超过纠错能力，系统无法自动纠正；致命错误，UE 落在系统关键部件上，例如内核的一部分被破坏，避免数据损坏唯一可靠的办法是挂起或重启机器 [[19]](https://docs.kernel.org/admin-guide/RAS/main.html)。EDAC 子系统按内存控制器和内存条暴露计数器，路径是 `/sys/devices/system/edac/mc/mc*/ce_count` 与 `mc*/dimm*/dimm_ce_count`、`dimm_ue_count`；文档同时写明，CE 可以、但不一定是未来 UE 的预兆 [[19]](https://docs.kernel.org/admin-guide/RAS/main.html)。单机上 MCE 与 EDAC 的检测机制见 SYS-01，本章只讲机群层面的统计。
 
 Google 的 Schroeder、Pinheiro、Weber 在 SIGMETRICS 2009 分析了 2.5 年、数百万 DIMM 日的数据 [[7]](https://doi.org/10.1145/1555349.1555372)：
 
@@ -341,12 +341,6 @@ HPE 在 2019 年 11 月 22 日发布客户公告 a00092491，严重级别为高 
 - [FAC-18｜AI 设施｜GPU 机群硬件故障统计：公开训练报告中的中断来源、故障率与备机比例](./18-gpu-fleet-hardware-failures.md)：GPU 机群的故障率统计与本篇口径方法相同。
 - [FAC-11｜灾害与故障域｜物理故障域：机房、楼、园区与可用区的距离、共享基础设施与相关故障](./11-physical-fault-domains.md)：空间上的共享设施，与本篇部件层面的共享互为补充。
 - [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：MTBF、MTTR 与组合可用性的基础算术。
-- [DATA-05｜存储引擎｜静默损坏、逻辑误删与 PITR 恢复：端到端校验和、物理快照、日志回放速度与恢复演练算术](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/)：静默损坏与校验和，本篇只讲物理失效率。
-- [DATA-18｜AI 数据基础设施｜超大规模对象存储与缓存加速：纠删码重建带宽、强一致元数据、前缀限流与 JuiceFS/Alluxio 预热](https://zyaochen.github.io/sre-data/18-object-storage-ec-cache/)：纠删码重建带宽与重建窗口。
-- [SYS-01｜内核｜CPU 微架构与硬件异常：流水线、IPC、Cache 一致性与 MCE/EDAC](https://zyaochen.github.io/sre-system/01-cpu-cache-hw/)：单机上 MCE 与 EDAC 的检测机制。
-- [SYS-04｜内核｜文件系统与存储 I/O：VFS、脏页回写、io_uring、blk-mq 与 NVMe 尾延迟](https://zyaochen.github.io/sre-system/04-vfs-block-nvme/)：NVMe 设备在单机 I/O 栈里的表现。
-- [SRE-03｜地基｜可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：相关故障与共因的通用方法。
-- [SRE-17｜韧性｜可靠性度量：目标、现状、差距，口径与粒度](https://zyaochen.github.io/sre-runbook/17-reliability-metrics/)：度量口径与粒度的通用讨论。
 
 ## 参考文献
 

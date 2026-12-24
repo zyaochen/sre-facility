@@ -12,7 +12,7 @@
 - **串联规模定律叠加柠檬节点与早期失效，把万卡作业稳定窗口压进小时级**：Meta RSC-2（视觉轻载集群，$`r_f = 2.34`$ 次/千节点天）与 RSC-1（大模型重载集群，$`r_f = 6.50`$ 次/千节点天）在 16,384 卡规模下的作业级理论 MTBF 仅 5.01 h 与 1.80 h，24 小时完跑率仅剩 0.8% 与接近 0.0% [[6]](https://arxiv.org/abs/2410.21680)。若 2,048 台节点中潜伏 1.5%（31 台）复发倍率为 $`50\times`$ 的柠檬节点，这 31 台机器会制造 43.2% 的中断，把全群有效故障率推高 73.5%。
 - **拓扑边界改写了备机池算术，搁浅备机迫使容量规划解耦整域恢复与返厂周转**：维持 2,048 台 8 卡节点（$`r_f = 2.34`$、周转 7 天）99% 联合满配率，全局池仅需 48 台备机（2.34%）。切成 16 个轨优化段（128 台/段）需每段 8 台共 128 台（6.25%，与 Alibaba HPN 实配 8/128 一致）；切成 64 个可扩展单元（32 台/SU）需 320 台（15.62%）。到了单柜 72 卡铜背板互联的 GB200 NVL72（228 柜共 16,416 卡），整柜等 14 天 RMA 需 87 柜热备（38.16%）。改用现场 4 小时盲插快换 4 卡托盘承接整柜恢复、另备 87 个散装托盘吸收 14 天 RMA 后，总备机回落至 3 整柜加 87 托盘，两层独立 99% 口径共 564 张卡（占 3.44%，缩减至 1/11.1 即节省 91.0%）。
 
-落回全书四个核心维度：在硬件可靠性上，本篇将 [FAC-13](./13-hardware-failure-rates.md) 的通用 AFR、[FAC-14](./14-burn-in-acceptance.md) 的烤机筛查与 [FAC-15](./15-repair-rma-spares.md) 的单池泊松备件模型推进到紧耦合加速机群。在热余量上，700–1,400 W 芯片热流与架顶光模块超 70 ℃ 热风回流直接把温升转化为双比特翻转、导热硅脂干涸与端口闪断（机柜级液风配比见 [FAC-17](./17-gpu-rack-power-density.md)，单卡热降频慢节点见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）。在物理故障域上，轨优化叶脊段与机柜内逾 5,000 根铜缆把原本可跨柜借用的备机切成孤岛（通用故障域见 [FAC-11](./11-physical-fault-domains.md)）。在电力连续性上，板级电压调节模块（VRM）、电源模块（PSU）与盲插水嘴成为批量掉卡诱因。单机内核 Xid 自愈见 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)，万卡光网络演进见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)，检查点间隔与重启预算见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)。
+落回全书四个核心维度：在硬件可靠性上，本篇将 [FAC-13](./13-hardware-failure-rates.md) 的通用 AFR、[FAC-14](./14-burn-in-acceptance.md) 的烤机筛查与 [FAC-15](./15-repair-rma-spares.md) 的单池泊松备件模型推进到紧耦合加速机群。在热余量上，700–1,400 W 芯片热流与架顶光模块超 70 ℃ 热风回流直接把温升转化为双比特翻转、导热硅脂干涸与端口闪断（机柜级液风配比见 [FAC-17](./17-gpu-rack-power-density.md)，单卡热降频慢节点见 CTL-18）。在物理故障域上，轨优化叶脊段与机柜内逾 5,000 根铜缆把原本可跨柜借用的备机切成孤岛（通用故障域见 [FAC-11](./11-physical-fault-domains.md)）。在电力连续性上，板级电压调节模块（VRM）、电源模块（PSU）与盲插水嘴成为批量掉卡诱因。单机内核 Xid 自愈见 SYS-20，万卡光网络演进见 NET-20，检查点间隔与重启预算见 CTL-19。
 
 | 章节 | 回答的工程问题 | 核心机制与算术 | 现场核查数据源 |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@
 
 ## 第 2 章 · GPU 机群物理故障构成解剖：从硅片封装到跨机光链路
 
-沿着机柜物理结构拆开，高密计算节点的故障源分布在四层：承受 700–1,400 W 热流与千安培级瞬态电流的 GPU 封装及宿主机基础设施、80–192 GB HBM 堆栈与片上 SRAM、板内或整柜 NVLink 铜互联，以及机柜外成千上万只 400G/800G 光模块与交换机。单机 Xid 状态机已在 [SYS-20](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/) 展开，本章聚焦器件物理退化机理、硬件自愈耗尽边界与 RMA 触发线。
+沿着机柜物理结构拆开，高密计算节点的故障源分布在四层：承受 700–1,400 W 热流与千安培级瞬态电流的 GPU 封装及宿主机基础设施、80–192 GB HBM 堆栈与片上 SRAM、板内或整柜 NVLink 铜互联，以及机柜外成千上万只 400G/800G 光模块与交换机。单机 Xid 状态机已在 SYS-20 展开，本章聚焦器件物理退化机理、硬件自愈耗尽边界与 RMA 触发线。
 
 ![GPU 机群四层物理硬件的失效机理与波及半径](assets/18-gpu-fleet-hardware-failures/fig-03.svg)
 
@@ -95,7 +95,7 @@
 Llama 3 的 419 次意外中断中，`Faulty GPU` 独占 148 次居首（精确 35.3%），另有 17 次 GSP 协处理器异常（`Xid 119/120`）、6 次导热界面与传感器异常及 6 次静默数据损坏（SDC）[[1]](https://arxiv.org/abs/2407.21783)。固态裸片成为头号故障源，根源在力、热、电三重应力：
 
 - **瞬态电流阶跃与掉出总线（`Xid 79`）**：700 W H100 在不足 1 V 核心电压下需数百安培电流，且随集合通信屏障以毫秒级跳变（见 [FAC-17](./17-gpu-rack-power-density.md)）。当板载 VRM、去耦电容或 SXM 连接器触点存在微虚焊或阻抗漂移时，欠压或锁相环失锁使 GPU 从 PCIe 根复合体消失并抛出 `Xid 79`。Meta RSC 共现统计显示，RSC-1 与 RSC-2 发生宿主机 PCI 错误时分别有 43% 与 63% 伴随 `Xid 79`，21% 与 49% 同时出现 PCI 错误、`Xid 79` 与主板 IPMI 硬件严重中断三类事件 [[6]](https://arxiv.org/abs/2410.21680)，通常需断电冷启（AC Cycle）或换卡。
-- **热循环泵出效应（Pump-out）与导热界面退化**：频繁功率摆动在大尺寸硅中介层与冷板间产生热膨胀剪切，使导热膏被挤出热点或干涸，引发单卡过温锁频（慢节点机制见 [CTL-18](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)）乃至硬中断（Llama 3 中占 6 次）[[1]](https://arxiv.org/abs/2407.21783)。Acme Kalos 集群在夏季机房升温约 5 ℃ 时同样集中爆发 `NVLinkError` 与 `ECCError`，补强制冷后方才回落 [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。
+- **热循环泵出效应（Pump-out）与导热界面退化**：频繁功率摆动在大尺寸硅中介层与冷板间产生热膨胀剪切，使导热膏被挤出热点或干涸，引发单卡过温锁频乃至硬中断（Llama 3 中占 6 次）[[1]](https://arxiv.org/abs/2407.21783)。Acme Kalos 集群在夏季机房升温约 5 ℃ 时同样集中爆发 `NVLinkError` 与 `ECCError`，补强制冷后方才回落 [[3]](https://www.usenix.org/conference/nsdi24/presentation/hu)。
 - **静默数据损坏（SDC）**：电压裕度收窄命中无 ECC 覆盖的计算通路时，张量核不报任何 Xid 却输出错误梯度或 `NaN`。Llama 3 捕获 6 次致断 SDC（1.4%）[[1]](https://arxiv.org/abs/2407.21783)；OLCF Frontier 在 190 万次周期性回填节点筛查中也检出 11 起数值不稳定案例并下线复检维修 [[8]](https://www.osti.gov/biblio/2429796)。
 
 ### 2.2 HBM 显存与片上 SRAM：行重映射 99.19% 拦截率背后的 RMA 边界
@@ -119,7 +119,7 @@ Llama 3 意外中断第二位是 `GPU HBM3 Memory`（72 次，17.2%），第六�
 跨机柜 400G/800G 织网的现场数据揭示了光互连的高失效率与高返工率：
 - **NIC-ToR 月失效 0.057% 与 ToR 交换机月崩溃 0.051%**：Alibaba HPN 生产网统计显示，每月 0.057% 的接入链路硬失效（16,384 条单上联链路月均断 9.34 根），每月 0.051% 的 ToR 交换机严重崩溃，全网日均发生 5,000–60,000 次链路闪断。同时，多芯片框式交换机的严重故障总数是在网数量多 32.6 倍的单芯片交换机的 3.77 倍，推动训练网转向单芯片双平面双上联架构 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。
 - **脏污占 17%–57%，单次抢修仅约 50% 一次修好**：Microsoft CorrOpt 监控 15 座数据中心 350,000 条交换机间光链路，对逾 300 张排障工单的根因拆解指出，端面污染占 17%–57%、光纤弯折损伤占 14%–48%、坏光模块或松动占 6%–45%、分支线缆或背板共享件占 10%–26%，激光器老化不足 1%（另据 3,400 张工单统计平均每单耗时 2 天）。技术员盲目插拔擦纤时单次抢修仅约 50% 一次修好，上线基于 DOM 光功率阈值的定位建议后升至 80%（完整算法还包含邻口相关性）[[5]](https://people.csail.mit.edu/ghobadi/papers/corropt_sigcomm_2017.pdf)。
-- **热回流超 70 ℃ 闪断与非对称丢包**：高速光模块与交换机端口极怕热风回流，Imbue 就因机柜内交换机间留有空隙，尚未跑流量便出现端口温度超 70 ℃ 的大批高温告警 [[15]](https://imbue.com/research/70b-infrastructure/)；MegaScale 亦指出 AOC 信号裕度劣化会引发频繁秒级闪断打崩默认超时的集合通信 [[9]](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)；HPN 还记录到单向光衰时网卡因固件缺陷忽略链路故障信令（LFS）而持续向坏口黑洞灌包 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)（网络侧自愈详见 [NET-20](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)）。
+- **热回流超 70 ℃ 闪断与非对称丢包**：高速光模块与交换机端口极怕热风回流，Imbue 就因机柜内交换机间留有空隙，尚未跑流量便出现端口温度超 70 ℃ 的大批高温告警 [[15]](https://imbue.com/research/70b-infrastructure/)；MegaScale 亦指出 AOC 信号裕度劣化会引发频繁秒级闪断打崩默认超时的集合通信 [[9]](https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng)；HPN 还记录到单向光衰时网卡因固件缺陷忽略链路故障信令（LFS）而持续向坏口黑洞灌包 [[4]](https://www-cs.stanford.edu/~keithw/sigcomm2024/sigcomm24-final878-acmpaginated.pdf)。
 
 ### 2.5 宿主机基础设施：DIMM、PSU、NVMe 锁死与盲插水嘴
 
@@ -129,7 +129,7 @@ Llama 3 意外中断第二位是 `GPU HBM3 Memory`（72 次，17.2%），第六�
 
 ## 第 3 章 · 串联规模定律与非均匀失效率算术：为什么大作业偏离指数假设
 
-拿到节点故障率 $`r_f`$ 后，容量工程需要定量回答：动用 $`N`$ 张卡的同步训练平均能连续跑几小时？未烤透的返修件与 1.5% 的柠檬节点会把真实中断率放大多少？检查点最优间隔已在 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/) 推导，本章专门算清硬件基础设施向作业层传递失效率的三条放大链。
+拿到节点故障率 $`r_f`$ 后，容量工程需要定量回答：动用 $`N`$ 张卡的同步训练平均能连续跑几小时？未烤透的返修件与 1.5% 的柠檬节点会把真实中断率放大多少？检查点最优间隔已在 CTL-19 推导，本章专门算清硬件基础设施向作业层传递失效率的三条放大链。
 
 ### 3.1 串联系统作业级 MTBF 的反比坍缩与 24 小时存活率
 
@@ -185,7 +185,7 @@ $$r_{\text{eff}} = r_0 \bigl[1 + p_{\text{lemon}}(\kappa - 1)\bigr], \qquad S_{\
 - $`\kappa = 35\times`$：$`r_{\text{eff}} = 3.02`$（增幅 +51.0%），占中断 34.8%，作业 MTBF 降至 3.88 h；
 - $`\kappa = 50\times`$（顽固未隔离坏机）：$`r_{\text{eff}} = 3.47`$（全群故障率增幅 +73.5%），仅 31 台机器包揽全群 43.2% 的中断，把作业 MTBF 从 5.86 h 压到 3.38 h。
 
-牺牲 1.5% 容量把这 31 台柠檬机隔离进压测池，即可削掉两至四成线上硬中断（坏机未拉黑引发重抽连环崩的调度防线见 [CTL-19](https://zyaochen.github.io/sre-control/19-training-job-control/)）。
+牺牲 1.5% 容量把这 31 台柠檬机隔离进压测池，即可削掉两至四成线上硬中断。
 
 ---
 
@@ -289,11 +289,6 @@ OLCF 展开逾一年的滚动换卡，累计更换约 11,000 张老批次 GPU（
 - [FAC-15｜硬件机群｜维修完整链路：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：第 4 章帕尔姆定理单池备件模型的上游推导及 RMA 物流完整链路。
 - [FAC-17｜AI 设施｜GPU 机柜功率密度：从十几 kW 到 100 kW 以上的供配电与制冷改造](./17-gpu-rack-power-density.md)：承接第 2.3 节与第 4.3 节，拆解高密机柜母排、液冷歧管与盲插水嘴设计。
 - [FAC-19｜AI 设施｜电力容量与供应链：电网接入、交付周期、选址约束与容量规划提前量](./19-power-capacity-supply-chain.md)：将万卡至十万卡的备机机柜进一步纳入兆瓦级电力与变压器提前量。
-- [SYS-20｜AI 系统｜异构调度与万卡节点 SRE：DRA/MIG、DCGM 遥测、Xid/ECC 自愈、降频与静默损坏](https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/)：单机驱动与内核层 Xid 分类分流、Row Remapper 重置与 SDC 巡检实现。
-- [NET-20｜AI 基础设施｜万卡集群网络演进与运维：包喷洒、UEC、PD 分离 KV 网络、光模块闪断与慢节点定位](https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/)：承接第 2.4 节，深入 400G/800G 光模块 FEC 悬崖、双平面切换与网络慢节点定位。
-- [CTL-18｜算力与流量保护｜GPU 功耗墙与热降频：功率上限、时钟调节与同步训练中的慢节点放大](https://zyaochen.github.io/sre-control/18-gpu-power-thermal-throttling/)：导热退化与局部热点触发单卡热节流后对同步屏障的慢节点放大。
-- [CTL-19｜算力与流量保护｜训练作业控制：慢节点检测、Checkpoint 间隔的 Young/Daly 公式与自动重启预算](https://zyaochen.github.io/sre-control/19-training-job-control/)：将本章输出的作业级 MTBF 与恢复耗时代入 Young/Daly 公式核算有效算力。
-
 ---
 
 ## 参考文献

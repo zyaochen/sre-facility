@@ -518,7 +518,7 @@ $ python3 tools/arith.py rtt 100 2.0
 RTT 2.16 ms
 ```
 
-同步复制尾延迟见 [NET-12](https://zyaochen.github.io/sre-network/12-multi-dc-ha/)。
+同步复制尾延迟见 NET-12。
 
 ### 5.3 时延预算下的最大距离（`maxdist`）
 
@@ -545,7 +545,7 @@ max 54 km straight-line
 
 $$U_{\text{both}} = \beta u + (1 - \beta u)\,\big((1-\beta)u\big)^2$$
 
-出处：NUREG/CR-5485 β 拆分思路[[1]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)；见 FAC-11 4.1、[SRE-03](https://zyaochen.github.io/sre-runbook/03-failure-domains/) 2.2。
+出处：NUREG/CR-5485 β 拆分思路[[1]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)；见 FAC-11 4.1、SRE-03 2.2。
 
 前提：两区 $`u`$ 同、共因独立，β 由事件与共享件估算；反例见 europe-west9 单楼多区停机与蒙特利尔单光缆。
 
@@ -693,7 +693,7 @@ $$\lambda_{\text{job}} = \frac{N_{\text{node}}}{1000}\cdot\frac{r}{24}, \qquad \
 
 出处：Meta RSC 研究（RSC-2 $`r_f = 2.34`$ 次/千节点天）[[34]](https://arxiv.org/abs/2410.21680)与 Llama 3 报告（16,384 卡 54 天 419 次，合 3.79 次/千节点天）[[35]](https://arxiv.org/abs/2407.21783)；见 [FAC-18](./18-gpu-fleet-hardware-failures.md) 1.2–1.3、3.1。
 
-前提：$`N_{\text{node}}`$ 台串联独立恒速；共因与柠檬节点会破坏指数假设（检查点寻优见 CTL-19）。
+前提：$`N_{\text{node}}`$ 台串联独立恒速；共因与柠檬节点会破坏指数假设。
 
 ```text
 $ python3 tools/arith.py jobmtbf 2048 2.34 24
@@ -733,7 +733,7 @@ $$u^* = \frac{1}{(1+g)^{L}}$$
 
 出处：[FAC-19](./19-power-capacity-supply-chain.md) 4.1–4.3；PJM 2026 夏峰 10 年年均增长 3.6%[[36]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，NIAC 变压器交期约 120 周（80–210 周）[[37]](https://www.cisa.gov/sites/default/files/2024-09/NIAC_Addressing%20the%20Critical%20Shortage%20of%20Power%20Transformers%20to%20Ensure%20Reliability%20of%20the%20U.S.%20Grid_Report_06112024_508c_pdf_0.pdf)。
 
-前提：定增长率、一次通电、$`L`$ 取最长关键链。增长误差随提前量放大（缓冲见 [CTL-10](https://zyaochen.github.io/sre-control/10-predictive-scaling-headroom/)），且 $`L`$ 可突变（2022 Dominion 暂停接入）。
+前提：定增长率、一次通电、$`L`$ 取最长关键链。增长误差随提前量放大，且 $`L`$ 可突变（2022 Dominion 暂停接入）。
 
 ```text
 $ python3 tools/arith.py trigger 0.036 5
@@ -846,8 +846,6 @@ error: unknown command nosuch
 
 - [FAC-04｜供电｜设施等级与可用性算术：Tier I–IV、并行维护与容错、单路径负载与组合可用性](./04-tier-availability-math.md)：第 4 章 β 因子与整站串联完整推导。
 - [FAC-15｜硬件机群｜维修完整链路：故障判定、RMA、备件池容量与修复时间](./15-repair-rma-spares.md)：备件池满足率曲线与合池取舍。
-- [SRE-28｜索引｜可靠性算术速查：七组公式、适用条件与复算脚本](https://zyaochen.github.io/sre-runbook/28-reliability-arithmetic/)：错误预算、串并联与尾延迟算术。
-- [CTL-22｜索引｜控制工程算术速查：七组公式、适用条件与复算脚本](https://zyaochen.github.io/sre-control/22-control-arithmetic/)：排队、回路增益与功率封顶算术。
 
 ## 参考文献
 

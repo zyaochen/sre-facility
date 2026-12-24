@@ -192,7 +192,7 @@ $$\text{COC} = \frac{M}{B} \implies B = \frac{E}{\text{COC} - 1}, \qquad M = E +
 
 ### 4.3 蒸发器高温进水重启闭锁（Restart Inhibit）：热失控的死锁机制
 
-若冷机因群控时序漏洞或本地锁死未能在数分钟内自启，现场极易陷入热力学亚稳态死锁（机制类比见 [CTL-03 亚稳态故障](https://zyaochen.github.io/sre-control/03-metastable-failures/)）：蒸发器高温进水重启闭锁。
+若冷机因群控时序漏洞或本地锁死未能在数分钟内自启，现场极易陷入热力学亚稳态死锁（机制类比见 CTL-03 亚稳态故障）：蒸发器高温进水重启闭锁。
 
 冷机静置耐温上限虽可达 52 ℃，但压缩机起机瞬间若蒸发器进水已被服务器余热烤到 30–40 ℃ 以上，冷媒剧烈沸腾会使吸气压力与蒸汽密度超限，触发 `BI 93` 与 `BI 94 High Evaporator Water Temperature`，强行起动将导致电机瞬间过载或损坏压缩机。控制器因此内置高温进水自保护闭锁：水温超限即拒绝起机。死锁由此闭合：冷机不起则水温不降，水温不降则冷机拒起；无低温蓄冷旁路注入时，只能先关停部分 IT 负载切断热源，待水温回落解锁后再拉起冷机。
 
@@ -256,7 +256,7 @@ $$\text{COC} = \frac{M}{B} \implies B = \frac{E}{\text{COC} - 1}, \qquad M = E +
 ### 6.3 冷机跳机与高温进水闭锁现场应急
 
 - [ ] **区分高压脱扣、电网晃电与高温进水闭锁三类故障码**：冷机群跳机后 2 分钟内并行读取诊断位：`bacrp <id> 3 6 85`（`AFD Mains Failure`，电网电压暂降）、`bacrp <id> 3 92 85`（`High Condenser Pressure`，散热超限或断冷却水）。同时读 `bacrp <id> 3 94 85`（`High Evaporator Water Temperature`，高温进水闭锁）及 `bacrp <id> 0 33 85`（蒸发器实时进水温度）[[22]](https://easybacnet.com/bacnet-points-lists/trane/symbio-800-hdwa-uc800)。
-- [ ] **第一时间驱逐低优与抢占式算力削减机房热源**：确认在线冷机总出力低于当前热负荷（供水干管以 `> 0.5 ℃/min` 爬升）后，不等进风越过 32 ℃，立即切走跨可用区无状态流量，并核对路由仅摘除故障可用区以防误摘全 Region [[19]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)。同步批量驱逐抢占式负载，如执行 `kubectl drain <node> --pod-selector='priorityClassName=preemptible' --ignore-daemonsets --delete-emptydir-data`，或下发集群级功耗封顶（见 [CTL-17 功率封顶控制](https://zyaochen.github.io/sre-control/17-power-capping-control/)）。
+- [ ] **第一时间驱逐低优与抢占式算力削减机房热源**：确认在线冷机总出力低于当前热负荷（供水干管以 `> 0.5 ℃/min` 爬升）后，不等进风越过 32 ℃，立即切走跨可用区无状态流量，并核对路由仅摘除故障可用区以防误摘全 Region [[19]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2)。同步批量驱逐抢占式负载，如执行 `kubectl drain <node> --pod-selector='priorityClassName=preemptible' --ignore-daemonsets --delete-emptydir-data`，或下发集群级功耗封顶。
 - [ ] **遭遇蒸发器高温进水闭锁时先降热或限流破锁**：若 `BI 94 == 1` 或 `AI 33` 进水温度高于起机上限导致复位无效，切勿反复拍复位。有低温蓄冷罐旁通则立即切入置换降温；无蓄冷罐则按 [FAC-08](./08-thermal-ride-through.md) 分批有序下电计算节点。Azure `Australia East` 当时正是远程关停两个大厅的剩余网络、计算与存储设备后，回水才降到可重启温度 [[12]](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)；待 `AI 33` 回落后写 `BV 2 = 1`（`BAS Diagnostic Reset`）分批拉起冷机。
 - [ ] **冷源恢复后按热稳态与存储健康度分批上电**：待冷通道稳定在 `< 25 ℃`、冷站重具至少 `N` 台稳定冷量后，先带外核查存储与数据库宿主机温度，命令为 `ipmitool -I lanplus -H <bmc_ip> -U <user> -P <pass> sdr type Temperature`。随后按「网络 → 存储集群（待仲裁与盘阵自检完备）→ 数据库与控制面 → 普通计算节点」阶梯加电，并对账虚拟化控制面状态表以清理僵尸实例 [[19]](https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2) [[12]](https://status.azure.com/en-us/status/history/?trackingId=VVTQ-J98)。
 
@@ -268,11 +268,6 @@ $$\text{COC} = \frac{M}{B} \implies B = \frac{E}{\text{COC} - 1}, \qquad M = E +
 - [FAC-05｜制冷｜风冷与气流组织：冷热通道封闭、ASHRAE 温度区间、旁通与回流、PUE 口径](./05-air-cooling-airflow.md)：机房内风环是冷冻水盘管的上游，机房混风旁通是诱发冷站低 $`\Delta T`$ 综合征的常见源头。
 - [FAC-07｜制冷｜液冷：冷板与浸没、CDU 与二次侧回路、漏液检测与流量故障](./07-liquid-cooling.md)：当芯片采用 30–45 ℃ 温水液冷时，冷源侧更容易跨过压缩机直接用冷却塔或干冷器全年自然冷却。
 - [FAC-08｜制冷｜制冷中断后的热时间常数：升温速率、蓄冷、温度告警阈值与有序关机次序](./08-thermal-ride-through.md)：承接本篇冷机跳机后的 223–900 s 重启窗口，定量计算失去制冷后机房几分钟超温以及蓄冷罐要修多大。
-- [CTL-03｜亚稳态故障：触发器、维持环与恢复死锁](https://zyaochen.github.io/sre-control/03-metastable-failures/)：从控制论视角剖析与“高温进水重启闭锁”同构的正反馈维持环与卸载破锁准则。
-- [CTL-17｜功率封顶控制：机架、行级与园区级电热协同削峰](https://zyaochen.github.io/sre-control/17-power-capping-control/)：当热浪侵蚀冷站 `N+1` 裕度时，如何通过软件侧动态 DVFS 与作业限流压住机房发热功率。
-- [RUN-03｜故障域与爆炸半径：可用区、Region 与控制面耦合](https://zyaochen.github.io/sre-runbook/03-failure-domains/)：结合伦敦 `europe-west2-a` 事故，审视单栋机房冷源失效为何会穿透成区域级对象存储与数据库故障。
-- [RUN-22｜云也会挂：公有云底层物理设施故障模式与多云容灾](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)：从租户架构师视角总结应对公有云热浪关电与长尾存储恢复的跨区容灾设计。
-
 ---
 
 ## 参考文献
