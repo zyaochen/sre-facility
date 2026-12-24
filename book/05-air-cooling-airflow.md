@@ -143,7 +143,7 @@ ipmitool -I lanplus -H "$BMC" -U "$BMC_USER" -P "$BMC_PASS" sdr type Temperature
 ipmitool -I lanplus -H "$BMC" -U "$BMC_USER" -P "$BMC_PASS" sdr type Fan
 ```
 
-同一机柜从 1U 到 42U 进风若逐级抬升超过 5 ℃，说明冷风未送达顶部、存在跨顶或空 U 位回流；用 `(intake_c - T_sup) / (exhaust_c - T_sup)` 即可算出该 U 位的实测 `SHI`。机群 BMC 管理见 [FAC-16](./16-firmware-bmc-fleet.md)，硬件遥测采集见 OBS-18。
+同一机柜从 1U 到 42U 进风若逐级抬升超过 5 ℃，说明冷风未送达顶部、存在跨顶或空 U 位回流；用 `(intake_c - T_sup) / (exhaust_c - T_sup)` 即可算出该 U 位的实测 `SHI`。机群 BMC 管理见 [FAC-16](./16-firmware-bmc-fleet.md)。
 
 ## 第 3 章 · 风冷算术：显热风量方程、旁通放大、回流温升与风扇三次方惩罚
 

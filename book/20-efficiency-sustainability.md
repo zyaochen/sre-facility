@@ -12,7 +12,7 @@
 - **算力可以当可调负荷，但削减的功率小于削减的算力**：Google 的碳智能计算平台按日前预报给每个集群设逐小时虚拟容量上限，只推迟柔性负载，当日总量不变 [[9]](https://doi.org/10.1109/TPWRS.2022.3173250)；同一套软件后来用于需求响应，2024 年在电网事件中削减过机器学习负载，2025 年签了首批以机器学习负载为对象的需求响应协议 [[10]](https://cloud.google.com/blog/products/infrastructure/using-demand-response-to-reduce-data-center-power-consumption) [[11]](https://blog.google/inside-google/infrastructure/how-were-making-data-centers-more-flexible-to-benefit-power-grids/)。服务器有空载功耗，示意 20 MW 集群 CPU 用量减少 28.6%，功率只降 14.6%，即 2.4 MW。
 - **能效改进与可靠性在三处直接冲突**：ASHRAE 的相对失效率在 27.5 ℃ 连续运行时是 20 ℃ 的 1.34 倍 [[12]](https://ecoinfo.cnrs.fr/wp-content/uploads/2016/08/ashrae_2011_thermal_guidelines_data_center.pdf)；ECO 模式能省 2–4% 的总能耗，代价是电网扰动要穿过 UPS 1–16 ms 才被接住 [[13]](https://www.facilitiesnet.com/whitepapers/pdfs/apc_022812.pdf)；NERC 记录的那次 1,500 MW 负荷转移，则说明数据中心自己的电压扰动保护会同时作用在整片电网上 [[14]](https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf)。
 
-本篇是 AI 设施阶段里讲能效与可持续的一篇，主要落在电力连续性和热余量两个维度上：UPS 运行模式、负荷侧保护和电网互动属于前者，进风设定点和冷却方式属于后者。它也碰到另外两个维度：温度与硬件失效率连向硬件可靠性，同一片电网里的数据中心对同一次故障同时反应，是物理故障域在电网尺度上的样子。PUE 的测量类别、电表位置和 pPUE 失真在 [FAC-05](./05-air-cooling-airflow.md) 第 4 章，本篇不重复；ECO 模式的基本原理和 IEC 62040-3 分类在 [FAC-01](./01-power-chain.md) 第 1.3 节和 [FAC-02](./02-ups-generator.md) 第 1.3 节；失冷后的升温斜率来自 [FAC-08](./08-thermal-ride-through.md) 第 4.1 节；电网接入与容量规划在 [FAC-19](./19-power-capacity-supply-chain.md)；机柜级功率封顶控制在 CTL-17。
+本篇是 AI 设施阶段里讲能效与可持续的一篇，主要落在电力连续性和热余量两个维度上：UPS 运行模式、负荷侧保护和电网互动属于前者，进风设定点和冷却方式属于后者。它也碰到另外两个维度：温度与硬件失效率连向硬件可靠性，同一片电网里的数据中心对同一次故障同时反应，是物理故障域在电网尺度上的样子。PUE 的测量类别、电表位置和 pPUE 失真在 [FAC-05](./05-air-cooling-airflow.md) 第 4 章，本篇不重复；ECO 模式的基本原理和 IEC 62040-3 分类在 [FAC-01](./01-power-chain.md) 第 1.3 节和 [FAC-02](./02-ups-generator.md) 第 1.3 节；失冷后的升温斜率来自 [FAC-08](./08-thermal-ride-through.md) 第 4.1 节；电网接入与容量规划在 [FAC-19](./19-power-capacity-supply-chain.md)。
 
 ![每项能效改进都用掉了一块冗余](assets/20-efficiency-sustainability/fig-01.svg)
 
@@ -316,7 +316,7 @@ NERC 给输电运营方和规划方的建议是：要求大负荷提供动态响
 
 为了兑现 14 MW 的承诺，A 先暂停 4 MW 柔性负载；B 的 6 MW 切进来以后 A 到了 20 MW，再把剩下 2 MW 柔性也停掉，仍是 18 MW，比承诺多 4 MW。非柔性负载不能停，所以这 4 MW 只有两种处理：违约，或者把 B 的流量再分一部分到第三个区域。窗口结束后，A 的非柔性 12 MW、切入的 6 MW 和恢复的柔性 6 MW 合计 24 MW，正好顶到合同上限，没有空间补跑窗口里积压的 24 MWh 柔性作业，柔性负载当天的 SLO 违约。
 
-这个场景里没有任何设备故障，冲突来自两份都正确的计划：需求响应按平时负载计算可削减量，切流预案按平时余量计算承接能力。Google 论文中的设计，柔性负载受当日总量和 SLO 约束，非柔性负载不受影响 [[9]](https://doi.org/10.1109/TPWRS.2022.3173250)，这意味着故障切换进来的流量不在可削减的范围内。需求响应能承诺的削减量，要按切流后的负载重新算，或者在协议里写明可靠性事件优先；切流余量的规划方法见 SRE-13。
+这个场景里没有任何设备故障，冲突来自两份都正确的计划：需求响应按平时负载计算可削减量，切流预案按平时余量计算承接能力。Google 论文中的设计，柔性负载受当日总量和 SLO 约束，非柔性负载不受影响 [[9]](https://doi.org/10.1109/TPWRS.2022.3173250)，这意味着故障切换进来的流量不在可削减的范围内。需求响应能承诺的削减量，要按切流后的负载重新算，或者在协议里写明可靠性事件优先。
 
 ### 5.4 【示意】提温以后冷机跳机，降载阈值来不及响应
 

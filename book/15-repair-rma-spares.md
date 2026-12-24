@@ -12,7 +12,7 @@
 - **备件数取泊松分位数**：补货周期内的期望需求 $`\lambda = N \times \text{AFR} \times L / 365`$，在途件数服从泊松分布，与返修时长的分布形状无关 [[6]](https://en.wikipedia.org/wiki/M/M/%E2%88%9E_queue)。10 万块盘、AFR 1.5%、补货 14 天，$`\lambda = 57.53`$，99% 不缺货要 76 块；补货周期拉到 60 天要 284 块。
 - **集中备件省一半以上**：50 个各有 2,000 块盘的站点各备 4 块，合计 200 块；集中成一个池，补货周期即使因运输多出 3 天（17 天），也只要 90 块。省下的库存换来的是站点等件的运输时间，这段时间加在机器的离池时间上。
 
-本篇是全书硬件可靠性维度的第三篇。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，本篇直接引用它的每日期望失效数和 AFR 1.5% 的示意值；[FAC-14](./14-burn-in-acceptance.md) 回答上线前能挡住哪些问题；本篇回答挡不住的那部分在机群里坏了以后，机器离开多久、要备多少件；固件缺陷与分批升级放在 [FAC-16](./16-firmware-bmc-fleet.md)，GPU 机群的故障统计与备机比例放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，备件池本身是一个被所有机器共享的资源，第 3.5 节会看到同批次失效怎样让它与机群同时失效。单机上 GPU 节点的 Xid 判定与自愈软件见 SYS-20，自动化修复的速率限制见 CTL-12。
+本篇是全书硬件可靠性维度的第三篇。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，本篇直接引用它的每日期望失效数和 AFR 1.5% 的示意值；[FAC-14](./14-burn-in-acceptance.md) 回答上线前能挡住哪些问题；本篇回答挡不住的那部分在机群里坏了以后，机器离开多久、要备多少件；固件缺陷与分批升级放在 [FAC-16](./16-firmware-bmc-fleet.md)，GPU 机群的故障统计与备机比例放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，备件池本身是一个被所有机器共享的资源，第 3.5 节会看到同批次失效怎样让它与机群同时失效。
 
 ![离池时间是七段之和，备件决定最长的那段](assets/15-repair-rma-spares/fig-01.svg)
 
@@ -48,7 +48,7 @@ $ python3 calc/15.py
 
 FBAR 一级：38.6 条自动修好，32.0 条在复查时看不到故障信号、按误报关闭，10.9 条落入其他类别，18.5 条送往 Cyborg。其他类别包括被服务方的修复限速挡住（为保证服务有足够的机器在跑）、机器上已有维修工单、人工操作引发的异常。Cyborg 一级对这 18.5 条修好 45.6%，28.2% 生成工单，26.2% 落入其他类别。合计每 100 条告警生成 5.2 张维修工单，约每 19.2 条告警一张，论文的表述是只有 5%。
 
-这套流程的前身是 2011 年博客里的 FBAR：从告警、确认硬件损坏、摘下生产流量，到换件后验证并重新启用，唯一需要人的一步是换盘 [[7]](https://engineering.fb.com/2011/09/15/data-center-engineering/making-facebook-self-healing/)；完整流程和「两名工程师做约 200 人的活」的口径见 SRE-RunBook 的 SRE-24 第 5.1 节。
+这套流程的前身是 2011 年博客里的 FBAR：从告警、确认硬件损坏、摘下生产流量，到换件后验证并重新启用，唯一需要人的一步是换盘 [[7]](https://engineering.fb.com/2011/09/15/data-center-engineering/making-facebook-self-healing/)；完整流程和「两名工程师做约 200 人的活」的口径 第 5.1 节。
 
 ### 1.2 先软后硬：重启、重装、换件
 
@@ -127,7 +127,7 @@ Narya 论文的表 1 记录了 Azure 一个生产节点的事件时间 [[8]](htt
 - **退役通知**：EC2 在检测到承载实例的底层硬件出现无法修复的故障时，安排实例退役，并在事件之前发邮件通知；根卷为 EBS 的实例被停止，重新启动即迁到新硬件；根卷为实例存储的实例被终止，不能再用 [[11]](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-retirement.html)。
 - **排空节点**：Kubernetes 文档建议在内核升级、硬件维护等操作之前用 `kubectl drain` 驱逐节点上的 Pod，驱逐会遵守用户设置的 PodDisruptionBudget [[12]](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)。
 
-只靠单机排空还不够。Meta 2016 年的博客写道，FBAR 能逐台禁用和启用主机，但串行执行太慢、可能一台一台地把服务的容量耗尽，并行执行又容易出现竞态，把容量耗尽得更快；他们在 FBAR 之上加了聚合维护处理器，第一步是预检：检查不受影响的服务器上是否还有足够的容量，不够就停止自动维护 [[13]](https://engineering.fb.com/2016/07/11/production-engineering/making-facebook-self-healing-automating-proactive-rack-maintenance/)。第 1.1 节里 FBAR 被服务方限速挡住的修复，Autopilot 对同时维修机器数的限制，都是同一条保护机制。速率限制的控制机制见 CTL-12。
+只靠单机排空还不够。Meta 2016 年的博客写道，FBAR 能逐台禁用和启用主机，但串行执行太慢、可能一台一台地把服务的容量耗尽，并行执行又容易出现竞态，把容量耗尽得更快；他们在 FBAR 之上加了聚合维护处理器，第一步是预检：检查不受影响的服务器上是否还有足够的容量，不够就停止自动维护 [[13]](https://engineering.fb.com/2016/07/11/production-engineering/making-facebook-self-healing-automating-proactive-rack-maintenance/)。第 1.1 节里 FBAR 被服务方限速挡住的修复，Autopilot 对同时维修机器数的限制，都是同一条保护机制。
 
 排空本身的人工成本也会决定隔离的快慢。第 5.1 节的 Wikimedia 事件里，团队估算手工排空两台虚拟化宿主机要 3 名工程师干一整天，于是推迟了排空的决定 [[14]](https://wikitech.wikimedia.org/wiki/Incidents/2019-02-13_cloudvps)。
 
@@ -330,7 +330,7 @@ Vishwanath 与 Nagappan 沿用这组参数估算 [[9]](https://doi.org/10.1145/1
 
 - 部件能否不停机更换。Wikimedia 的手册里，硬盘、SSD 和电源模块多数可以不停机处理，内存和主板要进 5 个工作日的维护窗口 [[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)。前一类适合原地修，后一类的离池时间接近整机换。
 - 机器的机龄与维修次数。Wikimedia 对超过 5 年的机器直接安排替换 [[15]](https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook)；修 6 次接近一台新机器的价格 [[9]](https://doi.org/10.1145/1807128.1807161)；出过故障的机器两周内再坏的比例高 [[9]](https://doi.org/10.1145/1807128.1807161)。
-- 机器上的状态。Barroso 等提醒，要先加载大量状态才能服务的机器，备机余量要更大 [[3]](https://doi.org/10.2200/S00874ED3V01Y201809CAC046)。这类机器换整机的代价不只是硬件，还有数据重建的时间与带宽，重建算术见 DATA-18。
+- 机器上的状态。Barroso 等提醒，要先加载大量状态才能服务的机器，备机余量要更大 [[3]](https://doi.org/10.2200/S00874ED3V01Y201809CAC046)。这类机器换整机的代价不只是硬件，还有数据重建的时间与带宽。
 
 ## 第 5 章 · 典型故障与公开事故：完整链路卡在哪一段
 

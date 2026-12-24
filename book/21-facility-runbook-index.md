@@ -450,7 +450,7 @@ ipmitool sdr type "Power Supply"     # expect: one supply reports input lost, an
 ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok without manual action
 ```
 
-10 分钟与 60 秒为本篇建议值。复电后仍报禁用或缺失，即复现了 GCE 2016 隐患。演练方法见 SRE-RunBook 混沌演练篇。
+10 分钟与 60 秒为本篇建议值。复电后仍报禁用或缺失，即复现了 GCE 2016 隐患。
 
 ## 第 7 章 · Runbook：设施值班、检修窗口和年度评审怎样用这些清单
 

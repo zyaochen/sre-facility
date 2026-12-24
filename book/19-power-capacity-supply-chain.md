@@ -184,7 +184,7 @@ headroom: 100 MW at 35 MW, g=30%: 4.00 years
 
 增长率是本篇的示意参数，不是任何一家公司的数据。可以对照的是，PJM 预测的区域夏季峰值年增长是 3.6%[[13]](https://web.archive.org/web/20261027104947/https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf)，按 5 年交付，$`u^*`$ 是 83.8%，传统的「用到八成再扩」在这个增长率下还来得及；单个园区的增长率可以远高于区域平均，本篇示意取到年增长 30%，此时，交付 5 年就要在 26.9% 立项。100 MW 的园区用到 60 MW 时，在 30% 增长下只剩 1.95 年，比第 2 章变压器的平均交期（约 27.6 个月）还短；用到 35 MW 时还剩 4.00 年。
 
-这个公式假设增长率不变、通电后一次给足。现实中两处会改变结论：增长率本身有误差，误差随提前量放大，这部分的缓冲算法见 CTL-10；大负载常常分期通电、逐年爬升，NERC 的二级警示专门要求对分多年爬升的负载在每一期都做投运验收[[9]](https://web.archive.org/web/20261123201403/https://www.nerc.com/globalassets/programs/bpsa/alerts/2025/nerc-alert-level-2--large-loads.pdf)，计划要按分期的日期逐段计算。
+这个公式假设增长率不变、通电后一次给足。现实中两处会改变结论：增长率本身有误差，误差随提前量放大，这部分的缓冲算法；大负载常常分期通电、逐年爬升，NERC 的二级警示专门要求对分多年爬升的负载在每一期都做投运验收[[9]](https://web.archive.org/web/20261123201403/https://www.nerc.com/globalassets/programs/bpsa/alerts/2025/nerc-alert-level-2--large-loads.pdf)，计划要按分期的日期逐段计算。
 
 ### 4.2 关键路径：并行的几条链取最长
 
