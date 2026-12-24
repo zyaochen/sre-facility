@@ -12,7 +12,7 @@
 - **静默数据损坏要筛一辈子**：Google 观察到每几千台机器里有几个会悄悄算错的「水银核心」（mercurial core）[[9]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf)；Meta 观察到的发生率约为千分之一的芯片 [[4]](https://arxiv.org/abs/2203.08989)。Meta 的停机筛查平均每 180 天轮到一台机器一次，在线筛查 15 天就能找出其中 70% 的缺陷 [[3]](https://engineering.fb.com/2022/03/17/production-engineering/silent-errors/)。
 - **加速卡验收按诊断级别分层**：NVIDIA DCGM 诊断的 r1 到 r4 四级，在 8 卡 Hopper 系统上的耗时分别少于 2.5 秒、10.5 分钟、35 分钟和 2.25 小时；DCGM 内置的 NCCL 测试只覆盖单机，多机集合通信要另跑 nccl-tests [[10]](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html)。
 
-本篇落在全书的硬件可靠性维度。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，并检验了浴缸曲线在现场是否成立；本篇只引用它的结论，回答上线前能把哪一部分挡在门外。挡不住的部分进入机群之后，由 [FAC-15](./15-repair-rma-spares.md) 的维修完整链路和备件池接手；固件版本分布与分批升级的纪律放在 [FAC-16](./16-firmware-bmc-fleet.md)；GPU 机群的故障统计放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，[FAC-11](./11-physical-fault-domains.md) 讲空间上的共享设施，本篇第 3 章讲时间上的共享：同一批次、同一版固件、同一天上电。单机上 MCE、EDAC 与 SDC 的检测机制见 SYS-01，GPU 节点的 Xid 与自愈见 SYS-20。
+本篇落在全书的硬件可靠性维度。[FAC-13](./13-hardware-failure-rates.md) 回答部件按什么速率坏，并检验了浴缸曲线在现场是否成立；本篇只引用它的结论，回答上线前能把哪一部分挡在门外。挡不住的部分进入机群之后，由 [FAC-15](./15-repair-rma-spares.md) 的维修完整链路和备件池接手；固件版本分布与分批升级的纪律放在 [FAC-16](./16-firmware-bmc-fleet.md)；GPU 机群的故障统计放在 [FAC-18](./18-gpu-fleet-hardware-failures.md)。物理故障域维度里，[FAC-11](./11-physical-fault-domains.md) 讲空间上的共享设施，本篇第 3 章讲时间上的共享：同一批次、同一版固件、同一天上电。
 
 ![四类上线前问题各有拦截点，老化只拦得住其中一类](assets/14-burn-in-acceptance/fig-01.svg)
 
@@ -139,7 +139,7 @@ $ fio --name=burnin --filename=/dev/nvme0n1 --direct=1 --ioengine=libaio --iodep
 
 Linux 内核文档把网络接口统计分成三类：基于 `struct rtnl_link_stats64` 的标准统计、协议相关统计、驱动自定义统计；标准统计可以用 `ip -s -s link show dev <if>` 读，也可以从 `/sys/class/net/<if>/statistics/` 下的文件读，其中 `rx_crc_errors` 是收到的 CRC 错误包数 [[18]](https://docs.kernel.org/networking/statistics.html)。`ethtool -S <if> --groups eth-phy eth-mac eth-ctrl rmon` 可以读到 PHY 与 MAC 层的标准计数，例如 `eth-phy-SymbolErrorDuringCarrier` [[18]](https://docs.kernel.org/networking/statistics.html)。
 
-网卡的验收在负载下读这些计数：用 stressapptest 的网络线程或其他流量工具把链路跑满，前后各读一次 `rx_crc_errors` 和 PHY 层符号错误；差值大于 0 时，先查线缆、光模块和端口，再查网卡本身。另外核对协商速率与双工是否等于设计值，一根降速协商的线缆通常不会报错，只会让这台机器在集合通信里成为慢节点。光模块闪断的现场排查见 NET-20。
+网卡的验收在负载下读这些计数：用 stressapptest 的网络线程或其他流量工具把链路跑满，前后各读一次 `rx_crc_errors` 和 PHY 层符号错误；差值大于 0 时，先查线缆、光模块和端口，再查网卡本身。另外核对协商速率与双工是否等于设计值，一根降速协商的线缆通常不会报错，只会让这台机器在集合通信里成为慢节点。
 
 ![压力测试矩阵：每类部件一种负载、一组判定信号](assets/14-burn-in-acceptance/fig-04.svg)
 
@@ -175,7 +175,7 @@ nccl-tests 报告算法带宽 algbw 与总线带宽 busbw。all-reduce 的 $`\te
   halving search among 64 nodes: 6 rounds
 ```
 
-时间预算：一批 128 台 8 卡节点，每台跑一次 r3 共 74.7 节点小时，跑一次 r4 共 288.0 节点小时；各节点并行时墙钟时间仍是 35 分钟或 2.25 小时。GPU 机群上线后的故障统计见 [FAC-18](./18-gpu-fleet-hardware-failures.md)，节点层面的遥测与自愈见 SYS-20。
+时间预算：一批 128 台 8 卡节点，每台跑一次 r3 共 74.7 节点小时，跑一次 r4 共 288.0 节点小时；各节点并行时墙钟时间仍是 35 分钟或 2.25 小时。GPU 机群上线后的故障统计见 [FAC-18](./18-gpu-fleet-hardware-failures.md)。
 
 ## 第 3 章 · 批次问题：抽检、金丝雀与固件基线
 
@@ -247,7 +247,7 @@ $$P = 1 - (1 - p)^n, \qquad n_{95} = \left\lceil \frac{\ln 0.05}{\ln(1 - p)} \ri
 
 HPE 的两份公告都提醒同时投入使用的盘会几乎同时失效 [[6]](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-a00092491en_us)[[7]](https://support.hpe.com/hpesc/public/docDisplay?docId=a00097382en_us)。一般的 SSD 更换里也看得到这种相关性。Maneas 等人统计了同一 RAID 组里的相继更换：随机一周里一个 RAID 组出现换盘的概率是 0.0504%，而在一次换盘之后的一周内再换一块的概率是 9.39%，高出 180 倍以上（按两数相除为 186 倍）；46% 的相继更换发生在前一次更换后的一天之内 [[2]](https://www.usenix.org/conference/fast20/presentation/maneas)。
 
-验收和上架阶段能做的有两件事。一是在冗余组内混用不同采购批次的盘，或至少错开上电时间；错开只有在间隔大于换盘加重建所需时间时才有意义，同一天上电的盘在定时缺陷面前间隔是零。二是把型号、批次、固件版本、上架日期写进资产记录，让副本放置系统能看到这些属性，在放置时避开同批同固件。副本放置与故障域的通用方法见 SRE-03。
+验收和上架阶段能做的有两件事。一是在冗余组内混用不同采购批次的盘，或至少错开上电时间；错开只有在间隔大于换盘加重建所需时间时才有意义，同一天上电的盘在定时缺陷面前间隔是零。二是把型号、批次、固件版本、上架日期写进资产记录，让副本放置系统能看到这些属性，在放置时避开同批同固件。
 
 ## 第 4 章 · 静默数据损坏：从入场筛查到全寿命筛查
 
@@ -259,7 +259,7 @@ Google 2021 年在 HotOS 发表的《Cores that don't count》描述了一类硬
 
 Meta 的两篇论文给出了另一组口径。2021 年的论文写道，在数十万台机器上运行了大量静默错误测试场景，检出了数百颗有这类错误的 CPU，说明 SDC 是跨代际的系统性问题 [[11]](https://arxiv.org/abs/2102.11245)；2022 年的论文把发生率概括为约千分之一的芯片，并指出这反映了芯片本身的问题，而不限于宇宙射线一类的粒子效应 [[4]](https://arxiv.org/abs/2203.08989)。Wang 等人 2023 年在 SOSP 发表的研究覆盖了一个超过一百万颗处理器的生产 CPU 群体，提出用优先级测试检测可复现性高的 SDC，用温度控制缓解可复现性低的 SDC，并与阿里云在用的基线方案做了对比 [[23]](https://doi.org/10.1145/3600006.3613149)。
 
-单机上 SDC 与 MCE、EDAC 的关系，以及发现可疑核后怎样下线，见 SYS-01 第 4.3 节。本章只讲机群层面的筛查流程。
+单机上 SDC 与 MCE、EDAC 的关系，以及发现可疑核后怎样下线。本章只讲机群层面的筛查流程。
 
 ### 4.2 测试漏斗：每颗芯片在上线前测了多久
 

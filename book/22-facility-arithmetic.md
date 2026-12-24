@@ -518,8 +518,6 @@ $ python3 tools/arith.py rtt 100 2.0
 RTT 2.16 ms
 ```
 
-同步复制尾延迟见 NET-12。
-
 ### 5.3 时延预算下的最大距离（`maxdist`）
 
 $$d_{\max} = \frac{(\text{RTT} - 0.2\ \text{ms}) \cdot c}{2\,k\,n}$$
@@ -545,7 +543,7 @@ max 54 km straight-line
 
 $$U_{\text{both}} = \beta u + (1 - \beta u)\,\big((1-\beta)u\big)^2$$
 
-出处：NUREG/CR-5485 β 拆分思路[[1]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)；见 FAC-11 4.1、SRE-03 2.2。
+出处：NUREG/CR-5485 β 拆分思路[[1]](https://nrcoe.inl.gov/publicdocs/CCF/NUREGCR-5485_Guidelines%20on%20Modeling%20Common-Cause%20Failures%20in%20PRA.pdf)；见 FAC-11 4.1。
 
 前提：两区 $`u`$ 同、共因独立，β 由事件与共享件估算；反例见 europe-west9 单楼多区停机与蒙特利尔单光缆。
 
