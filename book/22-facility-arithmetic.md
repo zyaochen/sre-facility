@@ -824,6 +824,10 @@ error: unknown command nosuch
 
 算式偏离现场时，先查失效前提，再决定换模型或调参数。
 
+### 8.3 增补篇复算入口：`FAC-23`
+
+- [FAC-23](./23-optical-transceivers-link-flap.md)（`python3 tools/arith.py run 23` / `python3 calc/23.py`）：覆盖万卡集群光模块规模、功耗（81,920 只 800G DR8 DSP 模块 IT 功耗 1,228.80 kW，对应设施功耗 1,536.00 kW；LPO 降至 491.52 kW）与机群 MTBI（49,152 只 0.5% AFR 模块平均 35.64 h 失效一只）。
+
 ## 第 9 章 · Runbook：容量与设施参数评审核对清单
 
 - [ ] **UPS 模块负载率**：跑 `python3 tools/arith.py nplus <N> <r>` 乘 0.9 红线，实测超线则补模块或迁载（1.1 节）。
