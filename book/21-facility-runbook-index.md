@@ -452,6 +452,10 @@ ipmitool sdr type "Power Supply"     # pass only if the supply returns to ok wit
 
 10 分钟与 60 秒为本篇建议值。复电后仍报禁用或缺失，即复现了 GCE 2016 隐患。
 
+### 6.4 增补篇清单索引：`FAC-23`
+
+- [FAC-23](./23-optical-transceivers-link-flap.md)（12 项检查）：覆盖 400G/800G 光模块 24 小时线速烤机验收、壳温巡检、CMIS 5.x I2C 轮询周期、Pre-FEC BER 与 RS(544,514) 符号错直方图预警及静默链路抖动隔离；首查命令 `ethtool -m <iface>` 与交换机 DOM / Pre-FEC 计数。
+
 ## 第 7 章 · Runbook：设施值班、检修窗口和年度评审怎样用这些清单
 
 以下 12 项按值班、开窗与年审排列，未标出处者为本篇建议值。
